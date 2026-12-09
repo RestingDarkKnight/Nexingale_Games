@@ -1,7 +1,9 @@
 name: Web build to GitHub Pages
 
-# Publishes the Expo web build (local practice games, no backend) to
-# https://restingdarkknight.github.io/Nexingale_Games/
+# Publishes https://restingdarkknight.github.io/Nexingale_Games/ :
+#   /          the redesigned web app (apps/web, hash routes)
+#   /classic/  the earlier Expo web build, so games not yet redesigned stay playable
+# The classic build comes from claude/project-thread-nb4zev, which has every Expo game screen.
 # One-time setup by the repo owner: Settings → Pages → Source: "GitHub Actions".
 
 on:
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -35,17 +37,34 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Export web build under the repository path
-        run: pnpm --filter @trading-arena/mobile run build:web
-        env:
-          EXPO_BASE_URL: /${{ github.event.repository.name }}
+      - name: Build the web app
+        run: pnpm --filter @trading-arena/web run build
 
-      - name: SPA fallback for deep links
-        run: cp apps/mobile/dist-web/index.html apps/mobile/dist-web/404.html
+      - name: Check out the classic Expo app
+        uses: actions/checkout@v7
+        with:
+          ref: claude/project-thread-nb4zev
+          path: classic-src
+
+      - name: Export the classic Expo build under /classic
+        working-directory: classic-src
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @trading-arena/mobile run build:web
+        env:
+          EXPO_BASE_URL: /${{ github.event.repository.name }}/classic
+
+      - name: Assemble the site
+        run: |
+          mkdir -p site
+          cp -r apps/web/dist/. site/
+          cp -r classic-src/apps/mobile/dist-web site/classic
+          # The new app uses hash routes, so any unknown path is a classic deep link.
+          cp site/classic/index.html site/404.html
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: apps/mobile/dist-web
+          path: site
 
   deploy:
     needs: build

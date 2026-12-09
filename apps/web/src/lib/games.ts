@@ -75,7 +75,8 @@ export const GAMES: readonly GameInfo[] = [
   },
 ];
 
-export const CLASSIC_SITE = 'https://restingdarkknight.github.io/Nexingale_Games/';
+/** The earlier Expo build, published under /classic/ beside the new app (Pravir, 9 Dec 2026). */
+export const CLASSIC_SITE = 'https://restingdarkknight.github.io/Nexingale_Games/classic/';
 
 export function gameById(id: string | undefined): GameInfo | undefined {
   return GAMES.find((g) => g.id === id);
