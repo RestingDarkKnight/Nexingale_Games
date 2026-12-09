@@ -1,0 +1,1 @@
+These files are copied from the project's phase-4 architecture pack (v1, 9 Dec 2026). They are **proposed** and awaiting review; decisions D1 to D5 in README.md are still open. Update them here once decided.
