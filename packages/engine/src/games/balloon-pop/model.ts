@@ -4,6 +4,8 @@
  */
 import type { Rng } from '../../core/rng';
 
+import { regretOf, solve, type Policy } from './dist';
+
 export type BalloonLevel = 1 | 2 | 3;
 
 export interface LevelSpec {
@@ -72,30 +74,26 @@ export interface Benchmark {
   readonly optimalStop: number;
 }
 
-const cache = new Map<BalloonLevel, Benchmark>();
+const cache = new Map<BalloonLevel, Policy>();
+
+/** Classic levels' optimal policy (dist.ts `solve`, no penalty). */
+export function levelPolicy(level: BalloonLevel): Policy {
+  let p = cache.get(level);
+  if (!p) {
+    const spec = LEVELS[level];
+    p = solve({ cap: spec.nMax, hazard: (k) => spec.hazard(k) });
+    cache.set(level, p);
+  }
+  return p;
+}
 
 /** Backward induction: V*(n) = max(n, (1 − h_n)·V*(n+1)), V*(nMax) = nMax (GDD 06 §4). */
 export function benchmark(level: BalloonLevel): Benchmark {
-  const hit = cache.get(level);
-  if (hit) return hit;
-  const spec = LEVELS[level];
-  const value = new Array<number>(spec.nMax + 1).fill(0);
-  const pump = new Array<boolean>(spec.nMax + 1).fill(false);
-  value[spec.nMax] = spec.nMax;
-  for (let n = spec.nMax - 1; n >= 0; n--) {
-    const q = (1 - spec.hazard(n)) * (value[n + 1] ?? 0);
-    value[n] = Math.max(n, q);
-    pump[n] = q > n + 1e-12;
-  }
-  const b = { value, pump, optimalStop: pump.indexOf(false) };
-  cache.set(level, b);
-  return b;
+  const p = levelPolicy(level);
+  return { value: p.value, pump: p.pump, optimalStop: p.stop };
 }
 
 /** Regret of an action at n: ρ = V*(n) − Q(n, a); 0 for optimal actions (GDD 06 §5). */
 export function regret(level: BalloonLevel, n: number, action: 'pump' | 'bank'): number {
-  const b = benchmark(level);
-  const vn = b.value[n] ?? 0;
-  const q = action === 'bank' ? n : (1 - LEVELS[level].hazard(n)) * (b.value[n + 1] ?? 0);
-  return Math.max(0, vn - q);
+  return regretOf(levelPolicy(level), n, action);
 }

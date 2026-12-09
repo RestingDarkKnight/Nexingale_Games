@@ -6,7 +6,8 @@ NOT game code. Re-derives every number in docs/game-design/BALLOON_MATHEMATICS.m
 second route (exact rational dynamic programming, closed forms, brute-force enumeration
 and seeded Monte Carlo) and asserts the routes agree.
 
-Run:   python3 -I oracle/balloon_risk_analysis.py           (stdlib only, ~1-3 min)
+Run:   python3 -I oracle/balloon_risk_analysis.py           (stdlib only, ~3 min)
+       python3 -I oracle/balloon_risk_analysis.py --emit packages/engine/fixtures/oracle [--emit-only]
        python3 -I oracle/balloon_risk_analysis.py --quick   (fewer MC trials)
 Exit code 0 = every check passed.
 
@@ -151,6 +152,83 @@ ACT3_PRIOR = (Fr(1, 3), Fr(1, 3), Fr(1, 3))
 PENALTY = {"off": Fr(0), "half": Fr(1, 2)}
 
 rng = random.Random(20261209)
+
+
+def _post_weights(m, max_t):
+    """Unnormalised posterior over ACT3_NS after m revealed thresholds whose maximum is max_t."""
+    return [p * (Fr(1, N) ** m if N >= max_t else 0) for p, N in zip(ACT3_PRIOR, ACT3_NS)]
+
+
+def _predictive_from(w):
+    s = sum(w)
+    f = {}
+    for wi, N in zip(w, ACT3_NS):
+        for t in range(1, N + 1):
+            f[t] = f.get(t, Fr(0)) + wi / s / N
+    return f
+
+
+def emit_fixture(path):
+    """Engine fixture (packages/engine/fixtures/oracle/balloon_risk.json): exact DP, then floats."""
+    import json
+    import os
+
+    def table(f, a):
+        V, pump = dp(f, a)
+        return {"stop": first_stop(pump), "value": [float(v) for v in V], "cap": cap_of(f)}
+
+    cfgs = {
+        "basic_easy": BASIC["Easy"],
+        "basic_normal": BASIC["Normal"],
+        "basic_risky": BASIC["Risky"],
+        "trader_act1": ACT1,
+        "trader_act2": ACT2,
+    }
+    out = {"configs": {}, "act3": {"states": []}}
+    for name, f in cfgs.items():
+        out["configs"][name] = {str(float(a)): table(f, a) for a in PENALTY.values()}
+    for a in PENALTY.values():
+        for m, max_t in [(0, 0), (1, 5), (1, 18), (1, 30), (2, 11), (3, 12), (2, 24), (4, 7)]:
+            f = _predictive_from(_post_weights(m, max_t))
+            V, pump = dp(f, a)
+            out["act3"]["states"].append(
+                {
+                    "alpha": float(a),
+                    "m": m,
+                    "maxT": max_t,
+                    "v0": float(V[0]),
+                    "stop": first_stop(pump),
+                    "hazard": [float(hazard(f, k)) for k in range(cap_of(f))],
+                }
+            )
+    # Exact Bayes value of Act III: posterior depends only on (m revealed, max revealed T).
+    # P(max of j draws from U{1..N} = x) = (x/N)^j - ((x-1)/N)^j.
+    out["act3"]["bayesValue"] = {}
+    out["sessionBenchmark"] = {}
+    for a in PENALTY.values():
+        v0 = {}
+        total = Fr(0)
+        for pN, N in zip(ACT3_PRIOR, ACT3_NS):
+            for j in range(6):
+                xs = [0] if j == 0 else range(1, N + 1)
+                for x in xs:
+                    px = Fr(1) if j == 0 else Fr(x, N) ** j - Fr(x - 1, N) ** j
+                    if (j, x) not in v0:
+                        v0[(j, x)] = dp(_predictive_from(_post_weights(j, x)), a)[0][0]
+                    total += pN * px * v0[(j, x)]
+        out["act3"]["bayesValue"][str(float(a))] = float(total)
+        out["sessionBenchmark"][str(float(a))] = float(6 * dp(ACT1, a)[0][0] + 6 * dp(ACT2, a)[0][0] + total)
+    os.makedirs(path, exist_ok=True)
+    with open(os.path.join(path, "balloon_risk.json"), "w") as fh:
+        json.dump(out, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+    print("wrote", os.path.join(path, "balloon_risk.json"))
+
+
+if "--emit" in sys.argv:
+    emit_fixture(sys.argv[sys.argv.index("--emit") + 1])
+    if "--emit-only" in sys.argv:
+        sys.exit(0)
 
 
 def draw(f, u):
