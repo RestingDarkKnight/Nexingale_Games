@@ -2,7 +2,7 @@
 
 Mobile learning games for quant, probability and trading. **No real money, no purchasable or redeemable currency.**
 
-This repository is the pnpm monorepo for the app, the admin console and the shared game engine. It is currently a **scaffold**: tooling, structure and CI only, no game features yet. See [docs/STATUS.md](docs/STATUS.md).
+This repository is the pnpm monorepo for the app, the admin console and the shared game engine. The engine core and the first game (Probability Arena) are implemented as a pure library; there is no API or game UI yet. See [docs/STATUS.md](docs/STATUS.md).
 
 ## Layout
 
@@ -11,9 +11,10 @@ apps/
   mobile/        Expo (SDK 58) + Expo Router app, Android first
   admin/         Next.js 16 admin console (scaffold only)
 packages/
-  engine/        Pure, deterministic game engine (placeholder). No I/O, no clock, no Math.random
+  engine/        Pure, deterministic game engine (core + Probability Arena). No I/O, no clock, no Math.random
   contracts/     Zod schemas and API error codes shared by app, API and admin
   tsconfig/      Shared strict TypeScript configs
+oracle/          Python oracle: re-derives the GDD maths and emits the engine's test fixtures
 supabase/        Local Supabase config, migrations, seed
 docs/            Architecture (proposed v1), status, known limitations
 ```
@@ -47,7 +48,7 @@ pnpm supabase:start    # local Supabase (Docker); prints local URL and anon key
 | `pnpm build`     | Next.js production build, Expo Android + web export, package builds                |
 | `pnpm check`     | All of the above plus Prettier                                                     |
 
-CI (`.github/workflows/ci.yml`) runs the same checks on every pull request, plus `expo-doctor` and a job that applies the Supabase migrations to a fresh local database and lints it.
+CI (`.github/workflows/ci.yml`) runs the same checks on every pull request, plus `expo-doctor`, the Python oracle (76 GDD checks, and a check that the engine's fixtures match what it emits), and a job that applies the Supabase migrations to a fresh local database and lints it.
 
 ## Rules
 

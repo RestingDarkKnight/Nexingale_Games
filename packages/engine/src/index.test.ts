@@ -17,3 +17,13 @@ describe('engine package scaffold', () => {
     expect(isGameId('poker')).toBe(false);
   });
 });
+
+describe('registry', () => {
+  it('registers Probability Arena under its game id', async () => {
+    const { GAMES, IMPLEMENTED_GAME_IDS, isImplemented } = await import('./index');
+    expect(IMPLEMENTED_GAME_IDS).toEqual(['probability_arena']);
+    expect(GAMES.probability_arena.id).toBe('probability_arena');
+    expect(isImplemented('probability_arena')).toBe(true);
+    expect(isImplemented('make_me_a_market')).toBe(false);
+  });
+});

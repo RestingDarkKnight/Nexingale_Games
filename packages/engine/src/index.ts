@@ -1,12 +1,22 @@
 import { GAME_IDS, type GameId } from './types';
 
 export * from './types';
+export * from './core/elo';
+export * from './core/hash';
+export * from './core/parse';
+export * as rational from './core/rational';
+export type { Rat } from './core/rational';
+export * from './core/rng';
+export * from './core/session';
+export { hmacSha256, sha256, type HmacSha256 } from './core/sha256';
+export * from './registry';
+export * as probability from './games/probability-arena';
 
 /**
- * Bumped whenever replay output could change (architecture/03 §3).
- * 0.0.0 means no game is implemented yet.
+ * Package version, bumped whenever any game's replay output could change (architecture/03 §9).
+ * Each game also carries its own engineVersion, which is what sessions record.
  */
-export const ENGINE_VERSION = '0.0.0';
+export const ENGINE_VERSION = '0.1.0';
 
 export function isGameId(value: string): value is GameId {
   return (GAME_IDS as readonly string[]).includes(value);

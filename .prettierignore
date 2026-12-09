@@ -8,3 +8,4 @@ apps/mobile/assets
 supabase/.temp
 supabase/config.jsonc
 docs/architecture
+packages/engine/fixtures/oracle
