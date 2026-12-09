@@ -4,6 +4,8 @@ Mobile learning games for quant, probability and trading. **No real money, no pu
 
 This repository is the pnpm monorepo for the app, the admin console and the shared game engine. The engine core and the first game (Probability Arena) are implemented as a pure library; there is no API or game UI yet. See [docs/STATUS.md](docs/STATUS.md).
 
+**Play in the browser:** https://restingdarkknight.github.io/Nexingale_Games/ (local practice build, published by `.github/workflows/pages.yml`).
+
 ## Layout
 
 ```
@@ -35,6 +37,7 @@ cp apps/admin/.env.example apps/admin/.env.local
 
 pnpm dev:mobile        # Expo dev server (press a for Android, w for web)
 pnpm dev:admin         # Next.js admin on http://localhost:3001
+pnpm --filter @trading-arena/mobile build:web   # static web build in apps/mobile/dist-web
 pnpm supabase:start    # local Supabase (Docker); prints local URL and anon key
 ```
 

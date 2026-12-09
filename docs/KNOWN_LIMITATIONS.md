@@ -7,6 +7,8 @@
 - CI builds JavaScript bundles only (`expo export`); native binaries need EAS, which is not configured.
 - The baseline migration only enables `pgcrypto`; no tables exist.
 
+- The GitHub Pages build plays games **entirely on the device** (answers included). Fine for practice; rated play must go through the API, which does not exist yet.
+
 ## Engine / Probability Arena
 
 Choices the GDD left open, made in code and **awaiting review**:
