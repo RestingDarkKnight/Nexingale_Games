@@ -12,7 +12,7 @@ export interface GameInfo {
   readonly classicPath?: string;
 }
 
-/** All seven GDD games; the three MVP ones are playable here (Pravir, 9 Dec 2026). */
+/** All seven GDD games; the three MVP ones and Balloon Risk are playable here. */
 export const GAMES: readonly GameInfo[] = [
   {
     id: 'make_me_a_market',
@@ -57,11 +57,12 @@ export const GAMES: readonly GameInfo[] = [
   },
   {
     id: 'balloon_pop',
-    name: 'Balloon Pop',
-    tagline: 'Pump or bank: an optimal-stopping problem.',
-    skills: ['Optimal stopping', 'Risk'],
-    minutes: '3 min',
-    playable: false,
+    name: 'Balloon Risk',
+    tagline:
+      "Pump or bank. Balloon Pop for fun, Trader's Balloon for 18 rounds of optimal stopping.",
+    skills: ['Optimal stopping', 'Risk', 'Bayes'],
+    minutes: '2–6 min',
+    playable: true,
     classicPath: 'balloon',
   },
   {

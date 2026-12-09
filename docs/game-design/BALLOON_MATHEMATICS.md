@@ -191,7 +191,7 @@ The post-game report shows all three lines. "Luck" can be large and positive for
 r. "P(beat optimal)" = share of sessions where the strategy's realised score is higher than the
 optimal player's on the **same** balloons.
 
-**Penalty off** (benchmark Σ V_j(0) = 107.8 r):
+**Penalty off** (exact benchmark Σ V_j(0) = 6·3.487 + 6·8 + 38.709 = 107.63 r):
 
 | Strategy                               | Mean  | SD   | DQS   | P(beat optimal) |
 | -------------------------------------- | ----- | ---- | ----- | --------------- |
@@ -205,7 +205,7 @@ optimal player's on the **same** balloons.
 | Fixed 16 every balloon                 | 97.7  | 39.1 | 0.906 | 0.274           |
 | Tilt (stop 40 % earlier after a burst) | 100.9 | 32.9 | 0.939 | 0.298           |
 
-**Penalty α = ½** (benchmark 86.6 r): optimal 86.3 ± 31.7; cautious 70 % 78.3 (DQS 0.906); aggressive
+**Penalty α = ½** (exact benchmark 86.44 r): optimal 86.3 ± 31.7; cautious 70 % 78.3 (DQS 0.906); aggressive
 150 % 66.1 (DQS 0.767); reckless 13.8 (DQS 0.171); fixed 16 drops to DQS 0.687 because it ignores the
 penalty. Full table in the output file.
 

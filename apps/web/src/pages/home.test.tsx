@@ -14,7 +14,7 @@ const renderHome = () =>
   );
 
 describe('HomePage', () => {
-  it('lists all seven games and links the three MVP ones into the arena', () => {
+  it('lists all seven games and links the MVP ones and Balloon Risk into the arena', () => {
     renderHome();
     const hub = screen.getByRole('region', { name: 'Games' });
     expect(within(hub).getAllByRole('article')).toHaveLength(7);
@@ -24,7 +24,11 @@ describe('HomePage', () => {
     );
     expect(within(hub).getByRole('link', { name: /Probability Arena/ })).toBeInTheDocument();
     expect(within(hub).getByRole('link', { name: /Mental Math Blitz/ })).toBeInTheDocument();
-    expect(within(hub).getAllByText('Coming to the arena')).toHaveLength(4);
+    expect(within(hub).getByRole('link', { name: /Balloon Risk/ })).toHaveAttribute(
+      'href',
+      '/play/balloon_pop',
+    );
+    expect(within(hub).getAllByText('Coming to the arena')).toHaveLength(3);
   });
 
   it('shows the desk stats from saved progress', () => {

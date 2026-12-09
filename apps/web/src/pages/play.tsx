@@ -15,6 +15,10 @@ const MentalMathScreen = lazy(async () => ({
   default: (await import('@/games/mental-math/mental-math-screen')).MentalMathScreen,
 }));
 
+const BalloonScreen = lazy(async () => ({
+  default: (await import('@/games/balloon/balloon-screen')).BalloonScreen,
+}));
+
 const Loading = () => (
   <div className="grid place-items-center pt-32" role="status" aria-label="Loading game">
     <span className="h-8 w-8 animate-spin rounded-full border-2 border-line-strong border-t-accent" />
@@ -39,6 +43,8 @@ export function PlayPage() {
     <Suspense fallback={<Loading />}>
       {game.id === 'make_me_a_market' ? (
         <MarketScreen key={game.id} game={game} />
+      ) : game.id === 'balloon_pop' ? (
+        <BalloonScreen key={game.id} game={game} />
       ) : game.id === 'probability_arena' ? (
         <ProbabilityScreen key={game.id} game={game} />
       ) : (

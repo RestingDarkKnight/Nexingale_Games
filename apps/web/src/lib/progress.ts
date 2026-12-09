@@ -24,6 +24,8 @@ export interface SessionRecord {
   /** 0..1, how well the session went (skill %, accuracy). Drives bonus XP. */
   readonly quality: number;
   readonly at: Date;
+  /** Game-specific XP (e.g. Balloon Risk's rule); defaults to xpFor(quality). */
+  readonly xp?: number;
 }
 
 export const STORAGE_KEY = 'ta.progress.v1';
@@ -56,7 +58,7 @@ export function recordSession(p: Progress, s: SessionRecord): Progress {
   };
   const key = dayKey(s.at);
   const days = p.days.includes(key) ? p.days : [...p.days, key].sort();
-  return { games: { ...p.games, [s.gameId]: game }, xp: p.xp + xpFor(s.quality), days };
+  return { games: { ...p.games, [s.gameId]: game }, xp: p.xp + (s.xp ?? xpFor(s.quality)), days };
 }
 
 /** Consecutive days played, ending today (or yesterday, so the streak survives until you play). */

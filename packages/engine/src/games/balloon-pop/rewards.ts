@@ -79,8 +79,9 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   {
     id: 'balloon.ice_veins',
     title: 'Ice in the veins',
-    description: 'No drop in decision quality after bursts (at least 3 bursts).',
+    description: 'Decision quality of 80% or more with no drop after bursts (at least 3 bursts).',
     check: (_c, r) =>
+      r.dqs >= 0.8 &&
       r.tilt !== null &&
       r.tilt >= -0.02 &&
       r.rows.filter((x) => x.outcome === 'popped').length >= 3,
