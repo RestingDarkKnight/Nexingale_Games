@@ -48,6 +48,26 @@ jobs:
       - name: Expo doctor
         run: pnpm --filter @trading-arena/mobile doctor
 
+  oracle:
+    name: Python oracle (GDD checks + engine fixtures)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Run the 76 GDD checks and re-emit fixtures
+        run: python3 -I oracle/verify_gdd.py --emit packages/engine/fixtures/oracle
+
+      - name: Fixtures are up to date
+        run: |
+          git status --porcelain packages/engine/fixtures
+          git diff --exit-code packages/engine/fixtures
+          test -z "$(git status --porcelain packages/engine/fixtures)"
+
   supabase:
     name: Supabase migrations apply
     runs-on: ubuntu-latest

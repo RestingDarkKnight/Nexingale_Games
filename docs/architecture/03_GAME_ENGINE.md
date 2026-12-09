@@ -55,6 +55,8 @@ type Step<S> = { state: S; events: GameEvent[] };       // events drive client a
 type TimedAction = { seq: number; at: ServerMs; action: Action | { type: 'deadline' } };
 ```
 
+_Implemented (engine 0.1.0):_ the code differs from this sketch in three small ways. `init` also takes `startedAt` (timers start at `start`); every method except `isTerminal` takes `cfg` (timers and modes live in config); the log entry is `{kind:'action', seq, at, action} | {kind:'deadline', at}`, so deadlines need no client `seq`. The generic runner is `core/session.ts` (`startSession`, `advance`, `submitAction`, `replay`, `sessionHash`).
+
 The generic `session` core wraps any `GameDefinition` and implements the shared checks from GDD 00 §3 in order: session ownership and lock (done by the API), state ACTIVE, `seq`, late-window, phase, schema, then the game's own `validate`.
 
 **Adding a game** = a new folder implementing this interface, a registry line, config rows, and a UI screen. No change to `play`, `scoring`, ratings or the database schema (session state is a JSON document per game).
@@ -78,6 +80,7 @@ Consequences:
 
 ## 5. Randomness and fairness
 
+- Stream byte encoding (pinned in `packages/engine/src/core/rng.ts` and the oracle's `RefRng`): `raw = HMAC-SHA256(key = σ, msg = utf8(gameId) ‖ 0x00 ‖ utf8(stream) ‖ 0x00 ‖ utf8(decimal index))`, read big-endian; each stream has its own counter starting at 0, persisted with the session. Integer draws in `[0, m)` reject `raw ≥ ⌊2^256/m⌋·m` and take `raw mod m`; Fisher–Yates swaps `i` with `below(i + 1)` for `i = n−1 … 1`.
 - Seed σ: 32 bytes from the server CSPRNG at `create` (or the daily challenge's seed). Stored in `play.sessions.seed` (private schema, never selected into a response until reveal). `H(σ)` = SHA-256 returned at create.
 - Named streams per GDD 00 §4. Stream names are part of the game's versioned contract: renaming a stream is an `engineVersion` bump.
 - Reveal: after SCORED (practice, solo ranked) or after the daily window closes. `GET /v1/sessions/:id/replay` then returns σ, config and the log, so anyone (including the oracle script) can re-derive the session.
