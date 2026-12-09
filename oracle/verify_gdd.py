@@ -1255,10 +1255,207 @@ def emit_shared():
     }
 
 
+# --- Make Me a Market (GDD 03 sec 4-8). Float DPs here are written afresh for the fixtures.
+def _mmm_pmf(revealed, N):
+    F, Var, counts, m = fair_value(list(revealed), N)
+    pmf = {k + sum(revealed): p for k, p in sum_pmf(counts, m).items()}
+    return F, Var, pmf
+
+
+def _mmm_U(var):
+    return Fr(round(math.sqrt(var) * 2), 2)
+
+
+def _mmm_ev_dp(pmf, F, U, b, a, I0, L, alpha, marr):
+    """EV of one round by brute force over v and every arrival path (floats)."""
+    F, U, b, a, alpha = float(F), float(U), float(b), float(a), float(alpha)
+    pa = min(1.0, max(0.0, 1 - (a - F) / U)); pb = min(1.0, max(0.0, 1 - (F - b) / U))
+    tot = 0.0
+    for v, pv in pmf.items():
+        def rec(k, I):
+            if k == marr:
+                return 0.0
+            e = 0.0
+            # informed
+            if v > a and I - 1 >= -L: e += alpha * ((a - v) + rec(k + 1, I - 1))
+            elif v < b and I + 1 <= L: e += alpha * ((v - b) + rec(k + 1, I + 1))
+            else: e += alpha * rec(k + 1, I)
+            h = (1 - alpha) / 2
+            if I - 1 >= -L: e += h * (pa * ((a - v) + rec(k + 1, I - 1)) + (1 - pa) * rec(k + 1, I))
+            else: e += h * rec(k + 1, I)
+            if I + 1 <= L: e += h * (pb * ((v - b) + rec(k + 1, I + 1)) + (1 - pb) * rec(k + 1, I))
+            else: e += h * rec(k + 1, I)
+            return e
+        tot += float(pv) * rec(0, I0)
+    return tot
+
+
+def _mmm_lik(v, outcome, b, a, I, F, U, L, alpha):
+    can_sell, can_buy = I - 1 >= -L, I + 1 <= L
+    pa = min(1, max(0, 1 - (a - F) / U)); pb = min(1, max(0, 1 - (F - b) / U))
+    lb = (alpha * (v > a) + (1 - alpha) / 2 * pa) * can_sell
+    ls = (alpha * (v < b) + (1 - alpha) / 2 * pb) * can_buy
+    return {"buy": lb, "sell": ls, "pass": 1 - lb - ls}[outcome]
+
+
+def _mmm_posterior(cards, N, history, L, alpha):
+    """history: list of (t, b, a, [(outcome, inv_before), ...]) for closed rounds."""
+    t = len(cards)
+    F, Var, pmf = _mmm_pmf(cards, N)
+    w = {}
+    for v in pmf:
+        x = 1.0
+        for (r, b, a, obs) in history:
+            Fr_, Vr_, _ = _mmm_pmf(cards[:r], N)
+            for outcome, Ib in obs:
+                x *= _mmm_lik(v, outcome, float(b), float(a), Ib, float(Fr_), float(_mmm_U(Vr_)), L, float(alpha))
+        w[v] = float(pmf[v]) * x
+    z = sum(w.values())
+    return {v: x / z for v, x in w.items()}
+
+
+def _r12(x):
+    return round(float(x), 12)
+
+
+def emit_mmm():
+    N = 5
+    out = {}
+    out["info"] = []
+    for rev in ([], [13], [1, 13], [7, 7, 7], [2, 5, 9, 12], [13, 2, 7, 9]):
+        F, Var, pmf = _mmm_pmf(rev, N)
+        out["info"].append({"revealed": rev, "fair": fr(F), "variance": fr(Var), "u": float(_mmm_U(Var)),
+                            "pmf": {str(k): fr(v) for k, v in sorted(pmf.items())}})
+    F8, V8, _ = _mmm_pmf([], 8)
+    out["info8"] = {"fair": fr(F8), "variance": fr(V8), "u": float(_mmm_U(V8))}
+    # exact round EV with a binding limit (the DP case checked against Monte Carlo above)
+    F, Var, pmf = _mmm_pmf([13, 2], N)
+    cases = []
+    for (b, a, I0, L, al, m, U) in [(Fr(77, 2), Fr(83, 2), 2, 3, Fr(1, 5), 3, Fr(6)),
+                                    (Fr(77, 2), Fr(83, 2), -3, 3, Fr(3, 10), 4, Fr(6)),
+                                    (Fr(36), Fr(45), 0, 1, Fr(1, 10), 3, Fr(7)),
+                                    (Fr(41), Fr(42), 4, 5, Fr(1, 5), 3, Fr(7))]:
+        cases.append({"revealed": [13, 2], "bid": float(b), "ask": float(a), "inv0": I0, "limit": L,
+                      "alphaTenths": int(al * 10), "arrivals": m, "u": float(U),
+                      "ev": fr(round_ev_exact(pmf, F, b, a, 1, I0, L, al, m, U))})
+    out["roundEv"] = cases
+    # round-1 Standard table (GDD 03 sec 7) and best symmetric half-widths by round
+    F0, V0, pmf0 = _mmm_pmf([], N)
+    U0 = _mmm_U(V0)
+    out["round1"] = [{"bid": float(F0 - h), "ask": float(F0 + h), "ev": fr(round_ev_nolimit(pmf0, F0, F0 - h, F0 + h, 1, Fr(1, 5), 3, U0))}
+                     for h in (Fr(1), Fr(2), Fr(9, 2), Fr(7))]
+    # full-grid benchmark, round 1 Standard, flat inventory (limit 5 cannot bind in 3 arrivals)
+    Ff, Uf = float(F0), float(U0)
+    best = None
+    pm = [(v, float(p)) for v, p in pmf0.items()]
+    W = 2 * Uf
+    lo, hi = max(0.0, math.floor((min(pmf0) - W) * 2) / 2), math.ceil((max(pmf0) + W) * 2) / 2
+    b = lo
+    while b <= hi:
+        a = b + 0.5
+        while a <= b + W and a <= 13 * N + 5:
+            pa = min(1, max(0, 1 - (a - Ff) / Uf)); pb = min(1, max(0, 1 - (Ff - b) / Uf))
+            up = sum(p * max(0, v - a) for v, p in pm); dn = sum(p * max(0, b - v) for v, p in pm)
+            e = 3 * (-0.2 * (up + dn) + 0.4 * ((a - Ff) * pa + (Ff - b) * pb))
+            if best is None or e > best[0] + 1e-12:
+                best = (e, b, a)
+            a += 0.5
+        b += 0.5
+    out["benchmarkRound1"] = {"ev": _r12(best[0]), "bid": best[1], "ask": best[2]}
+    # full-grid benchmark with a binding limit: Hard alpha, L=1, I0=+1, round 5 of a deal
+    rev = [13, 2, 7, 9]
+    Fb, Vb, pmfb = _mmm_pmf(rev, N)
+    Ub = float(_mmm_U(Vb)); W = 2 * Ub
+    best = None
+    lo, hi = max(0.0, math.floor((min(pmfb) - W) * 2) / 2), math.ceil((max(pmfb) + W) * 2) / 2
+    b = lo
+    while b <= hi:
+        a = b + 0.5
+        while a <= b + W and a <= 13 * N + 5:
+            e = _mmm_ev_dp(pmfb, Fb, Ub, b, a, 1, 1, Fr(3, 10), 3)
+            if best is None or e > best[0] + 1e-12:
+                best = (e, b, a)
+            a += 0.5
+        b += 0.5
+    out["benchmarkLimit"] = {"revealed": rev, "inv0": 1, "limit": 1, "alphaTenths": 3, "arrivals": 3,
+                             "ev": _r12(best[0]), "bid": best[1], "ask": best[2]}
+    # order flow is information: posterior and EV after a scripted history (L=2, alpha 0.2)
+    cards = [13, 2, 7, 9, 4]
+    hist = [(0, 31, 39, [("buy", 0), ("buy", -1), ("pass", -2)]),
+            (1, 38, 43, [("sell", -2), ("pass", -1), ("buy", -1)]),
+            (2, 36.5, 41, [("pass", -2), ("sell", -2), ("sell", -1)])]
+    rounds = []
+    for t in range(4):
+        h = [x for x in hist if x[0] < t]
+        post = _mmm_posterior(cards[:t], N, h, 2, Fr(1, 5))
+        F, Var, _ = _mmm_pmf(cards[:t], N)
+        mean = sum(v * p for v, p in post.items())
+        inv0 = [0, -2, -1, 0][t]
+        b, a = (h_ := [x for x in hist if x[0] == t]) and (h_[0][1], h_[0][2]) or (37, 42)
+        rounds.append({"t": t, "flowFair": _r12(mean), "inv0": inv0, "bid": b, "ask": a,
+                       "ev": _r12(_mmm_ev_dp(post, F, _mmm_U(Var), b, a, inv0, 2, Fr(1, 5), 3))})
+    out["flow"] = {"cards": cards, "limit": 2, "alphaTenths": 2, "arrivals": 3,
+                   "history": [{"t": t, "bid": b, "ask": a, "obs": [{"outcome": o, "invBefore": i} for o, i in obs]}
+                               for t, b, a, obs in hist], "rounds": rounds}
+    # seeded games end to end (draw spec of the module docstring in game.ts), Standard level
+    games = []
+    for k in range(3):
+        seed = hashlib.sha256(f"trading-arena-mmm-{k}".encode()).hexdigest()
+        r = RefRng(seed, "make_me_a_market")
+        deal = r.shuffle("cards", range(52))[:N]
+        vals = [i // 4 + 1 for i in deal]
+        V = sum(vals)
+        L, al, marr = 5, Fr(1, 5), 3
+        I, C = 0, Fr(0)
+        hist, fills, evs = [], [], 0.0
+        spread = adverse = Fr(0)
+        inv_end, Fs = [], []
+        for t in range(N):
+            F, Var, _ = _mmm_pmf(vals[:t], N)
+            U = _mmm_U(Var)
+            Fs.append(F)
+            skew = -Fr(1, 2) * I
+            b = Fr(math.floor((F + skew - 3) * 2), 2); a = Fr(math.ceil((F + skew + 3) * 2), 2)
+            post = _mmm_posterior(vals[:t], N, hist, L, al)
+            evs += _mmm_ev_dp(post, F, U, b, a, I, L, al, marr)
+            obs = []
+            for _ in range(marr):
+                informed = r.below("arrivals", 10) < 2
+                wants = "buy" if r.below("arrivals", 2) == 0 else "sell"
+                u = Fr(r.raw("noise_tolerance"), 2 ** 256) * U
+                Ib = I
+                out_ = "pass"
+                if informed:
+                    if V > a and I - 1 >= -L: out_ = "buy"
+                    elif V < b and I + 1 <= L: out_ = "sell"
+                elif wants == "buy":
+                    if I - 1 >= -L and a - F <= u: out_ = "buy"
+                elif I + 1 <= L and F - b <= u:
+                    out_ = "sell"
+                if out_ == "buy":
+                    I -= 1; C += a; spread += -(F - a); adverse += -(V - F)
+                elif out_ == "sell":
+                    I += 1; C -= b; spread += F - b; adverse += V - F
+                obs.append((out_, Ib))
+                fills.append(out_)
+            hist.append((t, b, a, obs))
+            inv_end.append(I)
+        Fs.append(Fr(V))
+        inv_pnl = sum(inv_end[t] * (Fs[t + 1] - Fs[t]) for t in range(N))
+        pnl = C + I * V
+        assert pnl == spread + adverse == spread + inv_pnl
+        games.append({"seed": seed, "deal": deal, "value": V, "outcomes": fills, "cash": fr(C), "inv": I,
+                      "pnl": fr(pnl), "spreadCapture": fr(spread), "adverseSelection": fr(adverse),
+                      "inventoryPnl": fr(inv_pnl), "evScore": _r12(evs)})
+    out["games"] = games
+    return out
+
+
 def emit(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     files = {"rng.json": emit_rng(), "parser.json": emit_parser(),
-             "probability_templates.json": emit_templates(), "shared.json": emit_shared()}
+             "probability_templates.json": emit_templates(), "shared.json": emit_shared(),
+             "make_me_a_market.json": emit_mmm()}
     for name, data in files.items():
         with open(os.path.join(dirpath, name), "w", encoding="utf-8") as f:
             json.dump({"generatedBy": "oracle/verify_gdd.py", **data}, f, indent=1, ensure_ascii=False, sort_keys=True)

@@ -3,13 +3,20 @@ import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+/** Playable games and their routes. */
+const ROUTES: Partial<Record<(typeof MVP_GAME_IDS)[number], '/probability' | '/make-me-a-market'>> =
+  {
+    probability_arena: '/probability',
+    make_me_a_market: '/make-me-a-market',
+  };
+
 const GAME_LABELS: Record<(typeof MVP_GAME_IDS)[number], string> = {
   mental_math: 'Mental Math Blitz',
   probability_arena: 'Probability Arena',
   make_me_a_market: 'Make Me a Market',
 };
 
-/** Home: Probability Arena is playable (local practice); the other MVP games are not built yet. */
+/** Home: games with a route are playable (local practice); the rest are not built yet. */
 export function HomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
@@ -18,11 +25,12 @@ export function HomeScreen() {
       </Text>
       <Text style={styles.tagline}>Play the market. Master the mind.</Text>
       <View style={styles.list}>
-        {MVP_GAME_IDS.map((id) =>
-          id === 'probability_arena' ? (
+        {MVP_GAME_IDS.map((id) => {
+          const href = ROUTES[id];
+          return href ? (
             <Link
               key={id}
-              href="/probability"
+              href={href}
               style={[styles.item, styles.play]}
               accessibilityRole="button"
             >
@@ -32,8 +40,8 @@ export function HomeScreen() {
             <Text key={id} style={[styles.item, styles.soon]}>
               {GAME_LABELS[id]} · coming soon
             </Text>
-          ),
-        )}
+          );
+        })}
       </View>
       <Text style={styles.meta}>engine {ENGINE_VERSION}</Text>
     </SafeAreaView>
