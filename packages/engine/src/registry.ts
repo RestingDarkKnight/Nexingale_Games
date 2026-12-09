@@ -1,6 +1,7 @@
 /** gameId → GameDefinition, one line per implemented game (architecture/03 §2). */
 import { balloonPop } from './games/balloon-pop';
 import { beatTheOdds } from './games/beat-the-odds';
+import { fermi } from './games/fermi';
 import { mentalMath } from './games/mental-math';
 import { probabilityArena } from './games/probability-arena';
 import type { GameId } from './types';
@@ -10,6 +11,7 @@ export const GAMES = {
   balloon_pop: balloonPop,
   beat_the_odds: beatTheOdds,
   probability_arena: probabilityArena,
+  fermi_estimation: fermi,
 } as const satisfies Partial<Record<GameId, { readonly id: GameId }>>;
 
 export type ImplementedGameId = keyof typeof GAMES;

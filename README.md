@@ -2,7 +2,7 @@
 
 Mobile learning games for quant, probability and trading. **No real money, no purchasable or redeemable currency.**
 
-This repository is the pnpm monorepo for the app, the admin console and the shared game engine. The engine core and the first game (Probability Arena) are implemented as a pure library; there is no API or game UI yet. See [docs/STATUS.md](docs/STATUS.md).
+This repository is the pnpm monorepo for the app, the admin console and the shared game engine. The engine core and five games (Probability Arena, Mental Math Blitz, Balloon Pop, Beat the Odds, Fermi Estimation) are implemented as a pure library and are playable in the app's web build; there is no API yet. See [docs/STATUS.md](docs/STATUS.md).
 
 **Play in the browser:** https://restingdarkknight.github.io/Nexingale_Games/ (local practice build, published by `.github/workflows/pages.yml`).
 
@@ -13,7 +13,7 @@ apps/
   mobile/        Expo (SDK 58) + Expo Router app, Android first
   admin/         Next.js 16 admin console (scaffold only)
 packages/
-  engine/        Pure, deterministic game engine (core + Probability Arena). No I/O, no clock, no Math.random
+  engine/        Pure, deterministic game engine (core + games). No I/O, no clock, no Math.random
   contracts/     Zod schemas and API error codes shared by app, API and admin
   tsconfig/      Shared strict TypeScript configs
 oracle/          Python oracle: re-derives the GDD maths and emits the engine's test fixtures

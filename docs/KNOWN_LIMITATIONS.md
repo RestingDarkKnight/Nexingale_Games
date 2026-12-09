@@ -28,3 +28,13 @@ Not built yet:
 - Item Elo `K` before calibration (under 200 attempts) is not specified in the GDD, so only the player K schedule is implemented.
 - `ABANDONED`, `EXPIRED`, idempotent retries and device locks are API concerns and live nowhere yet. Probability Arena rounds cannot stall: deadlines always drive them to `COMPLETED`.
 - Integrity rule 3 (likelihood ratio) does not apply to Probability Arena; rule 2 is reported as `humanSpeedFlag`, and the API must turn it into `REJECTED`.
+
+## Mental Math, Balloon Pop, Beat the Odds, Fermi
+
+Choices made in code and **awaiting review**:
+
+- **Mental Math.** Shipped as a 60 s Warm-up mode alongside Sprint and Test (open GDD question: warm-up vs full game). Question generators and per-type weights are proposals.
+- **Balloon Pop.** Level distributions, 20 balloons, 10 points per pump and the 30 s idle auto-bank are proposals; a balloon that reaches the pump cap banks itself with no regret charged.
+- **Beat the Odds.** Level-2 events reuse Probability Arena templates T1, T2, T9 and T12; the round-points scale (0.02 log-growth) and 45 s / 90 s timers are proposals.
+- **Fermi question bank needs a second reviewer.** Each answer has a source and a retrieval date (9 Dec 2026), and bands are kept wide where sources differ (for example Indian Railways passengers: 2.03 crore/day from the annual total vs 2.3 crore reported). Some source links (AHA, World Aquatics, UN WPP, NASA fact sheets) were cited from their well-known pages and not re-fetched this session; check them before launch. 16 questions is enough for a demo, not for ranked play (items repeat quickly).
+- **Fermi reveal has no timer.** The answer timer is the only deadline; a session left on a reveal waits for the player. Guided-practice mode and the 50-question calibration chart are not built.

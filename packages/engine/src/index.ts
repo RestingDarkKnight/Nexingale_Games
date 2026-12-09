@@ -14,6 +14,7 @@ export * as probability from './games/probability-arena';
 export * as mentalMath from './games/mental-math';
 export * as balloon from './games/balloon-pop';
 export * as odds from './games/beat-the-odds';
+export * as fermi from './games/fermi';
 
 /**
  * Package version, bumped whenever any game's replay output could change (architecture/03 §9).

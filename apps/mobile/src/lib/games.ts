@@ -37,7 +37,7 @@ export const GAMES: readonly GameEntry[] = [
     id: 'fermi_estimation',
     label: 'Fermi Estimation',
     blurb: 'Estimate the unknowable, with a range',
-    href: null,
+    href: '/fermi',
   },
   {
     id: 'balloon_pop',

@@ -15,6 +15,10 @@ No I/O, no clock, no `Math.random`, no Node or React imports (enforced by ESLint
 | `src/core/elo.ts`              | Elo expected score, update, K schedule, item starting ratings (GDD 00 §7.3)                            |
 | `src/core/session.ts`          | Generic runner: `startSession`, `advance` (lazy clock), `submitAction`, `replay`, `sessionHash`        |
 | `src/games/probability-arena/` | Probability Arena: templates T1–T12, distractors, quick and exact rounds, timers, scoring              |
+| `src/games/mental-math/`       | Mental Math Blitz (GDD 01)                                                                             |
+| `src/games/balloon-pop/`       | Balloon Pop (GDD 06): pop-point models, optimal-stopping benchmark, regret scoring                     |
+| `src/games/beat-the-odds/`     | Beat the Odds (GDD 07): Kelly sizing, log-growth regret                                                |
+| `src/games/fermi/`             | Fermi Estimation (GDD 05): sourced question bank, point and interval scoring                           |
 | `src/registry.ts`              | `gameId → GameDefinition`                                                                              |
 | `fixtures/oracle/`             | JSON written by `oracle/verify_gdd.py --emit`. **Generated, do not edit.**                             |
 

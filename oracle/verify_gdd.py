@@ -1319,11 +1319,32 @@ def emit_odds():
             "pickOne": pick, "posteriorMean7of10": fr(Fr(7 + 1, 10 + 2))}
 
 
+def emit_fermi():
+    def point(x, lo, hi):
+        e = max(0.0, math.log10(lo / x), math.log10(x / hi))
+        return {"x": x, "lo": lo, "hi": hi, "e": round(e, 12), "points": round(100 * max(0.0, 1 - e / 1.5), 9)}
+
+    def interval(L, U, lo, hi):
+        l, u, ylo, yhi = math.log10(L), math.log10(U), math.log10(lo), math.log10(hi)
+        miss = 10 * max(0.0, ylo - u) + 10 * max(0.0, l - yhi)
+        s = (u - l) + miss
+        return {"L": L, "U": U, "lo": lo, "hi": hi, "is": round(s, 12),
+                "points": round(100 * max(0.0, 1 - s / 3), 9), "hit": l <= yhi and u >= ylo}
+
+    pts = [point(2e6, 1e6, 1e6), point(1e7, 1e6, 1e6), point(5e5, 1e6, 1e6), point(9e5, 8e5, 1.2e6),
+           point(3.3e8, 1e6, 1e6), point(1.5e6, 1e6, 2e6), point(0.5, 1, 1), point(3e17, 1e17, 2e17)]
+    ivs = [interval(1e6, 1e7, 5e6, 5e6), interval(3e5, 3e6, 5e6, 5e6), interval(5e6, 5e6, 5e6, 5e6),
+           interval(1e3, 1e9, 5e6, 5e6), interval(1e5, 2e5, 1.6e5, 1.7e5), interval(2e5, 4e5, 1.6e5, 1.7e5),
+           interval(1e4, 1e5, 1.6e5, 1.7e5), interval(1.65e5, 1.65e5, 1.6e5, 1.7e5)]
+    return {"point": pts, "interval": ivs}
+
+
 def emit(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     files = {"rng.json": emit_rng(), "parser.json": emit_parser(),
              "probability_templates.json": emit_templates(), "shared.json": emit_shared(),
-             "balloon.json": emit_balloon(), "beat_the_odds.json": emit_odds()}
+             "balloon.json": emit_balloon(), "beat_the_odds.json": emit_odds(),
+             "fermi.json": emit_fermi()}
     for name, data in files.items():
         with open(os.path.join(dirpath, name), "w", encoding="utf-8") as f:
             json.dump({"generatedBy": "oracle/verify_gdd.py", **data}, f, indent=1, ensure_ascii=False, sort_keys=True)
