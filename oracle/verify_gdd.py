@@ -1255,10 +1255,48 @@ def emit_shared():
     }
 
 
+
+# --- Balloon Pop benchmark (GDD 06 sec 4) by backward induction, independent of the engine
+def emit_balloon():
+    def dp(hazard, nmax):
+        V = [0.0] * (nmax + 1)
+        pol = [False] * (nmax + 1)
+        V[nmax] = nmax
+        for n in range(nmax - 1, -1, -1):
+            pump = (1 - hazard(n)) * V[n + 1]
+            V[n] = max(n, pump)
+            pol[n] = pump > n + 1e-12
+        return V, pol
+
+    def mix(n):
+        a = 0.1 * 0.97 ** n
+        b = 0.9 * 0.60 ** n
+        p = a / (a + b)
+        return p * 0.03 + (1 - p) * 0.40
+
+    levels = {1: (lambda n: 0.1, 60), 2: (lambda n: 1 / (32 - n), 31), 3: (mix, 150)}
+    out = {}
+    for lvl, (hz, nmax) in levels.items():
+        V, pol = dp(hz, nmax)
+        myopic = [(1 - hz(n)) * (n + 1) > n for n in range(nmax)]
+        out[str(lvl)] = {"v0": round(V[0], 12), "optimalStop": pol.index(False),
+                         "myopicStop": myopic.index(False) if False in myopic else nmax,
+                         "value": [round(v, 12) for v in V[:41]]}
+    # GDD 06 sec 5 example: always bank at 10 on U{1..32}: V^pi = 6.875, expected regret 1.125, skill 0.859375
+    V, _ = dp(levels[2][0], 31)
+    surv = 1.0
+    for n in range(10):
+        surv *= 1 - 1 / (32 - n)
+    out["bankAt10Level2"] = {"vPi": round(10 * surv, 12), "expectedRegret": round(V[0] - 10 * surv, 12),
+                             "skill": round(10 * surv / V[0], 12)}
+    return out
+
+
 def emit(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     files = {"rng.json": emit_rng(), "parser.json": emit_parser(),
-             "probability_templates.json": emit_templates(), "shared.json": emit_shared()}
+             "probability_templates.json": emit_templates(), "shared.json": emit_shared(),
+             "balloon.json": emit_balloon()}
     for name, data in files.items():
         with open(os.path.join(dirpath, name), "w", encoding="utf-8") as f:
             json.dump({"generatedBy": "oracle/verify_gdd.py", **data}, f, indent=1, ensure_ascii=False, sort_keys=True)
