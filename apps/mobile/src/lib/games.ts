@@ -31,7 +31,7 @@ export const GAMES: readonly GameEntry[] = [
     id: 'etf_arbitrage',
     label: 'ETF Arbitrage',
     blurb: 'Trade the ETF against its basket',
-    href: null,
+    href: '/etf',
   },
   {
     id: 'fermi_estimation',

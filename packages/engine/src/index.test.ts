@@ -24,6 +24,12 @@ describe('registry', () => {
     expect(IMPLEMENTED_GAME_IDS).toContain('probability_arena');
     expect(GAMES.probability_arena.id).toBe('probability_arena');
     expect(isImplemented('probability_arena')).toBe(true);
-    expect(isImplemented('make_me_a_market')).toBe(false);
+    expect(isImplemented('poker')).toBe(false);
+  });
+
+  it('registers the ETF Arbitrage Challenge under its game id', async () => {
+    const { GAMES, isImplemented } = await import('./index');
+    expect(GAMES.etf_arbitrage.id).toBe('etf_arbitrage');
+    expect(isImplemented('etf_arbitrage')).toBe(true);
   });
 });
