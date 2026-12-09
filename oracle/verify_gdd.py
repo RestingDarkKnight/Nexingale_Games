@@ -1292,11 +1292,38 @@ def emit_balloon():
     return out
 
 
+
+# --- Beat the Odds (GDD 07 sec 3-5): Kelly numbers by brute-force grid search, not the closed form
+def emit_odds():
+    def G(f, p, b):
+        if f >= 1:
+            return -math.inf
+        return p * math.log(1 + b * f) + (1 - p) * math.log(1 - f)
+
+    def argmax_grid(p, b):
+        fs = [k / 100000 for k in range(0, 99999)]
+        return max(fs, key=lambda f: G(f, p, b))
+
+    rng = random.Random(21)
+    grid = []
+    for _ in range(40):
+        p, b = round(rng.uniform(0.05, 0.95), 4), round(rng.uniform(0.2, 6), 4)
+        f = argmax_grid(p, b)
+        grid.append({"p": p, "b": b, "fGrid": f, "gAtGrid": round(G(f, p, b), 12)})
+    g1 = G(0.2, 0.6, 1)
+    pts = {name: round(100 * math.exp(-(g1 - G(f, 0.6, 1)) / 0.02), 9) if f < 1 else 0.0
+           for name, f in (("kelly", 0.2), ("half", 0.1), ("pass", 0.0), ("double", 0.4), ("allIn", 1.0))}
+    pick = [{"p": p, "d": d, "f": round(max(0.0, p - (1 - p) / (d - 1)), 12),
+             "g": round(G(max(0.0, p - (1 - p) / (d - 1)), p, d - 1), 12)} for p, d in ((0.5, 2.2), (0.1, 12.0), (0.4, 2.3))]
+    return {"grid": grid, "evenOdds60": {"g": round(g1, 12), "gDouble": round(G(0.4, 0.6, 1), 12), "points": pts},
+            "pickOne": pick, "posteriorMean7of10": fr(Fr(7 + 1, 10 + 2))}
+
+
 def emit(dirpath):
     os.makedirs(dirpath, exist_ok=True)
     files = {"rng.json": emit_rng(), "parser.json": emit_parser(),
              "probability_templates.json": emit_templates(), "shared.json": emit_shared(),
-             "balloon.json": emit_balloon()}
+             "balloon.json": emit_balloon(), "beat_the_odds.json": emit_odds()}
     for name, data in files.items():
         with open(os.path.join(dirpath, name), "w", encoding="utf-8") as f:
             json.dump({"generatedBy": "oracle/verify_gdd.py", **data}, f, indent=1, ensure_ascii=False, sort_keys=True)
