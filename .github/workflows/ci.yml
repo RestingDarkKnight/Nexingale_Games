@@ -46,7 +46,7 @@ jobs:
         run: pnpm build
 
       - name: Expo doctor
-        run: pnpm --filter @trading-arena/mobile doctor
+        run: pnpm --filter @trading-arena/mobile run doctor
 
   oracle:
     name: Python oracle (GDD checks + engine fixtures)
