@@ -9,5 +9,6 @@ describe('HomeScreen', () => {
     expect(screen.getByText(/Mental Math Blitz/)).toBeOnTheScreen();
     expect(screen.getByText(/Probability Arena/)).toBeOnTheScreen();
     expect(screen.getByText(/Make Me a Market/)).toBeOnTheScreen();
+    expect(screen.getByText(/ETF Arbitrage/)).toBeOnTheScreen();
   });
 });

@@ -34,6 +34,9 @@ export function HomeScreen() {
             </Text>
           ),
         )}
+        <Link href="/etf" style={[styles.item, styles.play]} accessibilityRole="button">
+          ETF Arbitrage · play
+        </Link>
       </View>
       <Text style={styles.meta}>engine {ENGINE_VERSION}</Text>
     </SafeAreaView>

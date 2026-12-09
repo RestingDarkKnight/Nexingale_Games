@@ -28,3 +28,17 @@ Not built yet:
 - Item Elo `K` before calibration (under 200 attempts) is not specified in the GDD, so only the player K schedule is implemented.
 - `ABANDONED`, `EXPIRED`, idempotent retries and device locks are API concerns and live nowhere yet. Probability Arena rounds cannot stall: deadlines always drive them to `COMPLETED`.
 - Integrity rule 3 (likelihood ratio) does not apply to Probability Arena; rule 2 is reported as `humanSpeedFlag`, and the API must turn it into `REJECTED`.
+
+## Engine / ETF Arbitrage Challenge
+
+Choices the GDD left open, made in code and **awaiting review** (GDD VERIFICATION.md already flags ETF tuning as unverified):
+
+- **Units.** Prices and cash are integer milli-units, so every amount is exact and identical on every JS engine.
+- **Normal draws** use the Irwin–Hall sum of 12 uniforms (sd 1, tails cut at ±6), not Box–Muller, because `Math.log`/`Math.cos` are not guaranteed bit-identical across engines. The mispricing μ is kept in whole milli.
+- **The price path is drawn at start** (it never depends on the player). The view only shows ticks up to the current one, but a local build holds the whole path in memory; rated play must run on the server.
+- **Expert's extra components** (D: 3 per CU at 40.00, σ 0.25; E: 1 per CU at 200.00, σ 0.50) are proposals. Expert's second price level of depth is not built; the borrow fee (0.01 per short share per tick, paid to the market maker) is.
+- **Available edge A** uses fresh displayed sizes and a flat book: at Standard that is at most 2 units per tick (20 ETF shown ÷ 10 per unit).
+- **"Taken"** means the player created (for a create-arb tick) or redeemed (for a redeem-arb tick) at least one unit during that tick.
+- **Rejected orders** (size, limit, missing basket) are shown to the player and change nothing; packages fail whole with `E_PACKAGE_FAILED`. Package orders at Hard/Expert return `E_MODE`.
+- Players can end a tick early with "Next tick" (`end_tick`), which the GDD's state machine allows.
+- **Tuning (simulated, 400 seeds per level):** sessions average about 5.3 arbitrage ticks at Easy, 4.0 at Standard, 3.2 at Hard and 2.2 at Expert; 4% / 8% / 13% / 23% of sessions have none and are unrated. Needs playtesting.
