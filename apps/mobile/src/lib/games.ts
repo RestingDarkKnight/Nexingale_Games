@@ -25,7 +25,7 @@ export const GAMES: readonly GameEntry[] = [
     id: 'make_me_a_market',
     label: 'Make Me a Market',
     blurb: 'Quote a bid and ask on a hidden card sum',
-    href: null,
+    href: '/make-me-a-market',
   },
   {
     id: 'etf_arbitrage',

@@ -24,6 +24,7 @@ describe('registry', () => {
     expect(IMPLEMENTED_GAME_IDS).toContain('probability_arena');
     expect(GAMES.probability_arena.id).toBe('probability_arena');
     expect(isImplemented('probability_arena')).toBe(true);
-    expect(isImplemented('make_me_a_market')).toBe(false);
+    expect(GAMES.make_me_a_market.id).toBe('make_me_a_market');
+    expect(isImplemented('not_a_game')).toBe(false);
   });
 });

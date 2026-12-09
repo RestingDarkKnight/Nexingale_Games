@@ -11,6 +11,7 @@ export * from './core/session';
 export { hmacSha256, sha256, type HmacSha256 } from './core/sha256';
 export * from './registry';
 export * as probability from './games/probability-arena';
+export * as market from './games/make-me-a-market';
 export * as mentalMath from './games/mental-math';
 export * as balloon from './games/balloon-pop';
 export * as odds from './games/beat-the-odds';
