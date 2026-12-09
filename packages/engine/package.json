@@ -1,0 +1,21 @@
+{
+  "name": "@trading-arena/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pure, deterministic game engine: (config, seed, timed action log) -> state, score. No I/O.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@trading-arena/tsconfig": "workspace:*",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

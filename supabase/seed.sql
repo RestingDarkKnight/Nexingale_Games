@@ -1,0 +1,3 @@
+-- Local development seed data. Runs after migrations on `supabase db reset`.
+-- Synthetic data only: never copy production data here (architecture/07 §4).
+-- Empty until the first schema migration lands.
