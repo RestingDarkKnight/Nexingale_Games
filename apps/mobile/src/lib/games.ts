@@ -39,7 +39,12 @@ export const GAMES: readonly GameEntry[] = [
     blurb: 'Estimate the unknowable, with a range',
     href: null,
   },
-  { id: 'balloon_pop', label: 'Balloon Pop', blurb: 'Pump or bank: optimal stopping', href: null },
+  {
+    id: 'balloon_pop',
+    label: 'Balloon Pop',
+    blurb: 'Pump or bank: optimal stopping',
+    href: '/balloon',
+  },
   {
     id: 'beat_the_odds',
     label: 'Beat the Odds',

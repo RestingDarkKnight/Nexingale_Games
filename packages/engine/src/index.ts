@@ -13,6 +13,7 @@ export * from './registry';
 export * as probability from './games/probability-arena';
 export * as market from './games/make-me-a-market';
 export * as mentalMath from './games/mental-math';
+export * as balloon from './games/balloon-pop';
 
 /**
  * Package version, bumped whenever any game's replay output could change (architecture/03 §9).
