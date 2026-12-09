@@ -1,8 +1,10 @@
 /** gameId → GameDefinition, one line per implemented game (architecture/03 §2). */
+import { mentalMath } from './games/mental-math';
 import { probabilityArena } from './games/probability-arena';
 import type { GameId } from './types';
 
 export const GAMES = {
+  mental_math: mentalMath,
   probability_arena: probabilityArena,
 } as const satisfies Partial<Record<GameId, { readonly id: GameId }>>;
 

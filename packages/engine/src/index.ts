@@ -11,6 +11,7 @@ export * from './core/session';
 export { hmacSha256, sha256, type HmacSha256 } from './core/sha256';
 export * from './registry';
 export * as probability from './games/probability-arena';
+export * as mentalMath from './games/mental-math';
 
 /**
  * Package version, bumped whenever any game's replay output could change (architecture/03 §9).
