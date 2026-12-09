@@ -21,8 +21,11 @@ export const ERROR_HTTP_STATUS = {
   E_PHASE: 409,
   E_SESSION_LOCKED: 409,
   E_LATE: 409,
+  E_STALE: 409,
+  E_CAP: 409,
   E_UPGRADE_REQUIRED: 426,
   E_RATE: 429,
+  E_LIMIT: 429,
   E_INTERNAL: 500,
 } as const;
 
