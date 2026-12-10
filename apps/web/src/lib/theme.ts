@@ -93,3 +93,17 @@ export function todayVariant(): TodayVariant {
   }
   return 'strip';
 }
+
+/** Game setup page order (layer 3). `?setup=` previews one. */
+export const SETUP_VARIANTS = ['first', 'sticky', 'classic'] as const;
+export type SetupVariant = (typeof SETUP_VARIANTS)[number];
+
+export function setupVariant(): SetupVariant {
+  try {
+    const v = new URLSearchParams(window.location.search).get('setup');
+    if (SETUP_VARIANTS.some((x) => x === v)) return v as SetupVariant;
+  } catch {
+    // no URL: use the default
+  }
+  return 'first';
+}

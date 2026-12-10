@@ -186,10 +186,10 @@
   background: var(--color-panel);
   box-shadow: none;
 }
-[data-kit='hairline'] [data-slot='button'] {
+[data-kit='hairline'] :is([data-slot='button'], .ui-btn) {
   box-shadow: none;
 }
-[data-kit='hairline'] [data-slot='button'][data-variant='primary'] {
+[data-kit='hairline'] :is([data-slot='button'][data-variant='primary'], .ui-btn-primary) {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
 }
 [data-kit='hairline'] [data-slot='segmented'] {
@@ -228,14 +228,14 @@
     linear-gradient(var(--color-accent), var(--color-accent)) left / 2px 100% no-repeat,
     var(--color-panel);
 }
-[data-kit='bracket'] [data-slot='button'] {
+[data-kit='bracket'] :is([data-slot='button'], .ui-btn) {
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78rem;
   box-shadow: none;
 }
-[data-kit='bracket'] [data-slot='button'][data-variant='primary'] {
+[data-kit='bracket'] :is([data-slot='button'][data-variant='primary'], .ui-btn-primary) {
   box-shadow:
     0 0 0 1px var(--color-accent),
     0 0 0 3px var(--color-ink),
@@ -294,24 +294,24 @@
     inset 0 1px 0 rgb(255 255 255 / 0.07),
     0 10px 24px -12px rgb(0 0 0 / 0.8);
 }
-[data-kit='keycap'] [data-slot='button'] {
+[data-kit='keycap'] :is([data-slot='button'], .ui-btn) {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 3px 0 0 rgb(0 0 0 / 0.55);
   transform: translateY(-1px);
 }
-[data-kit='keycap'] [data-slot='button']:active {
+[data-kit='keycap'] :is([data-slot='button'], .ui-btn):active {
   transform: translateY(2px);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.12),
     0 0 0 0 rgb(0 0 0 / 0.55);
 }
-[data-kit='keycap'] [data-slot='button'][data-variant='primary'] {
+[data-kit='keycap'] :is([data-slot='button'][data-variant='primary'], .ui-btn-primary) {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.45),
     0 3px 0 0 color-mix(in oklab, var(--color-accent) 45%, black);
 }
-[data-kit='keycap'] [data-slot='button'][data-variant='ghost'] {
+[data-kit='keycap'] :is([data-slot='button'][data-variant='ghost'], .ui-btn-ghost) {
   box-shadow: none;
   transform: none;
 }
