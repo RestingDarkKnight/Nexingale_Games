@@ -4,7 +4,7 @@
  * tapping "Play now" drops the player straight into a round.
  */
 import { Check, GraduationCap, Play, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -92,18 +92,15 @@ export function Tutorial({
           />
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, x: 12 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -12 }}
-          transition={{ duration: 0.18 }}
-          className="mt-5"
-        >
-          <StepView step={step} last={last} onNext={next} />
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        key={i}
+        initial={{ opacity: 0, x: 12 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.18 }}
+        className="mt-5"
+      >
+        <StepView step={step} last={last} onNext={next} />
+      </motion.div>
     </Panel>
   );
 }

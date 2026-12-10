@@ -89,8 +89,20 @@ export function Tour({ autoStart = true }: { autoStart?: boolean }) {
       step={step}
       index={i}
       total={steps.length}
-      onBack={i > 0 ? () => setI(i - 1) : undefined}
-      onNext={i + 1 < steps.length ? () => setI(i + 1) : finish}
+      onBack={
+        i > 0
+          ? () => {
+              setI(i - 1);
+            }
+          : undefined
+      }
+      onNext={
+        i + 1 < steps.length
+          ? () => {
+              setI(i + 1);
+            }
+          : finish
+      }
       onSkip={finish}
     />
   );

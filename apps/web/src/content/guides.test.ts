@@ -30,15 +30,15 @@ describe('game guides', () => {
 
   it('keeps the words short', () => {
     for (const [id, g] of Object.entries(GUIDES)) {
-      for (const r of g?.rules ?? []) expect(r.length, `${id}: "${r}"`).toBeLessThanOrEqual(60);
-      for (const s of g?.tutorial ?? [])
+      for (const r of g.rules) expect(r.length, `${id}: "${r}"`).toBeLessThanOrEqual(60);
+      for (const s of g.tutorial)
         expect(s.text.length, `${id}: "${s.text}"`).toBeLessThanOrEqual(80);
     }
   });
 
   it('pick answers point at an option; number steps have a sane tolerance', () => {
     for (const g of Object.values(GUIDES)) {
-      for (const s of g?.tutorial ?? []) {
+      for (const s of g.tutorial) {
         if (s.kind === 'pick') {
           expect(s.answer).toBeGreaterThanOrEqual(0);
           expect(s.answer).toBeLessThan(s.options.length);

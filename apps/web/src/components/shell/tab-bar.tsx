@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export const SECTIONS = [
   { id: 'play', label: 'Play', to: '/?track=play', icon: Gamepad2 },
   { id: 'prep', label: 'Prep', to: '/?track=prep', icon: BookOpenCheck },
-  { id: 'daily', label: 'Daily', to: '/play/daily_number', icon: CalendarDays },
+  { id: 'daily', label: 'Daily', to: '/daily', icon: CalendarDays },
   { id: 'boards', label: 'Boards', to: '/leaderboard', icon: Trophy },
   { id: 'me', label: 'Me', to: '/progress', icon: UserRound },
 ] as const;
@@ -24,7 +24,7 @@ export function useSection(): SectionId | null {
     const q = params.get('track');
     return q === 'prep' || q === 'play' ? q : savedTrack();
   }
-  if (pathname.startsWith('/play/daily_number')) return 'daily';
+  if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/leaderboard')) return 'boards';
   if (pathname.startsWith('/progress')) return 'me';
   return null;
@@ -33,7 +33,7 @@ export function useSection(): SectionId | null {
 export function TabBar() {
   const { pathname } = useLocation();
   const current = useSection();
-  if (pathname.startsWith('/play/')) return null;
+  if (pathname.startsWith('/play/') || pathname.startsWith('/daily/')) return null;
   return (
     <nav
       aria-label="Sections"

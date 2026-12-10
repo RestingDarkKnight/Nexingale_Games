@@ -9,10 +9,7 @@ import { resetProgressCache } from '@/lib/progress';
 
 // Most tests start past the first-visit instructions; gate tests clear this themselves.
 beforeEach(() => {
-  markAllSeen(
-    Object.fromEntries(Object.entries(GUIDES).map(([id, g]) => [id, g?.version ?? 0])),
-    [],
-  );
+  markAllSeen(Object.fromEntries(Object.entries(GUIDES).map(([id, g]) => [id, g.version])), []);
 });
 
 afterEach(() => {

@@ -16,7 +16,7 @@ export function Layout() {
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
-  const inGame = pathname.startsWith('/play/');
+  const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
