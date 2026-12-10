@@ -62,8 +62,7 @@ export function Setup({
       </div>
       {best && (
         <p className="num text-xs text-muted">
-          Played {best.plays}× · best{' '}
-          {Number.isInteger(best.best) ? best.best : best.best.toFixed(2)}
+          {best.plays}× · best {Number.isInteger(best.best) ? best.best : best.best.toFixed(2)}
         </p>
       )}
     </>
@@ -76,7 +75,7 @@ export function Setup({
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="pt-8">
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
-        <ArrowLeft className="h-4 w-4" /> All games
+        <ArrowLeft className="h-4 w-4" /> Games
       </Link>
       <div className="mt-5 grid items-center gap-4 md:grid-cols-[1fr_20rem]">
         <div className="flex items-center gap-4">
@@ -84,7 +83,7 @@ export function Setup({
             <Icon className="h-7 w-7" />
           </div>
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{game.name}</h1>
+            <h1 className="display text-2xl text-balance sm:text-4xl">{game.name}</h1>
             <p className="text-sm text-muted">{game.tagline}</p>
           </div>
         </div>
@@ -128,7 +127,7 @@ export function Setup({
           <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
             <details open={wide} className="group space-y-3">
               <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                <Eyebrow>How it works</Eyebrow>
+                <Eyebrow>How to play</Eyebrow>
                 <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
               </summary>
               <div className="mt-3 space-y-3">{rules}</div>

@@ -11,6 +11,7 @@ export interface GameInfo {
   /** The Prep game that teaches the same idea in depth, offered after a Play round. */
   readonly traderVersion?: { readonly id: GameId; readonly name: string; readonly path?: string };
   readonly name: string;
+  /** A hook of five words or fewer (copy rulebook). The rules live behind "How to play". */
   readonly tagline: string;
   readonly skills: readonly string[];
   readonly minutes: string;
@@ -26,7 +27,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'make_me_a_market',
     tracks: ['prep'],
     name: 'Make Me a Market',
-    tagline: 'Quote a bid and ask on a hidden card sum. Read the flow, dodge the informed.',
+    tagline: 'Quote tight. Dodge the sharks.',
     skills: ['Market making', 'Adverse selection', 'Bayes'],
     minutes: '3–5 min',
     playable: true,
@@ -35,7 +36,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'probability_arena',
     tracks: ['prep'],
     name: 'Probability Arena',
-    tagline: 'Dice, cards, Bayes and expected value, answered exactly.',
+    tagline: 'Dice, cards, exact odds.',
     skills: ['Probability', 'EV', 'Counting'],
     minutes: '4 min',
     playable: true,
@@ -49,7 +50,7 @@ export const GAMES: readonly GameInfo[] = [
       path: '/play/mental_math?mode=mix',
     },
     name: 'Mental Math Blitz',
-    tagline: 'Speed arithmetic, from a 60 s warm-up to the 80-in-8 test.',
+    tagline: 'Speed sums against the clock.',
     skills: ['Arithmetic', 'Speed', 'Percentages'],
     minutes: '1–8 min',
     playable: true,
@@ -58,7 +59,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'etf_arbitrage',
     tracks: ['prep'],
     name: 'ETF Arbitrage',
-    tagline: 'Trade the ETF against its basket when they drift apart.',
+    tagline: 'Trade the basket gap.',
     skills: ['Arbitrage', 'NAV'],
     minutes: '4 min',
     playable: false,
@@ -67,7 +68,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'fermi_estimation',
     tracks: ['prep'],
     name: 'Fermi Estimation',
-    tagline: 'Estimate the unknowable, with a confidence range.',
+    tagline: 'Estimate anything. Name your range.',
     skills: ['Estimation', 'Calibration'],
     minutes: '5 min',
     playable: false,
@@ -78,7 +79,7 @@ export const GAMES: readonly GameInfo[] = [
     tracks: ['play', 'prep'],
     playCard: {
       name: 'Balloon Pop',
-      tagline: 'Pump it up. Bank it before it pops.',
+      tagline: 'Pump. Bank. Don’t pop.',
       path: '/play/balloon_pop?mode=basic',
     },
     traderVersion: {
@@ -87,8 +88,7 @@ export const GAMES: readonly GameInfo[] = [
       path: '/play/balloon_pop?mode=trader',
     },
     name: 'Balloon Risk',
-    tagline:
-      "Pump or bank. Balloon Pop for fun, Trader's Balloon for 18 rounds of optimal stopping.",
+    tagline: 'Know when to stop pumping.',
     skills: ['Optimal stopping', 'Risk', 'Bayes'],
     minutes: '2–6 min',
     playable: true,
@@ -98,7 +98,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'beat_the_odds',
     tracks: ['prep'],
     name: 'Beat the Odds',
-    tagline: 'Size your bets on offered odds: Kelly and log growth.',
+    tagline: 'Size every bet right.',
     skills: ['Kelly', 'Bet sizing'],
     minutes: '3 min',
     playable: false,
@@ -108,7 +108,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'daily_number',
     tracks: ['play'],
     name: 'Daily Number',
-    tagline: 'Five tiles, one target, + − × ÷. A new puzzle every day, the same for everyone.',
+    tagline: 'Five tiles. One target.',
     skills: ['Arithmetic', 'Puzzles'],
     minutes: '2–5 min',
     playable: true,
@@ -118,7 +118,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'higher_lower',
     tracks: ['play'],
     name: 'Higher or Lower',
-    tagline: 'Is the next card higher or lower? Count what has gone to beat the odds.',
+    tagline: 'Count cards. Call it.',
     skills: ['Probability', 'Card counting'],
     minutes: '1–2 min',
     playable: true,
@@ -128,7 +128,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'price_guess',
     tracks: ['play'],
     name: 'Price Guess',
-    tagline: 'A Maggi, a passport, a Royal Enfield: how much do they cost in India?',
+    tagline: 'Guess what it costs.',
     skills: ['Estimation', 'Everyday prices'],
     minutes: '2 min',
     playable: true,

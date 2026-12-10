@@ -46,16 +46,14 @@ export function DailyChallengeCard({
         <CalendarDays className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <Eyebrow>Daily Challenge #{s.number}</Eyebrow>
+        <Eyebrow>Daily #{s.number}</Eyebrow>
         {s.result ? (
           <p className="mt-0.5 text-sm" data-testid="challenge-done">
-            Done today: <b>{s.result.line}</b> · skill {Math.round(100 * s.result.quality)}%. New
-            deal at midnight.
+            <b>{s.result.line}</b> · skill {Math.round(100 * s.result.quality)}% · next at midnight
           </p>
         ) : (
           <p className="mt-0.5 text-sm text-muted">
-            Same deal for everyone today ({CHALLENGE_SETTINGS[game]}). Your first finished try
-            counts.
+            Same deal for all · {CHALLENGE_SETTINGS[game]} · first try counts
           </p>
         )}
       </div>
@@ -65,8 +63,14 @@ export function DailyChallengeCard({
           {copied ? 'Copied' : 'Share'}
         </Button>
       ) : (
-        <Button size="sm" variant="primary" className="w-full sm:w-auto" onClick={onPlay}>
-          Play today's challenge
+        <Button
+          size="sm"
+          variant="primary"
+          className="w-full sm:w-auto"
+          aria-label="Play today's challenge"
+          onClick={onPlay}
+        >
+          Play
         </Button>
       )}
     </section>

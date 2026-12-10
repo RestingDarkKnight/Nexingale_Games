@@ -34,7 +34,7 @@ export function Layout() {
           !inGame && 'mb-16 sm:mb-0',
         )}
       >
-        {BRAND.name} practice build · scores are saved on this device · no real money, ever
+        No real money. Ever.
       </footer>
       <TabBar />
       <Tour />
@@ -43,6 +43,7 @@ export function Layout() {
 }
 
 function Header() {
+  const { pathname } = useLocation();
   const { progress } = useProgress();
   const lvl = levelFor(progress.xp);
   const info = streakInfo(progress, new Date());
@@ -79,9 +80,10 @@ function Header() {
             </Link>
           ))}
         </nav>
+        {/* Home already shows streak and level in the Today card: show stats once per screen. */}
         <Link
           to="/progress"
-          data-tour="goal"
+          hidden={pathname === '/'}
           className="num ml-auto flex items-center gap-2 rounded-full border border-line bg-panel py-1 pr-3 pl-1 text-xs transition-colors hover:border-line-strong"
           aria-label={`Level ${lvl.level}, ${progress.xp} XP, ${info.days} day streak, ${today} of ${info.goal} rounds today`}
         >
