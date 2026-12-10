@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import type { GameInfo } from '@/lib/games';
 import { useProgress } from '@/lib/progress';
-import { setupVariant } from '@/lib/theme';
 
 /** Game landing: title, options and a big start button first, then the rules (folded on phones). */
 export function Setup({
@@ -32,7 +31,6 @@ export function Setup({
 }) {
   const Icon = GAME_ICONS[game.id];
   const best = useProgress().progress.games[game.id];
-  const variant = setupVariant();
   // jsdom has no matchMedia; read it defensively.
   const mm = (window as { matchMedia?: Window['matchMedia'] }).matchMedia;
   const wide = mm ? mm('(min-width: 1024px)').matches : false;
@@ -73,50 +71,21 @@ export function Setup({
         <GamePreview id={game.id} />
       </div>
       {banner}
-      {variant === 'classic' ? (
-        <div className="mt-6 grid gap-4 lg:grid-cols-5">
-          <Panel className="space-y-3 text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
-            <Eyebrow>How it works</Eyebrow>
-            {rules}
-          </Panel>
-          <Panel className="space-y-5 lg:col-span-2">
-            {controls}
-            {start}
-          </Panel>
-        </div>
-      ) : variant === 'sticky' ? (
-        <>
-          <div className="mt-6 grid gap-4 pb-24 lg:grid-cols-5 lg:pb-0">
-            <Panel className="space-y-3 text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
+      <div className="mt-6 grid gap-4 lg:grid-cols-5">
+        <Panel className="space-y-5 lg:order-last lg:col-span-2">
+          {controls}
+          {start}
+        </Panel>
+        <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
+          <details open={wide} className="group space-y-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
               <Eyebrow>How it works</Eyebrow>
-              {rules}
-            </Panel>
-            <Panel className="space-y-5 lg:col-span-2">
-              {controls}
-              <div className="hidden lg:block">{start}</div>
-            </Panel>
-          </div>
-          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ink/90 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
-            <div className="mx-auto max-w-md">{start}</div>
-          </div>
-        </>
-      ) : (
-        <div className="mt-6 grid gap-4 lg:grid-cols-5">
-          <Panel className="space-y-5 lg:order-last lg:col-span-2">
-            {controls}
-            {start}
-          </Panel>
-          <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
-            <details open={wide} className="group space-y-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                <Eyebrow>How it works</Eyebrow>
-                <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="mt-3 space-y-3">{rules}</div>
-            </details>
-          </Panel>
-        </div>
-      )}
+              <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="mt-3 space-y-3">{rules}</div>
+          </details>
+        </Panel>
+      </div>
     </motion.div>
   );
 }
