@@ -104,13 +104,13 @@ function Logo() {
         width="22"
         height="22"
         rx="6"
-        fill="rgb(163 230 53 / 0.12)"
-        stroke="rgb(163 230 53 / 0.5)"
+        fill="color-mix(in oklab, var(--color-accent) 12%, transparent)"
+        stroke="color-mix(in oklab, var(--color-accent) 50%, transparent)"
       />
       <path
         d="M7 15l3-4 3 2 4-6"
         fill="none"
-        stroke="#a3e635"
+        stroke="var(--color-accent)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"

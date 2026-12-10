@@ -37,6 +37,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Sections"
+      data-slot="tab-bar"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl sm:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
@@ -48,6 +49,7 @@ export function TabBar() {
               <Link
                 to={s.to}
                 aria-current={on ? 'page' : undefined}
+                data-slot="tab"
                 className={cn(
                   'relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
                   on ? 'text-fg' : 'text-muted',
@@ -56,8 +58,9 @@ export function TabBar() {
                 {on && (
                   <motion.span
                     layoutId="tab-indicator"
+                    data-slot="tab-indicator"
                     aria-hidden
-                    className="absolute top-0 h-0.5 w-8 rounded-full bg-accent shadow-[0_0_12px_rgb(163_230_53/0.8)]"
+                    className="absolute top-0 h-0.5 w-8 rounded-full bg-accent shadow-[0_0_12px_color-mix(in_oklab,var(--color-accent)_80%,transparent)]"
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                   />
                 )}

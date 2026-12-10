@@ -1,4 +1,4 @@
-import { ArrowLeft, Play } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -10,7 +10,7 @@ import { Eyebrow, Panel } from '@/components/ui/panel';
 import type { GameInfo } from '@/lib/games';
 import { useProgress } from '@/lib/progress';
 
-/** Game landing: title, rules, options and a big start button. */
+/** Game landing: title, options and a big start button first, then the rules (folded on phones). */
 export function Setup({
   game,
   rules,
@@ -31,6 +31,28 @@ export function Setup({
 }) {
   const Icon = GAME_ICONS[game.id];
   const best = useProgress().progress.games[game.id];
+  // jsdom has no matchMedia; read it defensively.
+  const mm = (window as { matchMedia?: Window['matchMedia'] }).matchMedia;
+  const wide = mm ? mm('(min-width: 1024px)').matches : false;
+  const controls = (
+    <>
+      {options}
+      <div className="num rounded-xl border border-line bg-black/20 p-3 text-xs leading-relaxed text-muted">
+        {summary}
+      </div>
+      {best && (
+        <p className="num text-xs text-muted">
+          Played {best.plays}× · best{' '}
+          {Number.isInteger(best.best) ? best.best : best.best.toFixed(2)}
+        </p>
+      )}
+    </>
+  );
+  const start = (
+    <Button variant="primary" size="lg" shine className="w-full" onClick={onStart}>
+      <Play className="h-4 w-4" /> {startLabel}
+    </Button>
+  );
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="pt-8">
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
@@ -50,24 +72,18 @@ export function Setup({
       </div>
       {banner}
       <div className="mt-6 grid gap-4 lg:grid-cols-5">
-        <Panel className="space-y-3 text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
-          <Eyebrow>How it works</Eyebrow>
-          {rules}
+        <Panel className="space-y-5 lg:order-last lg:col-span-2">
+          {controls}
+          {start}
         </Panel>
-        <Panel className="space-y-5 lg:col-span-2">
-          {options}
-          <div className="num rounded-xl border border-line bg-black/20 p-3 text-xs leading-relaxed text-muted">
-            {summary}
-          </div>
-          {best && (
-            <p className="num text-xs text-muted">
-              Played {best.plays}× · best{' '}
-              {Number.isInteger(best.best) ? best.best : best.best.toFixed(2)}
-            </p>
-          )}
-          <Button variant="primary" size="lg" shine className="w-full" onClick={onStart}>
-            <Play className="h-4 w-4" /> {startLabel}
-          </Button>
+        <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
+          <details open={wide} className="group space-y-3">
+            <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+              <Eyebrow>How it works</Eyebrow>
+              <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="mt-3 space-y-3">{rules}</div>
+          </details>
         </Panel>
       </div>
     </motion.div>
