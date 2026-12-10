@@ -43,7 +43,7 @@ item). `[~]` means in progress or built but not yet verified. `[ ]` means not st
 - [ ] ETF Arbitrage in the redesigned site (engine in PR 4) (later, Pravir 10 Dec)
 - [ ] Fermi Estimation in the redesigned site (engine done) (later, Pravir 10 Dec)
 - [ ] Beat the Odds in the redesigned site (engine done) (later, Pravir 10 Dec)
-- [ ] Mental Math trader-maths pack: odds, basis points, % moves, spreads (decision)
+- ~~Mental Math trader-maths pack~~: not doing (Pravir 10 Dec: keep Mental Math as is)
 - [ ] Probability Arena untimed practice by topic
 
 ## 4. Puzzles
