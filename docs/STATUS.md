@@ -37,6 +37,12 @@ _Updated 9 Dec 2026._
 - `apps/api`: referee + Fastify API (server seeds, seq idempotency, replay verification, rewards once, daily seeds, leaderboards). Not deployed.
 - `apps/web`: Balloon Risk playable (local practice on Pages; server-verified when `VITE_API_URL` is set).
 
+**Play track** (10 Dec 2026, checklist in `docs/FEATURES.md`)
+
+- Home split into Play and Prep tabs; shared XP, level and a daily-goal streak (3 rounds a day, one free freeze per week).
+- New engines and screens: Higher or Lower (`higher_lower`), Price Guess (`price_guess`, 22 sourced Indian prices), Daily Number Puzzle (`daily_number`, same puzzle for everyone each day, share card). Balloon Pop listed in Play.
+- Simulations and an independent oracle (`oracle/play_track_check.py`, 11 checks, CI): see `docs/game-design/PLAY_TRACK_SIMULATIONS.md`.
+
 ## Not started
 
 - Deploying `apps/api` (waiting on decision D1), its Postgres store and auth.

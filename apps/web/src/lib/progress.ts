@@ -16,7 +16,23 @@ export interface Progress {
   readonly xp: number;
   /** Local calendar days played, `YYYY-MM-DD`, ascending, unique. */
   readonly days: readonly string[];
+  /** Finished rounds per local day (from Dec 2026; older days only appear in `days`). */
+  readonly rounds?: Readonly<Record<string, number>>;
+  /** Recent rounds, newest last, for the personal leaderboards (capped at HISTORY_CAP). */
+  readonly history?: readonly HistoryEntry[];
 }
+
+export interface HistoryEntry {
+  readonly gameId: string;
+  readonly score: number;
+  readonly quality: number;
+  /** ISO time. */
+  readonly at: string;
+  /** Played as that day's Daily Challenge / daily puzzle. */
+  readonly daily?: boolean;
+}
+
+export const HISTORY_CAP = 1000;
 
 export interface SessionRecord {
   readonly gameId: string;
@@ -26,6 +42,8 @@ export interface SessionRecord {
   readonly at: Date;
   /** Game-specific XP (e.g. Balloon Risk's rule); defaults to xpFor(quality). */
   readonly xp?: number;
+  /** Played as that day's Daily Challenge / daily puzzle. */
+  readonly daily?: boolean;
 }
 
 export const STORAGE_KEY = 'ta.progress.v1';
@@ -58,10 +76,88 @@ export function recordSession(p: Progress, s: SessionRecord): Progress {
   };
   const key = dayKey(s.at);
   const days = p.days.includes(key) ? p.days : [...p.days, key].sort();
-  return { games: { ...p.games, [s.gameId]: game }, xp: p.xp + (s.xp ?? xpFor(s.quality)), days };
+  const rounds = { ...p.rounds, [key]: (p.rounds?.[key] ?? 0) + 1 };
+  const entry: HistoryEntry = {
+    gameId: s.gameId,
+    score: s.score,
+    quality: s.quality,
+    at: s.at.toISOString(),
+    ...(s.daily ? { daily: true } : {}),
+  };
+  return {
+    games: { ...p.games, [s.gameId]: game },
+    xp: p.xp + (s.xp ?? xpFor(s.quality)),
+    days,
+    rounds,
+    history: [...(p.history ?? []), entry].slice(-HISTORY_CAP),
+  };
 }
 
-/** Consecutive days played, ending today (or yesterday, so the streak survives until you play). */
+/** Rounds to finish each day to keep the streak (Pravir, 10 Dec 2026). */
+export const DAILY_GOAL = 3;
+
+/** Rounds finished on a day. Days from before round counting count as a met goal. */
+export function roundsOn(p: Progress, day: string): number {
+  const n = p.rounds?.[day];
+  if (n !== undefined) return n;
+  return p.days.includes(day) ? DAILY_GOAL : 0;
+}
+
+const shift = (d: Date, by: number) => {
+  const x = new Date(d);
+  x.setDate(x.getDate() + by);
+  return x;
+};
+
+/** Monday of the day's week, as a day key: freezes are one per Monday–Sunday week. */
+export function weekKey(d: Date): string {
+  return dayKey(shift(d, -((d.getDay() + 6) % 7)));
+}
+
+export interface StreakInfo {
+  /** Days in a row with the goal met (frozen days keep the streak but do not add to it). */
+  readonly days: number;
+  /** Days a freeze covered, newest first. */
+  readonly frozen: readonly string[];
+  readonly todayRounds: number;
+  readonly goal: number;
+  readonly todayMet: boolean;
+  /** True if this week's freeze is still unused. */
+  readonly freezeReady: boolean;
+}
+
+/**
+ * Daily-goal streak: consecutive days with at least DAILY_GOAL finished rounds, ending today (or
+ * yesterday, so the streak survives until today is over). One missed day per week is covered by a
+ * free streak freeze, used automatically, when the day before it met the goal.
+ */
+export function streakInfo(p: Progress, today: Date): StreakInfo {
+  const met = (d: Date) => roundsOn(p, dayKey(d)) >= DAILY_GOAL;
+  const todayRounds = roundsOn(p, dayKey(today));
+  let d = met(today) ? new Date(today) : shift(today, -1);
+  let days = 0;
+  const frozen: string[] = [];
+  const usedWeeks = new Set<string>();
+  for (let guard = 0; guard < 3660; guard++) {
+    if (met(d)) {
+      days++;
+    } else if (!usedWeeks.has(weekKey(d)) && met(shift(d, -1))) {
+      usedWeeks.add(weekKey(d));
+      frozen.push(dayKey(d));
+    } else break;
+    d = shift(d, -1);
+  }
+  return {
+    days,
+    frozen,
+    todayRounds,
+    goal: DAILY_GOAL,
+    todayMet: todayRounds >= DAILY_GOAL,
+    freezeReady: !usedWeeks.has(weekKey(today)),
+  };
+}
+
+/** Consecutive days played at all (any round), ending today (or yesterday, so the streak survives until you play). */
 export function streak(days: readonly string[], today: Date): number {
   const set = new Set(days);
   const d = new Date(today);

@@ -54,6 +54,7 @@ export function Segmented<T extends string | number>({
   return (
     <div
       role="radiogroup"
+      data-slot="segmented"
       aria-label={label}
       onKeyDown={onKey}
       className={cn(
@@ -72,20 +73,22 @@ export function Segmented<T extends string | number>({
             type="button"
             role="radio"
             aria-checked={on}
+            data-slot="segmented-option"
             tabIndex={on ? 0 : -1}
             onClick={() => {
               onChange(o.value);
             }}
             className={cn(
-              'relative z-0 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+              'relative z-0 shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors',
               on ? 'text-ink' : 'text-muted hover:text-fg',
             )}
           >
             {on && (
               <motion.span
                 layoutId={`seg-${id}`}
+                data-slot="segmented-pill"
                 aria-hidden
-                className="absolute inset-0 -z-10 rounded-lg bg-accent shadow-[0_0_24px_-4px_rgb(163_230_53/0.6)]"
+                className="absolute inset-0 -z-10 rounded-lg bg-accent shadow-[0_0_24px_-4px_color-mix(in_oklab,var(--color-accent)_60%,transparent)]"
                 transition={{ type: 'spring', stiffness: 500, damping: 38 }}
               />
             )}

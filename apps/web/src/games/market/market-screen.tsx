@@ -1,9 +1,11 @@
 import { market } from '@trading-arena/engine';
 import { useState } from 'react';
 
+import { DailyChallengeCard } from '@/components/game/daily-challenge';
 import { OptionGroup, Setup } from '@/components/game/setup';
 import { Segmented } from '@/components/ui/segmented';
 import type { GameInfo } from '@/lib/games';
+import { challengeStatus, saveChallenge } from '@/lib/challenge';
 import { useProgress } from '@/lib/progress';
 
 import { MarketGame } from './market-game';
@@ -18,9 +20,10 @@ const LEVELS = [
 export function MarketScreen({ game }: { game: GameInfo }) {
   const [level, setLevel] = useState<market.MarketLevel>(1);
   const [run, setRun] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<'free' | 'daily' | false>(false);
   const { record } = useProgress();
-  const cfg = market.defaultMarketConfig(level);
+  const daily = playing === 'daily' ? challengeStatus('make_me_a_market', new Date()) : null;
+  const cfg = market.defaultMarketConfig(daily ? 2 : level);
 
   if (playing) {
     return (
@@ -28,14 +31,30 @@ export function MarketScreen({ game }: { game: GameInfo }) {
         <MarketGame
           key={run}
           config={cfg}
+          {...(daily ? { seed: daily.seed } : {})}
           onExit={() => {
             setPlaying(false);
           }}
           onPlayAgain={() => {
+            setPlaying('free');
             setRun((r) => r + 1);
           }}
           onFinish={(r) => {
-            record({ gameId: game.id, score: r.pnl, quality: r.ratingS, at: new Date() });
+            record({
+              gameId: game.id,
+              score: r.pnl,
+              quality: r.ratingS,
+              at: new Date(),
+              daily: daily !== null,
+            });
+            if (daily)
+              saveChallenge('make_me_a_market', {
+                day: daily.day,
+                number: daily.number,
+                score: r.pnl,
+                quality: r.ratingS,
+                line: `P&L ${r.pnl >= 0 ? '+' : ''}${Number.isInteger(r.pnl) ? r.pnl : r.pnl.toFixed(1)}`,
+              });
           }}
         />
       </div>
@@ -45,9 +64,19 @@ export function MarketScreen({ game }: { game: GameInfo }) {
   return (
     <Setup
       game={game}
+      banner={
+        <DailyChallengeCard
+          game="make_me_a_market"
+          name={game.name}
+          onPlay={() => {
+            setRun((r) => r + 1);
+            setPlaying('daily');
+          }}
+        />
+      }
       onStart={() => {
         setRun((r) => r + 1);
-        setPlaying(true);
+        setPlaying('free');
       }}
       rules={
         <>

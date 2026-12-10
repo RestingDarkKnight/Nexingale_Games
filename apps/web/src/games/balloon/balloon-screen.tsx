@@ -6,12 +6,14 @@ import { balloon } from '@trading-arena/engine';
 import { ArrowLeft, ChartNoAxesColumn, PartyPopper } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
+import { DailyChallengeCard } from '@/components/game/daily-challenge';
 import { OptionGroup, Setup } from '@/components/game/setup';
 import { Eyebrow } from '@/components/ui/panel';
 import { Segmented } from '@/components/ui/segmented';
 import type { GameInfo } from '@/lib/games';
+import { challengeStatus, saveChallenge } from '@/lib/challenge';
 import { useProgress } from '@/lib/progress';
 import type { SessionOptions } from '@/lib/use-engine-session';
 import { cn } from '@/lib/utils';
@@ -57,7 +59,10 @@ export function BalloonScreen({
   game: GameInfo;
   sessionOptions?: SessionOptions;
 }) {
-  const [mode, setMode] = useState<Mode | null>(null);
+  // ?mode=basic opens Balloon Pop straight away (the Play tab's card); ?mode=trader, Trader's Balloon.
+  const [params] = useSearchParams();
+  const q = params.get('mode');
+  const [mode, setMode] = useState<Mode | null>(q === 'basic' || q === 'trader' ? q : null);
   const [count, setCount] = useState<5 | 10 | 15 | 20>(10);
   const [difficulty, setDifficulty] = useState<balloon.Difficulty>('normal');
   const [timer, setTimer] = useState<BasicTimer>('relaxed');
@@ -66,8 +71,10 @@ export function BalloonScreen({
   const [coach, setCoach] = useState(false);
   const [run, setRun] = useState(0);
   const [preset, setPreset] = useState<balloon.Preset | null>(null);
+  const [daily, setDaily] = useState(false);
 
   const start = () => {
+    setDaily(false);
     // The preset is frozen here; the session cannot change it.
     setPreset(
       mode === 'trader'
@@ -84,11 +91,13 @@ export function BalloonScreen({
           key={run}
           preset={preset}
           game={game}
+          daily={daily}
           {...(sessionOptions ? { sessionOptions } : {})}
           onExit={() => {
             setPreset(null);
           }}
           onPlayAgain={() => {
+            setDaily(false);
             setRun((r) => r + 1);
           }}
         />
@@ -161,6 +170,17 @@ export function BalloonScreen({
         name: "Trader's Balloon",
         tagline: '18 balloons. Three regimes. Prove your edge.',
       }}
+      banner={
+        <DailyChallengeCard
+          game="balloon_pop"
+          name="Trader's Balloon"
+          onPlay={() => {
+            setDaily(true);
+            setPreset({ mode: 'trader', penalty: 'off', timer: 'practice', coach: false });
+            setRun((r) => r + 1);
+          }}
+        />
+      }
       onStart={start}
       rules={
         <>
@@ -297,17 +317,31 @@ function ModePicker({ onPick }: { onPick: (m: Mode) => void }) {
 function Session({
   preset,
   game,
+  daily,
   sessionOptions,
   onExit,
   onPlayAgain,
 }: {
   preset: balloon.Preset;
   game: GameInfo;
+  daily: boolean;
   sessionOptions?: SessionOptions;
   onExit: () => void;
   onPlayAgain: () => void;
 }) {
   const url = apiUrl();
+  // The Daily Challenge runs locally on the day's shared seed (the API has its own daily seeds).
+  if (daily)
+    return (
+      <LocalSession
+        preset={preset}
+        game={game}
+        daily
+        opts={{ ...sessionOptions, seed: challengeStatus('balloon_pop', new Date()).seed }}
+        onExit={onExit}
+        onPlayAgain={onPlayAgain}
+      />
+    );
   return url ? (
     <RemoteSession
       preset={preset}
@@ -330,29 +364,38 @@ function Session({
 interface SessionProps {
   preset: balloon.Preset;
   game: GameInfo;
+  daily?: boolean;
   onExit: () => void;
   onPlayAgain: () => void;
 }
 
-function LocalSession({ preset, game, opts, ...rest }: SessionProps & { opts: SessionOptions }) {
+function LocalSession({
+  preset,
+  game,
+  opts,
+  daily,
+  ...rest
+}: SessionProps & { opts: SessionOptions }) {
   const play = useLocalBalloon(preset, opts);
-  return <Recorded play={play} game={game} {...rest} />;
+  return <Recorded play={play} game={game} daily={daily ?? false} {...rest} />;
 }
 
 function RemoteSession({ preset, url, game, ...rest }: SessionProps & { url: string }) {
   const play = useRemoteBalloon(preset, url);
-  return <Recorded play={play} game={game} {...rest} />;
+  return <Recorded play={play} game={game} daily={false} {...rest} />;
 }
 
 /** Records a finished session once: local practice computes rewards; remote shows the server's. */
 function Recorded({
   play,
   game,
+  daily,
   onExit,
   onPlayAgain,
 }: {
   play: BalloonPlay;
   game: GameInfo;
+  daily: boolean;
   onExit: () => void;
   onPlayAgain: () => void;
 }) {
@@ -386,6 +429,16 @@ function Recorded({
         });
         return;
       }
+      if (daily) {
+        const s = challengeStatus('balloon_pop', at);
+        saveChallenge('balloon_pop', {
+          day: s.day,
+          number: s.number,
+          score: report.realised,
+          quality: report.dqs,
+          line: `${report.realised} points banked`,
+        });
+      }
       const a = awardLocal(cfg, report, progressRef.current, at);
       setAward({
         xp: a.xp,
@@ -393,9 +446,16 @@ function Recorded({
         achievements: a.achievements,
         personalBests: a.personalBests,
       });
-      record({ gameId: game.id, score: report.realised, quality: report.dqs, at, xp: a.xp });
+      record({
+        gameId: game.id,
+        score: report.realised,
+        quality: report.dqs,
+        at,
+        xp: a.xp,
+        daily,
+      });
     },
-    [game.id, play.config, play.rewards, play.verified, record],
+    [daily, game.id, play.config, play.rewards, play.verified, record],
   );
   useEffect(() => {
     if (play.report && !done.current && (!play.verified || play.rewards)) {

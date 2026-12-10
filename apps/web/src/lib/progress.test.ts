@@ -7,7 +7,10 @@ import {
   loadProgress,
   recordSession,
   saveProgress,
+  roundsOn,
   streak,
+  streakInfo,
+  weekKey,
   xpFor,
 } from './progress';
 
@@ -89,5 +92,62 @@ describe('storage', () => {
     expect(loadProgress()).toEqual(EMPTY_PROGRESS);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ xp: 'lots' }));
     expect(loadProgress()).toEqual(EMPTY_PROGRESS);
+  });
+});
+
+describe('daily-goal streak (3 rounds a day, one freeze a week)', () => {
+  const rounds = (counts: Record<string, number>) => ({ ...EMPTY_PROGRESS, rounds: counts });
+
+  it('needs 3 rounds a day and survives until today ends', () => {
+    const p = rounds({ '2026-12-07': 3, '2026-12-08': 4, '2026-12-09': 3 });
+    expect(streakInfo(p, day('2026-12-09'))).toMatchObject({ days: 3, todayMet: true });
+    expect(streakInfo(p, day('2026-12-10'))).toMatchObject({
+      days: 3,
+      todayMet: false,
+      todayRounds: 0,
+    });
+    expect(streakInfo(rounds({ '2026-12-09': 2 }), day('2026-12-09')).days).toBe(0);
+  });
+
+  it('counts the rounds recordSession adds', () => {
+    let p = EMPTY_PROGRESS;
+    for (let i = 0; i < 3; i++)
+      p = recordSession(p, { gameId: 'x', score: 1, quality: 0, at: day('2026-12-10') });
+    expect(roundsOn(p, '2026-12-10')).toBe(3);
+    expect(streakInfo(p, day('2026-12-10')).days).toBe(1);
+  });
+
+  it('a free freeze covers one missed day a week, not two', () => {
+    // Wed 2 Dec to Thu 10 Dec 2026, missing Sat 5 Dec.
+    const p = rounds({
+      '2026-12-02': 3,
+      '2026-12-03': 3,
+      '2026-12-04': 3,
+      '2026-12-06': 3,
+      '2026-12-07': 3,
+      '2026-12-08': 3,
+      '2026-12-09': 3,
+      '2026-12-10': 3,
+    });
+    const s = streakInfo(p, day('2026-12-10'));
+    expect(s.frozen).toEqual(['2026-12-05']);
+    expect(s.days).toBe(8);
+    expect(s.freezeReady).toBe(true); // the freeze was last week (Mon 30 Nov – Sun 6 Dec)
+    // Two misses in the same week: the second one breaks it.
+    const q = rounds({ '2026-12-07': 3, '2026-12-09': 3, '2026-12-11': 3 });
+    const t = streakInfo(q, day('2026-12-11'));
+    expect(t.frozen).toEqual(['2026-12-10']);
+    expect(t.days).toBe(2);
+    expect(t.freezeReady).toBe(false);
+  });
+
+  it('treats days from before round counting as met', () => {
+    const p = { ...EMPTY_PROGRESS, days: ['2026-12-08', '2026-12-09'] };
+    expect(streakInfo(p, day('2026-12-09')).days).toBe(2);
+  });
+
+  it('weeks start on Monday', () => {
+    expect(weekKey(day('2026-12-10'))).toBe('2026-12-07');
+    expect(weekKey(day('2026-12-06'))).toBe('2026-11-30');
   });
 });

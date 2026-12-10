@@ -65,6 +65,9 @@ jobs:
       - name: Balloon Risk model checks (79) and fixture
         run: python3 -I oracle/balloon_risk_analysis.py --emit packages/engine/fixtures/oracle
 
+      - name: Play track checks (Daily Number re-solve, Higher or Lower exact DP, Price Guess)
+        run: python3 -I oracle/play_track_check.py
+
       - name: Fixtures are up to date
         run: |
           git status --porcelain packages/engine/fixtures

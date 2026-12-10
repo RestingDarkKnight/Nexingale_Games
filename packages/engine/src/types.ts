@@ -20,6 +20,10 @@ export const GAME_IDS = [
   'fermi_estimation',
   'balloon_pop',
   'beat_the_odds',
+  // Play track (casual games for everyone, Build phase 2026-12)
+  'higher_lower',
+  'price_guess',
+  'daily_number',
 ] as const;
 
 export type GameId = (typeof GAME_IDS)[number];
