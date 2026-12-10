@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   BookOpen,
+  Clock,
   Code2,
   ExternalLink,
   Flame,
@@ -19,7 +20,6 @@ import { NumberTicker } from '@/components/fx/number-ticker';
 import { SpotlightCard } from '@/components/fx/spotlight-card';
 import { GamePreview } from '@/components/previews/previews';
 import { buttonVariants } from '@/components/ui/button';
-import { Eyebrow } from '@/components/ui/panel';
 import { Segmented } from '@/components/ui/segmented';
 import { dailyStatus } from '@/games/daily-number/daily-store';
 import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
@@ -44,11 +44,6 @@ export function HomePage() {
   );
 }
 
-function greeting(d: Date): string {
-  const h = d.getHours();
-  return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
-}
-
 /** The first thing on the page: today's goal, streak, XP and the one next action. */
 function TodayCard({ track }: { track: Track }) {
   const { progress } = useProgress();
@@ -62,19 +57,17 @@ function TodayCard({ track }: { track: Track }) {
     track === 'play'
       ? {
           to: '/play/daily_number',
-          label: daily.done
-            ? `Daily #${daily.number} solved · see result`
-            : `Today's puzzle #${daily.number}`,
+          label: daily.done ? `Daily #${daily.number} ✓` : `Solve Daily #${daily.number}`,
         }
       : { to: '/play/make_me_a_market', label: 'Make a market' };
+  // Copy rulebook: one headline, four words at most, in the display face.
   const headline = info.todayMet
-    ? 'Goal done. Streak safe for today.'
+    ? 'Streak safe'
     : left === info.goal
-      ? `Play ${info.goal} rounds to keep your streak.`
-      : `${left} more round${left === 1 ? '' : 's'} to keep your streak.`;
+      ? `${info.goal} rounds today`
+      : `${left} more to go`;
   return (
     <TodayStrip
-      eyebrow={`${greeting(now)} · ${track === 'play' ? 'Play' : 'Prep'}`}
       headline={headline}
       done={done}
       goal={info.goal}
@@ -92,36 +85,14 @@ function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) 
   const games = gamesFor(track);
   return (
     <section id="games" aria-label="Games" className="mt-8 scroll-mt-20">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <Eyebrow>
-            {track === 'play' ? 'Play · for everyone' : 'Prep · for trading interviews'}
-          </Eyebrow>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
-            {track === 'play' ? 'Quick games, sharp mind' : 'The desk tests'}
-          </h2>
-        </div>
-        <div className="flex items-center gap-3">
-          <Segmented
-            label="Track"
-            options={TRACKS}
-            value={track}
-            onChange={onTrack}
-            className="hidden sm:inline-flex"
-          />
-          <Link to="/progress" className="hidden text-sm text-muted hover:text-fg sm:inline">
-            Your progress →
-          </Link>
-          <Link to="/leaderboard" className="hidden text-sm text-muted hover:text-fg sm:inline">
-            Boards
-          </Link>
-        </div>
-      </div>
-      <p className="mb-4 text-sm text-muted">
-        {track === 'play'
-          ? 'Short rounds, no maths background needed. Streaks and XP are shared with Prep.'
-          : 'What trading firms test for, scored on skill rather than luck. Streaks and XP are shared with Play.'}
-      </p>
+      <h2 className="sr-only">{track === 'play' ? 'Play games' : 'Prep games'}</h2>
+      <Segmented
+        label="Track"
+        options={TRACKS}
+        value={track}
+        onChange={onTrack}
+        className="mb-4 hidden sm:inline-flex"
+      />
       {track === 'prep' && <DeskStrip />}
       <div className="grid gap-2 lg:grid-cols-2">
         {games.map((g, i) => (
@@ -176,13 +147,13 @@ function GameCard({ game: info, track, index }: { game: GameInfo; track: Track; 
     )
   ) : (
     <span className="flex items-center gap-1 rounded-full border border-line bg-ink/70 px-2 py-0.5 text-[11px] text-muted backdrop-blur">
-      <Lock className="h-3 w-3" /> Coming to the arena
+      <Lock className="h-3 w-3" /> Soon
     </span>
   );
   return <WatchRow game={game} path={path} badge={badge} index={index} />;
 }
 
-/** Dense watchlist row: small live preview, name, tagline, time and a chevron. */
+/** Dense watchlist row: small live preview, name, time, badge and an arrow. No tagline (Pravir, 10 Dec 2026): the hook shows on the game's own page. */
 function WatchRow({
   game,
   path,
@@ -204,15 +175,16 @@ function WatchRow({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <h3 className="truncate font-semibold">{game.name}</h3>
-          <span className="num ml-auto shrink-0 text-[11px] text-muted">{game.minutes}</span>
+          <span className="num ml-auto flex shrink-0 items-center gap-1 text-[11px] text-muted">
+            <Clock className="h-3 w-3" aria-hidden />
+            <span className="sr-only">Takes </span>
+            {game.minutes}
+          </span>
         </div>
-        <p className="mt-0.5 line-clamp-1 text-xs text-muted">{game.tagline}</p>
-        <div className="mt-1.5 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-2">
           {badge}
           {game.playable ? (
-            <span className="ml-auto flex items-center gap-1 text-xs font-medium text-accent">
-              Play <ArrowRight className="h-3 w-3" />
-            </span>
+            <ArrowRight className="ml-auto h-4 w-4 text-accent" aria-hidden />
           ) : (
             game.classicPath && (
               <span className="ml-auto flex items-center gap-1 text-xs text-muted">
@@ -253,7 +225,6 @@ function WatchRow({
 
 /** Today card: goal ring and headline, a ticker line of streak, XP and level, then the next action. */
 function TodayStrip({
-  eyebrow,
   headline,
   done,
   goal,
@@ -264,7 +235,6 @@ function TodayStrip({
   xp,
   level,
 }: {
-  eyebrow: string;
   headline: string;
   done: number;
   goal: number;
@@ -283,23 +253,26 @@ function TodayStrip({
         className="flex flex-1 items-center gap-1.5 py-2 pr-3"
       >
         <Flame className={cn('h-3.5 w-3.5', streakLit ? 'text-ask' : 'text-muted')} />
-        <dt className="text-muted uppercase tracking-wider">Streak</dt>
+        <dt className="sr-only">Streak</dt>
         <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
-          <NumberTicker value={streak} />d
+          <NumberTicker value={streak} />
+          <span className="text-muted">d</span>
         </dd>
         {freeze && <Snowflake className="h-3 w-3 text-info" aria-label="Freeze ready" />}
       </div>
       <div role="group" aria-label="XP" className="flex flex-1 items-center gap-1.5 px-3 py-2">
         <Zap className="h-3.5 w-3.5 text-accent" />
-        <dt className="text-muted uppercase tracking-wider">XP</dt>
+        <dt className="sr-only">XP</dt>
         <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
           <NumberTicker value={xp} />
+          <span className="ml-1 text-muted">XP</span>
         </dd>
       </div>
       <div role="group" aria-label="Level" className="flex flex-1 items-center gap-1.5 py-2 pl-3">
         <Trophy className="h-3.5 w-3.5 text-warn" />
-        <dt className="text-muted uppercase tracking-wider">Lv</dt>
+        <dt className="sr-only">Level</dt>
         <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
+          <span className="mr-1 text-muted">Lv</span>
           <NumberTicker value={level} />
         </dd>
       </div>
@@ -332,10 +305,7 @@ function TodayStrip({
             <span className="text-xs text-muted">/{goal}</span>
           </span>
         </div>
-        <div className="min-w-0">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-1 text-lg leading-snug font-semibold text-balance">{headline}</h1>
-        </div>
+        <h1 className="display min-w-0 text-3xl text-balance sm:text-4xl">{headline}</h1>
       </div>
       <div className="mt-4">{ticker}</div>
       <div className="mt-4">{button}</div>

@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router';
 
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { buttonVariants } from '@/components/ui/button';
-import { Eyebrow, Panel } from '@/components/ui/panel';
+import { Panel } from '@/components/ui/panel';
 import { Segmented } from '@/components/ui/segmented';
 import { localBoards, type Period } from '@/lib/boards';
 import { GAMES, gameById } from '@/lib/games';
@@ -40,12 +40,8 @@ export function LeaderboardPage() {
 
   return (
     <div className="pt-10">
-      <Eyebrow>Leaderboards</Eyebrow>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight">Your best rounds</h1>
-      <p className="mt-2 text-sm text-muted">
-        Personal boards from this device. Global and college boards arrive when accounts and
-        server-checked scores go live.
-      </p>
+      <h1 className="display text-4xl">Your best</h1>
+      <p className="mt-2 text-xs text-muted">This device only. Global boards soon.</p>
 
       <div className="mt-6 space-y-3">
         <Segmented

@@ -25,11 +25,7 @@ export function ProgressPage() {
 
   return (
     <div className="pt-10">
-      <Eyebrow>Your progress</Eyebrow>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight">The desk report</h1>
-      <p className="mt-2 text-sm text-muted">
-        Saved on this device. Accounts and rated play come later.
-      </p>
+      <h1 className="display text-4xl">Your desk</h1>
 
       <div className="mt-6 grid gap-3 md:grid-cols-3">
         <Panel className="md:col-span-2">
@@ -38,9 +34,9 @@ export function ProgressPage() {
             <Eyebrow>Level</Eyebrow>
           </div>
           <div className="mt-2 flex items-end gap-3">
-            <NumberTicker value={lvl.level} className="text-5xl font-semibold" />
+            <NumberTicker value={lvl.level} className="display text-5xl" />
             <span className="num pb-1.5 text-sm text-muted">
-              {lvl.into} / {lvl.needed} XP to level {lvl.level + 1}
+              {lvl.into}/{lvl.needed} XP → Lv {lvl.level + 1}
             </span>
           </div>
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
@@ -52,8 +48,7 @@ export function ProgressPage() {
             />
           </div>
           <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
-            <Zap className="h-3.5 w-3.5 text-accent" /> 20 XP per session, up to 30 more for playing
-            well.
+            <Zap className="h-3.5 w-3.5 text-accent" /> 20 XP a round · +30 for skill
           </p>
         </Panel>
         <Panel>
@@ -61,11 +56,10 @@ export function ProgressPage() {
             <Flame className="h-4 w-4 text-ask" />
             <Eyebrow>Day streak</Eyebrow>
           </div>
-          <NumberTicker value={days} className="mt-2 text-5xl font-semibold" />
+          <NumberTicker value={days} className="display mt-2 text-5xl" />
           <p className="num mt-1 text-xs text-muted" data-testid="goal-today">
-            Today {Math.min(info.todayRounds, info.goal)}/{info.goal} rounds
-            {info.todayMet ? ' · goal met' : ''} · freeze{' '}
-            {info.freezeReady ? 'ready this week' : 'used this week'}
+            Today {Math.min(info.todayRounds, info.goal)}/{info.goal}
+            {info.todayMet ? ' ✓' : ''} · freeze {info.freezeReady ? 'ready' : 'used'}
           </p>
           <div className="mt-4 grid grid-cols-14 gap-1" aria-label="Last 28 days">
             {last28.map((d) => {
@@ -89,8 +83,7 @@ export function ProgressPage() {
             })}
           </div>
           <p className="mt-3 text-xs text-muted">
-            Finish {info.goal} rounds a day, in any game, to keep it. One missed day a week is
-            covered by a free freeze.
+            {info.goal} rounds a day keeps it. One free miss a week.
           </p>
         </Panel>
       </div>
