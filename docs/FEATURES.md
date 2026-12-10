@@ -58,13 +58,16 @@ item). `[~]` means in progress or built but not yet verified. `[ ]` means not st
 - [x] Day streak and XP on this device (redesigned site)
 - [x] Daily goal: 3 finished rounds (any track) keep the streak alive (Pravir 10 Dec)
 - [x] One free streak freeze per week, used automatically on a missed day (Pravir 10 Dec)
-- [~] Shareable result cards (Wordle-style text, no spoilers): Daily Number done; Daily Challenge cards to come
+- [x] Shareable result text (Wordle-style, no spoilers): Daily Number and the Daily Challenge
 
 ## 6. Leaderboards
 
-- [ ] Leaderboard screen: per game, daily and weekly (decision on data source)
-- [ ] Daily Challenge for Make Me a Market, Balloon Risk and Probability Arena: same seed for
-      everyone each day, one scored try, share card (Pravir 10 Dec: flagship 3 only)
+- [x] Personal leaderboard screen (`/leaderboard`): per game, today / this week / all time, from
+      your rounds on this device (Pravir 10 Dec: personal boards now). Reads through a
+      `BoardSource`, so server boards can replace it without UI changes
+- [x] Daily Challenge for Make Me a Market, Balloon Risk (Trader's Balloon) and Probability Arena:
+      same seed and fixed settings for everyone each day, first finished try counts, share text
+      (Pravir 10 Dec: flagship 3 only)
 - [ ] Server-verified global and college boards (needs the API deployed; deferred by Pravir 10 Dec)
 
 ## 7. Quality gates

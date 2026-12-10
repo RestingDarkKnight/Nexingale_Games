@@ -17,6 +17,7 @@ export function Setup({
   summary,
   onStart,
   startLabel = 'Start game',
+  banner,
 }: {
   game: GameInfo;
   rules: ReactNode;
@@ -24,6 +25,8 @@ export function Setup({
   summary: ReactNode;
   onStart: () => void;
   startLabel?: string;
+  /** Shown under the title, e.g. the Daily Challenge card. */
+  banner?: ReactNode;
 }) {
   const Icon = GAME_ICONS[game.id];
   const best = useProgress().progress.games[game.id];
@@ -41,6 +44,7 @@ export function Setup({
           <p className="text-sm text-muted">{game.tagline}</p>
         </div>
       </div>
+      {banner}
       <div className="mt-6 grid gap-4 lg:grid-cols-5">
         <Panel className="space-y-3 text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
           <Eyebrow>How it works</Eyebrow>

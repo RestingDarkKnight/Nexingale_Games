@@ -18,7 +18,21 @@ export interface Progress {
   readonly days: readonly string[];
   /** Finished rounds per local day (from Dec 2026; older days only appear in `days`). */
   readonly rounds?: Readonly<Record<string, number>>;
+  /** Recent rounds, newest last, for the personal leaderboards (capped at HISTORY_CAP). */
+  readonly history?: readonly HistoryEntry[];
 }
+
+export interface HistoryEntry {
+  readonly gameId: string;
+  readonly score: number;
+  readonly quality: number;
+  /** ISO time. */
+  readonly at: string;
+  /** Played as that day's Daily Challenge / daily puzzle. */
+  readonly daily?: boolean;
+}
+
+export const HISTORY_CAP = 1000;
 
 export interface SessionRecord {
   readonly gameId: string;
@@ -28,6 +42,8 @@ export interface SessionRecord {
   readonly at: Date;
   /** Game-specific XP (e.g. Balloon Risk's rule); defaults to xpFor(quality). */
   readonly xp?: number;
+  /** Played as that day's Daily Challenge / daily puzzle. */
+  readonly daily?: boolean;
 }
 
 export const STORAGE_KEY = 'ta.progress.v1';
@@ -61,11 +77,19 @@ export function recordSession(p: Progress, s: SessionRecord): Progress {
   const key = dayKey(s.at);
   const days = p.days.includes(key) ? p.days : [...p.days, key].sort();
   const rounds = { ...p.rounds, [key]: (p.rounds?.[key] ?? 0) + 1 };
+  const entry: HistoryEntry = {
+    gameId: s.gameId,
+    score: s.score,
+    quality: s.quality,
+    at: s.at.toISOString(),
+    ...(s.daily ? { daily: true } : {}),
+  };
   return {
     games: { ...p.games, [s.gameId]: game },
     xp: p.xp + (s.xp ?? xpFor(s.quality)),
     days,
     rounds,
+    history: [...(p.history ?? []), entry].slice(-HISTORY_CAP),
   };
 }
 

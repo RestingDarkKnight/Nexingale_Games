@@ -266,6 +266,9 @@ function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) 
         </div>
         <div className="flex items-center gap-3">
           <Segmented label="Track" options={TRACKS} value={track} onChange={onTrack} />
+          <Link to="/leaderboard" className="text-sm text-muted hover:text-fg">
+            Boards
+          </Link>
           <Link to="/progress" className="text-sm text-muted hover:text-fg">
             Your progress →
           </Link>

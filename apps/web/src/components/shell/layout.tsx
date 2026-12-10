@@ -49,6 +49,9 @@ function Header() {
           <NavLink to="/progress" className={link}>
             Progress
           </NavLink>
+          <NavLink to="/leaderboard" className={link}>
+            Boards
+          </NavLink>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <NavLink

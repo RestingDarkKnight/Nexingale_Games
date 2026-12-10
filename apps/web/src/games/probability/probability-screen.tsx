@@ -1,9 +1,11 @@
 import { probability } from '@trading-arena/engine';
 import { useState } from 'react';
 
+import { DailyChallengeCard } from '@/components/game/daily-challenge';
 import { OptionGroup, Setup } from '@/components/game/setup';
 import { Segmented } from '@/components/ui/segmented';
 import type { GameInfo } from '@/lib/games';
+import { challengeStatus, saveChallenge } from '@/lib/challenge';
 import { useProgress } from '@/lib/progress';
 
 import { ProbabilityGame } from './probability-game';
@@ -26,9 +28,12 @@ export function ProbabilityScreen({ game }: { game: GameInfo }) {
   const [mode, setMode] = useState<Mode>('quick');
   const [level, setLevel] = useState<Level>(1);
   const [run, setRun] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState<'free' | 'daily' | false>(false);
   const { record } = useProgress();
-  const cfg = probability.defaultProbabilityConfig(mode, level);
+  const daily = playing === 'daily' ? challengeStatus('probability_arena', new Date()) : null;
+  const cfg = daily
+    ? probability.defaultProbabilityConfig('quick', 2)
+    : probability.defaultProbabilityConfig(mode, level);
 
   if (playing) {
     return (
@@ -36,20 +41,32 @@ export function ProbabilityScreen({ game }: { game: GameInfo }) {
         <ProbabilityGame
           key={run}
           config={cfg}
+          {...(daily ? { seed: daily.seed } : {})}
           onExit={() => {
             setPlaying(false);
           }}
           onPlayAgain={() => {
+            setPlaying('free');
             setRun((r) => r + 1);
           }}
           onFinish={(r) => {
             const max = Number(r.maxScore.split('/')[0]) / Number(r.maxScore.split('/')[1] ?? 1);
+            const quality = max > 0 ? Math.max(0, r.score / max) : 0;
             record({
               gameId: game.id,
               score: r.score,
-              quality: max > 0 ? r.score / max : 0,
+              quality,
               at: new Date(),
+              daily: daily !== null,
             });
+            if (daily)
+              saveChallenge('probability_arena', {
+                day: daily.day,
+                number: daily.number,
+                score: r.score,
+                quality,
+                line: `Score ${Number.isInteger(r.score) ? r.score : r.score.toFixed(2)}`,
+              });
           }}
         />
       </div>
@@ -60,9 +77,19 @@ export function ProbabilityScreen({ game }: { game: GameInfo }) {
   return (
     <Setup
       game={game}
+      banner={
+        <DailyChallengeCard
+          game="probability_arena"
+          name={game.name}
+          onPlay={() => {
+            setRun((r) => r + 1);
+            setPlaying('daily');
+          }}
+        />
+      }
       onStart={() => {
         setRun((r) => r + 1);
-        setPlaying(true);
+        setPlaying('free');
       }}
       rules={
         <>
