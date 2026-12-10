@@ -50,10 +50,11 @@ export function solveAll(tiles: readonly number[]): Map<number, Reach> {
           const add = (v: number, e: string) => {
             if (!out.has(v)) out.set(v, e);
           };
-          add(a + b, `(${ea} + ${eb})`);
+          // + is associative, so its operands need no brackets; − keeps them on the right.
+          add(a + b, `(${strip(ea)} + ${strip(eb)})`);
           add(a * b, `${wrap(ea)} × ${wrap(eb)}`);
-          if (a > b) add(a - b, `(${ea} − ${eb})`);
-          else if (b > a) add(b - a, `(${eb} − ${ea})`);
+          if (a > b) add(a - b, `(${strip(ea)} − ${eb})`);
+          else if (b > a) add(b - a, `(${strip(eb)} − ${ea})`);
           if (b !== 0 && a % b === 0) add(a / b, `${wrap(ea)} ÷ ${wrap(eb)}`);
           if (a !== 0 && b % a === 0) add(b / a, `${wrap(eb)} ÷ ${wrap(ea)}`);
         }

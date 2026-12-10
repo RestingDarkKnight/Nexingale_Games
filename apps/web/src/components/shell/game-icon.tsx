@@ -4,6 +4,9 @@ import {
   Calculator,
   ChartCandlestick,
   Dices,
+  Hash,
+  IndianRupee,
+  ArrowUpDown,
   Percent,
   Scale,
   Telescope,
@@ -18,4 +21,7 @@ export const GAME_ICONS: Record<GameId, LucideIcon> = {
   fermi_estimation: Telescope,
   balloon_pop: Balloon,
   beat_the_odds: Percent,
+  higher_lower: ArrowUpDown,
+  price_guess: IndianRupee,
+  daily_number: Hash,
 };

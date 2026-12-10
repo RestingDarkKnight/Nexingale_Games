@@ -2,7 +2,7 @@ import { Flame, Zap } from 'lucide-react';
 import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
-import { levelFor, streak, useProgress } from '@/lib/progress';
+import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
 export function Layout() {
@@ -26,7 +26,8 @@ export function Layout() {
 function Header() {
   const { progress } = useProgress();
   const lvl = levelFor(progress.xp);
-  const days = streak(progress.days, new Date());
+  const info = streakInfo(progress, new Date());
+  const days = info.days;
   const link = ({ isActive }: { isActive: boolean }) =>
     cn(
       'rounded-lg px-3 py-1.5 text-sm transition-colors',
@@ -53,13 +54,16 @@ function Header() {
           <NavLink
             to="/progress"
             className="num flex items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-xs"
-            aria-label={`Level ${lvl.level}, ${progress.xp} XP, ${days} day streak`}
+            aria-label={`Level ${lvl.level}, ${progress.xp} XP, ${days} day streak, ${Math.min(info.todayRounds, info.goal)} of ${info.goal} rounds today`}
           >
             <Zap className="h-3.5 w-3.5 text-accent" />
             <span>Lv {lvl.level}</span>
             <span className="text-line-strong">|</span>
-            <Flame className={cn('h-3.5 w-3.5', days > 0 ? 'text-ask' : 'text-muted')} />
+            <Flame className={cn('h-3.5 w-3.5', info.todayMet ? 'text-ask' : 'text-muted')} />
             <span>{days}</span>
+            <span className="text-muted">
+              · {Math.min(info.todayRounds, info.goal)}/{info.goal}
+            </span>
           </NavLink>
         </div>
       </div>

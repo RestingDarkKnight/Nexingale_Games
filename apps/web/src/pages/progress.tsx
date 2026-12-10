@@ -7,15 +7,16 @@ import { GAME_ICONS } from '@/components/shell/game-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GAMES } from '@/lib/games';
-import { dayKey, levelFor, streak, useProgress } from '@/lib/progress';
+import { dayKey, levelFor, roundsOn, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
 export function ProgressPage() {
   const { progress } = useProgress();
   const lvl = levelFor(progress.xp);
-  const days = streak(progress.days, new Date());
-  const played = new Set(progress.days);
   const today = new Date();
+  const info = streakInfo(progress, today);
+  const days = info.days;
+  const frozen = new Set(info.frozen);
   const last28 = Array.from({ length: 28 }, (_, i) => {
     const d = new Date(today);
     d.setDate(d.getDate() - (27 - i));
@@ -61,18 +62,36 @@ export function ProgressPage() {
             <Eyebrow>Day streak</Eyebrow>
           </div>
           <NumberTicker value={days} className="mt-2 text-5xl font-semibold" />
+          <p className="num mt-1 text-xs text-muted" data-testid="goal-today">
+            Today {Math.min(info.todayRounds, info.goal)}/{info.goal} rounds
+            {info.todayMet ? ' · goal met' : ''} · freeze{' '}
+            {info.freezeReady ? 'ready this week' : 'used this week'}
+          </p>
           <div className="mt-4 grid grid-cols-14 gap-1" aria-label="Last 28 days">
-            {last28.map((d) => (
-              <span
-                key={d}
-                title={d}
-                className={cn(
-                  'aspect-square rounded-[3px]',
-                  played.has(d) ? 'bg-bid' : 'bg-white/8',
-                )}
-              />
-            ))}
+            {last28.map((d) => {
+              const n = roundsOn(progress, d);
+              return (
+                <span
+                  key={d}
+                  title={`${d}: ${frozen.has(d) ? 'freeze' : `${n} rounds`}`}
+                  className={cn(
+                    'aspect-square rounded-[3px]',
+                    n >= info.goal
+                      ? 'bg-bid'
+                      : frozen.has(d)
+                        ? 'bg-info/70'
+                        : n > 0
+                          ? 'bg-bid/30'
+                          : 'bg-white/8',
+                  )}
+                />
+              );
+            })}
           </div>
+          <p className="mt-3 text-xs text-muted">
+            Finish {info.goal} rounds a day, in any game, to keep it. One missed day a week is
+            covered by a free freeze.
+          </p>
         </Panel>
       </div>
 

@@ -6,7 +6,7 @@ import { balloon } from '@trading-arena/engine';
 import { ArrowLeft, ChartNoAxesColumn, PartyPopper } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import { OptionGroup, Setup } from '@/components/game/setup';
 import { Eyebrow } from '@/components/ui/panel';
@@ -57,7 +57,10 @@ export function BalloonScreen({
   game: GameInfo;
   sessionOptions?: SessionOptions;
 }) {
-  const [mode, setMode] = useState<Mode | null>(null);
+  // ?mode=basic opens Balloon Pop straight away (the Play tab's card); ?mode=trader, Trader's Balloon.
+  const [params] = useSearchParams();
+  const q = params.get('mode');
+  const [mode, setMode] = useState<Mode | null>(q === 'basic' || q === 'trader' ? q : null);
   const [count, setCount] = useState<5 | 10 | 15 | 20>(10);
   const [difficulty, setDifficulty] = useState<balloon.Difficulty>('normal');
   const [timer, setTimer] = useState<BasicTimer>('relaxed');

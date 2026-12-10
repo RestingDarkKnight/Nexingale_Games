@@ -14,21 +14,23 @@ item). `[~]` means in progress or built but not yet verified. `[ ]` means not st
 
 ## 1. Shell and tracks
 
-- [ ] Home page split into **Play** and **Prep** tabs; the last tab used is remembered
-- [ ] Every game card says which track it belongs to; the home hero changes per track
-- [ ] "Try the trader version" link after a Play round (Balloon Pop → Trader's Balloon,
+- [x] Home page split into **Play** and **Prep** tabs; the last tab used is remembered (`?track=` links too)
+- [x] Every game card says which track it belongs to; the home hero changes per track
+- [x] "Try the trader version" link after a Play round (Balloon Pop → Trader's Balloon,
       Price Guess → Fermi, Higher or Lower → Probability Arena)
-- [ ] Shared XP, level and streak shown in the header on both tracks
+- [x] Shared XP, level, streak and today's rounds (n/3) shown in the header on both tracks
 
 ## 2. Play track games
 
-- [ ] **Higher or Lower**: one shuffled deck, guess if the next card is higher or lower; streak
-      multiplier; skill score from the true odds of each guess (card counting pays)
-- [ ] **Price Guess**: guess the price of everyday Indian items; log-error scoring; every price has a
-      source and an as-of date; monthly refresh flagged
-- [ ] **Daily Number Puzzle**: reach the target from five tiles with + − × ÷; same puzzle for
+- [x] **Higher or Lower**: one shuffled deck, guess if the next card is higher or lower; streak
+      multiplier; skill score from the true odds of each guess; Easy / Standard / Counter (one suit,
+      where counting is worth ~4 points of win rate) ([sims](game-design/PLAY_TRACK_SIMULATIONS.md))
+- [x] **Price Guess**: guess the price of everyday Indian items; log-error scoring; every price has a
+      source and an as-of date; monthly refresh flagged; 22 items ([sims](game-design/PLAY_TRACK_SIMULATIONS.md))
+- [x] **Daily Number Puzzle**: reach the target from five tiles with + − × ÷; same puzzle for
       everyone each day, shareable result card, practice puzzles on demand; solver-checked par
-- [ ] **Balloon Pop (basic)** listed in Play (the game itself shipped in PR 7)
+      ([sims](game-design/PLAY_TRACK_SIMULATIONS.md))
+- [x] **Balloon Pop (basic)** listed in Play, opens straight into basic mode (game shipped in PR 7)
 - [ ] Bid or Fold (Grow phase)
 - [ ] Spot the Deal (Grow phase)
 
@@ -46,17 +48,17 @@ item). `[~]` means in progress or built but not yet verified. `[ ]` means not st
 
 ## 4. Puzzles
 
-- [ ] Public puzzle bank (daily-puzzle generator counts as the first source)
+- [~] Public puzzle bank: the Daily Number generator gives unlimited checked puzzles; written puzzles not started
 - [ ] Trader / interview-level puzzle bank, original wording only, tagged by topic and firm style
 - [ ] Puzzle screen: hint, reveal, explanation, mark solved
-- [ ] 30 days of daily puzzles queued and checked by the solver
+- [x] 30 days of daily puzzles queued and checked by the solver (365 days backtested)
 
 ## 5. Streaks, XP and goals
 
 - [x] Day streak and XP on this device (redesigned site)
-- [ ] Daily goal: 3 finished rounds (any track) keep the streak alive (Pravir 10 Dec)
-- [ ] One free streak freeze per week, used automatically on a missed day (Pravir 10 Dec)
-- [ ] Shareable result cards (Wordle-style text, no personal data)
+- [x] Daily goal: 3 finished rounds (any track) keep the streak alive (Pravir 10 Dec)
+- [x] One free streak freeze per week, used automatically on a missed day (Pravir 10 Dec)
+- [~] Shareable result cards (Wordle-style text, no spoilers): Daily Number done; Daily Challenge cards to come
 
 ## 6. Leaderboards
 
@@ -68,9 +70,9 @@ item). `[~]` means in progress or built but not yet verified. `[ ]` means not st
 ## 7. Quality gates
 
 - [ ] `pnpm check` green on the branch (format, lint, typecheck, tests, build)
-- [ ] Each new game: engine tests (replay = live, score bounds) and a simulation report
-- [ ] Python oracle cross-check for new game maths, wired into CI
-- [ ] Browser test of each new screen on a phone-size viewport
+- [x] Each new game: engine tests (replay = live, score bounds) and a simulation report ([sims](game-design/PLAY_TRACK_SIMULATIONS.md))
+- [x] Python oracle cross-check for new game maths, wired into CI (`oracle/play_track_check.py`, 11/11)
+- [x] Browser test of each new screen on a phone-size viewport (Pixel 7, no console errors)
 
 ## Later phases (not in Build)
 

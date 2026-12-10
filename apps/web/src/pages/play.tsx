@@ -19,6 +19,16 @@ const BalloonScreen = lazy(async () => ({
   default: (await import('@/games/balloon/balloon-screen')).BalloonScreen,
 }));
 
+const HigherLowerScreen = lazy(async () => ({
+  default: (await import('@/games/higher-lower/higher-lower-screen')).HigherLowerScreen,
+}));
+const PriceGuessScreen = lazy(async () => ({
+  default: (await import('@/games/price-guess/price-guess-screen')).PriceGuessScreen,
+}));
+const DailyNumberScreen = lazy(async () => ({
+  default: (await import('@/games/daily-number/daily-number-screen')).DailyNumberScreen,
+}));
+
 const Loading = () => (
   <div className="grid place-items-center pt-32" role="status" aria-label="Loading game">
     <span className="h-8 w-8 animate-spin rounded-full border-2 border-line-strong border-t-accent" />
@@ -45,6 +55,12 @@ export function PlayPage() {
         <MarketScreen key={game.id} game={game} />
       ) : game.id === 'balloon_pop' ? (
         <BalloonScreen key={game.id} game={game} />
+      ) : game.id === 'higher_lower' ? (
+        <HigherLowerScreen key={game.id} game={game} />
+      ) : game.id === 'price_guess' ? (
+        <PriceGuessScreen key={game.id} game={game} />
+      ) : game.id === 'daily_number' ? (
+        <DailyNumberScreen key={game.id} game={game} />
       ) : game.id === 'probability_arena' ? (
         <ProbabilityScreen key={game.id} game={game} />
       ) : (

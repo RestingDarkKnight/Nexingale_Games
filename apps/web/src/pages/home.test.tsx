@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
@@ -13,37 +13,64 @@ const renderHome = () =>
     </MemoryRouter>,
   );
 
+const renderAt = (path: string) =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <HomePage />
+    </MemoryRouter>,
+  );
+
 describe('HomePage', () => {
-  it('lists all seven games and links the MVP ones and Balloon Risk into the arena', () => {
+  it('opens on the Play tab with the casual games, daily puzzle first', () => {
     renderHome();
+    const hub = screen.getByRole('region', { name: 'Games' });
+    const cards = within(hub).getAllByRole('article');
+    expect(cards).toHaveLength(4);
+    expect(cards[0]).toHaveTextContent('Daily Number');
+    expect(within(hub).getByRole('link', { name: /Higher or Lower/ })).toHaveAttribute(
+      'href',
+      '/play/higher_lower',
+    );
+    expect(within(hub).getByRole('link', { name: /Price Guess/ })).toBeInTheDocument();
+    // Balloon Risk shows as Balloon Pop in Play and opens the basic mode.
+    expect(within(hub).getByRole('link', { name: /Balloon Pop/ })).toHaveAttribute(
+      'href',
+      '/play/balloon_pop?mode=basic',
+    );
+    expect(screen.getByRole('link', { name: /Today's puzzle #/ })).toBeInTheDocument();
+  });
+
+  it('switches to Prep, lists the seven GDD games, and remembers the choice', () => {
+    renderHome();
+    fireEvent.click(screen.getByRole('radio', { name: 'Prep' }));
     const hub = screen.getByRole('region', { name: 'Games' });
     expect(within(hub).getAllByRole('article')).toHaveLength(7);
     expect(within(hub).getByRole('link', { name: /Make Me a Market/ })).toHaveAttribute(
       'href',
       '/play/make_me_a_market',
     );
-    expect(within(hub).getByRole('link', { name: /Probability Arena/ })).toBeInTheDocument();
-    expect(within(hub).getByRole('link', { name: /Mental Math Blitz/ })).toBeInTheDocument();
     expect(within(hub).getByRole('link', { name: /Balloon Risk/ })).toHaveAttribute(
       'href',
       '/play/balloon_pop',
     );
     expect(within(hub).getAllByText('Coming to the arena')).toHaveLength(3);
+    expect(localStorage.getItem('ta.track.v1')).toBe('prep');
   });
 
-  it('shows the desk stats from saved progress', () => {
-    saveProgress(
-      recordSession(EMPTY_PROGRESS, {
-        gameId: 'mental_math',
-        score: 14,
-        quality: 1,
-        at: new Date(),
-      }),
-    );
+  it('honours ?track=prep in the link', () => {
+    renderAt('/?track=prep');
+    expect(screen.getByRole('radio', { name: 'Prep' })).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('shows the desk stats from saved progress (streak needs 3 rounds a day)', () => {
+    let p = EMPTY_PROGRESS;
+    for (let i = 0; i < 3; i++)
+      p = recordSession(p, { gameId: 'mental_math', score: 14, quality: 1, at: new Date() });
+    saveProgress(p);
     renderHome();
     const desk = screen.getByRole('region', { name: 'Your desk' });
-    expect(within(desk).getByRole('group', { name: 'Sessions' })).toHaveTextContent('1');
+    expect(within(desk).getByRole('group', { name: 'Sessions' })).toHaveTextContent('3');
     expect(within(desk).getByRole('group', { name: 'Day streak' })).toHaveTextContent('1');
-    expect(within(desk).getByRole('group', { name: 'XP' })).toHaveTextContent('50');
+    expect(within(desk).getByRole('group', { name: 'XP' })).toHaveTextContent('150');
   });
 });

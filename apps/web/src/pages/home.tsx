@@ -1,6 +1,6 @@
 import { ArrowRight, ExternalLink, Flame, Lock, Sparkles, Trophy, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import { BorderBeam } from '@/components/fx/border-beam';
 import { GridBackground } from '@/components/fx/grid-background';
@@ -10,8 +10,10 @@ import { SpotlightCard } from '@/components/fx/spotlight-card';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { Eyebrow } from '@/components/ui/panel';
-import { CLASSIC_SITE, GAMES, type GameInfo } from '@/lib/games';
-import { levelFor, streak, useProgress } from '@/lib/progress';
+import { Segmented } from '@/components/ui/segmented';
+import { dailyStatus } from '@/games/daily-number/daily-store';
+import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
+import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
 const TAPE = [
@@ -32,14 +34,100 @@ const fadeUp = {
   show: (i: number) => ({ opacity: 1, y: 0, transition: { delay: 0.05 * i, duration: 0.45 } }),
 };
 
+const TRACK_KEY = 'ta.track.v1';
+const TRACKS = [
+  { value: 'play', label: 'Play' },
+  { value: 'prep', label: 'Prep' },
+] as const;
+
+function savedTrack(): Track {
+  try {
+    return localStorage.getItem(TRACK_KEY) === 'prep' ? 'prep' : 'play';
+  } catch {
+    return 'play';
+  }
+}
+
+/** The Play/Prep tab: from ?track= if given, else the last one used (Play for first visits). */
+export function useTrack(): [Track, (t: Track) => void] {
+  const [params, setParams] = useSearchParams();
+  const q = params.get('track');
+  const track: Track = q === 'play' || q === 'prep' ? q : savedTrack();
+  const set = (t: Track) => {
+    try {
+      localStorage.setItem(TRACK_KEY, t);
+    } catch {
+      // Private mode: the tab still switches for this visit.
+    }
+    setParams({ track: t }, { replace: true });
+  };
+  return [track, set];
+}
+
 export function HomePage() {
+  const [track, setTrack] = useTrack();
   return (
     <>
-      <Hero />
+      {track === 'play' ? <PlayHero /> : <Hero />}
       <Tape />
       <Desk />
-      <Hub />
+      <Hub track={track} onTrack={setTrack} />
     </>
+  );
+}
+
+function PlayHero() {
+  const today = dailyStatus(new Date());
+  return (
+    <section className="relative -mx-4 overflow-hidden px-4 pt-14 pb-10 sm:-mx-6 sm:px-6 sm:pt-20">
+      <GridBackground />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[46rem] -translate-x-1/2 rounded-full bg-info/10 blur-3xl"
+      />
+      <motion.div initial="hidden" animate="show" className="relative max-w-2xl">
+        <motion.div
+          custom={0}
+          variants={fadeUp}
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-info" />
+          Play · quick games for everyone · free, no real money
+        </motion.div>
+        <motion.h1
+          custom={1}
+          variants={fadeUp}
+          className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-6xl"
+        >
+          Quick games.{' '}
+          <span className="bg-linear-to-r from-info via-bid to-accent bg-clip-text text-transparent">
+            Sharp mind.
+          </span>
+        </motion.h1>
+        <motion.p
+          custom={2}
+          variants={fadeUp}
+          className="mt-4 max-w-xl text-base text-muted sm:text-lg"
+        >
+          One- and two-minute games: crack today's number, call the next card, guess what things
+          cost. Each one quietly teaches an idea traders use every day.
+        </motion.p>
+        <motion.div custom={3} variants={fadeUp} className="mt-7 flex flex-wrap gap-3">
+          <Link
+            to="/play/daily_number"
+            className={buttonVariants({ variant: 'primary', size: 'lg' })}
+          >
+            {today.done
+              ? `Daily #${today.number} solved · see result`
+              : `Today's puzzle #${today.number}`}{' '}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <a href="#games" className={buttonVariants({ variant: 'secondary', size: 'lg' })}>
+            Browse games
+          </a>
+        </motion.div>
+      </motion.div>
+    </section>
   );
 }
 
@@ -120,7 +208,7 @@ function Desk() {
   const { progress } = useProgress();
   const plays = Object.values(progress.games).reduce((n, g) => n + g.plays, 0);
   const lvl = levelFor(progress.xp);
-  const days = streak(progress.days, new Date());
+  const days = streakInfo(progress, new Date()).days;
   return (
     <section aria-label="Your desk" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
       <DeskStat icon={<Zap className="h-4 w-4 text-accent" />} label="XP" value={progress.xp} />
@@ -163,28 +251,56 @@ function DeskStat({
   );
 }
 
-function Hub() {
+function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) {
+  const games = gamesFor(track);
   return (
     <section id="games" aria-label="Games" className="mt-12 scroll-mt-20">
-      <div className="mb-4 flex items-end justify-between">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Eyebrow>The arena</Eyebrow>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight">Pick a desk</h2>
+          <Eyebrow>
+            {track === 'play' ? 'Play · for everyone' : 'Prep · for trading interviews'}
+          </Eyebrow>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+            {track === 'play' ? 'Pick a game' : 'Pick a desk'}
+          </h2>
         </div>
-        <Link to="/progress" className="text-sm text-muted hover:text-fg">
-          Your progress →
-        </Link>
+        <div className="flex items-center gap-3">
+          <Segmented label="Track" options={TRACKS} value={track} onChange={onTrack} />
+          <Link to="/progress" className="text-sm text-muted hover:text-fg">
+            Your progress →
+          </Link>
+        </div>
       </div>
+      <p className="mb-4 text-sm text-muted">
+        {track === 'play'
+          ? 'Short rounds, no maths background needed. Streaks and XP are shared with Prep.'
+          : 'The games trading firms test for, scored on skill rather than luck. Streaks and XP are shared with Play.'}
+      </p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((g, i) => (
-          <GameCard key={g.id} game={g} flagship={i === 0} index={i} />
+        {games.map((g, i) => (
+          <GameCard key={`${track}-${g.id}`} game={g} track={track} flagship={i === 0} index={i} />
         ))}
       </div>
     </section>
   );
 }
 
-function GameCard({ game, flagship, index }: { game: GameInfo; flagship: boolean; index: number }) {
+function GameCard({
+  game: info,
+  track,
+  flagship,
+  index,
+}: {
+  game: GameInfo;
+  track: Track;
+  flagship: boolean;
+  index: number;
+}) {
+  const game =
+    track === 'play' && info.playCard
+      ? { ...info, name: info.playCard.name, tagline: info.playCard.tagline }
+      : info;
+  const path = track === 'play' && info.playCard ? info.playCard.path : `/play/${info.id}`;
   const Icon = GAME_ICONS[game.id];
   const { progress } = useProgress();
   const best = progress.games[game.id]?.best;
@@ -242,14 +358,14 @@ function GameCard({ game, flagship, index }: { game: GameInfo; flagship: boolean
         {flagship && <BorderBeam size={120} duration={9} />}
         {game.playable ? (
           <Link
-            to={`/play/${game.id}`}
+            to={path}
             className={cn(
               'block h-full p-5 transition-transform hover:-translate-y-0.5',
               flagship && 'sm:p-7',
             )}
           >
             {body}
-            {flagship && <FlagshipPreview />}
+            {flagship && (game.id === 'daily_number' ? <DailyPreview /> : <FlagshipPreview />)}
           </Link>
         ) : (
           <div className="p-5">
@@ -266,6 +382,32 @@ function GameCard({ game, flagship, index }: { game: GameInfo; flagship: boolean
         )}
       </SpotlightCard>
     </motion.article>
+  );
+}
+
+/** Today's puzzle number and whether it is solved, for the Play flagship card. */
+function DailyPreview() {
+  const s = dailyStatus(new Date());
+  return (
+    <div className="mt-6 hidden rounded-xl border border-line bg-black/30 p-4 sm:block" aria-hidden>
+      <div className="num flex items-center justify-between text-xs text-muted">
+        <span>DAILY #{s.number}</span>
+        <span>{s.day}</span>
+      </div>
+      <div className="mt-3 flex gap-2">
+        {['?', '?', '?', '?', '?'].map((t, i) => (
+          <span
+            key={i}
+            className="num grid h-10 w-10 place-items-center rounded-lg border border-line-strong bg-panel-strong text-muted"
+          >
+            {t}
+          </span>
+        ))}
+        <span className="num ml-auto grid h-10 place-items-center rounded-lg border border-accent/40 bg-accent/10 px-3 font-semibold text-accent">
+          {s.done ? '★'.repeat(s.result?.stars ?? 0) || 'done' : 'target'}
+        </span>
+      </div>
+    </div>
   );
 }
 

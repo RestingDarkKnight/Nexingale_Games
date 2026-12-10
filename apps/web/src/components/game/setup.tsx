@@ -16,12 +16,14 @@ export function Setup({
   options,
   summary,
   onStart,
+  startLabel = 'Start game',
 }: {
   game: GameInfo;
   rules: ReactNode;
   options: ReactNode;
   summary: ReactNode;
   onStart: () => void;
+  startLabel?: string;
 }) {
   const Icon = GAME_ICONS[game.id];
   const best = useProgress().progress.games[game.id];
@@ -56,7 +58,7 @@ export function Setup({
             </p>
           )}
           <Button variant="primary" size="lg" shine className="w-full" onClick={onStart}>
-            <Play className="h-4 w-4" /> Start game
+            <Play className="h-4 w-4" /> {startLabel}
           </Button>
         </Panel>
       </div>
