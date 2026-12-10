@@ -18,7 +18,7 @@ export const TOUR_ANCHORS = {
 
 export const TOUR_SECTIONS: Record<SectionId, TourStop> = {
   play: { title: 'Play', text: 'Quick games for everyone.' },
-  prep: { title: 'Prep', text: 'Trading interview drills.' },
+  prep: { title: 'Prep', text: 'Interview drills, puzzles and code.' },
   daily: { title: 'Daily', text: 'New puzzles every day.' },
   boards: { title: 'Boards', text: 'Your best scores.' },
   me: { title: 'Me', text: 'Progress, looks and this tour.' },

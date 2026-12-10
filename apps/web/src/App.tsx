@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
 
 import { Layout } from '@/components/shell/layout';
@@ -7,7 +8,11 @@ import { PlayPage } from '@/pages/play';
 import { ProgressPage } from '@/pages/progress';
 import { DailyPage } from '@/pages/daily';
 import { KitPage } from './pages/kit';
-import { lazy, Suspense } from 'react';
+import { CodeListPage, CodeProblemPage } from './pages/desk/code-page';
+import { DeskHome } from './pages/desk/desk-home';
+import { LearnPage, LessonPage } from './pages/desk/learn-page';
+import { PuzzlePage, PuzzlesPage } from './pages/desk/puzzles-page';
+import { WirePage } from './pages/desk/wire-page';
 
 const SudokuScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/sudoku-screen')).SudokuScreen,
@@ -43,6 +48,15 @@ const router = createHashRouter([
         ),
       },
       { path: '/play/:gameId', element: <PlayPage /> },
+      // Desk: the quant prep hub (puzzles, lessons, news, coding).
+      { path: '/desk', element: <DeskHome /> },
+      { path: '/desk/puzzles', element: <PuzzlesPage /> },
+      { path: '/desk/puzzles/:id', element: <PuzzlePage /> },
+      { path: '/desk/learn', element: <LearnPage /> },
+      { path: '/desk/learn/:id', element: <LessonPage /> },
+      { path: '/desk/wire', element: <WirePage /> },
+      { path: '/desk/code', element: <CodeListPage /> },
+      { path: '/desk/code/:id', element: <CodeProblemPage /> },
       { path: '*', element: <HomePage /> },
     ],
   },
