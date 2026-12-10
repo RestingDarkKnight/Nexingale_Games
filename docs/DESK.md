@@ -4,12 +4,12 @@ Routes (hash): `/desk`, `/desk/puzzles[/:id]`, `/desk/learn[/:id]`, `/desk/wire`
 Entry: the four-door strip on the Prep tab. Everything runs in the browser; progress is saved in
 `localStorage` (`ta.desk.v1`) and solves feed XP and the daily-3 streak through `lib/progress`.
 
-| Part | MVP (this PR) | Next | Later |
-| --- | --- | --- | --- |
-| Puzzles | 47 puzzles on a 3-rung ladder, 10/20/30 pts, a hint halves the points, worked solution after. Every answer is checked by exact maths or simulation in `desk.test.ts`. | Firm-style tags, multiple-choice answers, daily puzzle | Server-rated boards |
-| Learn | 4 card lessons, one idea per card, a check, then a linked game | More lessons tied to each game | Video |
-| Wire | 3 hand-picked items, each checked against its source, with a "practise" link | Weekly editor routine (30 min/week) | Newsletter, API feed |
-| Code | 6 JavaScript problems judged in a Web Worker with a 2 s limit (no server) | Python via Pyodide in the browser (~10 MB, still no server) | Server judge (Judge0-style sandbox) in Scale phase |
+| Part    | MVP (this PR)                                                                                                                                                         | Next                                                        | Later                                              |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| Puzzles | 47 puzzles on a 3-rung ladder, 10/20/30 pts, a hint halves the points, worked solution after. Every answer is checked by exact maths or simulation in `desk.test.ts`. | Firm-style tags, multiple-choice answers, daily puzzle      | Server-rated boards                                |
+| Learn   | 4 card lessons, one idea per card, a check, then a linked game                                                                                                        | More lessons tied to each game                              | Video                                              |
+| Wire    | 3 hand-picked items, each checked against its source, with a "practise" link                                                                                          | Weekly editor routine (30 min/week)                         | Newsletter, API feed                               |
+| Code    | 6 JavaScript problems judged in a Web Worker with a 2 s limit (no server)                                                                                             | Python via Pyodide in the browser (~10 MB, still no server) | Server judge (Judge0-style sandbox) in Scale phase |
 
 Content rules: every puzzle prompt, hint and solution is written in our own words. `seenIn` credits a
 book or site where the same classic idea appears (Zhou, Crack, Joshi et al., Mosteller, Winkler,
