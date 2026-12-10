@@ -80,7 +80,7 @@ function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) 
         onChange={onTrack}
         className="mb-4 hidden sm:inline-flex"
       />
-      <div className="grid gap-2 lg:grid-cols-2">
+      <div className="grid gap-2 lg:grid-cols-2" data-tour="games">
         {games.map((g, i) => (
           <GameCard key={`${track}-${g.id}`} game={g} track={track} index={i} />
         ))}
@@ -212,6 +212,7 @@ function TodayStrip({
       <div
         role="group"
         aria-label="Day streak"
+        data-tour="goal"
         className="flex flex-1 items-center gap-1.5 py-2 pr-3"
       >
         <Flame className={cn('h-3.5 w-3.5', streakLit ? 'text-ask' : 'text-muted')} />

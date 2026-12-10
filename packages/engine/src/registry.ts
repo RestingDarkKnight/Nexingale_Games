@@ -3,6 +3,7 @@ import { balloonPop } from './games/balloon-pop';
 import { beatTheOdds } from './games/beat-the-odds';
 import { dailyNumber } from './games/daily-number';
 import { fermi } from './games/fermi';
+import { guesstimate } from './games/guesstimate';
 import { higherLower } from './games/higher-lower';
 import { makeMeAMarket } from './games/make-me-a-market';
 import { mentalMath } from './games/mental-math';
@@ -20,6 +21,7 @@ export const GAMES = {
   higher_lower: higherLower,
   price_guess: priceGuess,
   daily_number: dailyNumber,
+  guesstimate,
 } as const satisfies Partial<Record<GameId, { readonly id: GameId }>>;
 
 export type ImplementedGameId = keyof typeof GAMES;

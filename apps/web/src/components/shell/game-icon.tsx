@@ -8,6 +8,7 @@ import {
   IndianRupee,
   ArrowUpDown,
   Percent,
+  Ruler,
   Scale,
   Telescope,
   type LucideIcon,
@@ -24,4 +25,5 @@ export const GAME_ICONS: Record<GameId, LucideIcon> = {
   higher_lower: ArrowUpDown,
   price_guess: IndianRupee,
   daily_number: Hash,
+  guesstimate: Ruler,
 };

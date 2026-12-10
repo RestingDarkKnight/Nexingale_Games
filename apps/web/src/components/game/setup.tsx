@@ -1,16 +1,24 @@
-import { ArrowLeft, ChevronDown, Play } from 'lucide-react';
+import { ArrowLeft, ChevronDown, GraduationCap, Play } from 'lucide-react';
 import { motion } from 'motion/react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { GamePreview } from '@/components/previews/previews';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { Button } from '@/components/ui/button';
 import { Eyebrow, Panel } from '@/components/ui/panel';
+import { GUIDE_TEXT, guideFor } from '@/content/guides';
 import type { GameInfo } from '@/lib/games';
+import { guideSeen, markGuideSeen } from '@/lib/onboarding';
 import { useProgress } from '@/lib/progress';
 
-/** Game landing: title, options and a big start button first, then the rules (folded on phones). */
+import { Instructions, Tutorial } from './tutorial';
+
+/**
+ * Game landing. A player new to the game (or to a new version of its guide) first sees the short
+ * instructions and picks "Try tutorial" or "Play now". After that: title, options and a big start
+ * button first, then the rules (folded on phones), with the tutorial one tap away.
+ */
 export function Setup({
   game,
   rules,
@@ -19,6 +27,7 @@ export function Setup({
   onStart,
   startLabel = 'Start game',
   banner,
+  guideId,
 }: {
   game: GameInfo;
   rules: ReactNode;
@@ -28,8 +37,19 @@ export function Setup({
   startLabel?: string;
   /** Shown under the title, e.g. the Daily Challenge card. */
   banner?: ReactNode;
+  /** Which guide to use, if not the game's own (e.g. a daily puzzle on a shared screen). */
+  guideId?: string;
 }) {
   const Icon = GAME_ICONS[game.id];
+  const gid = guideId ?? game.id;
+  const guide = guideFor(gid);
+  const seenVersion = guideSeen(gid);
+  const [view, setView] = useState<'intro' | 'tutorial' | 'setup'>(() =>
+    guide && seenVersion < guide.version ? 'intro' : 'setup',
+  );
+  const seen = () => {
+    if (guide) markGuideSeen(gid, guide.version);
+  };
   const best = useProgress().progress.games[game.id];
   // jsdom has no matchMedia; read it defensively.
   const mm = (window as { matchMedia?: Window['matchMedia'] }).matchMedia;
@@ -70,21 +90,63 @@ export function Setup({
         <GamePreview id={game.id} />
       </div>
       {banner}
-      <div className="mt-6 grid gap-4 lg:grid-cols-5">
-        <Panel className="space-y-5 lg:order-last lg:col-span-2">
-          {controls}
-          {start}
-        </Panel>
-        <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
-          <details open={wide} className="group space-y-3">
-            <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-              <Eyebrow>How to play</Eyebrow>
-              <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="mt-3 space-y-3">{rules}</div>
-          </details>
-        </Panel>
-      </div>
+      {guide && view === 'intro' && (
+        <Instructions
+          guide={guide}
+          updated={seenVersion > 0}
+          onTutorial={() => {
+            setView('tutorial');
+          }}
+          onPlay={() => {
+            seen();
+            setView('setup');
+            onStart();
+          }}
+        />
+      )}
+      {guide && view === 'tutorial' && (
+        <Tutorial
+          steps={guide.tutorial}
+          onSkip={() => {
+            seen();
+            setView('setup');
+          }}
+          onDone={() => {
+            seen();
+            setView('setup');
+            onStart();
+          }}
+        />
+      )}
+      {view === 'setup' && (
+        <div className="mt-6 grid gap-4 lg:grid-cols-5">
+          <Panel className="space-y-5 lg:order-last lg:col-span-2">
+            {controls}
+            {start}
+          </Panel>
+          <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
+            <details open={wide} className="group space-y-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                <Eyebrow>How to play</Eyebrow>
+                <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-3 space-y-3">{rules}</div>
+            </details>
+            {guide && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="mt-3"
+                onClick={() => {
+                  setView('tutorial');
+                }}
+              >
+                <GraduationCap className="h-4 w-4" /> {GUIDE_TEXT.howToPlay}
+              </Button>
+            )}
+          </Panel>
+        </div>
+      )}
     </motion.div>
   );
 }
