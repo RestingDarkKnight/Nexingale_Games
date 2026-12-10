@@ -7,8 +7,8 @@ describe('theme', () => {
     window.localStorage.clear();
   });
 
-  it('defaults to terminal', () => {
-    expect(savedTheme()).toBe('terminal');
+  it('defaults to ledger', () => {
+    expect(savedTheme()).toBe('ledger');
   });
 
   it('applies and remembers a theme', () => {
@@ -19,6 +19,6 @@ describe('theme', () => {
 
   it('ignores unknown saved values', () => {
     window.localStorage.setItem('nexingale.theme', 'neon');
-    expect(savedTheme()).toBe('terminal');
+    expect(savedTheme()).toBe('ledger');
   });
 });
