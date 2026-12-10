@@ -18,10 +18,7 @@ describe('TabBar', () => {
     expect(nav).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/?track=play');
     expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/?track=prep');
-    expect(screen.getByRole('link', { name: 'Daily' })).toHaveAttribute(
-      'href',
-      '/play/daily_number',
-    );
+    expect(screen.getByRole('link', { name: 'Daily' })).toHaveAttribute('href', '/daily');
     expect(screen.getByRole('link', { name: 'Boards' })).toHaveAttribute('href', '/leaderboard');
     expect(screen.getByRole('link', { name: 'Me' })).toHaveAttribute('href', '/progress');
   });

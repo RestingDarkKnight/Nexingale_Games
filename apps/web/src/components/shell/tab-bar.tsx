@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export const SECTIONS = [
   { id: 'play', label: 'Play', to: '/?track=play', icon: Gamepad2 },
   { id: 'prep', label: 'Prep', to: '/?track=prep', icon: BookOpenCheck },
-  { id: 'daily', label: 'Daily', to: '/play/daily_number', icon: CalendarDays },
+  { id: 'daily', label: 'Daily', to: '/daily', icon: CalendarDays },
   { id: 'boards', label: 'Boards', to: '/leaderboard', icon: Trophy },
   { id: 'me', label: 'Me', to: '/progress', icon: UserRound },
 ] as const;
@@ -24,7 +24,7 @@ export function useSection(): SectionId | null {
     const q = params.get('track');
     return q === 'prep' || q === 'play' ? q : savedTrack();
   }
-  if (pathname.startsWith('/play/daily_number')) return 'daily';
+  if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   // The Desk (quant prep hub) lives under Prep.
   if (pathname.startsWith('/desk')) return 'prep';
   if (pathname.startsWith('/leaderboard')) return 'boards';
@@ -35,7 +35,7 @@ export function useSection(): SectionId | null {
 export function TabBar() {
   const { pathname } = useLocation();
   const current = useSection();
-  if (pathname.startsWith('/play/')) return null;
+  if (pathname.startsWith('/play/') || pathname.startsWith('/daily/')) return null;
   return (
     <nav
       aria-label="Sections"
@@ -52,6 +52,7 @@ export function TabBar() {
                 to={s.to}
                 aria-current={on ? 'page' : undefined}
                 data-slot="tab"
+                data-tour={`section-${s.id}`}
                 className={cn(
                   'relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
                   on ? 'text-fg' : 'text-muted',

@@ -24,6 +24,7 @@ export const GAME_IDS = [
   'higher_lower',
   'price_guess',
   'daily_number',
+  'guesstimate',
 ] as const;
 
 export type GameId = (typeof GAME_IDS)[number];

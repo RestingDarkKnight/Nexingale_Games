@@ -19,7 +19,7 @@ describe('LeaderboardPage', () => {
     );
     const rows = within(screen.getByTestId('board')).getAllByRole('listitem');
     expect(rows.map((r) => r.textContent.match(/(\d+)$/)?.[1])).toEqual(['9', '5', '3']);
-    fireEvent.click(screen.getByRole('radio', { name: 'Price Guess' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Guesstimate' }));
     expect(screen.getByText(/No rounds this week/)).toBeInTheDocument();
   });
 });

@@ -15,6 +15,8 @@ import {
 import { ms } from '../../types';
 import {
   defaultMentalMathConfig,
+  drawMixLevel,
+  MIX_LEVEL_WEIGHTS,
   isAccepted,
   mentalMath as def,
   type MentalMathAction,
@@ -224,6 +226,29 @@ describe('state machine (GDD 01 §6)', () => {
     expect(new Set(texts).size).toBe(texts.length);
     expect(new Set(s.state.records.map((r) => r.level))).toEqual(new Set([1, 2]));
     expect(def.score(warm, s.state, s.log).integrity.humanSpeedFlag).toBe(false);
+  });
+
+  it('mix mode draws every level at random, near the published weights, and logs each question', () => {
+    const mix = defaultMentalMathConfig('mix');
+    expect(mix.durationMs).toBe(90_000);
+    let s = startSession(def, mix, SEED, T0);
+    let t: number = T0;
+    for (let i = 0; i < 400; i++) s = ok(mix, s, { type: 'skip', q: i }, (t += 100));
+    const counts = new Map<number, number>();
+    for (const r of s.state.records) counts.set(r.level, (counts.get(r.level) ?? 0) + 1);
+    expect([...counts.keys()].sort()).toEqual([1, 2, 3, 4]);
+    const total = MIX_LEVEL_WEIGHTS.reduce((n, [, w]) => n + w, 0);
+    for (const [level, w] of MIX_LEVEL_WEIGHTS) {
+      expect(Math.abs((counts.get(level) ?? 0) / 400 - w / total)).toBeLessThan(0.08);
+    }
+    const res = def.score(mix, s.state, s.log);
+    expect(res.records).toHaveLength(400);
+    expect(res.records[0]).toMatchObject({ q: 0, outcome: 'skip' });
+  });
+
+  it('drawMixLevel respects the level cap', () => {
+    const rng = new Rng(SEED, 'mix-cap');
+    for (let i = 0; i < 200; i++) expect(drawMixLevel(rng, 2)).toBeLessThanOrEqual(2);
   });
 
   it('flags superhuman speed (< 250 ms on > 20% of items)', () => {

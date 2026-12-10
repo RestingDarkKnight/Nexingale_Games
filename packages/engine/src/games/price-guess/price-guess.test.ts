@@ -156,5 +156,6 @@ describe('Price Guess: play and simulation', () => {
     console.info('price_guess sim', JSON.stringify(rows));
     const vals = [0.25, 0.5, 1, 2].map((sg) => rows[String(sg)]?.sim ?? 0);
     expect([...vals].sort((a, b) => b - a)).toEqual(vals); // better estimators score more
-  });
+    // 8,000 simulated sessions: ~5 s on CI runners, over Vitest's 5 s default.
+  }, 60_000);
 });

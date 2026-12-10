@@ -9,13 +9,14 @@ import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
 import { SECTIONS, TabBar, useSection } from './tab-bar';
+import { Tour } from './tour';
 
 export function Layout() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
-  const inGame = pathname.startsWith('/play/');
+  const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
@@ -36,6 +37,7 @@ export function Layout() {
         No real money. Ever.
       </footer>
       <TabBar />
+      <Tour />
     </div>
   );
 }
@@ -60,6 +62,7 @@ function Header() {
               key={s.id}
               to={s.to}
               aria-current={s.id === current ? 'page' : undefined}
+              data-tour={`section-${s.id}`}
               className={cn(
                 'relative rounded-lg px-3 py-1.5 text-sm transition-colors',
                 s.id === current ? 'text-fg' : 'text-muted hover:text-fg',
