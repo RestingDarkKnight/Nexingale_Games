@@ -476,6 +476,7 @@ export function GamePreview({ id, still }: { id: GameId; still?: boolean }) {
     case 'higher_lower':
       return <HigherLowerPreview {...p} />;
     case 'price_guess':
+    case 'guesstimate':
       return <PricePreview {...p} />;
     case 'balloon_pop':
       return <BalloonPreview {...p} />;

@@ -49,7 +49,7 @@ describe('first visit to a game', () => {
     guide.tutorial.forEach((step, i) => {
       expect(screen.getByText(step.text)).toBeInTheDocument();
       if (step.kind === 'pick') {
-        fireEvent.click(screen.getByRole('button', { name: step.options[step.answer] }));
+        fireEvent.click(screen.getByRole('button', { name: step.options[step.answer] ?? '' }));
         expect(screen.getByRole('status')).toHaveTextContent(GUIDE_TEXT.right);
       }
       const last = i + 1 === guide.tutorial.length;
@@ -66,7 +66,7 @@ describe('first visit to a game', () => {
     const step = guide.tutorial[0];
     if (step?.kind !== 'pick') throw new Error('first step should be a pick');
     const wrong = step.options.findIndex((_, k) => k !== step.answer);
-    fireEvent.click(screen.getByRole('button', { name: step.options[wrong] }));
+    fireEvent.click(screen.getByRole('button', { name: step.options[wrong] ?? '' }));
     expect(screen.getByRole('status')).toHaveTextContent(GUIDE_TEXT.notQuite);
     expect(screen.getByRole('status')).toHaveTextContent(step.why);
   });

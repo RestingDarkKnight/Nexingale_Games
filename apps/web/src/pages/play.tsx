@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, Navigate, useParams } from 'react-router';
 
 import { buttonVariants } from '@/components/ui/button';
 import { gameById } from '@/lib/games';
@@ -22,8 +22,8 @@ const BalloonScreen = lazy(async () => ({
 const HigherLowerScreen = lazy(async () => ({
   default: (await import('@/games/higher-lower/higher-lower-screen')).HigherLowerScreen,
 }));
-const PriceGuessScreen = lazy(async () => ({
-  default: (await import('@/games/price-guess/price-guess-screen')).PriceGuessScreen,
+const GuesstimateScreen = lazy(async () => ({
+  default: (await import('@/games/guesstimate/guesstimate-screen')).GuesstimateScreen,
 }));
 const DailyNumberScreen = lazy(async () => ({
   default: (await import('@/games/daily-number/daily-number-screen')).DailyNumberScreen,
@@ -37,6 +37,8 @@ const Loading = () => (
 
 export function PlayPage() {
   const { gameId } = useParams();
+  // Price Guess grew into Guesstimate (Pravir, 10 Dec 2026): old links land on the new game.
+  if (gameId === 'price_guess') return <Navigate to="/play/guesstimate" replace />;
   const game = gameById(gameId);
   if (!game?.playable) {
     return (
@@ -57,8 +59,8 @@ export function PlayPage() {
         <BalloonScreen key={game.id} game={game} />
       ) : game.id === 'higher_lower' ? (
         <HigherLowerScreen key={game.id} game={game} />
-      ) : game.id === 'price_guess' ? (
-        <PriceGuessScreen key={game.id} game={game} />
+      ) : game.id === 'guesstimate' ? (
+        <GuesstimateScreen key={game.id} game={game} />
       ) : game.id === 'daily_number' ? (
         <DailyNumberScreen key={game.id} game={game} />
       ) : game.id === 'probability_arena' ? (

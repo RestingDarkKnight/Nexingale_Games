@@ -243,8 +243,8 @@ export const GUIDES: Partial<Record<GuideId, GameGuide>> = {
       },
     ],
   },
-  price_guess: {
-    version: 2,
+  guesstimate: {
+    version: 1,
     rules: [
       'Estimate the number. Slide or type.',
       'Close in ratio scores more.',

@@ -38,9 +38,9 @@ describe('platform tour', () => {
       );
     }
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(JSON.parse(localStorage.getItem(ONBOARDING_KEY) ?? '{}').tour).toHaveLength(
-      steps.length,
-    );
+    expect(
+      (JSON.parse(localStorage.getItem(ONBOARDING_KEY) ?? '{}') as { tour: string[] }).tour,
+    ).toHaveLength(steps.length);
   });
 
   it('only shows stops this device has not seen (e.g. a new section)', () => {

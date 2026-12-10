@@ -25,13 +25,21 @@ describe('HomePage', () => {
     renderHome();
     const hub = screen.getByRole('region', { name: 'Games' });
     const cards = within(hub).getAllByRole('article');
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(5);
     expect(cards[0]).toHaveTextContent('Daily Number');
     expect(within(hub).getByRole('link', { name: /Higher or Lower/ })).toHaveAttribute(
       'href',
       '/play/higher_lower',
     );
-    expect(within(hub).getByRole('link', { name: /Price Guess/ })).toBeInTheDocument();
+    expect(within(hub).getByRole('link', { name: /Guesstimate/ })).toHaveAttribute(
+      'href',
+      '/play/guesstimate',
+    );
+    // Mental Math is in Play too, opening the mixed-difficulty mode.
+    expect(within(hub).getByRole('link', { name: /Mental Math/ })).toHaveAttribute(
+      'href',
+      '/play/mental_math?mode=mix',
+    );
     // Balloon Risk shows as Balloon Pop in Play and opens the basic mode.
     expect(within(hub).getByRole('link', { name: /Balloon Pop/ })).toHaveAttribute(
       'href',
