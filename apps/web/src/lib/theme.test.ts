@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { applyTheme, savedTheme } from './theme';
 
 describe('theme', () => {
-  afterEach(() => window.localStorage.clear());
+  afterEach(() => {
+    window.localStorage.clear();
+  });
 
   it('defaults to terminal', () => {
     expect(savedTheme()).toBe('terminal');
