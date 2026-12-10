@@ -11,7 +11,6 @@ import { buttonVariants } from '@/components/ui/button';
 import { Eyebrow } from '@/components/ui/panel';
 import { Segmented } from '@/components/ui/segmented';
 import { dailyStatus } from '@/games/daily-number/daily-store';
-import { BRAND } from '@/lib/brand';
 import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { useTrack } from '@/lib/track';
@@ -106,7 +105,9 @@ function TodayCard({ track }: { track: Track }) {
             {cta.label} <ArrowRight className="h-4 w-4" />
           </Link>
           <span className="hidden text-xs text-muted sm:inline">
-            {track === 'play' ? 'One try a day, same puzzle for everyone' : `${BRAND.name} Prep`}
+            {track === 'play'
+              ? 'One try a day, same puzzle for everyone'
+              : 'The flagship · 3–5 min'}
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2 [grid-area:stats] sm:grid-cols-1">

@@ -49,6 +49,7 @@ export function LeaderboardPage() {
 
       <div className="mt-6 space-y-3">
         <Segmented
+          className="-mx-1 flex max-w-full flex-nowrap overflow-x-auto [scrollbar-width:none]"
           label="Game"
           options={PLAYABLE.map((g) => ({ value: g.id, label: g.name }))}
           value={gameId}

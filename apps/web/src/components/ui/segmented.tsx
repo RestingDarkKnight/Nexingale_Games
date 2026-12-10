@@ -77,7 +77,7 @@ export function Segmented<T extends string | number>({
               onChange(o.value);
             }}
             className={cn(
-              'relative z-0 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+              'relative z-0 shrink-0 rounded-lg px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors',
               on ? 'text-ink' : 'text-muted hover:text-fg',
             )}
           >

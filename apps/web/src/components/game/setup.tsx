@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
+import { GamePreview } from '@/components/previews/previews';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { Button } from '@/components/ui/button';
 import { Eyebrow, Panel } from '@/components/ui/panel';
@@ -35,14 +36,17 @@ export function Setup({
       <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
         <ArrowLeft className="h-4 w-4" /> All games
       </Link>
-      <div className="mt-5 flex items-center gap-4">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
-          <Icon className="h-7 w-7" />
+      <div className="mt-5 grid items-center gap-4 md:grid-cols-[1fr_20rem]">
+        <div className="flex items-center gap-4">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
+            <Icon className="h-7 w-7" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{game.name}</h1>
+            <p className="text-sm text-muted">{game.tagline}</p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{game.name}</h1>
-          <p className="text-sm text-muted">{game.tagline}</p>
-        </div>
+        <GamePreview id={game.id} />
       </div>
       {banner}
       <div className="mt-6 grid gap-4 lg:grid-cols-5">
