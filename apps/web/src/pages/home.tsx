@@ -63,7 +63,12 @@ function TodayCard({ track }: { track: Track }) {
       animate={{ opacity: 1, y: 0 }}
       className="relative overflow-hidden rounded-3xl border border-line bg-panel p-5 sm:p-7"
     >
-      <BorderBeam size={140} duration={10} colorFrom="#38bdf8" colorTo="#a3e635" />
+      <BorderBeam
+        size={140}
+        duration={10}
+        colorFrom="var(--color-info)"
+        colorTo="var(--color-accent)"
+      />
       <div
         aria-hidden
         className={cn(

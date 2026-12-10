@@ -14,7 +14,7 @@ interface Props extends ComponentPropsWithoutRef<'div'> {
 export function SpotlightCard({
   className,
   children,
-  glow = 'rgb(163 230 53 / 0.12)',
+  glow = 'color-mix(in oklab, var(--color-accent) 12%, transparent)',
   ...props
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);

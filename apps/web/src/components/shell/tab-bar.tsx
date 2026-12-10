@@ -57,7 +57,7 @@ export function TabBar() {
                   <motion.span
                     layoutId="tab-indicator"
                     aria-hidden
-                    className="absolute top-0 h-0.5 w-8 rounded-full bg-accent shadow-[0_0_12px_rgb(163_230_53/0.8)]"
+                    className="absolute top-0 h-0.5 w-8 rounded-full bg-accent shadow-[0_0_12px_color-mix(in_oklab,var(--color-accent)_80%,transparent)]"
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                   />
                 )}

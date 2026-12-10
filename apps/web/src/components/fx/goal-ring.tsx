@@ -1,5 +1,4 @@
 /** A small ring split into segments, one per round of today's goal; lit segments glow. */
-import { motion } from 'motion/react';
 
 import { cn } from '@/lib/utils';
 
@@ -31,7 +30,7 @@ export function GoalRing({
       {Array.from({ length: goal }, (_, i) => {
         const lit = i < done;
         return (
-          <motion.circle
+          <circle
             key={i}
             cx={size / 2}
             cy={size / 2}
@@ -41,9 +40,10 @@ export function GoalRing({
             strokeLinecap="round"
             strokeDasharray={`${seg} ${c - seg}`}
             strokeDashoffset={-i * (seg + gap)}
-            initial={false}
-            animate={{ stroke: lit ? '#a3e635' : 'rgba(255,255,255,0.12)' }}
-            transition={{ duration: 0.4, delay: 0.1 * i }}
+            style={{
+              stroke: lit ? 'var(--color-accent)' : 'rgb(255 255 255 / 0.12)',
+              transition: `stroke 0.4s ease ${0.1 * i}s`,
+            }}
           />
         );
       })}

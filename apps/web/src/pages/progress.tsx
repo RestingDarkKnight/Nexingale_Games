@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { NumberTicker } from '@/components/fx/number-ticker';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { buttonVariants } from '@/components/ui/button';
+import { ThemePicker } from '@/components/shell/theme-picker';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GAMES } from '@/lib/games';
 import { dayKey, levelFor, roundsOn, streakInfo, useProgress } from '@/lib/progress';
@@ -137,6 +138,7 @@ export function ProgressPage() {
           );
         })}
       </div>
+      <ThemePicker />
     </div>
   );
 }

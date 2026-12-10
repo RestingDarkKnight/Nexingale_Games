@@ -85,7 +85,7 @@ export function Segmented<T extends string | number>({
               <motion.span
                 layoutId={`seg-${id}`}
                 aria-hidden
-                className="absolute inset-0 -z-10 rounded-lg bg-accent shadow-[0_0_24px_-4px_rgb(163_230_53/0.6)]"
+                className="absolute inset-0 -z-10 rounded-lg bg-accent shadow-[0_0_24px_-4px_color-mix(in_oklab,var(--color-accent)_60%,transparent)]"
                 transition={{ type: 'spring', stiffness: 500, damping: 38 }}
               />
             )}

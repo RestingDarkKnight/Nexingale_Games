@@ -10,7 +10,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-accent text-ink shadow-[0_0_0_1px_rgb(163_230_53/0.4),0_8px_30px_-8px_rgb(163_230_53/0.55)] hover:brightness-110',
+          'bg-accent text-ink shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-accent)_40%,transparent),0_8px_30px_-8px_color-mix(in_oklab,var(--color-accent)_55%,transparent)] hover:brightness-110',
         secondary: 'border border-line-strong bg-panel-strong text-fg hover:bg-white/10',
         ghost: 'text-muted hover:bg-white/5 hover:text-fg',
         bid: 'border border-bid/30 bg-bid/10 text-bid hover:bg-bid/20',
