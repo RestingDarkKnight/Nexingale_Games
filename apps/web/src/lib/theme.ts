@@ -79,3 +79,17 @@ export function homeLayout(): HomeLayout {
   }
   return 'watchlist';
 }
+
+/** Today card style on home (layer 3). `?today=` previews one. */
+export const TODAY_VARIANTS = ['strip', 'quote', 'hero'] as const;
+export type TodayVariant = (typeof TODAY_VARIANTS)[number];
+
+export function todayVariant(): TodayVariant {
+  try {
+    const v = new URLSearchParams(window.location.search).get('today');
+    if (TODAY_VARIANTS.some((x) => x === v)) return v as TodayVariant;
+  } catch {
+    // no URL: use the default
+  }
+  return 'strip';
+}

@@ -13,7 +13,7 @@ import { Segmented } from '@/components/ui/segmented';
 import { dailyStatus } from '@/games/daily-number/daily-store';
 import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
-import { homeLayout, type HomeLayout } from '@/lib/theme';
+import { homeLayout, todayVariant, type HomeLayout, type TodayVariant } from '@/lib/theme';
 import { useTrack } from '@/lib/track';
 import { cn } from '@/lib/utils';
 
@@ -57,6 +57,29 @@ function TodayCard({ track }: { track: Track }) {
             : `Today's puzzle #${daily.number}`,
         }
       : { to: '/play/make_me_a_market', label: 'Make a market' };
+  const variant = todayVariant();
+  const headline = info.todayMet
+    ? 'Goal done. Streak safe for today.'
+    : left === info.goal
+      ? `Play ${info.goal} rounds to keep your streak.`
+      : `${left} more round${left === 1 ? '' : 's'} to keep your streak.`;
+  if (variant !== 'hero') {
+    return (
+      <TodayCompact
+        variant={variant}
+        eyebrow={`${greeting(now)} · ${track === 'play' ? 'Play' : 'Prep'}`}
+        headline={headline}
+        done={done}
+        goal={info.goal}
+        cta={cta}
+        streak={info.days}
+        streakLit={info.todayMet}
+        freeze={info.freezeReady}
+        xp={progress.xp}
+        level={lvl.level}
+      />
+    );
+  }
   return (
     <motion.section
       aria-label="Today"
@@ -365,5 +388,121 @@ function WatchRow({
         )}
       </SpotlightCard>
     </motion.article>
+  );
+}
+
+/** Today card, terminal styles: a ticker strip (default) or a big price-quote readout. */
+function TodayCompact({
+  variant,
+  eyebrow,
+  headline,
+  done,
+  goal,
+  cta,
+  streak,
+  streakLit,
+  freeze,
+  xp,
+  level,
+}: {
+  variant: Exclude<TodayVariant, 'hero'>;
+  eyebrow: string;
+  headline: string;
+  done: number;
+  goal: number;
+  cta: { to: string; label: string };
+  streak: number;
+  streakLit: boolean;
+  freeze: boolean;
+  xp: number;
+  level: number;
+}) {
+  const ticker = (
+    <dl className="num flex items-center divide-x divide-line border-y border-line text-xs">
+      <div
+        role="group"
+        aria-label="Day streak"
+        className="flex flex-1 items-center gap-1.5 py-2 pr-3"
+      >
+        <Flame className={cn('h-3.5 w-3.5', streakLit ? 'text-ask' : 'text-muted')} />
+        <dt className="text-muted uppercase tracking-wider">Streak</dt>
+        <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
+          <NumberTicker value={streak} />d
+        </dd>
+        {freeze && <Snowflake className="h-3 w-3 text-info" aria-label="Freeze ready" />}
+      </div>
+      <div role="group" aria-label="XP" className="flex flex-1 items-center gap-1.5 px-3 py-2">
+        <Zap className="h-3.5 w-3.5 text-accent" />
+        <dt className="text-muted uppercase tracking-wider">XP</dt>
+        <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
+          <NumberTicker value={xp} />
+        </dd>
+      </div>
+      <div role="group" aria-label="Level" className="flex flex-1 items-center gap-1.5 py-2 pl-3">
+        <Trophy className="h-3.5 w-3.5 text-warn" />
+        <dt className="text-muted uppercase tracking-wider">Lv</dt>
+        <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
+          <NumberTicker value={level} />
+        </dd>
+      </div>
+    </dl>
+  );
+  const button = (
+    <Link to={cta.to} className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'w-full')}>
+      {cta.label} <ArrowRight className="h-4 w-4" />
+    </Link>
+  );
+  return (
+    <motion.section
+      aria-label="Today"
+      data-slot="panel"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="relative rounded-2xl border border-line bg-panel p-4 sm:p-6"
+    >
+      <p className="sr-only">
+        {done} of {goal} rounds today
+      </p>
+      {variant === 'strip' ? (
+        <div className="flex items-center gap-4">
+          <div className="relative grid h-16 w-16 shrink-0 place-items-center">
+            <GoalRing done={done} goal={goal} size={64} stroke={6} className="h-full w-full" />
+            <span className="num absolute text-lg font-semibold">
+              {done}
+              <span className="text-xs text-muted">/{goal}</span>
+            </span>
+          </div>
+          <div className="min-w-0">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h1 className="mt-1 text-lg leading-snug font-semibold text-balance">{headline}</h1>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className="flex items-baseline justify-between">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <span className="num text-[11px] text-muted uppercase">Today&apos;s goal</span>
+          </div>
+          <div className="mt-2 flex items-end gap-3">
+            <span className="num text-6xl leading-none font-semibold tracking-tight">
+              {done}
+              <span className="text-3xl text-muted">/{goal}</span>
+            </span>
+            <span className="num pb-1 text-sm text-muted">rounds</span>
+          </div>
+          <div className="mt-3 flex gap-1" aria-hidden>
+            {Array.from({ length: goal }, (_, i) => (
+              <span
+                key={i}
+                className={cn('h-1.5 flex-1', i < done ? 'bg-accent' : 'bg-white/10')}
+              />
+            ))}
+          </div>
+          <h1 className="mt-3 text-base font-medium text-balance">{headline}</h1>
+        </div>
+      )}
+      <div className="mt-4">{ticker}</div>
+      <div className="mt-4">{button}</div>
+    </motion.section>
   );
 }
