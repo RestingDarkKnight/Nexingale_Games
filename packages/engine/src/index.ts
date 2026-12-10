@@ -16,6 +16,9 @@ export * as mentalMath from './games/mental-math';
 export * as balloon from './games/balloon-pop';
 export * as odds from './games/beat-the-odds';
 export * as fermi from './games/fermi';
+export * as higherLower from './games/higher-lower';
+export * as priceGuess from './games/price-guess';
+export * as dailyNumber from './games/daily-number';
 
 /**
  * Package version, bumped whenever any game's replay output could change (architecture/03 §9).
