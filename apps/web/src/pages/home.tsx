@@ -1,4 +1,16 @@
-import { ArrowRight, ExternalLink, Flame, Lock, Snowflake, Trophy, Zap } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Code2,
+  ExternalLink,
+  Flame,
+  Lock,
+  Newspaper,
+  Puzzle as PuzzleIcon,
+  Snowflake,
+  Trophy,
+  Zap,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
@@ -110,12 +122,37 @@ function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) 
           ? 'Short rounds, no maths background needed. Streaks and XP are shared with Prep.'
           : 'What trading firms test for, scored on skill rather than luck. Streaks and XP are shared with Play.'}
       </p>
+      {track === 'prep' && <DeskStrip />}
       <div className="grid gap-2 lg:grid-cols-2">
         {games.map((g, i) => (
           <GameCard key={`${track}-${g.id}`} game={g} track={track} index={i} />
         ))}
       </div>
     </section>
+  );
+}
+
+/** Prep only: the way into the Desk (puzzles, lessons, news, code). */
+function DeskStrip() {
+  const doors = [
+    { to: '/desk/puzzles', icon: PuzzleIcon, label: 'Puzzles' },
+    { to: '/desk/learn', icon: BookOpen, label: 'Learn' },
+    { to: '/desk/wire', icon: Newspaper, label: 'Wire' },
+    { to: '/desk/code', icon: Code2, label: 'Code' },
+  ];
+  return (
+    <nav aria-label="Desk" className="mb-4 grid grid-cols-4 gap-2">
+      {doors.map((d) => (
+        <Link
+          key={d.to}
+          to={d.to}
+          className="flex flex-col items-center gap-1.5 rounded-xl border border-line bg-panel py-3 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-fg"
+        >
+          <d.icon className="h-5 w-5 text-accent" aria-hidden />
+          {d.label}
+        </Link>
+      ))}
+    </nav>
   );
 }
 

@@ -6,6 +6,11 @@ import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
 import { ProgressPage } from '@/pages/progress';
 import { KitPage } from './pages/kit';
+import { CodeListPage, CodeProblemPage } from './pages/desk/code-page';
+import { DeskHome } from './pages/desk/desk-home';
+import { LearnPage, LessonPage } from './pages/desk/learn-page';
+import { PuzzlePage, PuzzlesPage } from './pages/desk/puzzles-page';
+import { WirePage } from './pages/desk/wire-page';
 
 // Hash routes: deep links work on GitHub Pages without server rewrites.
 const router = createHashRouter([
@@ -17,6 +22,15 @@ const router = createHashRouter([
       { path: '/kit', element: <KitPage /> },
       { path: '/leaderboard', element: <LeaderboardPage /> },
       { path: '/play/:gameId', element: <PlayPage /> },
+      // Desk: the quant prep hub (puzzles, lessons, news, coding).
+      { path: '/desk', element: <DeskHome /> },
+      { path: '/desk/puzzles', element: <PuzzlesPage /> },
+      { path: '/desk/puzzles/:id', element: <PuzzlePage /> },
+      { path: '/desk/learn', element: <LearnPage /> },
+      { path: '/desk/learn/:id', element: <LessonPage /> },
+      { path: '/desk/wire', element: <WirePage /> },
+      { path: '/desk/code', element: <CodeListPage /> },
+      { path: '/desk/code/:id', element: <CodeProblemPage /> },
       { path: '*', element: <HomePage /> },
     ],
   },
