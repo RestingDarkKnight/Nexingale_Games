@@ -37,7 +37,7 @@ describe('HomePage', () => {
       'href',
       '/play/balloon_pop?mode=basic',
     );
-    expect(screen.getByRole('link', { name: /Today's puzzle #/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Solve Daily #/ })).toBeInTheDocument();
   });
 
   it('switches to Prep, lists the seven GDD games, and remembers the choice', () => {
@@ -53,7 +53,7 @@ describe('HomePage', () => {
       'href',
       '/play/balloon_pop',
     );
-    expect(within(hub).getAllByText('Coming to the arena')).toHaveLength(3);
+    expect(within(hub).getAllByText('Soon')).toHaveLength(3);
     expect(localStorage.getItem('ta.track.v1')).toBe('prep');
   });
 
@@ -66,7 +66,7 @@ describe('HomePage', () => {
     renderHome();
     const today = screen.getByRole('region', { name: 'Today' });
     expect(within(today).getByText('0 of 3 rounds today')).toBeInTheDocument();
-    expect(within(today).getByRole('link', { name: /Today's puzzle #/ })).toHaveAttribute(
+    expect(within(today).getByRole('link', { name: /Solve Daily #/ })).toHaveAttribute(
       'href',
       '/play/daily_number',
     );
