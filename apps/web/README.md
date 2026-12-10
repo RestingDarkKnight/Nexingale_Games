@@ -20,3 +20,13 @@ pnpm --filter @trading-arena/web build     # static build in dist/, works under 
 
 Design and plan: `docs/superpowers/specs/2026-12-09-web-arena-redesign-design.md`,
 `docs/superpowers/plans/2026-12-09-web-arena-redesign.md`.
+
+## Balloon Risk against the API
+
+By default every game runs locally in the browser (practice, not verified). To play Balloon Risk
+against the referee API:
+
+```sh
+pnpm --filter @trading-arena/api dev                        # http://localhost:8787
+VITE_API_URL=http://localhost:8787 pnpm --filter @trading-arena/web dev
+```

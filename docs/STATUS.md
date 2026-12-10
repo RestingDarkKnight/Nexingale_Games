@@ -30,9 +30,16 @@ _Updated 9 Dec 2026._
 - `apps/mobile`: Probability Arena, Mental Math Blitz, Balloon Pop, Beat the Odds and Fermi Estimation are playable (Make Me a Market and ETF Arbitrage come from their own PRs). It runs the real engine on the device; this is local practice, nothing is saved or rated.
 - `.github/workflows/pages.yml` publishes the Expo web build to GitHub Pages at https://restingdarkknight.github.io/Nexingale_Games/ on pushes to `main` (and the engine branch while it is in review). Needs Settings → Pages → Source: GitHub Actions once.
 
+**Balloon Risk** (9 Dec 2026, design in `docs/game-design/BALLOON_*.md`)
+
+- Engine 1.0.0 of `balloon_pop`: classic levels unchanged, plus `basic` (Balloon Pop: 5/10/15/20 balloons, Easy/Normal/Risky, optional 3/5/8 s timer) and `trader` (Trader's Balloon: exactly 18 balloons in three acts, Off/Half burst penalty, Practice/Pressure timer, coach). Exact DP benchmark, Bayesian Act III, DQS, luck decomposition, risk bias, consistency, tilt, rewards and achievements.
+- `oracle/balloon_risk_analysis.py`: 79 checks and the `balloon_risk.json` fixture (CI).
+- `apps/api`: referee + Fastify API (server seeds, seq idempotency, replay verification, rewards once, daily seeds, leaderboards). Not deployed.
+- `apps/web`: Balloon Risk playable (local practice on Pages; server-verified when `VITE_API_URL` is set).
+
 ## Not started
 
-- Fastify API (`apps/api`), waiting on decision D1. Nothing calls the engine yet.
+- Deploying `apps/api` (waiting on decision D1), its Postgres store and auth.
 - Schema migrations from `docs/architecture/schema_sketch.sql`.
 - Probability Arena practice mode (untimed, by topic) and Maestro flow.
 - Fermi guided practice (factor tree) mode and the profile calibration chart.
