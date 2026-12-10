@@ -62,15 +62,34 @@ describe('HomePage', () => {
     expect(screen.getByRole('radio', { name: 'Prep' })).toHaveAttribute('aria-checked', 'true');
   });
 
-  it('shows the desk stats from saved progress (streak needs 3 rounds a day)', () => {
+  it('leads with a Today card: goal ring, streak, XP and the one next action', () => {
+    renderHome();
+    const today = screen.getByRole('region', { name: 'Today' });
+    expect(within(today).getByText('0 of 3 rounds today')).toBeInTheDocument();
+    expect(within(today).getByRole('link', { name: /Today's puzzle #/ })).toHaveAttribute(
+      'href',
+      '/play/daily_number',
+    );
+  });
+
+  it('Prep tab points the Today card at the flagship', () => {
+    renderAt('/?track=prep');
+    const today = screen.getByRole('region', { name: 'Today' });
+    expect(within(today).getByRole('link', { name: /Make a market/ })).toHaveAttribute(
+      'href',
+      '/play/make_me_a_market',
+    );
+  });
+
+  it('shows streak and XP from saved progress (streak needs 3 rounds a day)', () => {
     let p = EMPTY_PROGRESS;
     for (let i = 0; i < 3; i++)
       p = recordSession(p, { gameId: 'mental_math', score: 14, quality: 1, at: new Date() });
     saveProgress(p);
     renderHome();
-    const desk = screen.getByRole('region', { name: 'Your desk' });
-    expect(within(desk).getByRole('group', { name: 'Sessions' })).toHaveTextContent('3');
-    expect(within(desk).getByRole('group', { name: 'Day streak' })).toHaveTextContent('1');
-    expect(within(desk).getByRole('group', { name: 'XP' })).toHaveTextContent('150');
+    const today = screen.getByRole('region', { name: 'Today' });
+    expect(within(today).getByText('3 of 3 rounds today')).toBeInTheDocument();
+    expect(within(today).getByRole('group', { name: 'Day streak' })).toHaveTextContent('1');
+    expect(within(today).getByRole('group', { name: 'XP' })).toHaveTextContent('150');
   });
 });

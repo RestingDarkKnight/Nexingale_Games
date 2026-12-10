@@ -1,10 +1,10 @@
-import { Flame, Trophy, Zap } from 'lucide-react';
+import { ChevronRight, Flame, Trophy, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
 import { NumberTicker } from '@/components/fx/number-ticker';
 import { GAME_ICONS } from '@/components/shell/game-icon';
-import { buttonVariants } from '@/components/ui/button';
+import { ThemePicker } from '@/components/shell/theme-picker';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GAMES } from '@/lib/games';
 import { dayKey, levelFor, roundsOn, streakInfo, useProgress } from '@/lib/progress';
@@ -96,47 +96,40 @@ export function ProgressPage() {
       </div>
 
       <h2 className="mt-10 text-lg font-semibold">By game</h2>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        {GAMES.filter((g) => g.playable).map((g) => {
-          const p = progress.games[g.id];
-          const Icon = GAME_ICONS[g.id];
-          return (
-            <Panel key={g.id} aria-label={g.name}>
-              <div className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-accent" />
-                <span className="font-medium">{g.name}</span>
-              </div>
-              {p ? (
-                <dl className="num mt-3 grid grid-cols-3 gap-2 text-sm">
-                  <div>
-                    <dt className="text-xs text-muted">Plays</dt>
-                    <dd className="text-lg font-semibold">{p.plays}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-muted">Best</dt>
-                    <dd className="text-lg font-semibold text-bid">{fmt(p.best)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-muted">Last</dt>
-                    <dd className="text-lg font-semibold">{fmt(p.last)}</dd>
-                  </div>
-                </dl>
-              ) : (
-                <p className="mt-3 text-sm text-muted">Not played yet.</p>
-              )}
-              <Link
-                to={`/play/${g.id}`}
-                className={cn(
-                  buttonVariants({ variant: p ? 'secondary' : 'primary', size: 'sm' }),
-                  'mt-4 w-full',
-                )}
-              >
-                {p ? 'Play again' : 'Play'}
-              </Link>
-            </Panel>
-          );
-        })}
-      </div>
+      <Panel aria-label="By game" className="mt-3 p-0 sm:p-0">
+        <div className="num grid grid-cols-[1fr_3rem_3.5rem_3.5rem_1.25rem] gap-2 border-b border-line px-4 py-2 text-[11px] tracking-wider text-muted uppercase">
+          <span>Game</span>
+          <span className="text-right">Plays</span>
+          <span className="text-right">Best</span>
+          <span className="text-right">Last</span>
+          <span />
+        </div>
+        <ul className="divide-y divide-line">
+          {GAMES.filter((g) => g.playable).map((g) => {
+            const p = progress.games[g.id];
+            const Icon = GAME_ICONS[g.id];
+            return (
+              <li key={g.id} aria-label={g.name}>
+                <Link
+                  to={`/play/${g.id}`}
+                  aria-label={`${p ? 'Play again' : 'Play'}: ${g.name}`}
+                  className="num grid grid-cols-[1fr_3rem_3.5rem_3.5rem_1.25rem] items-center gap-2 px-4 py-3 text-sm transition-colors hover:bg-white/[0.03]"
+                >
+                  <span className="flex min-w-0 items-center gap-2 font-sans">
+                    <Icon className="h-4 w-4 shrink-0 text-accent" />
+                    <span className="truncate font-medium">{g.name}</span>
+                  </span>
+                  <span className="text-right">{p ? p.plays : '–'}</span>
+                  <span className="text-right text-bid">{p ? fmt(p.best) : '–'}</span>
+                  <span className="text-right">{p ? fmt(p.last) : '–'}</span>
+                  <ChevronRight className="h-4 w-4 text-muted" aria-hidden />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Panel>
+      <ThemePicker />
     </div>
   );
 }

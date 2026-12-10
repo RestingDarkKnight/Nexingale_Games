@@ -23,8 +23,8 @@ export function BorderBeam({
   size = 80,
   delay = 0,
   duration = 8,
-  colorFrom = '#a3e635',
-  colorTo = '#34d399',
+  colorFrom = 'var(--color-accent)',
+  colorTo = 'var(--color-bid)',
   borderWidth = 1,
 }: Props) {
   return (

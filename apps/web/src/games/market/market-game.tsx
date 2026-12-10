@@ -736,9 +736,9 @@ function SkillGauge({ value }: { value: number }) {
         />
         <defs>
           <linearGradient id="skill">
-            <stop offset="0" stopColor="#fb7185" />
-            <stop offset="0.5" stopColor="#fbbf24" />
-            <stop offset="1" stopColor="#34d399" />
+            <stop offset="0" stopColor="var(--color-ask)" />
+            <stop offset="0.5" stopColor="var(--color-warn)" />
+            <stop offset="1" stopColor="var(--color-bid)" />
           </linearGradient>
         </defs>
       </svg>

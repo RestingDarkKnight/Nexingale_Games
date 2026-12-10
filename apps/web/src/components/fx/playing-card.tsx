@@ -20,7 +20,7 @@ export function PlayingCard({ label, red, className }: Props) {
             aria-label="Hidden card"
             role="img"
             exit={{ rotateY: 90, transition: { duration: 0.18 } }}
-            className="absolute inset-0 grid place-items-center rounded-lg border border-line-strong bg-[repeating-linear-gradient(45deg,rgb(163_230_53/0.10)_0_6px,transparent_6px_12px)] bg-panel-strong"
+            className="absolute inset-0 grid place-items-center rounded-lg border border-line-strong bg-[repeating-linear-gradient(45deg,color-mix(in_oklab,var(--color-accent)_10%,transparent)_0_6px,transparent_6px_12px)] bg-panel-strong"
           >
             <span className="num text-lg text-muted">?</span>
           </motion.div>
