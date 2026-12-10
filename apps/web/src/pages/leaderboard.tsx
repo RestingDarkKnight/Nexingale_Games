@@ -40,7 +40,7 @@ export function LeaderboardPage() {
 
   return (
     <div className="pt-10">
-      <h1 className="display text-5xl">Your best</h1>
+      <h1 className="display text-4xl">Your best</h1>
       <p className="mt-2 text-xs text-muted">This device only. Global boards soon.</p>
 
       <div className="mt-6 space-y-3">

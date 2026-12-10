@@ -63,7 +63,7 @@ export function Setup({
             <Icon className="h-7 w-7" />
           </div>
           <div>
-            <h1 className="display text-4xl sm:text-5xl">{game.name}</h1>
+            <h1 className="display text-2xl text-balance sm:text-4xl">{game.name}</h1>
             <p className="text-sm text-muted">{game.tagline}</p>
           </div>
         </div>

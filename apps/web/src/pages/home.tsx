@@ -115,7 +115,7 @@ function GameCard({ game: info, track, index }: { game: GameInfo; track: Track; 
   return <WatchRow game={game} path={path} badge={badge} index={index} />;
 }
 
-/** Dense watchlist row: small live preview, name, tagline, time and a chevron. */
+/** Dense watchlist row: small live preview, name, time, badge and an arrow. No tagline (Pravir, 10 Dec 2026): the hook shows on the game's own page. */
 function WatchRow({
   game,
   path,
@@ -143,8 +143,7 @@ function WatchRow({
             {game.minutes}
           </span>
         </div>
-        <p className="mt-0.5 line-clamp-1 text-xs text-muted">{game.tagline}</p>
-        <div className="mt-1.5 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-2">
           {badge}
           {game.playable ? (
             <ArrowRight className="ml-auto h-4 w-4 text-accent" aria-hidden />
@@ -268,7 +267,7 @@ function TodayStrip({
             <span className="text-xs text-muted">/{goal}</span>
           </span>
         </div>
-        <h1 className="display min-w-0 text-4xl text-balance sm:text-5xl">{headline}</h1>
+        <h1 className="display min-w-0 text-3xl text-balance sm:text-4xl">{headline}</h1>
       </div>
       <div className="mt-4">{ticker}</div>
       <div className="mt-4">{button}</div>

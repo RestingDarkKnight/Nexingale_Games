@@ -25,7 +25,7 @@ export function ProgressPage() {
 
   return (
     <div className="pt-10">
-      <h1 className="display text-5xl">Your desk</h1>
+      <h1 className="display text-4xl">Your desk</h1>
 
       <div className="mt-6 grid gap-3 md:grid-cols-3">
         <Panel className="md:col-span-2">
@@ -34,7 +34,7 @@ export function ProgressPage() {
             <Eyebrow>Level</Eyebrow>
           </div>
           <div className="mt-2 flex items-end gap-3">
-            <NumberTicker value={lvl.level} className="display text-6xl" />
+            <NumberTicker value={lvl.level} className="display text-5xl" />
             <span className="num pb-1.5 text-sm text-muted">
               {lvl.into}/{lvl.needed} XP → Lv {lvl.level + 1}
             </span>
@@ -56,7 +56,7 @@ export function ProgressPage() {
             <Flame className="h-4 w-4 text-ask" />
             <Eyebrow>Day streak</Eyebrow>
           </div>
-          <NumberTicker value={days} className="display mt-2 text-6xl" />
+          <NumberTicker value={days} className="display mt-2 text-5xl" />
           <p className="num mt-1 text-xs text-muted" data-testid="goal-today">
             Today {Math.min(info.todayRounds, info.goal)}/{info.goal}
             {info.todayMet ? ' ✓' : ''} · freeze {info.freezeReady ? 'ready' : 'used'}
