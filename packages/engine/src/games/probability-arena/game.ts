@@ -221,6 +221,9 @@ export interface ProbabilityView {
   readonly score: string;
   readonly question: {
     readonly prompt: string;
+    /** Template and parameters, so a client can attach a dice/cards lab (all already in the prompt). */
+    readonly templateId: string;
+    readonly params: Readonly<Record<string, number | string>>;
     readonly topic: Topic;
     readonly level: Level;
     readonly isProbability: boolean;
@@ -269,6 +272,8 @@ function view(cfg: ProbabilityConfig, state: ProbabilityState): ProbabilityView 
       q && state.phase !== 'DONE'
         ? {
             prompt: q.prompt,
+            templateId: q.templateId,
+            params: q.params,
             topic: q.topic,
             level: q.level,
             isProbability: q.isProbability,

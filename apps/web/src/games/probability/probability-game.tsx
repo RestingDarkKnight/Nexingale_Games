@@ -11,6 +11,8 @@ import { useEngineSession, type SessionOptions } from '@/lib/use-engine-session'
 import { cn } from '@/lib/utils';
 
 import { ERROR_TEXT, TOPIC_LABELS, formatDecimal, formatExact, formatPoints } from './format';
+import { labFor } from './lab';
+import { LabPanel } from './lab-panel';
 
 interface Props extends SessionOptions {
   config: probability.ProbabilityConfig;
@@ -70,6 +72,7 @@ export function ProbabilityGame({ config, onExit, onPlayAgain, onFinish, ...opts
   const q = view.question;
   const fb = view.feedback;
   const shown = view.phase === 'SHOWN';
+  const lab = q ? labFor(q.templateId, q.params) : null;
   const msLeft = view.deadline === null ? null : view.deadline - clock;
   const next = () => {
     setText('');
@@ -122,6 +125,11 @@ export function ProbabilityGame({ config, onExit, onPlayAgain, onFinish, ...opts
             <p className="mt-3 text-xl leading-relaxed font-medium text-balance sm:text-2xl">
               {q.prompt}
             </p>
+            {shown && lab && (
+              <div className="mt-4">
+                <LabPanel key={view.index} lab={lab} />
+              </div>
+            )}
           </Panel>
         </motion.div>
       )}
