@@ -1,24 +1,41 @@
 import { Flame, Zap } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation } from 'react-router';
 
+import { GoalRing } from '@/components/fx/goal-ring';
+import { BRAND } from '@/lib/brand';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
+
+import { SECTIONS, TabBar, useSection } from './tab-bar';
 
 export function Layout() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
+  const inGame = pathname.startsWith('/play/');
   return (
     <div className="flex min-h-dvh flex-col">
       <Header />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 sm:px-6">
+      <main
+        className={cn(
+          'mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 sm:pb-16',
+          inGame ? 'pb-10' : 'pb-28',
+        )}
+      >
         <Outlet />
       </main>
-      <footer className="border-t border-line py-6 text-center text-xs text-muted">
-        Trading Arena practice build · scores are saved on this device · no real money, ever
+      <footer
+        className={cn(
+          'border-t border-line py-6 text-center text-xs text-muted',
+          !inGame && 'mb-16 sm:mb-0',
+        )}
+      >
+        {BRAND.name} practice build · scores are saved on this device · no real money, ever
       </footer>
+      <TabBar />
     </div>
   );
 }
@@ -27,48 +44,52 @@ function Header() {
   const { progress } = useProgress();
   const lvl = levelFor(progress.xp);
   const info = streakInfo(progress, new Date());
-  const days = info.days;
-  const link = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'rounded-lg px-3 py-1.5 text-sm transition-colors',
-      isActive ? 'bg-white/8 text-fg' : 'text-muted hover:text-fg',
-    );
+  const current = useSection();
+  const today = Math.min(info.todayRounds, info.goal);
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-ink/75 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-tight">
+        <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <Logo />
-          <span>
-            Trading <span className="text-accent">Arena</span>
-          </span>
-        </NavLink>
-        <nav className="ml-2 hidden items-center gap-1 sm:flex" aria-label="Main">
-          <NavLink to="/" end className={link}>
-            Games
-          </NavLink>
-          <NavLink to="/progress" className={link}>
-            Progress
-          </NavLink>
-          <NavLink to="/leaderboard" className={link}>
-            Boards
-          </NavLink>
+          <span className="text-[15px]">{BRAND.name}</span>
+        </Link>
+        <nav className="ml-3 hidden items-center gap-0.5 sm:flex" aria-label="Main">
+          {SECTIONS.map((s) => (
+            <Link
+              key={s.id}
+              to={s.to}
+              aria-current={s.id === current ? 'page' : undefined}
+              className={cn(
+                'relative rounded-lg px-3 py-1.5 text-sm transition-colors',
+                s.id === current ? 'text-fg' : 'text-muted hover:text-fg',
+              )}
+            >
+              {s.id === current && (
+                <motion.span
+                  layoutId="nav-pill"
+                  aria-hidden
+                  className="absolute inset-0 -z-10 rounded-lg bg-white/8"
+                  transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                />
+              )}
+              {s.label}
+            </Link>
+          ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <NavLink
-            to="/progress"
-            className="num flex items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-xs"
-            aria-label={`Level ${lvl.level}, ${progress.xp} XP, ${days} day streak, ${Math.min(info.todayRounds, info.goal)} of ${info.goal} rounds today`}
-          >
-            <Zap className="h-3.5 w-3.5 text-accent" />
-            <span>Lv {lvl.level}</span>
-            <span className="text-line-strong">|</span>
-            <Flame className={cn('h-3.5 w-3.5', info.todayMet ? 'text-ask' : 'text-muted')} />
-            <span>{days}</span>
-            <span className="text-muted">
-              · {Math.min(info.todayRounds, info.goal)}/{info.goal}
-            </span>
-          </NavLink>
-        </div>
+        <Link
+          to="/progress"
+          className="num ml-auto flex items-center gap-2 rounded-full border border-line bg-panel py-1 pr-3 pl-1 text-xs transition-colors hover:border-line-strong"
+          aria-label={`Level ${lvl.level}, ${progress.xp} XP, ${info.days} day streak, ${today} of ${info.goal} rounds today`}
+        >
+          <span className="relative grid place-items-center">
+            <GoalRing done={today} goal={info.goal} size={24} />
+            <Flame className={cn('absolute h-3 w-3', info.todayMet ? 'text-ask' : 'text-muted')} />
+          </span>
+          <span>{info.days}d</span>
+          <span className="text-line-strong">|</span>
+          <Zap className="h-3.5 w-3.5 text-accent" />
+          <span>Lv {lvl.level}</span>
+        </Link>
       </div>
     </header>
   );
