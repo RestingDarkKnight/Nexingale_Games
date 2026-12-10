@@ -22,3 +22,15 @@ describe('theme', () => {
     expect(savedTheme()).toBe('ledger');
   });
 });
+
+describe('kit', () => {
+  it('defaults to bracket and remembers a pick', async () => {
+    const { applyKit, savedKit } = await import('./theme');
+    window.localStorage.clear();
+    expect(savedKit()).toBe('bracket');
+    applyKit('keycap');
+    expect(document.documentElement.dataset['kit']).toBe('keycap');
+    expect(savedKit()).toBe('keycap');
+    window.localStorage.clear();
+  });
+});

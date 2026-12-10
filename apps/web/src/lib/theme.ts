@@ -31,3 +31,37 @@ export function applyTheme(id: ThemeId, persist = true): void {
     // storage blocked: the choice lasts for this visit only
   }
 }
+
+/** Component finish (layer 2 of the design pass). Same components, three finishes. */
+export const KITS = [
+  { id: 'bracket', name: 'Bracket', blurb: 'Terminal keys: corner ticks, mono labels.' },
+  { id: 'hairline', name: 'Hairline', blurb: 'Flat, thin lines, no glow.' },
+  { id: 'keycap', name: 'Keycap', blurb: 'Raised, pressable buttons, floating dock.' },
+] as const;
+
+export type KitId = (typeof KITS)[number]['id'];
+
+const KIT_KEY = 'nexingale.kit';
+const isKit = (v: unknown): v is KitId => KITS.some((k) => k.id === v);
+
+export function savedKit(): KitId {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('kit');
+    if (isKit(fromUrl)) return fromUrl;
+    const stored = window.localStorage.getItem(KIT_KEY);
+    if (isKit(stored)) return stored;
+  } catch {
+    // storage blocked: fall through to the default
+  }
+  return 'bracket';
+}
+
+export function applyKit(id: KitId, persist = true): void {
+  document.documentElement.dataset['kit'] = id;
+  if (!persist) return;
+  try {
+    window.localStorage.setItem(KIT_KEY, id);
+  } catch {
+    // storage blocked: the choice lasts for this visit only
+  }
+}

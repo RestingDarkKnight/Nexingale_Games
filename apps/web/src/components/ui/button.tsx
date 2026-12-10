@@ -35,6 +35,8 @@ export function Button({ className, variant, size, shine, children, type, ...pro
   return (
     <button
       type={type ?? 'button'}
+      data-slot="button"
+      data-variant={variant ?? 'secondary'}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     >

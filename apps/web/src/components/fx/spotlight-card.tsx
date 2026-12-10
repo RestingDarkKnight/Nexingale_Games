@@ -29,6 +29,7 @@ export function SpotlightCard({
     <div
       ref={ref}
       onPointerMove={onMove}
+      data-slot="card"
       className={cn(
         'group/spot relative overflow-hidden rounded-2xl border border-line bg-panel [--x:-400px] [--y:-400px]',
         className,
