@@ -5,8 +5,10 @@ import { useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { Button } from '@/components/ui/button';
-import { CODE_PROBLEMS, problemById, type CodeProblem } from '@/desk/code-problems';
+import { Segmented } from '@/components/ui/segmented';
+import { CODE_PROBLEMS, problemById, type CodeProblem, type Lang } from '@/desk/code-problems';
 import { judgeInWorker, type JudgeResult } from '@/desk/judge';
+import { judgePython, pythonLoaded } from '@/desk/py-judge';
 import { useDesk } from '@/desk/store';
 import { useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
@@ -19,7 +21,7 @@ export function CodeListPage() {
     <div>
       <BackBar to="/desk" label="Desk" />
       <Display className="mt-2">Code</Display>
-      <p className="mt-1 text-sm text-muted">JavaScript, judged in your browser.</p>
+      <p className="mt-1 text-sm text-muted">Python or JavaScript, judged in your browser.</p>
       <ul className="mt-5 divide-y divide-line rounded-2xl border border-line bg-panel">
         {CODE_PROBLEMS.map((p) => (
           <li key={p.id}>
@@ -66,24 +68,57 @@ export function CodeProblemPage() {
   return <CodeScreen key={p.id} problem={p} />;
 }
 
+const LANGS = [
+  { value: 'py', label: 'Python' },
+  { value: 'js', label: 'JavaScript' },
+] as const;
+const LANG_KEY = 'ta.desk.lang.v1';
+
+function savedLang(): Lang {
+  try {
+    return localStorage.getItem(LANG_KEY) === 'js' ? 'js' : 'py';
+  } catch {
+    return 'py';
+  }
+}
+
 function CodeScreen({ problem: p }: { problem: CodeProblem }) {
   const { desk, update } = useDesk();
   const { record } = useProgress();
-  const [code, setCode] = useState(desk.drafts[p.id] ?? p.starter);
-  const [running, setRunning] = useState(false);
+  const [lang, setLangState] = useState<Lang>(savedLang);
+  const spec = lang === 'py' ? p.py : { fn: p.fn, starter: p.starter, solution: p.solution };
+  const draftKey = lang === 'py' ? `${p.id}:py` : p.id;
+  const [code, setCode] = useState(desk.drafts[draftKey] ?? spec.starter);
+  const [running, setRunning] = useState<false | 'loading' | 'running'>(false);
   const [result, setResult] = useState<JudgeResult | null>(null);
   const [fails, setFails] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
   const allPass = !!result && !result.error && result.results.every((r) => r.pass);
 
+  const setLang = (l: Lang) => {
+    try {
+      localStorage.setItem(LANG_KEY, l);
+    } catch {
+      // Private mode: the switch still works for this visit.
+    }
+    setLangState(l);
+    const key = l === 'py' ? `${p.id}:py` : p.id;
+    setCode(desk.drafts[key] ?? (l === 'py' ? p.py.starter : p.starter));
+    setResult(null);
+    setShowSolution(false);
+  };
+
   const edit = (v: string) => {
     setCode(v);
-    update((s) => ({ ...s, drafts: { ...s.drafts, [p.id]: v } }));
+    update((s) => ({ ...s, drafts: { ...s.drafts, [draftKey]: v } }));
   };
 
   const run = async () => {
-    setRunning(true);
-    const r = await judgeInWorker(code, p.fn, p.tests);
+    setRunning(lang === 'py' && !pythonLoaded() ? 'loading' : 'running');
+    const r =
+      lang === 'py'
+        ? await judgePython(code, spec.fn, p.tests)
+        : await judgeInWorker(code, spec.fn, p.tests);
     setRunning(false);
     setResult(r);
     const pass = !r.error && r.results.every((t) => t.pass);
@@ -105,9 +140,10 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
       e.preventDefault();
       const t = e.currentTarget;
       const { selectionStart: a, selectionEnd: b } = t;
-      edit(`${code.slice(0, a)}  ${code.slice(b)}`);
+      const indent = lang === 'py' ? '    ' : '  ';
+      edit(`${code.slice(0, a)}${indent}${code.slice(b)}`);
       requestAnimationFrame(() => {
-        t.selectionStart = t.selectionEnd = a + 2;
+        t.selectionStart = t.selectionEnd = a + indent.length;
       });
     }
   };
@@ -117,10 +153,17 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
       <BackBar to="/desk/code" label="Code" right={<LevelDots level={p.level} />} />
       <h1 className="mt-4 font-display text-2xl font-semibold">{p.title}</h1>
       <p className="mt-2 text-lg">{p.prompt}</p>
+      <Segmented
+        label="Language"
+        options={LANGS}
+        value={lang}
+        onChange={setLang}
+        className="mt-4"
+      />
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-black/40">
         <div className="num flex items-center justify-between border-b border-line px-4 py-2 text-[11px] text-muted">
-          <span>{p.fn}.js</span>
+          <span>{lang === 'py' ? `${spec.fn}.py` : `${spec.fn}.js`}</span>
           <span className="hidden sm:inline">Ctrl + Enter to run</span>
         </div>
         <textarea
@@ -139,8 +182,9 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
       </div>
 
       <div className="mt-3 flex items-center gap-2">
-        <Button variant="primary" size="lg" onClick={() => void run()} disabled={running}>
-          <Play className="h-4 w-4" /> {running ? 'Running' : 'Run tests'}
+        <Button variant="primary" size="lg" onClick={() => void run()} disabled={running !== false}>
+          <Play className="h-4 w-4" />{' '}
+          {running === 'loading' ? 'Loading Python' : running ? 'Running' : 'Run tests'}
         </Button>
         <Button
           variant="ghost"
@@ -164,6 +208,12 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
           </Button>
         )}
       </div>
+
+      {running === 'loading' && (
+        <p className="mt-3 text-xs text-muted" role="status">
+          First run: fetching Python (about 12 MB). After that it is instant.
+        </p>
+      )}
 
       {result && (
         <motion.section
@@ -190,7 +240,7 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
                       <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ask" aria-label="Fail" />
                     )}
                     <span className="min-w-0 break-all">
-                      {p.fn}({r.args}) →{' '}
+                      {spec.fn}({r.args}) →{' '}
                       {r.error ? <span className="text-ask">{r.error}</span> : r.got}
                       {!r.pass && !r.error && (
                         <span className="text-muted"> · want {r.expected}</span>
@@ -206,7 +256,7 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
 
       {showSolution && (
         <pre className="num mt-4 overflow-x-auto rounded-2xl border border-line bg-black/40 p-4 text-sm leading-6">
-          {p.solution}
+          {spec.solution}
         </pre>
       )}
     </div>

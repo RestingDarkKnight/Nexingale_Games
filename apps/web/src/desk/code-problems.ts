@@ -1,7 +1,7 @@
 /**
  * Code: small trading-flavoured functions, written in JavaScript and judged in the browser
- * (a Web Worker with a time limit), so the static site needs no server. Python via Pyodide and a
- * server judge are later steps (see docs/DESK.md).
+ * (a Web Worker with a time limit), so the static site needs no server. Python runs in the same way
+ * through Pyodide (Pravir, 10 Dec 2026); a server judge is a later step (see docs/DESK.md).
  */
 export interface CodeTest {
   readonly args: readonly unknown[];
@@ -18,7 +18,11 @@ export interface CodeProblem {
   readonly starter: string;
   readonly tests: readonly CodeTest[];
   readonly solution: string;
+  /** The same problem in Python (run in the browser with Pyodide). */
+  readonly py: { readonly fn: string; readonly starter: string; readonly solution: string };
 }
+
+export type Lang = 'js' | 'py';
 
 export const CODE_PROBLEMS: readonly CodeProblem[] = [
   {
@@ -34,6 +38,11 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
       { args: [10, 10], expected: [10, 0] },
     ],
     solution: 'function quote(bid, ask) {\n  return [(bid + ask) / 2, ask - bid];\n}\n',
+    py: {
+      fn: 'quote',
+      starter: 'def quote(bid, ask):\n    pass\n',
+      solution: 'def quote(bid, ask):\n    return [(bid + ask) / 2, ask - bid]\n',
+    },
   },
   {
     id: 'one-trade',
@@ -50,6 +59,12 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
     ],
     solution:
       'function bestTrade(prices) {\n  let low = Infinity, best = 0;\n  for (const p of prices) {\n    low = Math.min(low, p);\n    best = Math.max(best, p - low);\n  }\n  return best;\n}\n',
+    py: {
+      fn: 'best_trade',
+      starter: 'def best_trade(prices):\n    pass\n',
+      solution:
+        "def best_trade(prices):\n    low, best = float('inf'), 0\n    for p in prices:\n        low = min(low, p)\n        best = max(best, p - low)\n    return best\n",
+    },
   },
   {
     id: 'vwap',
@@ -82,6 +97,12 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
     ],
     solution:
       'function vwap(trades) {\n  let pq = 0, q = 0;\n  for (const [p, n] of trades) { pq += p * n; q += n; }\n  return pq / q;\n}\n',
+    py: {
+      fn: 'vwap',
+      starter: 'def vwap(trades):\n    pass\n',
+      solution:
+        'def vwap(trades):\n    return sum(p * q for p, q in trades) / sum(q for _, q in trades)\n',
+    },
   },
   {
     id: 'moving-average',
@@ -97,6 +118,12 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
     ],
     solution:
       'function movingAverage(prices, n) {\n  const out = [];\n  let sum = 0;\n  prices.forEach((p, i) => {\n    sum += p;\n    if (i >= n) sum -= prices[i - n];\n    if (i >= n - 1) out.push(sum / n);\n  });\n  return out;\n}\n',
+    py: {
+      fn: 'moving_average',
+      starter: 'def moving_average(prices, n):\n    pass\n',
+      solution:
+        'def moving_average(prices, n):\n    return [sum(prices[i - n:i]) / n for i in range(n, len(prices) + 1)]\n',
+    },
   },
   {
     id: 'drawdown',
@@ -112,6 +139,12 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
     ],
     solution:
       'function maxDrawdown(values) {\n  let peak = -Infinity, dd = 0;\n  for (const v of values) {\n    peak = Math.max(peak, v);\n    dd = Math.max(dd, (peak - v) / peak);\n  }\n  return dd;\n}\n',
+    py: {
+      fn: 'max_drawdown',
+      starter: 'def max_drawdown(values):\n    pass\n',
+      solution:
+        "def max_drawdown(values):\n    peak, dd = float('-inf'), 0\n    for v in values:\n        peak = max(peak, v)\n        dd = max(dd, (peak - v) / peak)\n    return dd\n",
+    },
   },
   {
     id: 'sweep-book',
@@ -156,6 +189,12 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
     ],
     solution:
       'function fillPrice(asks, qty) {\n  let left = qty, cost = 0;\n  for (const [p, n] of asks) {\n    const take = Math.min(n, left);\n    cost += take * p;\n    left -= take;\n    if (left === 0) return cost / qty;\n  }\n  return null;\n}\n',
+    py: {
+      fn: 'fill_price',
+      starter: 'def fill_price(asks, qty):\n    pass\n',
+      solution:
+        'def fill_price(asks, qty):\n    left, cost = qty, 0\n    for p, n in asks:\n        take = min(n, left)\n        cost += take * p\n        left -= take\n        if left == 0:\n            return cost / qty\n    return None\n',
+    },
   },
 ];
 

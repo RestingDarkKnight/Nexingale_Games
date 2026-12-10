@@ -90,12 +90,26 @@ describe('Desk', () => {
   it('runs code against the tests', async () => {
     const user = userEvent.setup();
     show('/desk/code/mid-and-spread');
+    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
     const editor = screen.getByRole('textbox', { name: 'Code editor' });
     await user.clear(editor);
     await user.click(editor);
     await user.paste('function quote(b, a) { return [(a + b) / 2, a - b] }');
     await user.click(screen.getByRole('button', { name: /Run tests/ }));
     expect(await screen.findByText('All tests pass.')).toBeInTheDocument();
+  });
+
+  it('starts in Python with a Python starter, and keeps drafts per language', async () => {
+    const user = userEvent.setup();
+    show('/desk/code/vwap');
+    expect(screen.getByRole('radio', { name: 'Python' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('textbox', { name: 'Code editor' })).toHaveValue(
+      'def vwap(trades):\n    pass\n',
+    );
+    await user.click(screen.getByRole('radio', { name: 'JavaScript' }));
+    expect(screen.getByRole('textbox', { name: 'Code editor' })).toHaveValue(
+      'function vwap(trades) {\n  \n}\n',
+    );
   });
 
   it('links every wire item to its source', () => {

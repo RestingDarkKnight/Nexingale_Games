@@ -1,9 +1,12 @@
+import { spawnSync } from 'node:child_process';
+
 import { describe, expect, it } from 'vitest';
 
 import { isRight, parseAnswer } from './answer';
-import { CODE_PROBLEMS } from './code-problems';
+import { CODE_PROBLEMS, type CodeTest } from './code-problems';
 import { judge } from './judge';
 import { LESSONS } from './lessons';
+import { PY_HARNESS, readPyOutput } from './py-judge';
 import { PUZZLES, puzzleById, puzzlePoints } from './puzzles';
 import { EMPTY_DESK, markPuzzle } from './store';
 import { WIRE } from './wire';
@@ -477,5 +480,31 @@ describe('wire', () => {
     const dates = WIRE.map((w) => w.date);
     expect([...dates].sort().reverse()).toEqual(dates);
     for (const w of WIRE) expect(w.source.url).toMatch(/^https:\/\//);
+  });
+});
+
+describe('python judge', () => {
+  const hasPython = spawnSync('python3', ['--version']).status === 0;
+  const runPy = (code: string, fn: string, tests: readonly CodeTest[]) => {
+    const script = `${PY_HARNESS}\nimport sys\nd = json.loads(sys.stdin.read())\nprint(_run(d["code"], d["fn"], d["tests"]))`;
+    const out = spawnSync('python3', ['-I', '-c', script], {
+      input: JSON.stringify({ code, fn, tests: JSON.stringify(tests) }),
+      encoding: 'utf8',
+    });
+    return readPyOutput(out.stdout, tests);
+  };
+  // The browser runs this harness in Pyodide; here plain CPython checks the same code.
+  it.skipIf(!hasPython).each(CODE_PROBLEMS.map((p) => [p.id, p] as const))(
+    '%s: Python solution passes, starter does not',
+    (_, p) => {
+      const good = runPy(p.py.solution, p.py.fn, p.tests);
+      expect(good.error).toBeUndefined();
+      expect(good.results.every((r) => r.pass)).toBe(true);
+      expect(runPy(p.py.starter, p.py.fn, p.tests).results.some((r) => !r.pass)).toBe(true);
+    },
+  );
+  it.skipIf(!hasPython)('reports syntax errors and missing functions', () => {
+    expect(runPy('def (', 'f', []).error).toMatch(/SyntaxError/);
+    expect(runPy('x = 1', 'f', []).error).toMatch(/Define a function called f/);
   });
 });
