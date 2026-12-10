@@ -9,6 +9,7 @@ import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
 import { SECTIONS, TabBar, useSection } from './tab-bar';
+import { Tour } from './tour';
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -36,6 +37,7 @@ export function Layout() {
         {BRAND.name} practice build · scores are saved on this device · no real money, ever
       </footer>
       <TabBar />
+      <Tour />
     </div>
   );
 }
@@ -59,6 +61,7 @@ function Header() {
               key={s.id}
               to={s.to}
               aria-current={s.id === current ? 'page' : undefined}
+              data-tour={`section-${s.id}`}
               className={cn(
                 'relative rounded-lg px-3 py-1.5 text-sm transition-colors',
                 s.id === current ? 'text-fg' : 'text-muted hover:text-fg',
@@ -78,6 +81,7 @@ function Header() {
         </nav>
         <Link
           to="/progress"
+          data-tour="goal"
           className="num ml-auto flex items-center gap-2 rounded-full border border-line bg-panel py-1 pr-3 pl-1 text-xs transition-colors hover:border-line-strong"
           aria-label={`Level ${lvl.level}, ${progress.xp} XP, ${info.days} day streak, ${today} of ${info.goal} rounds today`}
         >

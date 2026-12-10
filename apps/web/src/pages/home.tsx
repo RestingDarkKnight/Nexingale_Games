@@ -110,7 +110,7 @@ function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) 
           ? 'Short rounds, no maths background needed. Streaks and XP are shared with Prep.'
           : 'What trading firms test for, scored on skill rather than luck. Streaks and XP are shared with Play.'}
       </p>
-      <div className="grid gap-2 lg:grid-cols-2">
+      <div className="grid gap-2 lg:grid-cols-2" data-tour="games">
         {games.map((g, i) => (
           <GameCard key={`${track}-${g.id}`} game={g} track={track} index={i} />
         ))}

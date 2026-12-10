@@ -1,6 +1,7 @@
 /**
  * Mental Math Blitz (GDD 01) as a GameDefinition.
- * Modes: warmup (A, 60 s, levels 1–2 mixed), sprint (B, 120 s), test (C, "80 in 8").
+ * Modes: warmup (A, 60 s, levels 1–2 mixed), sprint (B, 120 s), test (C, "80 in 8"),
+ * mix (Play track, 90 s: every question's level is drawn at random, so sums are randomly easy or tough).
  * Practice (D, untimed with hints) is not built yet.
  */
 import { z } from 'zod';
@@ -18,13 +19,13 @@ import {
 import type { Rng } from '../../core/rng';
 import { drawType, generate, type MathLevel, type MathQuestion, type MathType } from './generators';
 
-export const MENTAL_MATH_ENGINE_VERSION = '0.1.0';
+export const MENTAL_MATH_ENGINE_VERSION = '0.2.0';
 
 const levelSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
 
 export const mentalMathConfigSchema = z
   .object({
-    mode: z.enum(['warmup', 'sprint', 'test']),
+    mode: z.enum(['warmup', 'sprint', 'test', 'mix']),
     level: levelSchema,
     durationMs: z.number().int().positive(),
     /** Test sim ends after this many questions (GDD 01 §2: 80). Null = time only. */
@@ -44,8 +45,9 @@ export function defaultMentalMathConfig(
 ): MentalMathConfig {
   return {
     mode,
-    level: mode === 'warmup' ? 2 : mode === 'test' ? 3 : level,
-    durationMs: mode === 'warmup' ? 60_000 : mode === 'sprint' ? 120_000 : 480_000,
+    level: mode === 'warmup' ? 2 : mode === 'test' ? 3 : mode === 'mix' ? 4 : level,
+    durationMs:
+      mode === 'warmup' ? 60_000 : mode === 'sprint' ? 120_000 : mode === 'mix' ? 90_000 : 480_000,
     maxQuestions: mode === 'test' ? 80 : null,
     graceMs: 1_500,
     latencyFloorMs: 250,
@@ -103,10 +105,37 @@ export function isAccepted(q: MathQuestion, text: string): boolean {
   return acceptMentalMath(fromString(q.answer), normaliseInput(q, text), ruleOf(q));
 }
 
+/**
+ * Mix mode: the chance of each level for the next question (easy-heavy, with sudden hard ones).
+ * `cfg.level` caps the draw. A proposal, to be retuned from the per-question logs.
+ */
+export const MIX_LEVEL_WEIGHTS: readonly (readonly [MathLevel, number])[] = [
+  [1, 35],
+  [2, 30],
+  [3, 22],
+  [4, 13],
+];
+
+export function drawMixLevel(rng: Rng, cap: MathLevel): MathLevel {
+  const ws = MIX_LEVEL_WEIGHTS.filter(([l]) => l <= cap);
+  const total = ws.reduce((n, [, w]) => n + w, 0);
+  let r = rng.below('questions', total);
+  for (const [l, w] of ws) {
+    if (r < w) return l;
+    r -= w;
+  }
+  return 1;
+}
+
+function levelFor(cfg: MentalMathConfig, rng: Rng): MathLevel {
+  if (cfg.mode === 'warmup') return rng.int('questions', 1, 2) as MathLevel;
+  if (cfg.mode === 'mix') return drawMixLevel(rng, cfg.level);
+  return cfg.level;
+}
+
 function nextQuestion(cfg: MentalMathConfig, rng: Rng, seen: readonly string[]): MathQuestion {
   for (let attempt = 0; attempt < 200; attempt++) {
-    const level: MathLevel =
-      cfg.mode === 'warmup' ? (rng.int('questions', 1, 2) as MathLevel) : cfg.level;
+    const level = levelFor(cfg, rng);
     const q = generate(rng, drawType(rng, level), level);
     // No repeats; no answer of 0 in auto-advance (an empty field would never complete).
     if (seen.includes(q.text)) continue;
@@ -181,6 +210,8 @@ export interface MentalMathResult {
   readonly meanMsByType: Readonly<Partial<Record<MathType, number>>>;
   readonly slowestType: MathType | null;
   readonly integrity: { readonly superhuman: number; readonly humanSpeedFlag: boolean };
+  /** Every graded question (type, level, outcome, latency), for tuning difficulty from play data. */
+  readonly records: readonly MathRecord[];
 }
 
 export const mentalMath: GameDefinition<
@@ -311,6 +342,7 @@ export const mentalMath: GameDefinition<
         superhuman,
         humanSpeedFlag: s.records.length > 0 && superhuman > 0.2 * s.records.length,
       },
+      records: s.records,
     };
   },
 };

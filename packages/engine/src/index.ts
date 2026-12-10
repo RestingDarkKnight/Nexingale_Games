@@ -19,6 +19,7 @@ export * as fermi from './games/fermi';
 export * as higherLower from './games/higher-lower';
 export * as priceGuess from './games/price-guess';
 export * as dailyNumber from './games/daily-number';
+export * as puzzles from './puzzles';
 
 /**
  * Package version, bumped whenever any game's replay output could change (architecture/03 §9).

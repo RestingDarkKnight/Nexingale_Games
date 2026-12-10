@@ -50,6 +50,7 @@ export function TabBar() {
                 to={s.to}
                 aria-current={on ? 'page' : undefined}
                 data-slot="tab"
+                data-tour={`section-${s.id}`}
                 className={cn(
                   'relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
                   on ? 'text-fg' : 'text-muted',

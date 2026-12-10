@@ -1,10 +1,13 @@
-import { ChevronRight, Flame, Trophy, Zap } from 'lucide-react';
+import { ChevronRight, Compass, Flame, Trophy, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
 import { NumberTicker } from '@/components/fx/number-ticker';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { ThemePicker } from '@/components/shell/theme-picker';
+import { openTour } from '@/components/shell/tour';
+import { Button } from '@/components/ui/button';
+import { TOUR_TEXT } from '@/content/tour';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GAMES } from '@/lib/games';
 import { dayKey, levelFor, roundsOn, streakInfo, useProgress } from '@/lib/progress';
@@ -130,6 +133,9 @@ export function ProgressPage() {
         </ul>
       </Panel>
       <ThemePicker />
+      <Button variant="ghost" size="sm" className="mt-6" onClick={openTour}>
+        <Compass className="h-4 w-4" /> {TOUR_TEXT.replay}
+      </Button>
     </div>
   );
 }

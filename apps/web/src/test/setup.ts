@@ -1,13 +1,25 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 
+import { GUIDES } from '@/content/guides';
+
+import { markAllSeen, resetOnboardingCache } from '@/lib/onboarding';
 import { resetProgressCache } from '@/lib/progress';
+
+// Most tests start past the first-visit instructions; gate tests clear this themselves.
+beforeEach(() => {
+  markAllSeen(
+    Object.fromEntries(Object.entries(GUIDES).map(([id, g]) => [id, g?.version ?? 0])),
+    [],
+  );
+});
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
   resetProgressCache();
+  resetOnboardingCache();
 });
 
 // jsdom lacks these; motion and the fx components ask for them.

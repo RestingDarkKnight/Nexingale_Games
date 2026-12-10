@@ -42,7 +42,12 @@ export const GAMES: readonly GameInfo[] = [
   },
   {
     id: 'mental_math',
-    tracks: ['prep'],
+    tracks: ['play', 'prep'],
+    playCard: {
+      name: 'Mental Math',
+      tagline: 'Quick sums, randomly easy or tough.',
+      path: '/play/mental_math?mode=mix',
+    },
     name: 'Mental Math Blitz',
     tagline: 'Speed arithmetic, from a 60 s warm-up to the 80-in-8 test.',
     skills: ['Arithmetic', 'Speed', 'Percentages'],
