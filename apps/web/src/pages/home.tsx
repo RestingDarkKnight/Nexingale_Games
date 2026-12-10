@@ -13,6 +13,7 @@ import { Segmented } from '@/components/ui/segmented';
 import { dailyStatus } from '@/games/daily-number/daily-store';
 import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
+import { homeLayout, type HomeLayout } from '@/lib/theme';
 import { useTrack } from '@/lib/track';
 import { cn } from '@/lib/utils';
 
@@ -168,6 +169,7 @@ function Mini({
 
 function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) {
   const games = gamesFor(track);
+  const layout = homeLayout();
   return (
     <section id="games" aria-label="Games" className="mt-8 scroll-mt-20">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -201,20 +203,34 @@ function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) 
           : 'What trading firms test for, scored on skill rather than luck. Streaks and XP are shared with Play.'}
       </p>
       <div
+        data-layout={layout}
         className={cn(
-          'grid gap-3 sm:grid-cols-2',
-          track === 'play' ? 'xl:grid-cols-4' : 'lg:grid-cols-3',
+          layout === 'tiles' && 'grid gap-3 sm:grid-cols-2',
+          layout === 'tiles' && (track === 'play' ? 'xl:grid-cols-4' : 'lg:grid-cols-3'),
+          layout === 'watchlist' && 'grid gap-2 lg:grid-cols-2',
+          layout === 'rails' &&
+            '-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]',
         )}
       >
         {games.map((g, i) => (
-          <GameCard key={`${track}-${g.id}`} game={g} track={track} index={i} />
+          <GameCard key={`${track}-${g.id}`} game={g} track={track} index={i} layout={layout} />
         ))}
       </div>
     </section>
   );
 }
 
-function GameCard({ game: info, track, index }: { game: GameInfo; track: Track; index: number }) {
+function GameCard({
+  game: info,
+  track,
+  index,
+  layout,
+}: {
+  game: GameInfo;
+  track: Track;
+  index: number;
+  layout: HomeLayout;
+}) {
   const game =
     track === 'play' && info.playCard
       ? { ...info, name: info.playCard.name, tagline: info.playCard.tagline }
@@ -237,6 +253,9 @@ function GameCard({ game: info, track, index }: { game: GameInfo; track: Track; 
       <Lock className="h-3 w-3" /> Coming to the arena
     </span>
   );
+  if (layout === 'watchlist') {
+    return <WatchRow game={game} path={path} badge={badge} index={index} />;
+  }
   const body = (
     <>
       <div className="relative">
@@ -259,6 +278,7 @@ function GameCard({ game: info, track, index }: { game: GameInfo; track: Track; 
   );
   return (
     <motion.article
+      className={cn(layout === 'rails' && 'w-[78%] max-w-72 shrink-0 snap-start')}
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 + 0.05 * index, duration: 0.4 }}
@@ -287,6 +307,61 @@ function GameCard({ game: info, track, index }: { game: GameInfo; track: Track; 
               </a>
             )}
           </div>
+        )}
+      </SpotlightCard>
+    </motion.article>
+  );
+}
+
+/** Dense watchlist row: small live preview, name, tagline, time and a chevron. */
+function WatchRow({
+  game,
+  path,
+  badge,
+  index,
+}: {
+  game: GameInfo;
+  path: string;
+  badge: React.ReactNode;
+  index: number;
+}) {
+  const row = (
+    <>
+      <div className="relative h-[72px] w-[104px] shrink-0 overflow-hidden rounded-lg">
+        <div className="pointer-events-none w-[208px] origin-top-left scale-50">
+          <GamePreview id={game.id} still={!game.playable} />
+        </div>
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <h3 className="truncate font-semibold">{game.name}</h3>
+          <span className="num ml-auto shrink-0 text-[11px] text-muted">{game.minutes}</span>
+        </div>
+        <p className="mt-0.5 line-clamp-1 text-xs text-muted">{game.tagline}</p>
+        <div className="mt-1.5 flex items-center gap-2">
+          {badge}
+          {game.playable && (
+            <span className="ml-auto flex items-center gap-1 text-xs font-medium text-accent">
+              Play <ArrowRight className="h-3 w-3" />
+            </span>
+          )}
+        </div>
+      </div>
+    </>
+  );
+  return (
+    <motion.article
+      initial={{ opacity: 0, x: -8 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.05 + 0.04 * index, duration: 0.3 }}
+    >
+      <SpotlightCard className={cn(!game.playable && 'opacity-70')}>
+        {game.playable ? (
+          <Link to={path} className="flex items-center gap-3 p-2.5 active:scale-[0.99]">
+            {row}
+          </Link>
+        ) : (
+          <div className="flex items-center gap-3 p-2.5">{row}</div>
         )}
       </SpotlightCard>
     </motion.article>

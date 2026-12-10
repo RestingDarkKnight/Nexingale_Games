@@ -65,3 +65,17 @@ export function applyKit(id: KitId, persist = true): void {
     // storage blocked: the choice lasts for this visit only
   }
 }
+
+/** Home game-list layout (layer 3 of the design pass). `?home=` previews one. */
+export const HOME_LAYOUTS = ['watchlist', 'tiles', 'rails'] as const;
+export type HomeLayout = (typeof HOME_LAYOUTS)[number];
+
+export function homeLayout(): HomeLayout {
+  try {
+    const v = new URLSearchParams(window.location.search).get('home');
+    if (HOME_LAYOUTS.some((x) => x === v)) return v as HomeLayout;
+  } catch {
+    // no URL: use the default
+  }
+  return 'watchlist';
+}
