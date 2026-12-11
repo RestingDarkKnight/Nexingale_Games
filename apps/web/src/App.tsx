@@ -3,6 +3,7 @@ import { createHashRouter, RouterProvider, useSearchParams } from 'react-router'
 
 import { Layout } from '@/components/shell/layout';
 import { DashboardPage } from '@/pages/dashboard';
+import { ExploreGamesPage, GamesCatalogPage } from '@/pages/games';
 import { HomePage, TrackRedirect } from '@/pages/home';
 import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
@@ -36,7 +37,8 @@ const router = createHashRouter([
     element: <Layout />,
     children: [
       { path: '/', element: <Root /> },
-      { path: '/play', element: <HomePage track="play" /> },
+      { path: '/play', element: <ExploreGamesPage /> },
+      { path: '/games', element: <GamesCatalogPage /> },
       { path: '/prep', element: <HomePage track="prep" /> },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },

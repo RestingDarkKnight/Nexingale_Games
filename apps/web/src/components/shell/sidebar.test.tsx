@@ -32,9 +32,8 @@ describe('Sidebar', () => {
 
   it('shows unbuilt pages as Soon, not as links', () => {
     at('/');
-    expect(screen.queryByRole('link', { name: /Games/ })).toBeNull();
-    expect(screen.getByLabelText('Games (soon)')).toHaveAttribute('aria-disabled', 'true');
-    expect(screen.getByLabelText('Achievements (soon)')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/games');
+    expect(screen.getByLabelText('Achievements (soon)')).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('marks the active entry from the URL', () => {

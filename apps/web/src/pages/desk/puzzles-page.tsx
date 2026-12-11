@@ -2,7 +2,7 @@
 import { Check, ChevronRight, Eye, Lightbulb } from 'lucide-react';
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react';
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,7 +24,12 @@ import { BackBar, Chip, Display } from './desk-ui';
 
 export function PuzzlesPage() {
   const { desk } = useDesk();
-  const [topic, setTopic] = useState<Topic | 'all'>('all');
+  const [params] = useSearchParams();
+  const fromUrl = params.get('topic');
+  // ?topic= lets the games library open a filtered pack (e.g. Expected Value Challenges).
+  const [topic, setTopic] = useState<Topic | 'all'>(() =>
+    TOPICS.some((t) => t.id === fromUrl) ? (fromUrl as Topic) : 'all',
+  );
   const list = topic === 'all' ? PUZZLES : PUZZLES.filter((p) => p.topic === topic);
   const points = PUZZLES.reduce((n, p) => n + puzzlePoints(p.level, desk.puzzles[p.id]), 0);
   return (
