@@ -7,7 +7,7 @@ import { ExploreGamesPage, GamesCatalogPage } from './games';
 const at = (el: React.ReactNode) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe('ExploreGamesPage', () => {
-  it('shows the heading, a featured game and three category sections', () => {
+  it('shows the heading, Balloon Pop featured and public games first', () => {
     at(<ExploreGamesPage />);
     expect(
       screen.getByRole('heading', { level: 1, name: 'Explore the Games' }),
@@ -16,10 +16,19 @@ describe('ExploreGamesPage', () => {
     const feat = screen.getByRole('region', { name: 'Featured game' });
     expect(within(feat).getByRole('link', { name: /Play now/ })).toHaveAttribute(
       'href',
-      '/play/make_me_a_market',
+      '/play/balloon_pop?mode=basic',
     );
-    for (const c of ['Quant & Mathematics', 'Trading & Markets', 'Interview Practice'])
-      expect(screen.getByRole('region', { name: c })).toBeInTheDocument();
+    const order = screen
+      .getAllByRole('region')
+      .map((r) => r.getAttribute('aria-label'))
+      .filter((n) => n !== 'Featured game');
+    expect(order).toEqual([
+      'Public Games',
+      'Quant & Mathematics',
+      'Trading & Markets',
+      'Interview Practice',
+    ]);
+    expect(screen.queryByRole('searchbox')).toBeNull();
   });
 
   it('cards carry art, difficulty and time; planned games are not links', () => {
@@ -33,15 +42,15 @@ describe('ExploreGamesPage', () => {
     expect(within(obw).queryByRole('link')).toBeNull();
   });
 
-  it('filters by category and search, and clears', () => {
+  it('filters by category and difficulty, and clears', () => {
     at(<ExploreGamesPage />);
     fireEvent.change(screen.getByRole('combobox', { name: 'Category' }), {
       target: { value: 'interview' },
     });
     expect(screen.queryByRole('region', { name: 'Trading & Markets' })).toBeNull();
     expect(screen.getByRole('article', { name: 'Expected Value Challenges' })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search games' }), {
-      target: { value: 'zzz' },
+    fireEvent.change(screen.getByRole('combobox', { name: 'Difficulty' }), {
+      target: { value: '1' },
     });
     expect(screen.getByText('No games match.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
@@ -57,5 +66,6 @@ describe('GamesCatalogPage', () => {
     expect(all).toBeGreaterThanOrEqual(16);
     fireEvent.click(screen.getByRole('button', { name: /Interview Practice/ }));
     expect(rows()).toBe(4);
+    expect(screen.queryByRole('searchbox')).toBeNull();
   });
 });

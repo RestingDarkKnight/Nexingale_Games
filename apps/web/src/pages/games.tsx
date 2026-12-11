@@ -4,7 +4,7 @@
  *   /games = the same library as a dense catalogue table (TraderMath-style list view).
  * Progress shown is this device's own: a best score or solved count, never a made-up figure.
  */
-import { ArrowRight, ChevronDown, Clock, ExternalLink, Search, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Clock, ExternalLink, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -159,19 +159,6 @@ function Toolbar({
   const any = f !== NO_FILTER && JSON.stringify(f) !== JSON.stringify(NO_FILTER);
   return (
     <div className="flex flex-col gap-3 md:flex-row md:items-center">
-      <label className="flex h-10 flex-1 items-center gap-2 rounded-full border border-line-strong bg-card px-4 focus-within:border-accent md:max-w-md">
-        <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden />
-        <input
-          type="search"
-          value={f.q}
-          onChange={(e) => {
-            set({ q: e.target.value });
-          }}
-          placeholder="Search games"
-          aria-label="Search games"
-          className="num min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
-        />
-      </label>
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filters">
         <Select
           label="Category"
@@ -386,7 +373,7 @@ export function GamesCatalogPage() {
       <PageHead title="Games">
         {LIBRARY.length} games and practice packs, {live} playable here.
       </PageHead>
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CATEGORIES.map((c) => {
           const n = LIBRARY.filter((e) => e.category === c.id);
           const first = n[0];
