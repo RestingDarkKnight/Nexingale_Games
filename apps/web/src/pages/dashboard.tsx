@@ -54,18 +54,35 @@ export function DashboardPage() {
         </div>
         <SearchBox />
       </header>
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <div className="min-w-0 space-y-10">
-          <UpNext />
-          <TrackCard />
-          <Suggested />
-          <Recent />
+      {/* Phones get one column in reading order: featured game, progress, daily, then the rest. */}
+      <div className="mt-8 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="contents lg:block lg:min-w-0 lg:space-y-10">
+          <div className="order-1 lg:order-none">
+            <UpNext />
+          </div>
+          <div className="order-4 lg:order-none">
+            <TrackCard />
+          </div>
+          <div className="order-5 lg:order-none">
+            <Suggested />
+          </div>
+          <div className="order-6 lg:order-none">
+            <Recent />
+          </div>
         </div>
-        <aside className="space-y-6" aria-label="Progress and updates">
-          <ProgressCard now={now} />
-          <DailyCard now={now} />
-          <SavedCard />
-          <AchievementsCard now={now} />
+        <aside className="contents lg:block lg:space-y-6" aria-label="Progress and updates">
+          <div className="order-2 lg:order-none">
+            <ProgressCard now={now} />
+          </div>
+          <div className="order-3 lg:order-none">
+            <DailyCard now={now} />
+          </div>
+          <div className="order-7 lg:order-none">
+            <SavedCard />
+          </div>
+          <div className="order-8 lg:order-none">
+            <AchievementsCard now={now} />
+          </div>
         </aside>
       </div>
     </div>
@@ -99,7 +116,7 @@ function SearchBox() {
           onChange={(e) => {
             setQ(e.target.value);
           }}
-          placeholder="Search games, puzzles, skills"
+          placeholder="Search games, puzzles"
           aria-label="Search games, puzzles and skills"
           aria-controls={listId}
           className="num min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
@@ -165,10 +182,10 @@ function UpNext() {
       <GameArt
         id="balloon_pop"
         label="Balloon Pop illustration"
-        className="hidden border-line sm:block sm:border-r"
+        className="h-36 border-b border-line sm:h-auto sm:border-r sm:border-b-0"
       />
       <div className="flex flex-col justify-center gap-1 p-5 sm:p-6">
-        <p className="num text-xs text-accent">Featured · Public Games</p>
+        <p className="num text-xs text-accent">Featured · Fun Zone</p>
         <h2 className="display text-3xl">Balloon Pop</h2>
         <p className="text-sm text-muted">Pump. Bank. Don’t pop.</p>
         <p className="num mt-1 flex items-center gap-3 text-xs text-muted">

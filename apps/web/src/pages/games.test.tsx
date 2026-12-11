@@ -23,7 +23,7 @@ describe('ExploreGamesPage', () => {
       .map((r) => r.getAttribute('aria-label'))
       .filter((n) => n !== 'Featured game');
     expect(order).toEqual([
-      'Public Games',
+      'Fun Zone',
       'Quant & Mathematics',
       'Trading & Markets',
       'Interview Practice',

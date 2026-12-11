@@ -138,7 +138,7 @@ export function Select({
         onChange={(e) => {
           onChange(e.target.value);
         }}
-        className="cursor-pointer appearance-none bg-transparent outline-none"
+        className="cursor-pointer appearance-none bg-transparent outline-none [field-sizing:content]"
         aria-label={label}
       >
         <option value="all">{label}</option>
