@@ -7,6 +7,7 @@ import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
 import { ProgressPage } from '@/pages/progress';
 import { DailyPage } from '@/pages/daily';
+import { SettingsPage } from '@/pages/settings';
 import { KitPage } from './pages/kit';
 import { CodeListPage, CodeProblemPage } from './pages/desk/code-page';
 import { DeskHome } from './pages/desk/desk-home';
@@ -29,6 +30,7 @@ const router = createHashRouter([
       { path: '/', element: <HomePage /> },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },
+      { path: '/settings', element: <SettingsPage /> },
       { path: '/leaderboard', element: <LeaderboardPage /> },
       { path: '/daily', element: <DailyPage /> },
       {

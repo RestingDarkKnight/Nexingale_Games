@@ -139,7 +139,7 @@ export function DailyNumberGame({ game, daily, onExit, onPractice, onFinish, ...
                     ? 'border-accent bg-accent/20 text-accent'
                     : t.from
                       ? 'border-info/40 bg-info/10 text-fg hover:bg-info/20'
-                      : 'border-line-strong bg-panel-strong text-fg hover:bg-white/10',
+                      : 'border-line-strong bg-panel-strong text-fg hover:bg-fg/10',
                 )}
               >
                 {t.value}

@@ -131,7 +131,7 @@ export function MentalMathGame({ config, onExit, onPlayAgain, onFinish, ...opts 
                     </span>
                     <span className="num text-muted">{(msPer / 1000).toFixed(1)}s</span>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/8">
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-fg/8">
                     <motion.div
                       className={cn(
                         'h-full rounded-full',
@@ -219,7 +219,7 @@ export function MentalMathGame({ config, onExit, onPlayAgain, onFinish, ...opts 
             <div
               data-testid="typed"
               className={cn(
-                'num mx-auto mt-6 flex h-14 max-w-xs items-center justify-center rounded-xl border bg-black/30 text-3xl',
+                'num mx-auto mt-6 flex h-14 max-w-xs items-center justify-center rounded-xl border bg-well text-3xl',
                 error ? 'border-ask/60' : 'border-line-strong',
               )}
             >
@@ -241,7 +241,7 @@ export function MentalMathGame({ config, onExit, onPlayAgain, onFinish, ...opts 
                   press(k);
                 }}
                 className={cn(
-                  'num grid h-14 place-items-center rounded-xl border border-line bg-panel-strong text-2xl font-medium transition-colors hover:bg-white/10',
+                  'num grid h-14 place-items-center rounded-xl border border-line bg-panel-strong text-2xl font-medium transition-colors hover:bg-fg/10',
                   lastKey === k && 'border-accent/40',
                   /^[0-9]$/.test(k) ? 'text-fg' : 'text-muted',
                 )}

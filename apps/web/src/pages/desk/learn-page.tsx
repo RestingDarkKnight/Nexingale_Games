@@ -93,7 +93,7 @@ function LessonScreen({ lesson }: { lesson: Lesson }) {
         {Array.from({ length: total }, (_, i) => (
           <span
             key={i}
-            className={cn('h-1 flex-1 rounded-full', i <= step ? 'bg-accent' : 'bg-white/10')}
+            className={cn('h-1 flex-1 rounded-full', i <= step ? 'bg-accent' : 'bg-fg/10')}
           />
         ))}
       </div>
@@ -113,7 +113,7 @@ function LessonScreen({ lesson }: { lesson: Lesson }) {
                   {card.big}
                 </p>
                 {card.math && (
-                  <p className="num mt-6 rounded-xl border border-line bg-black/30 px-4 py-3 text-lg text-accent">
+                  <p className="num mt-6 rounded-xl border border-line bg-well px-4 py-3 text-lg text-accent">
                     {card.math}
                   </p>
                 )}

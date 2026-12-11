@@ -41,7 +41,9 @@ export function GoalRing({
             strokeDasharray={`${seg} ${c - seg}`}
             strokeDashoffset={-i * (seg + gap)}
             style={{
-              stroke: lit ? 'var(--color-accent)' : 'rgb(255 255 255 / 0.12)',
+              stroke: lit
+                ? 'var(--color-accent)'
+                : 'color-mix(in oklab, var(--color-fg) 12%, transparent)',
               transition: `stroke 0.4s ease ${0.1 * i}s`,
             }}
           />

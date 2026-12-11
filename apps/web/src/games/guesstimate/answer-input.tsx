@@ -84,7 +84,7 @@ export function AnswerInput({
           const v = parseAmount(e.target.value);
           onChange(v === null ? null : scale === 'pct' ? Math.min(100, v) : v);
         }}
-        className="num h-11 w-full rounded-xl border border-line-strong bg-black/30 px-3 outline-none focus:border-accent"
+        className="num h-11 w-full rounded-xl border border-line-strong bg-well px-3 outline-none focus:border-accent"
       />
     </div>
   );

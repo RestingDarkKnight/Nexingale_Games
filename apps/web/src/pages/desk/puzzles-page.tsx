@@ -81,7 +81,7 @@ export function PuzzlesPage() {
                 <li key={p.id}>
                   <Link
                     to={`/desk/puzzles/${p.id}`}
-                    className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[0.03]"
+                    className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-fg/[0.03]"
                   >
                     <MarkIcon mark={desk.puzzles[p.id]} />
                     <span className="min-w-0 flex-1 truncate font-medium">{p.title}</span>
@@ -116,7 +116,7 @@ function MarkIcon({ mark }: { mark: Mark | undefined }) {
   if (mark === 'revealed')
     return (
       <span
-        className="grid h-5 w-5 place-items-center rounded-full bg-white/8 text-muted"
+        className="grid h-5 w-5 place-items-center rounded-full bg-fg/8 text-muted"
         aria-label="Answer seen"
       >
         <Eye className="h-3 w-3" />

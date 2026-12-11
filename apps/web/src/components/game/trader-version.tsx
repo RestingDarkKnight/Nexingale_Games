@@ -27,7 +27,7 @@ export function TraderVersion({ game }: { game: GameInfo }) {
   const cls =
     'flex items-center gap-3 rounded-2xl border border-line bg-panel p-3 text-left transition-colors';
   return playable ? (
-    <Link to={tv.path ?? `/play/${tv.id}`} className={`${cls} hover:bg-white/5`}>
+    <Link to={tv.path ?? `/play/${tv.id}`} className={`${cls} hover:bg-fg/5`}>
       {body}
     </Link>
   ) : (

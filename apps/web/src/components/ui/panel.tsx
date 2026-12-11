@@ -64,7 +64,7 @@ export function Stat({
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="num rounded-md border border-line-strong bg-white/5 px-1.5 py-0.5 text-[11px] text-muted">
+    <kbd className="num rounded-md border border-line-strong bg-fg/5 px-1.5 py-0.5 text-[11px] text-muted">
       {children}
     </kbd>
   );

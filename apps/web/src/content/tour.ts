@@ -21,7 +21,7 @@ export const TOUR_SECTIONS: Record<SectionId, TourStop> = {
   prep: { title: 'Prep', text: 'Interview drills, puzzles and code.' },
   daily: { title: 'Daily', text: 'New puzzles every day.' },
   boards: { title: 'Boards', text: 'Your best scores.' },
-  me: { title: 'Me', text: 'Progress, looks and this tour.' },
+  me: { title: 'Profile', text: 'Level, streak and bests.' },
 };
 
 export const TOUR_TEXT = {

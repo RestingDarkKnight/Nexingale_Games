@@ -88,7 +88,7 @@ export function Tutorial({
         {steps.map((_, k) => (
           <span
             key={k}
-            className={cn('h-1 flex-1 rounded-full', k <= i ? 'bg-accent' : 'bg-white/10')}
+            className={cn('h-1 flex-1 rounded-full', k <= i ? 'bg-accent' : 'bg-fg/10')}
           />
         ))}
       </div>
@@ -110,7 +110,7 @@ function Scene({ text }: { text: string | undefined }) {
   return (
     <div
       data-testid="tutorial-scene"
-      className="num my-4 grid min-h-20 place-items-center whitespace-pre-line rounded-xl border border-line bg-black/20 px-3 py-4 text-center text-2xl tracking-wide sm:text-3xl"
+      className="num my-4 grid min-h-20 place-items-center whitespace-pre-line rounded-xl border border-line bg-well px-3 py-4 text-center text-2xl tracking-wide sm:text-3xl"
     >
       {text}
     </div>
@@ -197,7 +197,7 @@ function StepView({
             onChange={(e) => {
               setTyped(e.target.value);
             }}
-            className="num h-12 min-w-0 flex-1 rounded-xl border border-line-strong bg-black/30 px-4 text-lg outline-none focus:border-accent"
+            className="num h-12 min-w-0 flex-1 rounded-xl border border-line-strong bg-well px-4 text-lg outline-none focus:border-accent"
           />
           {!answered && (
             <Button type="submit" size="lg" variant="primary">

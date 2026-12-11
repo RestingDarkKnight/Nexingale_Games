@@ -50,7 +50,11 @@ export function GridBackground({ className, cells = 14 }: { className?: string; 
     >
       <defs>
         <pattern id={id} width={CELL} height={CELL} patternUnits="userSpaceOnUse">
-          <path d={`M${CELL} 0H0V${CELL}`} fill="none" stroke="rgb(255 255 255 / 0.07)" />
+          <path
+            d={`M${CELL} 0H0V${CELL}`}
+            fill="none"
+            stroke="color-mix(in oklab, var(--color-fg) 7%, transparent)"
+          />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />

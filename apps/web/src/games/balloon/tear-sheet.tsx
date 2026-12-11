@@ -206,7 +206,7 @@ function Waterfall({ r }: { r: Report }) {
           className="grid grid-cols-[7.5rem_1fr_4.5rem] items-center gap-2 text-sm"
         >
           <span className="text-muted">{i.label}</span>
-          <div className="h-3 overflow-hidden rounded-full bg-white/5">
+          <div className="h-3 overflow-hidden rounded-full bg-fg/5">
             <motion.div
               className={cn(
                 'h-full rounded-full',
@@ -250,7 +250,7 @@ function StopChart({ rows }: { rows: readonly balloon.BalloonRow[] }) {
             key={x.j}
             className={cn('relative h-full flex-1', (x.j === 6 || x.j === 12) && 'ml-1.5')}
           >
-            <div className="absolute inset-x-0 bottom-0 h-full rounded-sm bg-white/[0.03]" />
+            <div className="absolute inset-x-0 bottom-0 h-full rounded-sm bg-fg/[0.03]" />
             <div
               className={cn(
                 'absolute inset-x-0 bottom-0 rounded-sm',

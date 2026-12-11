@@ -368,7 +368,7 @@ const TAPE_SCALE = 36;
 export function Tape({ view }: { view: BalloonView }) {
   return (
     <div
-      className="rounded-xl border border-line bg-black/30 p-2"
+      className="rounded-xl border border-line bg-well p-2"
       aria-label="Tape of finished balloons"
     >
       <div className="flex h-24 items-end gap-[3px]">
@@ -388,7 +388,7 @@ export function Tape({ view }: { view: BalloonView }) {
                 (j === 6 || j === 12) && 'ml-1.5 border-l border-line-strong pl-[3px]',
               )}
             >
-              <div className="absolute inset-x-0 bottom-0 h-full rounded-sm bg-white/[0.03]" />
+              <div className="absolute inset-x-0 bottom-0 h-full rounded-sm bg-fg/[0.03]" />
               <motion.div
                 className={cn(
                   'absolute inset-x-0 bottom-0 rounded-sm',

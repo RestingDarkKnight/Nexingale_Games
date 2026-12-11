@@ -158,7 +158,7 @@ function SudokuBoard({
                 c % 3 !== 2 && 'border-r border-r-line',
                 r % 2 === 1 && r < N - 1 && 'border-b-2 border-b-line-strong',
                 r % 2 === 0 && 'border-b border-b-line',
-                i === sel ? 'bg-accent/25' : related ? 'bg-white/[0.05]' : 'bg-transparent',
+                i === sel ? 'bg-accent/25' : related ? 'bg-fg/[0.05]' : 'bg-transparent',
                 v !== 0 && v === grid[sel] && i !== sel && 'bg-accent/10',
                 given ? 'font-semibold text-fg' : 'text-accent',
                 bad.has(i) && !given && 'text-ask',

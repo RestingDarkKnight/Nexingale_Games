@@ -85,7 +85,7 @@ export function BalloonArt({
         </motion.svg>
       </motion.div>
       <div
-        className="pointer-events-none absolute inset-x-6 bottom-1 h-1 overflow-hidden rounded-full bg-white/6"
+        className="pointer-events-none absolute inset-x-6 bottom-1 h-1 overflow-hidden rounded-full bg-fg/6"
         aria-hidden
       >
         <motion.div

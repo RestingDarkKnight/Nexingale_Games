@@ -36,7 +36,7 @@ export function LevelDots({ level }: { level: 1 | 2 | 3 }) {
       {[1, 2, 3].map((i) => (
         <span
           key={i}
-          className={cn('h-1.5 w-1.5 rounded-full', i <= level ? 'bg-accent' : 'bg-white/10')}
+          className={cn('h-1.5 w-1.5 rounded-full', i <= level ? 'bg-accent' : 'bg-fg/10')}
         />
       ))}
     </span>

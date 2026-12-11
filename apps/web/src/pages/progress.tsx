@@ -1,13 +1,9 @@
-import { ChevronRight, Compass, Flame, Trophy, Zap } from 'lucide-react';
+import { ChevronRight, Flame, Trophy, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
 import { NumberTicker } from '@/components/fx/number-ticker';
 import { GAME_ICONS } from '@/components/shell/game-icon';
-import { ThemePicker } from '@/components/shell/theme-picker';
-import { openTour } from '@/components/shell/tour';
-import { Button } from '@/components/ui/button';
-import { TOUR_TEXT } from '@/content/tour';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GAMES } from '@/lib/games';
 import { dayKey, levelFor, roundsOn, streakInfo, useProgress } from '@/lib/progress';
@@ -42,7 +38,7 @@ export function ProgressPage() {
               {lvl.into}/{lvl.needed} XP → Lv {lvl.level + 1}
             </span>
           </div>
-          <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-fg/10">
             <motion.div
               className="h-full rounded-full bg-linear-to-r from-accent to-bid"
               initial={{ width: 0 }}
@@ -79,7 +75,7 @@ export function ProgressPage() {
                         ? 'bg-info/70'
                         : n > 0
                           ? 'bg-bid/30'
-                          : 'bg-white/8',
+                          : 'bg-fg/8',
                   )}
                 />
               );
@@ -109,7 +105,7 @@ export function ProgressPage() {
                 <Link
                   to={`/play/${g.id}`}
                   aria-label={`${p ? 'Play again' : 'Play'}: ${g.name}`}
-                  className="num grid grid-cols-[1fr_3rem_3.5rem_3.5rem_1.25rem] items-center gap-2 px-4 py-3 text-sm transition-colors hover:bg-white/[0.03]"
+                  className="num grid grid-cols-[1fr_3rem_3.5rem_3.5rem_1.25rem] items-center gap-2 px-4 py-3 text-sm transition-colors hover:bg-fg/[0.03]"
                 >
                   <span className="flex min-w-0 items-center gap-2 font-sans">
                     <Icon className="h-4 w-4 shrink-0 text-accent" />
@@ -125,10 +121,6 @@ export function ProgressPage() {
           })}
         </ul>
       </Panel>
-      <ThemePicker />
-      <Button variant="ghost" size="sm" className="mt-6" onClick={openTour}>
-        <Compass className="h-4 w-4" /> {TOUR_TEXT.replay}
-      </Button>
     </div>
   );
 }
