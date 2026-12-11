@@ -4,28 +4,34 @@ import { EMPTY_DESK } from '@/desk/store';
 
 import { gameById } from './games';
 import { EMPTY_PROGRESS, recordSession } from './progress';
-import { LIBRARY, NO_FILTER, entryProgress, filterLibrary, isNew } from './library';
+import {
+  CATEGORIES,
+  FEATURED_ID,
+  LIBRARY,
+  NO_FILTER,
+  entryProgress,
+  filterLibrary,
+  isNew,
+} from './library';
 
 const names = (c: string) => LIBRARY.filter((e) => e.category === c).map((e) => e.name);
 
 describe('library', () => {
-  it('files the games under the three categories Pravir listed', () => {
-    expect(names('quant')).toEqual(
-      expect.arrayContaining([
-        'Mental Math Blitz',
-        'Probability Arena',
-        'Fermi Estimation',
-        'Daily Number',
-      ]),
-    );
+  it('puts the public games first, then quant, trading and interview packs', () => {
+    expect(CATEGORIES.map((c) => c.id)).toEqual(['public', 'quant', 'trading', 'interview']);
+    expect(names('public')).toEqual([
+      'Balloon Pop',
+      'Higher or Lower',
+      'Guesstimate',
+      'Daily Number',
+    ]);
+    expect(names('quant')).toEqual(['Mental Math Blitz', 'Probability Arena', 'Fermi Estimation']);
     expect(names('trading')).toEqual(
       expect.arrayContaining([
         'Make Me a Market',
-        'Balloon Pop',
         'ETF Arbitrage',
         'Market of Cards',
         'Order Book Wars',
-        'Higher or Lower',
       ]),
     );
     expect(names('interview')).toEqual([
@@ -34,6 +40,7 @@ describe('library', () => {
       'Market Making Challenges',
       'Risk Management Challenges',
     ]);
+    expect(FEATURED_ID).toBe('balloon_pop');
   });
 
   it('has Balloon Pop once (Trader Mode lives inside it)', () => {

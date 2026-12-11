@@ -11,9 +11,10 @@ import type { DeskState } from '@/desk/store';
 import { CLASSIC_SITE } from './games';
 import type { Progress } from './progress';
 
-export type Category = 'quant' | 'trading' | 'interview';
+export type Category = 'public' | 'quant' | 'trading' | 'interview';
 
 export const CATEGORIES: readonly { id: Category; label: string }[] = [
+  { id: 'public', label: 'Public Games' },
   { id: 'quant', label: 'Quant & Mathematics' },
   { id: 'trading', label: 'Trading & Markets' },
   { id: 'interview', label: 'Interview Practice' },
@@ -50,6 +51,58 @@ export interface LibraryEntry {
 }
 
 export const LIBRARY: readonly LibraryEntry[] = [
+  // Public Games: simple, quick, for everyone
+  {
+    id: 'balloon_pop',
+    name: 'Balloon Pop',
+    description: 'Pump for reward, bank before it bursts. Trader Mode inside.',
+    category: 'public',
+    difficulty: 1,
+    minutes: '2–6 min',
+    maxMinutes: 6,
+    status: 'live',
+    href: '/play/balloon_pop?mode=basic',
+    gameId: 'balloon_pop',
+  },
+  {
+    id: 'higher_lower',
+    name: 'Higher or Lower',
+    description: 'Call the next card. Counting what has gone pays.',
+    category: 'public',
+    difficulty: 1,
+    minutes: '1–2 min',
+    maxMinutes: 2,
+    status: 'live',
+    href: '/play/higher_lower',
+    gameId: 'higher_lower',
+    added: '2026-12-10',
+  },
+  {
+    id: 'guesstimate',
+    name: 'Guesstimate',
+    description: 'Prices, counts and layered market-sizing guesses.',
+    category: 'public',
+    difficulty: 1,
+    minutes: '3–5 min',
+    maxMinutes: 5,
+    status: 'live',
+    href: '/play/guesstimate',
+    gameId: 'guesstimate',
+    added: '2026-12-10',
+  },
+  {
+    id: 'daily_number',
+    name: 'Daily Number',
+    description: 'Five tiles, one target. A new puzzle every day.',
+    category: 'public',
+    difficulty: 1,
+    minutes: '2–5 min',
+    maxMinutes: 5,
+    status: 'live',
+    href: '/play/daily_number',
+    gameId: 'daily_number',
+    added: '2026-12-10',
+  },
   // Quant & Mathematics
   {
     id: 'mental_math',
@@ -86,32 +139,6 @@ export const LIBRARY: readonly LibraryEntry[] = [
     status: 'classic',
     href: `${CLASSIC_SITE}fermi`,
   },
-  {
-    id: 'daily_number',
-    name: 'Daily Number',
-    description: 'Five tiles, one target. A new puzzle every day.',
-    category: 'quant',
-    difficulty: 1,
-    minutes: '2–5 min',
-    maxMinutes: 5,
-    status: 'live',
-    href: '/play/daily_number',
-    gameId: 'daily_number',
-    added: '2026-12-10',
-  },
-  {
-    id: 'guesstimate',
-    name: 'Guesstimate',
-    description: 'Prices, counts and layered market-sizing guesses.',
-    category: 'quant',
-    difficulty: 1,
-    minutes: '3–5 min',
-    maxMinutes: 5,
-    status: 'live',
-    href: '/play/guesstimate',
-    gameId: 'guesstimate',
-    added: '2026-12-10',
-  },
   // Trading & Markets
   {
     id: 'make_me_a_market',
@@ -124,31 +151,6 @@ export const LIBRARY: readonly LibraryEntry[] = [
     status: 'live',
     href: '/play/make_me_a_market',
     gameId: 'make_me_a_market',
-  },
-  {
-    id: 'balloon_pop',
-    name: 'Balloon Pop',
-    description: 'Pump for reward, bank before it bursts. Trader Mode inside.',
-    category: 'trading',
-    difficulty: 1,
-    minutes: '2–6 min',
-    maxMinutes: 6,
-    status: 'live',
-    href: '/play/balloon_pop?mode=basic',
-    gameId: 'balloon_pop',
-  },
-  {
-    id: 'higher_lower',
-    name: 'Higher or Lower',
-    description: 'Call the next card. Counting what has gone pays.',
-    category: 'trading',
-    difficulty: 1,
-    minutes: '1–2 min',
-    maxMinutes: 2,
-    status: 'live',
-    href: '/play/higher_lower',
-    gameId: 'higher_lower',
-    added: '2026-12-10',
   },
   {
     id: 'etf_arbitrage',
@@ -241,7 +243,7 @@ export const LIBRARY: readonly LibraryEntry[] = [
 ];
 
 /** The flagship shown at the top of the library. */
-export const FEATURED_ID: ArtId = 'make_me_a_market';
+export const FEATURED_ID: ArtId = 'balloon_pop';
 
 export const DIFFICULTY = ['Easy', 'Medium', 'Hard'] as const;
 
