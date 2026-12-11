@@ -39,10 +39,10 @@ describe('Balloon Risk (web)', () => {
     vi.useRealTimers();
   });
 
-  it('offers the two modes and locks the basic balloon count once started', () => {
+  it('opens in Public Mode and locks the basic balloon count once started', () => {
     const clock = setup();
-    expect(screen.getByRole('heading', { name: 'Balloon Risk' })).toBeInTheDocument();
-    click(/Balloon Pop/);
+    expect(screen.getByRole('heading', { level: 1, name: 'Balloon Pop' })).toBeInTheDocument();
+    expect(screen.getByText('Public Mode')).toBeInTheDocument();
     const counts = screen.getByRole('radiogroup', { name: 'Balloons' });
     for (const n of ['5', '10', '15', '20'])
       expect(within(counts).getByRole('radio', { name: n })).toBeInTheDocument();
@@ -70,7 +70,6 @@ describe('Balloon Risk (web)', () => {
 
   it('plays a full basic session to the results screen and records XP', () => {
     const clock = setup();
-    click(/Balloon Pop/);
     fireEvent.click(
       within(screen.getByRole('radiogroup', { name: 'Balloons' })).getByRole('radio', {
         name: '5',
@@ -92,10 +91,13 @@ describe('Balloon Risk (web)', () => {
 
   it("Trader's Balloon shows 01/18, the act card, and cannot change the count", () => {
     const clock = setup();
-    click(/Trader's Balloon/);
+    click(/Switch to Trader Mode/);
+    expect(screen.getByRole('heading', { level: 1, name: 'Trader Mode' })).toBeInTheDocument();
+    expect(screen.getByText('18 balloons. Every decision counts.')).toBeInTheDocument();
+    // Switching does not start a round.
+    expect(screen.queryByTestId('balloon-status')).toBeNull();
     expect(screen.queryByRole('radiogroup', { name: 'Balloons' })).toBeNull();
-    expect(screen.getAllByText(/18 balloons/).length).toBeGreaterThan(0);
-    click(/Start game/);
+    click(/Start Trader Challenge/);
     expect(screen.getByTestId('balloon-status')).toHaveTextContent('BALLOON 01/18 · ACT I');
     expect(screen.getByTestId('act-card')).toHaveTextContent('Memoryless');
     clock.advance(400);
@@ -105,8 +107,8 @@ describe('Balloon Risk (web)', () => {
 
   it('a full trader session ends on the tear sheet with 18 balloons of reasoning', () => {
     const clock = setup();
-    click(/Trader's Balloon/);
-    click(/Start game/);
+    click(/Switch to Trader Mode/);
+    click(/Start Trader Challenge/);
     for (let i = 0; i < 18; i++) {
       clock.advance(300);
       fireEvent.keyDown(window, { key: 'Enter' });
@@ -118,9 +120,22 @@ describe('Balloon Risk (web)', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(18);
   });
 
+  it('switches back to Public Mode and keeps separate bests per mode', () => {
+    localStorage.setItem(
+      'ta.balloon.v1',
+      JSON.stringify({ bests: { 'basic:normal:10': 140, 'trader:dqs': 0.625 } }),
+    );
+    setup();
+    expect(screen.getByText('140')).toBeInTheDocument();
+    click(/Switch to Trader Mode/);
+    expect(screen.getByText('62.5%')).toBeInTheDocument();
+    expect(screen.queryByText('140')).toBeNull();
+    click(/Back to Public Mode/);
+    expect(screen.getByRole('heading', { level: 1, name: 'Balloon Pop' })).toBeInTheDocument();
+  });
+
   it('timed mode banks the balloon when the countdown runs out', () => {
     const clock = setup();
-    click(/Balloon Pop/);
     fireEvent.click(
       within(screen.getByRole('radiogroup', { name: 'Timer' })).getByRole('radio', { name: '3s' }),
     );
@@ -136,9 +151,9 @@ describe('Balloon Risk (web)', () => {
 
   it('coach mode shows the burst chance and EV, only in practice', () => {
     setup();
-    click(/Trader's Balloon/);
+    click(/Switch to Trader Mode/);
     fireEvent.click(screen.getByRole('checkbox'));
-    click(/Start game/);
+    click(/Start Trader Challenge/);
     expect(screen.getByTestId('coach')).toHaveTextContent('10.0%');
   });
 });
