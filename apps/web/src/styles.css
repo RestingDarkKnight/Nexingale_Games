@@ -101,8 +101,8 @@
 }
 
 /*
- * Ivory (default from 11 Dec 2026): warm editorial light theme. Ivory page, white cards, warm hairlines,
- * one vermilion accent. Serif display face for headings and card titles; Plex Sans for UI; mono for numbers.
+ * Plum (default from 11 Dec 2026; id stays 'ivory'): editorial light theme. Blush page, white cards,
+ * rose hairlines, one deep plum accent (Pravir picked Plum & Rose over ivory + vermilion, 11 Dec). Serif display face for headings and card titles; Plex Sans for UI; mono for numbers.
  */
 [data-theme='ivory'] {
   --scheme: light;
@@ -113,24 +113,24 @@
   --display-weight: 400;
   --display-case: none;
   --display-spacing: -0.015em;
-  --color-ink: #f5f1ec;
+  --color-ink: #f6f3f1;
   --color-panel: #ffffff;
-  --color-panel-strong: #efe7de;
+  --color-panel-strong: #efe4ea;
   --color-card: #ffffff;
-  --color-surface: #efe7de;
-  --color-sidebar: #faf7f3;
-  --color-line: #e5ddd4;
-  --color-line-strong: #d6cbbf;
-  --color-fg: #242321;
-  --color-muted: #77716a;
+  --color-surface: #efe4ea;
+  --color-sidebar: #fbf8f7;
+  --color-line: #e6dde0;
+  --color-line-strong: #d3c6cb;
+  --color-fg: #2a1f2b;
+  --color-muted: #776d74;
   --color-bid: #2f7d55;
-  --color-ask: #c2412d;
+  --color-ask: #b4413a;
   --color-warn: #b7791f;
   --color-info: #2f6fa3;
-  --color-accent: #e34b2f;
+  --color-accent: #7a2e5a;
   --color-on-accent: #ffffff;
-  --color-well: #f8f4ef;
-  --shadow-card: 0 1px 2px rgb(60 40 20 / 0.04), 0 4px 14px -6px rgb(60 40 20 / 0.08);
+  --color-well: #f9f6f5;
+  --shadow-card: 0 1px 2px rgb(60 30 50 / 0.04), 0 4px 14px -6px rgb(60 30 50 / 0.08);
   --radius-lg: 0.375rem;
   --radius-xl: 0.5rem;
   --radius-2xl: 0.75rem;

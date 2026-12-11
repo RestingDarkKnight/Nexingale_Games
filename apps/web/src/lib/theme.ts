@@ -1,6 +1,6 @@
 /** Visual theme (design tokens in styles.css). Saved per device; `?theme=` in the URL overrides it. */
 export const THEMES = [
-  { id: 'ivory', name: 'Ivory', blurb: 'Warm ivory, white cards, serif headings.' },
+  { id: 'ivory', name: 'Plum', blurb: 'Blush page, white cards, plum accent, serif headings.' },
   { id: 'ledger', name: 'Ledger', blurb: 'Amber on blue-black, IBM Plex. Dense and serious.' },
   { id: 'terminal', name: 'Terminal', blurb: 'Lime on black, Geist. Sharp trading desk.' },
   { id: 'arcade', name: 'Arcade', blurb: 'Violet, cyan and pink, Space Grotesk. Playful.' },
