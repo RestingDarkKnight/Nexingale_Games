@@ -22,6 +22,7 @@ import { GamePreview } from '@/components/previews/previews';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { buttonVariants } from '@/components/ui/button';
 import { Panel } from '@/components/ui/panel';
+import { pickGreeting } from '@/content/greetings';
 import { CODE_PROBLEMS } from '@/desk/code-problems';
 import { LESSONS } from '@/desk/lessons';
 import { PUZZLES } from '@/desk/puzzles';
@@ -37,19 +38,10 @@ import { cn } from '@/lib/utils';
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-function greeting(now: Date): string {
-  const h = now.getHours();
-  return h < 5
-    ? 'Good evening'
-    : h < 12
-      ? 'Good morning'
-      : h < 17
-        ? 'Good afternoon'
-        : 'Good evening';
-}
-
 export function DashboardPage() {
   const now = new Date();
+  // A new greeting each visit (Pravir, 11 Dec 2026); fixed for the life of the page.
+  const [hello] = useState(() => pickGreeting(now));
   return (
     <div className="pt-8 sm:pt-12">
       <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -57,7 +49,7 @@ export function DashboardPage() {
           <p className="num text-xs text-muted">
             {now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
-          <h1 className="display mt-1 text-4xl sm:text-5xl">{greeting(now)}</h1>
+          <h1 className="display mt-1 text-4xl sm:text-5xl">{hello}</h1>
         </div>
         <SearchBox />
       </header>
