@@ -1,4 +1,7 @@
 {
   "extends": "@trading-arena/tsconfig/library.json",
-  "include": ["src", "vitest.config.ts"]
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["src", "test", "vitest.config.ts"]
 }
