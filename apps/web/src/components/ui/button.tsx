@@ -10,9 +10,9 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'ui-btn-primary bg-accent text-ink shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-accent)_40%,transparent),0_8px_30px_-8px_color-mix(in_oklab,var(--color-accent)_55%,transparent)] hover:brightness-110',
-        secondary: 'border border-line-strong bg-panel-strong text-fg hover:bg-white/10',
-        ghost: 'ui-btn-ghost text-muted hover:bg-white/5 hover:text-fg',
+          'ui-btn-primary bg-accent text-on-accent shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-accent)_40%,transparent),0_8px_30px_-8px_color-mix(in_oklab,var(--color-accent)_55%,transparent)] hover:brightness-110',
+        secondary: 'border border-line-strong bg-panel-strong text-fg hover:bg-fg/10',
+        ghost: 'ui-btn-ghost text-muted hover:bg-fg/5 hover:text-fg',
         bid: 'border border-bid/30 bg-bid/10 text-bid hover:bg-bid/20',
         ask: 'border border-ask/30 bg-ask/10 text-ask hover:bg-ask/20',
       },
@@ -43,6 +43,7 @@ export function Button({ className, variant, size, shine, children, type, ...pro
       {shine && (
         <span
           aria-hidden
+          data-slot="sheen"
           className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 animate-[sheen_2.8s_ease-in-out_infinite] bg-linear-to-r from-transparent via-white/45 to-transparent"
         />
       )}

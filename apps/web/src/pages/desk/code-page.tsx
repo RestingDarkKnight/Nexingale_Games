@@ -27,7 +27,7 @@ export function CodeListPage() {
           <li key={p.id}>
             <Link
               to={`/desk/code/${p.id}`}
-              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[0.03]"
+              className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-fg/[0.03]"
             >
               {desk.code[p.id] ? (
                 <span
@@ -161,7 +161,7 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
         className="mt-4"
       />
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-black/40">
+      <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-well">
         <div className="num flex items-center justify-between border-b border-line px-4 py-2 text-[11px] text-muted">
           <span>{lang === 'py' ? `${spec.fn}.py` : `${spec.fn}.js`}</span>
           <span className="hidden sm:inline">Ctrl + Enter to run</span>
@@ -255,7 +255,7 @@ function CodeScreen({ problem: p }: { problem: CodeProblem }) {
       )}
 
       {showSolution && (
-        <pre className="num mt-4 overflow-x-auto rounded-2xl border border-line bg-black/40 p-4 text-sm leading-6">
+        <pre className="num mt-4 overflow-x-auto rounded-2xl border border-line bg-well p-4 text-sm leading-6">
           {spec.solution}
         </pre>
       )}

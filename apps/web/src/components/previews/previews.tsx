@@ -29,7 +29,7 @@ function Stage({
       ref={innerRef}
       aria-hidden
       className={cn(
-        'relative h-36 overflow-hidden rounded-xl border border-line bg-[radial-gradient(120%_120%_at_50%_0%,rgb(255_255_255/0.05),transparent_60%)] bg-black/30',
+        'relative h-36 overflow-hidden rounded-xl border border-line bg-[radial-gradient(120%_120%_at_50%_0%,rgb(255_255_255/0.05),transparent_60%)] bg-well',
         className,
       )}
     >
@@ -167,10 +167,10 @@ function PricePreview({ still }: PreviewProps) {
   return (
     <Stage innerRef={ref} className="flex flex-col justify-center gap-3 px-5">
       <div className="flex items-center justify-between">
-        <span className="rounded-md bg-white/8 px-2 py-1 text-xs">{item.name}</span>
+        <span className="rounded-md bg-fg/8 px-2 py-1 text-xs">{item.name}</span>
         <span className="num text-lg font-semibold text-warn">₹{g.toLocaleString('en-IN')}</span>
       </div>
-      <div className="relative h-2 rounded-full bg-white/8">
+      <div className="relative h-2 rounded-full bg-fg/8">
         <motion.span
           className="absolute -top-1 h-4 w-1 rounded-full bg-warn"
           animate={{ left: `${(100 * g) / max}%` }}
@@ -236,14 +236,14 @@ function BalloonPreview({ still }: PreviewProps) {
                 animate={{ width: size, height: size * 1.15 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 14 }}
               />
-              <span className="h-6 w-px bg-white/30" />
+              <span className="h-6 w-px bg-fg/30" />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
       <div className="mb-1 w-20 space-y-1.5">
         <p className="num text-[11px] text-muted">pumps {Math.min(k, 7)}</p>
-        <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+        <div className="h-1.5 overflow-hidden rounded-full bg-fg/10">
           <motion.div
             className="h-full rounded-full bg-linear-to-r from-bid via-warn to-ask"
             animate={{ width: `${risk * 100}%` }}
@@ -407,7 +407,7 @@ function MentalMathPreview({ still }: PreviewProps) {
       <div
         className={cn(
           'num flex h-10 min-w-28 items-center justify-center rounded-lg border px-3 text-xl transition-colors',
-          done ? 'border-bid/60 bg-bid/10 text-bid' : 'border-line-strong bg-black/30',
+          done ? 'border-bid/60 bg-bid/10 text-bid' : 'border-line-strong bg-well',
         )}
       >
         {typed}
@@ -449,7 +449,7 @@ function FermiPreview() {
           <span key={t}>{t}</span>
         ))}
       </div>
-      <div className="relative h-2 rounded-full bg-white/8">
+      <div className="relative h-2 rounded-full bg-fg/8">
         <span className="absolute inset-y-0 left-[30%] w-[28%] rounded-full bg-info/40" />
       </div>
     </Stage>

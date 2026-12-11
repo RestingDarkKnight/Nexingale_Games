@@ -110,7 +110,7 @@ export function ProbabilityGame({ config, onExit, onPlayAgain, onFinish, ...opts
                   h?.outcome === 'correct' && 'bg-bid',
                   h?.outcome === 'wrong' && 'bg-ask',
                   h && h.outcome !== 'correct' && h.outcome !== 'wrong' && 'bg-warn',
-                  !h && (i === view.index ? 'bg-fg/50' : 'bg-white/10'),
+                  !h && (i === view.index ? 'bg-fg/50' : 'bg-fg/10'),
                 )}
               />
             );
@@ -190,7 +190,7 @@ export function ProbabilityGame({ config, onExit, onPlayAgain, onFinish, ...opts
             autoComplete="off"
             autoFocus
             maxLength={24}
-            className="num h-12 flex-1 rounded-xl border border-line-strong bg-black/30 px-4 text-lg outline-none placeholder:text-muted/60 focus:border-accent/60"
+            className="num h-12 flex-1 rounded-xl border border-line-strong bg-well px-4 text-lg outline-none placeholder:text-muted/60 focus:border-accent/60"
           />
           <Button type="submit" variant="primary" size="lg">
             Submit
@@ -293,7 +293,7 @@ function Results({
                   {t.correct}/{t.asked}
                 </span>
               </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/8">
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-fg/8">
                 <motion.div
                   className="h-full rounded-full bg-bid"
                   initial={{ width: 0 }}

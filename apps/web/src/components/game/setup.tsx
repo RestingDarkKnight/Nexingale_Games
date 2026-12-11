@@ -57,7 +57,7 @@ export function Setup({
   const controls = (
     <>
       {options}
-      <div className="num rounded-xl border border-line bg-black/20 p-3 text-xs leading-relaxed text-muted">
+      <div className="num rounded-xl border border-line bg-well p-3 text-xs leading-relaxed text-muted">
         {summary}
       </div>
       {best && (

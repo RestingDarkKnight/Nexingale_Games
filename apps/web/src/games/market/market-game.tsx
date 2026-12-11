@@ -344,7 +344,7 @@ export function MarketGame({ config, onExit, onPlayAgain, onFinish, ...opts }: P
                 </motion.li>
               ))}
             </ul>
-            <div className="flex items-center gap-3 rounded-xl border border-line bg-black/20 p-3">
+            <div className="flex items-center gap-3 rounded-xl border border-line bg-well p-3">
               <PlayingCard
                 label={cardLabel(view.revealed[view.round] ?? 0)}
                 red={isRed(view.revealed[view.round] ?? 0)}
@@ -527,7 +527,7 @@ function Tape({ tape }: { tape: market.MarketView['tape'] }) {
                     'grid h-5 w-5 place-items-center rounded text-[11px] font-semibold',
                     a.outcome === 'buy' && 'bg-ask/20 text-ask',
                     a.outcome === 'sell' && 'bg-bid/20 text-bid',
-                    a.outcome === 'pass' && 'bg-white/5 text-muted',
+                    a.outcome === 'pass' && 'bg-fg/5 text-muted',
                   )}
                 >
                   {a.outcome === 'buy' ? 'B' : a.outcome === 'sell' ? 'S' : '·'}
@@ -621,7 +621,7 @@ function Results({
                     {signed(p.value)}
                   </span>
                 </div>
-                <div className="relative mt-1.5 h-2 rounded-full bg-white/8">
+                <div className="relative mt-1.5 h-2 rounded-full bg-fg/8">
                   <div className="absolute inset-y-0 left-1/2 w-px bg-line-strong" />
                   <motion.div
                     className={cn(
@@ -678,7 +678,7 @@ function Results({
                           title={a.informed ? 'informed' : 'noise'}
                           className={cn(
                             'grid h-5 w-5 place-items-center rounded text-[10px]',
-                            a.informed ? 'bg-warn/20 text-warn' : 'bg-white/5 text-muted',
+                            a.informed ? 'bg-warn/20 text-warn' : 'bg-fg/5 text-muted',
                           )}
                         >
                           {a.outcome === 'buy' ? 'B' : a.outcome === 'sell' ? 'S' : '·'}
@@ -719,7 +719,7 @@ function SkillGauge({ value }: { value: number }) {
         <path
           d="M10 80 A70 70 0 0 1 150 80"
           fill="none"
-          stroke="rgb(255 255 255 / 0.08)"
+          stroke="color-mix(in oklab, var(--color-fg) 8%, transparent)"
           strokeWidth="10"
           strokeLinecap="round"
         />

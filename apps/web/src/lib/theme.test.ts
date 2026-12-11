@@ -7,8 +7,13 @@ describe('theme', () => {
     window.localStorage.clear();
   });
 
-  it('defaults to ledger', () => {
-    expect(savedTheme()).toBe('ledger');
+  it('defaults to ivory', () => {
+    expect(savedTheme()).toBe('ivory');
+  });
+
+  it('ignores a theme saved before Ivory became the default', () => {
+    window.localStorage.setItem('nexingale.theme', 'ledger');
+    expect(savedTheme()).toBe('ivory');
   });
 
   it('applies and remembers a theme', () => {
@@ -18,16 +23,16 @@ describe('theme', () => {
   });
 
   it('ignores unknown saved values', () => {
-    window.localStorage.setItem('nexingale.theme', 'neon');
-    expect(savedTheme()).toBe('ledger');
+    window.localStorage.setItem('nexingale.theme.v2', 'neon');
+    expect(savedTheme()).toBe('ivory');
   });
 });
 
 describe('kit', () => {
-  it('defaults to bracket and remembers a pick', async () => {
+  it('defaults to sheet and remembers a pick', async () => {
     const { applyKit, savedKit } = await import('./theme');
     window.localStorage.clear();
-    expect(savedKit()).toBe('bracket');
+    expect(savedKit()).toBe('sheet');
     applyKit('keycap');
     expect(document.documentElement.dataset['kit']).toBe('keycap');
     expect(savedKit()).toBe('keycap');

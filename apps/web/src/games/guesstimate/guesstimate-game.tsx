@@ -309,7 +309,7 @@ function LevelLadder({ level, inLevel }: { level: number; inLevel: number }) {
                     ? 'bg-accent'
                     : L.level === level && k === inLevel
                       ? 'bg-accent/50'
-                      : 'bg-white/10',
+                      : 'bg-fg/10',
                 )}
               />
             ))}

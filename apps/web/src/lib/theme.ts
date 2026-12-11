@@ -1,5 +1,6 @@
 /** Visual theme (design tokens in styles.css). Saved per device; `?theme=` in the URL overrides it. */
 export const THEMES = [
+  { id: 'ivory', name: 'Ivory', blurb: 'Warm ivory, white cards, serif headings.' },
   { id: 'ledger', name: 'Ledger', blurb: 'Amber on blue-black, IBM Plex. Dense and serious.' },
   { id: 'terminal', name: 'Terminal', blurb: 'Lime on black, Geist. Sharp trading desk.' },
   { id: 'arcade', name: 'Arcade', blurb: 'Violet, cyan and pink, Space Grotesk. Playful.' },
@@ -7,7 +8,8 @@ export const THEMES = [
 
 export type ThemeId = (typeof THEMES)[number]['id'];
 
-const KEY = 'nexingale.theme';
+// v2 (11 Dec 2026): Ivory became the default, so every device opens in it once.
+const KEY = 'nexingale.theme.v2';
 const isTheme = (v: unknown): v is ThemeId => THEMES.some((t) => t.id === v);
 
 export function savedTheme(): ThemeId {
@@ -19,7 +21,7 @@ export function savedTheme(): ThemeId {
   } catch {
     // storage blocked: fall through to the default
   }
-  return 'ledger';
+  return 'ivory';
 }
 
 export function applyTheme(id: ThemeId, persist = true): void {
@@ -34,6 +36,7 @@ export function applyTheme(id: ThemeId, persist = true): void {
 
 /** Component finish (layer 2 of the design pass). Same components, three finishes. */
 export const KITS = [
+  { id: 'sheet', name: 'Sheet', blurb: 'White cards, soft shadow, thin warm lines.' },
   { id: 'bracket', name: 'Bracket', blurb: 'Terminal keys: corner ticks, mono labels.' },
   { id: 'hairline', name: 'Hairline', blurb: 'Flat, thin lines, no glow.' },
   { id: 'keycap', name: 'Keycap', blurb: 'Raised, pressable buttons, floating dock.' },
@@ -41,7 +44,7 @@ export const KITS = [
 
 export type KitId = (typeof KITS)[number]['id'];
 
-const KIT_KEY = 'nexingale.kit';
+const KIT_KEY = 'nexingale.kit.v2';
 const isKit = (v: unknown): v is KitId => KITS.some((k) => k.id === v);
 
 export function savedKit(): KitId {
@@ -53,7 +56,7 @@ export function savedKit(): KitId {
   } catch {
     // storage blocked: fall through to the default
   }
-  return 'bracket';
+  return 'sheet';
 }
 
 export function applyKit(id: KitId, persist = true): void {

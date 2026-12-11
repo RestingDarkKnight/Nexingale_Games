@@ -36,7 +36,7 @@ export function TimerRing({ msLeft, totalMs, size = 56, label, className }: Prop
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="rgb(255 255 255 / 0.08)"
+          stroke="color-mix(in oklab, var(--color-fg) 8%, transparent)"
           strokeWidth={4}
         />
         <circle
