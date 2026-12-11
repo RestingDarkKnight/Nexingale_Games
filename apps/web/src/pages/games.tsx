@@ -138,7 +138,7 @@ export function Select({
         onChange={(e) => {
           onChange(e.target.value);
         }}
-        className="cursor-pointer appearance-none bg-transparent outline-none"
+        className="cursor-pointer appearance-none bg-transparent outline-none [field-sizing:content]"
         aria-label={label}
       >
         <option value="all">{label}</option>
@@ -230,7 +230,9 @@ export function ExploreGamesPage() {
   const list = filterLibrary(f);
   const featured = LIBRARY.find((e) => e.id === FEATURED_ID);
   const filtering = JSON.stringify(f) !== JSON.stringify(NO_FILTER);
-  const groups = CATEGORIES.map((c) => ({ ...c, items: list.filter((e) => e.category === c.id) }));
+  // The featured game is shown once, at the top; it joins its section again while filtering.
+  const shown = list.filter((e) => filtering || e.id !== FEATURED_ID);
+  const groups = CATEGORIES.map((c) => ({ ...c, items: shown.filter((e) => e.category === c.id) }));
   return (
     <div className="pt-8 sm:pt-12">
       <PageHead title="Explore the Games">

@@ -23,12 +23,13 @@ describe('ExploreGamesPage', () => {
       .map((r) => r.getAttribute('aria-label'))
       .filter((n) => n !== 'Featured game');
     expect(order).toEqual([
-      'Public Games',
+      'Fun Zone',
       'Quant & Mathematics',
       'Trading & Markets',
       'Interview Practice',
     ]);
     expect(screen.queryByRole('searchbox')).toBeNull();
+    expect(screen.getAllByRole('heading', { name: 'Balloon Pop' })).toHaveLength(1);
   });
 
   it('cards carry art, difficulty and time; planned games are not links', () => {

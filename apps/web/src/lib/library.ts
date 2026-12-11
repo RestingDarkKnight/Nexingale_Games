@@ -14,7 +14,7 @@ import type { Progress } from './progress';
 export type Category = 'public' | 'quant' | 'trading' | 'interview';
 
 export const CATEGORIES: readonly { id: Category; label: string }[] = [
-  { id: 'public', label: 'Public Games' },
+  { id: 'public', label: 'Fun Zone' },
   { id: 'quant', label: 'Quant & Mathematics' },
   { id: 'trading', label: 'Trading & Markets' },
   { id: 'interview', label: 'Interview Practice' },
@@ -51,7 +51,7 @@ export interface LibraryEntry {
 }
 
 export const LIBRARY: readonly LibraryEntry[] = [
-  // Public Games: simple, quick, for everyone
+  // Fun Zone: simple, quick, for everyone
   {
     id: 'balloon_pop',
     name: 'Balloon Pop',
