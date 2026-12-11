@@ -65,7 +65,7 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
     {
       label: 'Library',
       items: [
-        { key: 'games', label: 'Games', icon: Library },
+        { key: 'games', label: 'Games', icon: Library, to: '/games' },
         { key: 'paths', label: 'Learning Paths', icon: GraduationCap, to: '/desk' },
         { key: 'achievements', label: 'Achievements', icon: Award },
       ],
@@ -89,6 +89,7 @@ export function useNavKey(): NavKey | null {
   }
   if (pathname === '/play') return 'play';
   if (pathname === '/prep') return 'prep';
+  if (pathname === '/games') return 'games';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/leaderboard')) return 'boards';
   if (pathname.startsWith('/desk')) return 'paths';
