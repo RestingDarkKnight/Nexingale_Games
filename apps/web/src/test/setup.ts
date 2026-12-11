@@ -5,7 +5,9 @@ import { afterEach, beforeEach } from 'vitest';
 import { GUIDES } from '@/content/guides';
 
 import { markAllSeen, resetOnboardingCache } from '@/lib/onboarding';
+import { resetDeskCache } from '@/desk/store';
 import { resetProgressCache } from '@/lib/progress';
+import { resetResearchCache } from '@/research/store';
 
 // Most tests start past the first-visit instructions; gate tests clear this themselves.
 beforeEach(() => {
@@ -16,6 +18,8 @@ afterEach(() => {
   cleanup();
   localStorage.clear();
   resetProgressCache();
+  resetResearchCache();
+  resetDeskCache();
   resetOnboardingCache();
 });
 
