@@ -24,15 +24,20 @@ describe('DashboardPage', () => {
     resetBookmarksCache();
   });
 
-  it('greets, and recommends a daily puzzle first', () => {
+  it('greets, and features Balloon Pop on top (dailies stay in the Daily card)', () => {
     renderDash();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/\S/);
-    const next = screen.getByRole('region', { name: 'Up next' });
-    expect(within(next).getByText(/Today's puzzle/)).toBeInTheDocument();
-    expect(within(next).getByRole('link', { name: /Start/ })).toHaveAttribute(
+    const feat = screen.getByRole('region', { name: 'Featured game' });
+    expect(within(feat).getByRole('heading', { name: 'Balloon Pop' })).toBeInTheDocument();
+    expect(within(feat).getByRole('link', { name: /Play/ })).toHaveAttribute(
       'href',
-      '/daily/sudoku',
+      '/play/balloon_pop?mode=basic',
     );
+    expect(within(feat).getByRole('link', { name: 'Trader Mode' })).toHaveAttribute(
+      'href',
+      '/play/balloon_pop?mode=trader',
+    );
+    expect(within(feat).queryByText(/Sudoku/)).toBeNull();
   });
 
   it('shows empty states instead of made-up numbers for a new player', () => {

@@ -18,6 +18,7 @@ import { useId, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { GoalRing } from '@/components/fx/goal-ring';
+import { GameArt } from '@/components/art/game-art';
 import { GamePreview } from '@/components/previews/previews';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { buttonVariants } from '@/components/ui/button';
@@ -31,7 +32,7 @@ import { achievements } from '@/lib/achievements';
 import { useBookmarks } from '@/lib/bookmarks';
 import { DAILY_GAMES } from '@/lib/daily';
 import { gameById, type GameInfo } from '@/lib/games';
-import { dailyDone, nextActivity, suggestedGames } from '@/lib/next-activity';
+import { dailyDone, suggestedGames } from '@/lib/next-activity';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { search } from '@/lib/search';
 import { cn } from '@/lib/utils';
@@ -55,7 +56,7 @@ export function DashboardPage() {
       </header>
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="min-w-0 space-y-10">
-          <UpNext now={now} />
+          <UpNext />
           <TrackCard />
           <Suggested />
           <Recent />
@@ -149,47 +150,47 @@ function SearchBox() {
   );
 }
 
-function UpNext({ now }: { now: Date }) {
+/** Balloon Pop leads the dashboard (Pravir, 11 Dec 2026); dailies live in the Daily card. */
+function UpNext() {
   const { progress } = useProgress();
-  const next = nextActivity(progress, now);
+  const g = progress.games['balloon_pop'];
   return (
     <motion.section
-      aria-label="Up next"
+      aria-label="Featured game"
       data-slot="card"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       className="grid overflow-hidden rounded-2xl border border-line bg-card sm:grid-cols-[minmax(0,15rem)_1fr]"
     >
-      <div className="hidden border-line bg-surface/60 p-3 sm:block sm:border-r">
-        {next.gameId ? (
-          <GamePreview id={next.gameId} />
-        ) : (
-          <div className="grid h-36 place-items-center text-muted">
-            <DailyGlyph id={next.title} />
-          </div>
-        )}
-      </div>
+      <GameArt
+        id="balloon_pop"
+        label="Balloon Pop illustration"
+        className="hidden border-line sm:block sm:border-r"
+      />
       <div className="flex flex-col justify-center gap-1 p-5 sm:p-6">
-        <p className="num text-xs text-accent">Up next · {next.reason}</p>
-        <h2 className="display text-3xl">{next.title}</h2>
-        <p className="num flex items-center gap-1 text-xs text-muted">
-          <Clock className="h-3 w-3" aria-hidden /> {next.minutes}
+        <p className="num text-xs text-accent">Featured · Public Games</p>
+        <h2 className="display text-3xl">Balloon Pop</h2>
+        <p className="text-sm text-muted">Pump. Bank. Don’t pop.</p>
+        <p className="num mt-1 flex items-center gap-3 text-xs text-muted">
+          <span className="flex items-center gap-1">
+            <Clock className="h-3 w-3" aria-hidden /> 2–6 min
+          </span>
+          {g && <span>Best {Number.isInteger(g.best) ? g.best : g.best.toFixed(2)}</span>}
         </p>
-        <Link
-          to={next.to}
-          className={cn(buttonVariants({ variant: 'primary', size: 'md' }), 'mt-4 self-start')}
-        >
-          Start <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <Link
+            to="/play/balloon_pop?mode=basic"
+            className={cn(buttonVariants({ variant: 'primary', size: 'md' }))}
+          >
+            Play <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link to="/play/balloon_pop?mode=trader" className="text-sm text-accent hover:underline">
+            Trader Mode
+          </Link>
+        </div>
       </div>
     </motion.section>
   );
-}
-
-function DailyGlyph({ id }: { id: string }) {
-  const d = DAILY_GAMES.find((x) => x.name === id);
-  const Icon = d?.icon ?? Award;
-  return <Icon className="h-14 w-14" strokeWidth={1} aria-hidden />;
 }
 
 /** The interview-prep track, which today is the Desk ladder (role tracks arrive in Stage 6). */
@@ -264,7 +265,7 @@ function TrackCard() {
 
 function Suggested() {
   const { progress } = useProgress();
-  const skip = nextActivity(progress, new Date()).gameId;
+  const skip = 'balloon_pop';
   const games = suggestedGames(progress, skip);
   return (
     <section aria-label="Suggested games">
