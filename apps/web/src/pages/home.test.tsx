@@ -1,22 +1,16 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it } from 'vitest';
-
-import { saveProgress, recordSession, EMPTY_PROGRESS } from '@/lib/progress';
 
 import { HomePage } from './home';
 
-const renderHome = () =>
+const renderHome = (track: 'play' | 'prep' = 'play') =>
   render(
-    <MemoryRouter>
-      <HomePage />
-    </MemoryRouter>,
-  );
-
-const renderAt = (path: string) =>
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <HomePage />
+    <MemoryRouter initialEntries={[`/${track}`]}>
+      <Routes>
+        <Route path="/play" element={<HomePage track="play" />} />
+        <Route path="/prep" element={<HomePage track="prep" />} />
+      </Routes>
     </MemoryRouter>,
   );
 
@@ -45,7 +39,7 @@ describe('HomePage', () => {
       'href',
       '/play/balloon_pop?mode=basic',
     );
-    expect(screen.getByRole('link', { name: /Solve Daily #/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Play' })).toBeInTheDocument();
   });
 
   it('switches to Prep, lists the seven GDD games, and remembers the choice', () => {
@@ -65,39 +59,9 @@ describe('HomePage', () => {
     expect(localStorage.getItem('ta.track.v1')).toBe('prep');
   });
 
-  it('honours ?track=prep in the link', () => {
-    renderAt('/?track=prep');
+  it('opens Prep at /prep', () => {
+    renderHome('prep');
     expect(screen.getByRole('radio', { name: 'Prep' })).toHaveAttribute('aria-checked', 'true');
-  });
-
-  it('leads with a Today card: goal ring, streak, XP and the one next action', () => {
-    renderHome();
-    const today = screen.getByRole('region', { name: 'Today' });
-    expect(within(today).getByText('0 of 3 rounds today')).toBeInTheDocument();
-    expect(within(today).getByRole('link', { name: /Solve Daily #/ })).toHaveAttribute(
-      'href',
-      '/play/daily_number',
-    );
-  });
-
-  it('Prep tab points the Today card at the flagship', () => {
-    renderAt('/?track=prep');
-    const today = screen.getByRole('region', { name: 'Today' });
-    expect(within(today).getByRole('link', { name: /Make a market/ })).toHaveAttribute(
-      'href',
-      '/play/make_me_a_market',
-    );
-  });
-
-  it('shows streak and XP from saved progress (streak needs 3 rounds a day)', () => {
-    let p = EMPTY_PROGRESS;
-    for (let i = 0; i < 3; i++)
-      p = recordSession(p, { gameId: 'mental_math', score: 14, quality: 1, at: new Date() });
-    saveProgress(p);
-    renderHome();
-    const today = screen.getByRole('region', { name: 'Today' });
-    expect(within(today).getByText('3 of 3 rounds today')).toBeInTheDocument();
-    expect(within(today).getByRole('group', { name: 'Day streak' })).toHaveTextContent('1');
-    expect(within(today).getByRole('group', { name: 'XP' })).toHaveTextContent('150');
+    expect(screen.getByRole('heading', { level: 1, name: 'Prep' })).toBeInTheDocument();
   });
 });

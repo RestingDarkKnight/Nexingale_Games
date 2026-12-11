@@ -4,87 +4,54 @@ import {
   Clock,
   Code2,
   ExternalLink,
-  Flame,
   Lock,
   Newspaper,
   Puzzle as PuzzleIcon,
-  Snowflake,
-  Trophy,
-  Zap,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Link } from 'react-router';
+import { Link, Navigate, useNavigate } from 'react-router';
 
-import { GoalRing } from '@/components/fx/goal-ring';
-import { NumberTicker } from '@/components/fx/number-ticker';
 import { SpotlightCard } from '@/components/fx/spotlight-card';
 import { GamePreview } from '@/components/previews/previews';
-import { buttonVariants } from '@/components/ui/button';
 import { Segmented } from '@/components/ui/segmented';
-import { dailyStatus } from '@/games/daily-number/daily-store';
 import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
-import { levelFor, streakInfo, useProgress } from '@/lib/progress';
-import { useTrack } from '@/lib/track';
+import { useProgress } from '@/lib/progress';
+import { TRACK_KEY } from '@/lib/track';
 import { cn } from '@/lib/utils';
-
-export { useTrack } from '@/lib/track';
 
 const TRACKS = [
   { value: 'play', label: 'Play' },
   { value: 'prep', label: 'Prep' },
 ] as const;
 
-export function HomePage() {
-  const [track, setTrack] = useTrack();
+/** The Play and Prep game lists (/play, /prep). The dashboard lives at / since Stage 2. */
+export function HomePage({ track }: { track: Track }) {
+  const navigate = useNavigate();
+  const setTrack = (t: Track) => {
+    try {
+      localStorage.setItem(TRACK_KEY, t);
+    } catch {
+      // Private mode: the tab still switches for this visit.
+    }
+    void navigate(`/${t}`, { replace: true });
+  };
   return (
-    <div className="pt-5 sm:pt-8">
-      <TodayCard track={track} />
+    <div className="pt-8 sm:pt-12">
+      <h1 className="display text-4xl sm:text-5xl">{track === 'play' ? 'Play' : 'Prep'}</h1>
       <Hub track={track} onTrack={setTrack} />
     </div>
   );
 }
 
-/** The first thing on the page: today's goal, streak, XP and the one next action. */
-function TodayCard({ track }: { track: Track }) {
-  const { progress } = useProgress();
-  const now = new Date();
-  const info = streakInfo(progress, now);
-  const lvl = levelFor(progress.xp);
-  const daily = dailyStatus(now);
-  const done = Math.min(info.todayRounds, info.goal);
-  const left = info.goal - done;
-  const cta =
-    track === 'play'
-      ? {
-          to: '/play/daily_number',
-          label: daily.done ? `Daily #${daily.number} ✓` : `Solve Daily #${daily.number}`,
-        }
-      : { to: '/play/make_me_a_market', label: 'Make a market' };
-  // Copy rulebook: one headline, four words at most, in the display face.
-  const headline = info.todayMet
-    ? 'Streak safe'
-    : left === info.goal
-      ? `${info.goal} rounds today`
-      : `${left} more to go`;
-  return (
-    <TodayStrip
-      headline={headline}
-      done={done}
-      goal={info.goal}
-      cta={cta}
-      streak={info.days}
-      streakLit={info.todayMet}
-      freeze={info.freezeReady}
-      xp={progress.xp}
-      level={lvl.level}
-    />
-  );
+/** Old links (/?track=prep) land on the right list. */
+export function TrackRedirect({ track }: { track: Track }) {
+  return <Navigate to={`/${track}`} replace />;
 }
 
 function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) {
   const games = gamesFor(track);
   return (
-    <section id="games" aria-label="Games" className="mt-8 scroll-mt-20">
+    <section id="games" aria-label="Games" className="mt-6 scroll-mt-20">
       <h2 className="sr-only">{track === 'play' ? 'Play games' : 'Prep games'}</h2>
       <Segmented
         label="Track"
@@ -220,96 +187,5 @@ function WatchRow({
         )}
       </SpotlightCard>
     </motion.article>
-  );
-}
-
-/** Today card: goal ring and headline, a ticker line of streak, XP and level, then the next action. */
-function TodayStrip({
-  headline,
-  done,
-  goal,
-  cta,
-  streak,
-  streakLit,
-  freeze,
-  xp,
-  level,
-}: {
-  headline: string;
-  done: number;
-  goal: number;
-  cta: { to: string; label: string };
-  streak: number;
-  streakLit: boolean;
-  freeze: boolean;
-  xp: number;
-  level: number;
-}) {
-  const ticker = (
-    <dl className="num flex items-center divide-x divide-line border-y border-line text-xs">
-      <div
-        role="group"
-        aria-label="Day streak"
-        data-tour="goal"
-        className="flex flex-1 items-center gap-1.5 py-2 pr-3"
-      >
-        <Flame className={cn('h-3.5 w-3.5', streakLit ? 'text-ask' : 'text-muted')} />
-        <dt className="sr-only">Streak</dt>
-        <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
-          <NumberTicker value={streak} />
-          <span className="text-muted">d</span>
-        </dd>
-        {freeze && <Snowflake className="h-3 w-3 text-info" aria-label="Freeze ready" />}
-      </div>
-      <div role="group" aria-label="XP" className="flex flex-1 items-center gap-1.5 px-3 py-2">
-        <Zap className="h-3.5 w-3.5 text-accent" />
-        <dt className="sr-only">XP</dt>
-        <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
-          <NumberTicker value={xp} />
-          <span className="ml-1 text-muted">XP</span>
-        </dd>
-      </div>
-      <div role="group" aria-label="Level" className="flex flex-1 items-center gap-1.5 py-2 pl-3">
-        <Trophy className="h-3.5 w-3.5 text-warn" />
-        <dt className="sr-only">Level</dt>
-        <dd className="ml-auto inline-flex font-semibold whitespace-nowrap">
-          <span className="mr-1 text-muted">Lv</span>
-          <NumberTicker value={level} />
-        </dd>
-      </div>
-    </dl>
-  );
-  const button = (
-    <Link
-      to={cta.to}
-      className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'w-full sm:w-auto')}
-    >
-      {cta.label} <ArrowRight className="h-4 w-4" />
-    </Link>
-  );
-  return (
-    <motion.section
-      aria-label="Today"
-      data-slot="panel"
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="relative rounded-2xl border border-line bg-panel p-4 sm:p-6"
-    >
-      <p className="sr-only">
-        {done} of {goal} rounds today
-      </p>
-      <div className="flex items-center gap-4">
-        <div className="relative grid h-16 w-16 shrink-0 place-items-center">
-          <GoalRing done={done} goal={goal} size={64} stroke={6} className="h-full w-full" />
-          <span className="num absolute text-lg font-semibold">
-            {done}
-            <span className="text-xs text-muted">/{goal}</span>
-          </span>
-        </div>
-        <h1 className="display min-w-0 text-3xl text-balance sm:text-4xl">{headline}</h1>
-      </div>
-      <div className="mt-4">{ticker}</div>
-      <div className="mt-4">{button}</div>
-    </motion.section>
   );
 }

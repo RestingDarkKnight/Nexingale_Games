@@ -56,8 +56,8 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
       label: 'Main',
       items: [
         { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, to: '/' },
-        { key: 'play', label: 'Play', icon: Gamepad2, to: '/?track=play', tour: 'play' },
-        { key: 'prep', label: 'Prep', icon: BookOpenCheck, to: '/?track=prep', tour: 'prep' },
+        { key: 'play', label: 'Play', icon: Gamepad2, to: '/play', tour: 'play' },
+        { key: 'prep', label: 'Prep', icon: BookOpenCheck, to: '/prep', tour: 'prep' },
         { key: 'daily', label: 'Daily', icon: CalendarDays, to: '/daily', tour: 'daily' },
         { key: 'boards', label: 'Boards', icon: Trophy, to: '/leaderboard', tour: 'boards' },
       ],
@@ -87,6 +87,8 @@ export function useNavKey(): NavKey | null {
     const t = params.get('track');
     return t === 'play' || t === 'prep' ? t : 'dashboard';
   }
+  if (pathname === '/play') return 'play';
+  if (pathname === '/prep') return 'prep';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/leaderboard')) return 'boards';
   if (pathname.startsWith('/desk')) return 'paths';

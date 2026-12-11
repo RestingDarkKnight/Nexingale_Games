@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronDown, GraduationCap, Play } from 'lucide-react';
+import { ArrowLeft, Bookmark, ChevronDown, GraduationCap, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -8,9 +8,11 @@ import { GAME_ICONS } from '@/components/shell/game-icon';
 import { Button } from '@/components/ui/button';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GUIDE_TEXT, guideFor } from '@/content/guides';
+import { useBookmarks } from '@/lib/bookmarks';
 import type { GameInfo } from '@/lib/games';
 import { guideSeen, markGuideSeen } from '@/lib/onboarding';
 import { useProgress } from '@/lib/progress';
+import { cn } from '@/lib/utils';
 
 import { Instructions, Tutorial } from './tutorial';
 
@@ -51,6 +53,8 @@ export function Setup({
     if (guide) markGuideSeen(gid, guide.version);
   };
   const best = useProgress().progress.games[game.id];
+  const { list: saved, toggle: toggleSaved } = useBookmarks();
+  const isSaved = saved.includes(game.id);
   // jsdom has no matchMedia; read it defensively.
   const mm = (window as { matchMedia?: Window['matchMedia'] }).matchMedia;
   const wide = mm ? mm('(min-width: 1024px)').matches : false;
@@ -74,9 +78,30 @@ export function Setup({
   );
   return (
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="pt-8">
-      <Link to="/" className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
-        <ArrowLeft className="h-4 w-4" /> Games
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link
+          to={game.tracks.includes('play') ? '/play' : '/prep'}
+          className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
+        >
+          <ArrowLeft className="h-4 w-4" /> Games
+        </Link>
+        <button
+          type="button"
+          aria-pressed={isSaved}
+          onClick={() => {
+            toggleSaved(game.id);
+          }}
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors',
+            isSaved
+              ? 'border-accent/40 bg-accent/10 text-accent'
+              : 'border-line text-muted hover:text-fg',
+          )}
+        >
+          <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
+          {isSaved ? 'Saved' : 'Save'}
+        </button>
+      </div>
       <div className="mt-5 grid items-center gap-4 md:grid-cols-[1fr_20rem]">
         <div className="flex items-center gap-4">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">

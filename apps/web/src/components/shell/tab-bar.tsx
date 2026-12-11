@@ -1,14 +1,20 @@
 /** Phone bottom navigation with a sliding indicator; hidden while a game is open. */
-import { BookOpenCheck, CalendarDays, Gamepad2, Trophy, UserRound } from 'lucide-react';
+import {
+  BookOpenCheck,
+  CalendarDays,
+  Gamepad2,
+  LayoutDashboard,
+  Trophy,
+  UserRound,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 
-import { savedTrack } from '@/lib/track';
 import { cn } from '@/lib/utils';
 
 export const SECTIONS = [
-  { id: 'play', label: 'Play', to: '/?track=play', icon: Gamepad2 },
-  { id: 'prep', label: 'Prep', to: '/?track=prep', icon: BookOpenCheck },
+  { id: 'play', label: 'Play', to: '/play', icon: Gamepad2 },
+  { id: 'prep', label: 'Prep', to: '/prep', icon: BookOpenCheck },
   { id: 'daily', label: 'Daily', to: '/daily', icon: CalendarDays },
   { id: 'boards', label: 'Boards', to: '/leaderboard', icon: Trophy },
   { id: 'me', label: 'Me', to: '/progress', icon: UserRound },
@@ -16,14 +22,22 @@ export const SECTIONS = [
 
 export type SectionId = (typeof SECTIONS)[number]['id'];
 
+/** Phone tabs: Home plus the sections except Me (Profile is in the menu drawer and the top bar). */
+const TABS = [
+  { id: 'home', label: 'Home', to: '/', icon: LayoutDashboard },
+  ...SECTIONS.filter((s) => s.id !== 'me'),
+] as const;
+
 /** Which section the current URL belongs to. */
-export function useSection(): SectionId | null {
+export function useSection(): SectionId | 'home' | null {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
   if (pathname === '/') {
     const q = params.get('track');
-    return q === 'prep' || q === 'play' ? q : savedTrack();
+    return q === 'prep' || q === 'play' ? q : 'home';
   }
+  if (pathname === '/play') return 'play';
+  if (pathname === '/prep') return 'prep';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   // The Desk (quant prep hub) lives under Prep.
   if (pathname.startsWith('/desk')) return 'prep';
@@ -43,7 +57,7 @@ export function TabBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
-        {SECTIONS.map((s) => {
+        {TABS.map((s) => {
           const on = s.id === current;
           const Icon = s.icon;
           return (
@@ -52,7 +66,7 @@ export function TabBar() {
                 to={s.to}
                 aria-current={on ? 'page' : undefined}
                 data-slot="tab"
-                data-tour={`section-${s.id}`}
+                data-tour={s.id === 'home' ? undefined : `section-${s.id}`}
                 className={cn(
                   'relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors',
                   on ? 'text-fg' : 'text-muted',
