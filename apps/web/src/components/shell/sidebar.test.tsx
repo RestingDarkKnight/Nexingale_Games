@@ -21,8 +21,8 @@ describe('Sidebar', () => {
     at('/');
     for (const g of ['Main', 'Library', 'Account']) expect(screen.getByText(g)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/?track=play');
-    expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/?track=prep');
+    expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/play');
+    expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/prep');
     expect(screen.getByRole('link', { name: 'Daily' })).toHaveAttribute('href', '/daily');
     expect(screen.getByRole('link', { name: 'Boards' })).toHaveAttribute('href', '/leaderboard');
     expect(screen.getByRole('link', { name: 'Learning Paths' })).toHaveAttribute('href', '/desk');
@@ -38,7 +38,7 @@ describe('Sidebar', () => {
   });
 
   it('marks the active entry from the URL', () => {
-    at('/?track=prep');
+    at('/prep');
     expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current');
   });

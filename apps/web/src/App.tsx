@@ -1,8 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { createHashRouter, RouterProvider } from 'react-router';
+import { createHashRouter, RouterProvider, useSearchParams } from 'react-router';
 
 import { Layout } from '@/components/shell/layout';
-import { HomePage } from '@/pages/home';
+import { DashboardPage } from '@/pages/dashboard';
+import { HomePage, TrackRedirect } from '@/pages/home';
 import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
 import { ProgressPage } from '@/pages/progress';
@@ -22,12 +23,21 @@ const CrownsScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/crowns-screen')).CrownsScreen,
 }));
 
+/** `/` is the dashboard; old `/?track=` links go to the Play or Prep list. */
+function Root() {
+  const [params] = useSearchParams();
+  const t = params.get('track');
+  return t === 'play' || t === 'prep' ? <TrackRedirect track={t} /> : <DashboardPage />;
+}
+
 // Hash routes: deep links work on GitHub Pages without server rewrites.
 const router = createHashRouter([
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <HomePage /> },
+      { path: '/', element: <Root /> },
+      { path: '/play', element: <HomePage track="play" /> },
+      { path: '/prep', element: <HomePage track="prep" /> },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },
       { path: '/settings', element: <SettingsPage /> },
@@ -59,7 +69,7 @@ const router = createHashRouter([
       { path: '/desk/wire', element: <WirePage /> },
       { path: '/desk/code', element: <CodeListPage /> },
       { path: '/desk/code/:id', element: <CodeProblemPage /> },
-      { path: '*', element: <HomePage /> },
+      { path: '*', element: <DashboardPage /> },
     ],
   },
 ]);

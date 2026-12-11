@@ -12,27 +12,26 @@ const at = (path: string) =>
   );
 
 describe('TabBar', () => {
-  it('links the five sections', () => {
+  it('links Home and four sections', () => {
     at('/');
     const nav = screen.getByRole('navigation', { name: 'Sections' });
     expect(nav).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/?track=play');
-    expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/?track=prep');
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/play');
+    expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/prep');
     expect(screen.getByRole('link', { name: 'Daily' })).toHaveAttribute('href', '/daily');
     expect(screen.getByRole('link', { name: 'Boards' })).toHaveAttribute('href', '/leaderboard');
-    expect(screen.getByRole('link', { name: 'Me' })).toHaveAttribute('href', '/progress');
   });
 
-  it('marks the current section, using the saved track on the home page', () => {
-    localStorage.setItem('ta.track.v1', 'prep');
+  it('marks Home on the dashboard and the list on /prep', () => {
     at('/');
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('follows the Play and Prep pages', () => {
+    at('/prep');
     expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Play' })).not.toHaveAttribute('aria-current');
-  });
-
-  it('follows ?track and the progress page', () => {
-    at('/?track=play');
-    expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('is hidden while a game is open', () => {
