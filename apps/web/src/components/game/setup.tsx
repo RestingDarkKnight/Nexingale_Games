@@ -192,7 +192,7 @@ export function Setup({
         <GameArt
           id={game.id}
           label={`${game.name} illustration`}
-          className="hidden border-l border-line md:block"
+          className="order-first h-36 border-b border-line md:order-none md:h-auto md:border-b-0 md:border-l"
         />
       </section>
       {banner}
