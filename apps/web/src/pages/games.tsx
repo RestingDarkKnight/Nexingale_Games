@@ -47,7 +47,13 @@ export function Dots({ level }: { level: 1 | 2 | 3 }) {
   );
 }
 
-function Badge({ children, tone = 'accent' }: { children: ReactNode; tone?: 'accent' | 'muted' }) {
+export function Badge({
+  children,
+  tone = 'accent',
+}: {
+  children: ReactNode;
+  tone?: 'accent' | 'muted';
+}) {
   return (
     <span
       className={cn(
@@ -107,7 +113,7 @@ function useFilter() {
   return [f, set, reset] as const;
 }
 
-function Select({
+export function Select({
   label,
   value,
   onChange,

@@ -89,7 +89,9 @@ describe('routes', () => {
   it('sends old ?track links to the Play and Prep pages', async () => {
     window.location.hash = '#/?track=prep';
     render(<App />);
-    expect(await screen.findByRole('heading', { level: 1, name: 'Prep' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Interview Prep' }),
+    ).toBeInTheDocument();
     window.location.hash = '#/';
   });
 });

@@ -4,7 +4,7 @@ import { createHashRouter, RouterProvider, useSearchParams } from 'react-router'
 import { Layout } from '@/components/shell/layout';
 import { DashboardPage } from '@/pages/dashboard';
 import { ExploreGamesPage, GamesCatalogPage } from '@/pages/games';
-import { HomePage, TrackRedirect } from '@/pages/home';
+import { TrackRedirect } from '@/pages/home';
 import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
 import { ProgressPage } from '@/pages/progress';
@@ -16,6 +16,9 @@ import { DeskHome } from './pages/desk/desk-home';
 import { LearnPage, LessonPage } from './pages/desk/learn-page';
 import { PuzzlePage, PuzzlesPage } from './pages/desk/puzzles-page';
 import { WirePage } from './pages/desk/wire-page';
+import { PrepPage } from './pages/prep/prep-home';
+import { PaperPage, ResearchPage } from './pages/prep/research-page';
+import { RoleTrackPage } from './pages/prep/track-page';
 
 const SudokuScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/sudoku-screen')).SudokuScreen,
@@ -39,7 +42,10 @@ const router = createHashRouter([
       { path: '/', element: <Root /> },
       { path: '/play', element: <ExploreGamesPage /> },
       { path: '/games', element: <GamesCatalogPage /> },
-      { path: '/prep', element: <HomePage track="prep" /> },
+      { path: '/prep', element: <PrepPage /> },
+      { path: '/prep/tracks/:role', element: <RoleTrackPage /> },
+      { path: '/prep/research', element: <ResearchPage /> },
+      { path: '/prep/research/:id', element: <PaperPage /> },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },
       { path: '/settings', element: <SettingsPage /> },

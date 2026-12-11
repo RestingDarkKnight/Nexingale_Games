@@ -276,3 +276,115 @@ export function GameArt({
     </div>
   );
 }
+
+/** Prep drawings: role tracks, question collections and research papers. */
+export type PrepArtId =
+  'trader' | 'researcher' | 'developer' | 'papers' | 'warmup' | 'core' | 'hard';
+
+const PREP_ART: Record<PrepArtId, (label: string) => ReactNode> = {
+  trader: (l) => (
+    <Svg label={l}>
+      <path d="M30 112h180" />
+      {[48, 72, 96, 120, 144, 168, 192].map((x, i) => {
+        const o = [70, 58, 76, 50, 62, 40, 46][i] ?? 60;
+        const c = [84, 74, 60, 66, 46, 56, 34][i] ?? 60;
+        const up = c < o;
+        return (
+          <g key={x} stroke={up ? ACC : INK}>
+            <path d={`M${x} ${Math.min(o, c) - 8}v${Math.abs(o - c) + 16}`} />
+            <rect
+              x={x - 6}
+              y={Math.min(o, c)}
+              width="12"
+              height={Math.max(2, Math.abs(o - c))}
+              fill={up ? 'var(--color-card)' : INK}
+            />
+          </g>
+        );
+      })}
+    </Svg>
+  ),
+  researcher: (l) => (
+    <Svg label={l}>
+      <path d="M40 112h160M40 112V28" />
+      <path d="M44 110C80 108 96 36 120 36s40 72 76 74" />
+      <path d="M120 36v76" strokeDasharray="3 4" stroke={ACC} />
+      <text x="128" y="30" fontSize="16" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+        μ
+      </text>
+    </Svg>
+  ),
+  developer: (l) => (
+    <Svg label={l}>
+      <rect x="44" y="26" width="152" height="92" rx="8" fill="var(--color-card)" />
+      <path d="M44 42h152" />
+      <circle cx="56" cy="34" r="2.5" />
+      <circle cx="66" cy="34" r="2.5" />
+      <path d="M66 62l-10 10 10 10M98 62l10 10-10 10" stroke={ACC} />
+      <path d="M118 64h50M118 76h36M118 88h44" />
+    </Svg>
+  ),
+  papers: (l) => (
+    <Svg label={l}>
+      <rect
+        x="86"
+        y="22"
+        width="78"
+        height="100"
+        rx="3"
+        fill="var(--color-card)"
+        transform="rotate(6 125 72)"
+      />
+      <rect x="76" y="20" width="78" height="100" rx="3" fill="var(--color-card)" />
+      <path d="M88 36h54M88 46h40" />
+      <path d="M88 62h54M88 70h54M88 78h46M88 94h54M88 102h30" strokeWidth="1" />
+      <path d="M92 86c8-10 14 6 22-4s12 2 18-6" stroke={ACC} />
+      <circle cx="176" cy="96" r="14" />
+      <path d="M186 106l14 14" />
+    </Svg>
+  ),
+  warmup: (l) => (
+    <Svg label={l}>
+      {die(88, 40, 60, [
+        [0.3, 0.3],
+        [0.7, 0.7],
+      ])}
+      <path d="M60 118h120" strokeDasharray="4 5" />
+      <circle cx="170" cy="44" r="5" stroke={ACC} />
+    </Svg>
+  ),
+  core: (l) => (
+    <Svg label={l}>
+      <circle cx="96" cy="74" r="26" fill="var(--color-card)" />
+      <circle cx="96" cy="74" r="18" strokeDasharray="2 3" />
+      {card(130, 40, 8, <path d="M152 60l-6 10 6 10 6-10z" />, true)}
+      <path d="M50 120h140" />
+    </Svg>
+  ),
+  hard: (l) => (
+    <Svg label={l}>
+      <circle cx="48" cy="70" r="4" fill={INK} />
+      <path d="M48 70L104 42M48 70l56 28M104 42l52-14M104 42l52 14M104 98l52-10M104 98l52 18" />
+      <circle cx="104" cy="42" r="4" fill="var(--color-card)" />
+      <circle cx="104" cy="98" r="4" fill="var(--color-card)" />
+      <circle cx="156" cy="56" r="5" fill={ACC} stroke={ACC} />
+      <path d="M170 56h30" stroke={ACC} strokeDasharray="3 4" />
+    </Svg>
+  ),
+};
+
+export function PrepArt({
+  id,
+  label,
+  className,
+}: {
+  id: PrepArtId;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn('bg-surface/60', className)} data-slot="art">
+      {PREP_ART[id](label)}
+    </div>
+  );
+}

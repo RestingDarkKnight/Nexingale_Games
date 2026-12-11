@@ -2,12 +2,14 @@
 import { CODE_PROBLEMS } from '@/desk/code-problems';
 import { LESSONS } from '@/desk/lessons';
 import { PUZZLES, TOPICS } from '@/desk/puzzles';
+import { BREAKDOWNS } from '@/research/papers';
 
 import { DAILY_GAMES } from './daily';
 import { GAMES } from './games';
+import { ROLE_TRACKS } from './role-tracks';
 
 export interface SearchHit {
-  readonly kind: 'Game' | 'Puzzle' | 'Lesson' | 'Code' | 'Daily';
+  readonly kind: 'Game' | 'Puzzle' | 'Lesson' | 'Code' | 'Daily' | 'Paper' | 'Track';
   readonly title: string;
   readonly detail: string;
   readonly to: string;
@@ -50,6 +52,20 @@ function index(): readonly (SearchHit & { readonly text: string })[] {
       detail: 'Code',
       to: `/desk/code/${c.id}`,
       text: `${c.title} code python javascript`,
+    })),
+    ...BREAKDOWNS.map((p) => ({
+      kind: 'Paper' as const,
+      title: p.title,
+      detail: p.authors,
+      to: `/prep/research/${p.id}`,
+      text: `${p.title} ${p.authors} paper research`,
+    })),
+    ...ROLE_TRACKS.map((t) => ({
+      kind: 'Track' as const,
+      title: t.name,
+      detail: 'Role track',
+      to: `/prep/tracks/${t.id}`,
+      text: `${t.name} role track ${t.skills.join(' ')}`,
     })),
   ];
 }

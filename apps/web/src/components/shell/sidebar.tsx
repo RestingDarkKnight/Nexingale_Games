@@ -88,7 +88,7 @@ export function useNavKey(): NavKey | null {
     return t === 'play' || t === 'prep' ? t : 'dashboard';
   }
   if (pathname === '/play') return 'play';
-  if (pathname === '/prep') return 'prep';
+  if (pathname.startsWith('/prep')) return 'prep';
   if (pathname === '/games') return 'games';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/leaderboard')) return 'boards';
