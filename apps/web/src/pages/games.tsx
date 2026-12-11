@@ -230,7 +230,9 @@ export function ExploreGamesPage() {
   const list = filterLibrary(f);
   const featured = LIBRARY.find((e) => e.id === FEATURED_ID);
   const filtering = JSON.stringify(f) !== JSON.stringify(NO_FILTER);
-  const groups = CATEGORIES.map((c) => ({ ...c, items: list.filter((e) => e.category === c.id) }));
+  // The featured game is shown once, at the top; it joins its section again while filtering.
+  const shown = list.filter((e) => filtering || e.id !== FEATURED_ID);
+  const groups = CATEGORIES.map((c) => ({ ...c, items: shown.filter((e) => e.category === c.id) }));
   return (
     <div className="pt-8 sm:pt-12">
       <PageHead title="Explore the Games">
