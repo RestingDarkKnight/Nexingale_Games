@@ -9,36 +9,20 @@ import {
   Puzzle as PuzzleIcon,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate } from 'react-router';
 
 import { SpotlightCard } from '@/components/fx/spotlight-card';
 import { GamePreview } from '@/components/previews/previews';
-import { Segmented } from '@/components/ui/segmented';
 import { CLASSIC_SITE, gamesFor, type GameInfo, type Track } from '@/lib/games';
 import { useProgress } from '@/lib/progress';
-import { TRACK_KEY } from '@/lib/track';
 import { cn } from '@/lib/utils';
-
-const TRACKS = [
-  { value: 'play', label: 'Play' },
-  { value: 'prep', label: 'Prep' },
-] as const;
 
 /** The Play and Prep game lists (/play, /prep). The dashboard lives at / since Stage 2. */
 export function HomePage({ track }: { track: Track }) {
-  const navigate = useNavigate();
-  const setTrack = (t: Track) => {
-    try {
-      localStorage.setItem(TRACK_KEY, t);
-    } catch {
-      // Private mode: the tab still switches for this visit.
-    }
-    void navigate(`/${t}`, { replace: true });
-  };
   return (
     <div className="pt-8 sm:pt-12">
       <h1 className="display text-4xl sm:text-5xl">{track === 'play' ? 'Play' : 'Prep'}</h1>
-      <Hub track={track} onTrack={setTrack} />
+      <Hub track={track} />
     </div>
   );
 }
@@ -48,18 +32,11 @@ export function TrackRedirect({ track }: { track: Track }) {
   return <Navigate to={`/${track}`} replace />;
 }
 
-function Hub({ track, onTrack }: { track: Track; onTrack: (t: Track) => void }) {
+function Hub({ track }: { track: Track }) {
   const games = gamesFor(track);
   return (
     <section id="games" aria-label="Games" className="mt-6 scroll-mt-20">
       <h2 className="sr-only">{track === 'play' ? 'Play games' : 'Prep games'}</h2>
-      <Segmented
-        label="Track"
-        options={TRACKS}
-        value={track}
-        onChange={onTrack}
-        className="mb-4 hidden sm:inline-flex"
-      />
       {track === 'prep' && <DeskStrip />}
       <div className="grid gap-2 lg:grid-cols-2" data-tour="games">
         {games.map((g, i) => (

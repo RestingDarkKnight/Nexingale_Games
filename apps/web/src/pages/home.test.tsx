@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
@@ -42,9 +42,9 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Play' })).toBeInTheDocument();
   });
 
-  it('switches to Prep, lists the seven GDD games, and remembers the choice', () => {
-    renderHome();
-    fireEvent.click(screen.getByRole('radio', { name: 'Prep' }));
+  it('lists the seven GDD games on Prep, with no Play/Prep switch', () => {
+    renderHome('prep');
+    expect(screen.queryByRole('radio', { name: 'Play' })).toBeNull();
     const hub = screen.getByRole('region', { name: 'Games' });
     expect(within(hub).getAllByRole('article')).toHaveLength(7);
     expect(within(hub).getByRole('link', { name: /Make Me a Market/ })).toHaveAttribute(
@@ -56,12 +56,6 @@ describe('HomePage', () => {
       '/play/balloon_pop',
     );
     expect(within(hub).getAllByText('Soon')).toHaveLength(3);
-    expect(localStorage.getItem('ta.track.v1')).toBe('prep');
-  });
-
-  it('opens Prep at /prep', () => {
-    renderHome('prep');
-    expect(screen.getByRole('radio', { name: 'Prep' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('heading', { level: 1, name: 'Prep' })).toBeInTheDocument();
   });
 });

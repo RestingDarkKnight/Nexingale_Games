@@ -1,15 +1,15 @@
-import { ArrowLeft, Bookmark, ChevronDown, GraduationCap, Play } from 'lucide-react';
+import { ArrowLeft, Bookmark, ChevronDown, Clock, GraduationCap, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
-import { GamePreview } from '@/components/previews/previews';
-import { GAME_ICONS } from '@/components/shell/game-icon';
+import { GameArt } from '@/components/art/game-art';
 import { Button } from '@/components/ui/button';
 import { Eyebrow, Panel } from '@/components/ui/panel';
 import { GUIDE_TEXT, guideFor } from '@/content/guides';
 import { useBookmarks } from '@/lib/bookmarks';
 import type { GameInfo } from '@/lib/games';
+import { CATEGORIES, DIFFICULTY, LIBRARY } from '@/lib/library';
 import { guideSeen, markGuideSeen } from '@/lib/onboarding';
 import { useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
@@ -30,6 +30,12 @@ export function Setup({
   startLabel = 'Start game',
   banner,
   guideId,
+  eyebrow,
+  headerAction,
+  best: bestOverride,
+  objective,
+  tone = 'default',
+  difficulty,
 }: {
   game: GameInfo;
   rules: ReactNode;
@@ -41,8 +47,22 @@ export function Setup({
   banner?: ReactNode;
   /** Which guide to use, if not the game's own (e.g. a daily puzzle on a shared screen). */
   guideId?: string;
+  /** Small line over the title (defaults to the library category). */
+  eyebrow?: ReactNode;
+  /** Shown under the tagline, e.g. Balloon Pop's "Switch to Trader Mode". */
+  headerAction?: ReactNode;
+  /** A mode-specific personal best (Balloon keeps Public and Trader bests apart). null = none yet. */
+  best?: { label: string; value: string } | null;
+  /** One line on what you are trying to do (defaults to the library description). */
+  objective?: string;
+  /** 'trader' = the analytical variant of a game's intro. */
+  tone?: 'default' | 'trader';
+  /** Overrides the library difficulty (Trader Mode is harder than Public Mode). */
+  difficulty?: 1 | 2 | 3;
 }) {
-  const Icon = GAME_ICONS[game.id];
+  const entry = LIBRARY.find((e) => e.gameId === game.id || e.id === game.id);
+  const category = CATEGORIES.find((c) => c.id === entry?.category)?.label;
+  const level = difficulty ?? entry?.difficulty;
   const gid = guideId ?? game.id;
   const guide = guideFor(gid);
   const seenVersion = guideSeen(gid);
@@ -52,7 +72,52 @@ export function Setup({
   const seen = () => {
     if (guide) markGuideSeen(gid, guide.version);
   };
-  const best = useProgress().progress.games[game.id];
+  const record = useProgress().progress.games[game.id];
+  const best =
+    bestOverride !== undefined
+      ? bestOverride
+      : record
+        ? {
+            label: 'Your best',
+            value: Number.isInteger(record.best) ? String(record.best) : record.best.toFixed(2),
+          }
+        : null;
+  const facts: { label: string; value: ReactNode }[] = [
+    ...(level
+      ? [
+          {
+            label: 'Difficulty',
+            value: (
+              <span className="inline-flex items-center gap-2">
+                <span className="inline-flex gap-1" aria-hidden>
+                  {[1, 2, 3].map((i) => (
+                    <span
+                      key={i}
+                      className={cn(
+                        'h-1.5 w-1.5 rounded-full',
+                        i <= level ? 'bg-accent' : 'bg-fg/12',
+                      )}
+                    />
+                  ))}
+                </span>
+                {DIFFICULTY[level - 1]}
+              </span>
+            ),
+          },
+        ]
+      : []),
+    {
+      label: 'Duration',
+      value: (
+        <span className="inline-flex items-center gap-1">
+          <Clock className="h-3 w-3" aria-hidden /> {game.minutes}
+        </span>
+      ),
+    },
+    { label: best?.label ?? 'Your best', value: best ? best.value : '–' },
+    { label: 'Played', value: record ? `${record.plays}×` : '0×' },
+    { label: 'Rewards', value: '20–50 XP' },
+  ];
   const { list: saved, toggle: toggleSaved } = useBookmarks();
   const isSaved = saved.includes(game.id);
   // jsdom has no matchMedia; read it defensively.
@@ -64,11 +129,6 @@ export function Setup({
       <div className="num rounded-xl border border-line bg-well p-3 text-xs leading-relaxed text-muted">
         {summary}
       </div>
-      {best && (
-        <p className="num text-xs text-muted">
-          {best.plays}× · best {Number.isInteger(best.best) ? best.best : best.best.toFixed(2)}
-        </p>
-      )}
     </>
   );
   const start = (
@@ -102,18 +162,39 @@ export function Setup({
           {isSaved ? 'Saved' : 'Save'}
         </button>
       </div>
-      <div className="mt-5 grid items-center gap-4 md:grid-cols-[1fr_20rem]">
-        <div className="flex items-center gap-4">
-          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
-            <Icon className="h-7 w-7" />
-          </div>
-          <div>
-            <h1 className="display text-2xl text-balance sm:text-4xl">{game.name}</h1>
-            <p className="text-sm text-muted">{game.tagline}</p>
-          </div>
+      <section
+        aria-label="About this game"
+        data-tone={tone}
+        className="mt-5 grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-[1fr_minmax(0,20rem)]"
+        data-slot="card"
+      >
+        <div className="flex flex-col justify-center p-6 sm:p-8">
+          <p
+            className={cn(
+              'num text-xs',
+              tone === 'trader' ? 'tracking-[0.2em] text-accent uppercase' : 'text-accent',
+            )}
+          >
+            {eyebrow ?? category}
+          </p>
+          <h1 className="display mt-2 text-4xl text-balance sm:text-5xl">{game.name}</h1>
+          <p className="mt-2 text-[15px] text-muted">{game.tagline}</p>
+          {headerAction && <div className="mt-5">{headerAction}</div>}
+          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 sm:grid-cols-5">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-[11px] text-muted">{f.label}</dt>
+                <dd className="num mt-0.5 text-sm">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <GamePreview id={game.id} />
-      </div>
+        <GameArt
+          id={game.id}
+          label={`${game.name} illustration`}
+          className="hidden border-l border-line md:block"
+        />
+      </section>
       {banner}
       {guide && view === 'intro' && (
         <Instructions
@@ -157,6 +238,25 @@ export function Setup({
               </summary>
               <div className="mt-3 space-y-3">{rules}</div>
             </details>
+            <div className="mt-5 grid gap-4 border-t border-line pt-4 text-sm sm:grid-cols-2">
+              <div>
+                <p className="text-[11px] text-muted">Objective</p>
+                <p className="mt-1">{objective ?? entry?.description ?? game.tagline}</p>
+              </div>
+              <div>
+                <p className="text-[11px] text-muted">Skills tested</p>
+                <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label="Skills tested">
+                  {game.skills.map((k) => (
+                    <li
+                      key={k}
+                      className="rounded-full border border-line bg-well px-2.5 py-0.5 text-xs"
+                    >
+                      {k}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
             {guide && (
               <Button
                 variant="ghost"
