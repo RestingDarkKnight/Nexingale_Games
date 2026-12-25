@@ -6,8 +6,20 @@
 import { riverRail as rr } from '@trading-arena/engine';
 import * as THREE from 'three';
 
-import { EDGE, H, makeLand, placeOf, random, SCALE, toX, toZ, W, type Land } from './land';
-import { boat, building, cart, chimneyOf, house, landmark, tree } from './pieces';
+import { EDGE, H, INK, makeLand, placeOf, random, SCALE, toX, toZ, W, type Land } from './land';
+import {
+  arrow,
+  boat,
+  building,
+  burst,
+  cart,
+  chimneyOf,
+  house,
+  landmark,
+  puff,
+  slab,
+  tree,
+} from './pieces';
 
 export interface BoardLook {
   readonly seats: readonly string[];
@@ -36,7 +48,7 @@ export class BoardScene {
   readonly #renderer: THREE.WebGLRenderer;
   readonly #scene = new THREE.Scene();
   readonly #camera = new THREE.PerspectiveCamera(26, 1, 0.5, 90);
-  readonly #sun = new THREE.DirectionalLight('#fff0d2', 2.5);
+  readonly #sun = new THREE.DirectionalLight('#ffffff', 2.1);
   readonly #land: Land;
   readonly #map: rr.GameMap;
   readonly #look: BoardLook;
@@ -44,17 +56,23 @@ export class BoardScene {
   readonly #onView: () => void;
 
   readonly #owned: { dispose: () => void }[] = [];
-  readonly #paint = new THREE.MeshLambertMaterial({ vertexColors: true });
+  /** Light falls in three flat steps, like ink and paint. */
+  readonly #steps: THREE.DataTexture;
+  readonly #paint: THREE.MeshToonMaterial;
+  /** Outlines: each model again, slightly swollen, inside out and black. */
+  readonly #ink: THREE.MeshBasicMaterial;
+  readonly #inkWidth = { value: 0.02 };
   readonly #glow: THREE.MeshBasicMaterial;
   readonly #tiles = new Map<string, { key: string; mesh: THREE.Mesh; born: number }>();
   readonly #links = new Map<string, { group: THREE.Group; cart: THREE.Mesh; length: number }>();
   readonly #signs = new Map<string, { key: string; mesh: THREE.Mesh; tea: THREE.Mesh }>();
-  readonly #signPaint = new Map<string, THREE.MeshLambertMaterial>();
+  readonly #signPaint = new Map<string, THREE.Material>();
   readonly #models = new Map<string, THREE.BufferGeometry>();
   readonly #marks = new THREE.Group();
-  readonly #beacon: THREE.Mesh;
+  readonly #beacon = new THREE.Group();
+  readonly #pointer: THREE.Mesh;
   readonly #boats: { mesh: THREE.Mesh; at: number }[] = [];
-  readonly #smoke: THREE.InstancedMesh;
+  readonly #smoke: readonly THREE.InstancedMesh[];
   #chimneys: THREE.Vector3[] = [];
 
   readonly #target = new THREE.Vector3();
@@ -91,7 +109,7 @@ export class BoardScene {
     this.#renderer.shadowMap.type = THREE.PCFShadowMap;
     this.#renderer.shadowMap.autoUpdate = false;
 
-    this.#scene.add(new THREE.HemisphereLight('#f3f7ff', '#b99a6b', 1.75));
+    this.#scene.add(new THREE.HemisphereLight('#ffffff', '#e8d8ff', 1.5));
     this.#sun.position.set(-7, 11, 2);
     this.#sun.castShadow = true;
     this.#sun.shadow.mapSize.setScalar(small ? 1536 : 2560);
@@ -99,7 +117,22 @@ export class BoardScene {
     Object.assign(this.#sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, far: 32 });
     this.#scene.add(this.#sun);
 
-    this.#land = makeLand(map, small ? 1.2 : 1.9);
+    this.#steps = this.#keep(
+      new THREE.DataTexture(new Uint8Array([120, 185, 255, 255]), 4, 1, THREE.RedFormat),
+    );
+    this.#steps.needsUpdate = true;
+    this.#paint = this.#keep(
+      new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: this.#steps }),
+    );
+    this.#ink = this.#keep(new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide }));
+    this.#ink.onBeforeCompile = (shader) => {
+      shader.uniforms['inkWidth'] = this.#inkWidth;
+      shader.vertexShader = `attribute vec3 outline;\nuniform float inkWidth;\n${shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\ntransformed += outline * inkWidth;',
+      )}`;
+    };
+    this.#land = makeLand(map, small ? 1.2 : 1.9, this.#steps);
     this.#scene.add(this.#land.mesh);
     this.#glow = new THREE.MeshBasicMaterial({
       color: look.accent,
@@ -107,36 +140,33 @@ export class BoardScene {
       opacity: 0.8,
       depthWrite: false,
     });
-    this.#owned.push(this.#paint, this.#glow);
+    this.#owned.push(this.#glow);
     this.#scenery(map, small);
     this.#places(map);
     this.#scene.add(this.#marks);
 
-    const beam = this.#keep(new THREE.CylinderGeometry(0.42, 0.42, 1.7, 28, 1, true));
-    const light = this.#keep(
-      new THREE.MeshBasicMaterial({
-        color: '#fff3c4',
-        transparent: true,
-        opacity: 0.34,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      }),
+    const star = this.#model('burst', burst);
+    const flash = new THREE.Mesh(
+      star,
+      this.#keep(new THREE.MeshBasicMaterial({ color: '#ffd93b' })),
     );
-    this.#beacon = new THREE.Mesh(beam, light);
-    this.#beacon.visible = false;
-    this.#scene.add(this.#beacon);
+    const edge = new THREE.Mesh(star, this.#keep(new THREE.MeshBasicMaterial({ color: INK })));
+    edge.scale.setScalar(1.07);
+    edge.position.y = -0.006;
+    this.#pointer = this.#solid(this.#model('arrow', () => arrow('#ff5a4f')));
+    this.#beacon.add(edge, flash);
+    this.#beacon.visible = this.#pointer.visible = false;
+    this.#scene.add(this.#beacon, this.#pointer);
 
-    this.#smoke = new THREE.InstancedMesh(
-      this.#keep(new THREE.SphereGeometry(0.07, 8, 6)),
-      this.#keep(
-        new THREE.MeshLambertMaterial({ color: '#f4efe8', transparent: true, opacity: 0.55 }),
-      ),
-      120,
-    );
-    this.#smoke.count = 0;
-    this.#smoke.frustumCulled = false;
-    this.#scene.add(this.#smoke);
-    this.#owned.push(this.#smoke);
+    const cloud = this.#keep(puff());
+    const white = this.#keep(new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+    this.#smoke = [white, this.#ink].map((m) => {
+      const mesh = this.#keep(new THREE.InstancedMesh(cloud, m, 120));
+      mesh.count = 0;
+      mesh.frustumCulled = false;
+      this.#scene.add(mesh);
+      return mesh;
+    });
 
     this.#watch = new IntersectionObserver((seen) => {
       this.#seen = seen.at(-1)?.isIntersecting ?? true;
@@ -158,7 +188,11 @@ export class BoardScene {
     const m = new THREE.Mesh(g, this.#paint);
     m.castShadow = true;
     m.receiveShadow = true;
+    m.add(new THREE.Mesh(g, this.#ink));
     return m;
+  }
+  #tone(color: string): THREE.MeshToonMaterial {
+    return this.#keep(new THREE.MeshToonMaterial({ color, gradientMap: this.#steps }));
   }
 
   /* ---------- what never changes ---------- */
@@ -176,23 +210,25 @@ export class BoardScene {
       tones?: readonly string[],
     ) => {
       const mesh = new THREE.InstancedMesh(this.#keep(g), this.#paint, points.length);
+      const lines = new THREE.InstancedMesh(g, this.#ink, points.length);
       mesh.castShadow = true;
       points.forEach(([x, y], i) => {
         spin.setFromAxisAngle(UP, rnd() * 6.3);
         size.setScalar(scale * (0.75 + rnd() * 0.5));
         spot.set(toX(x), this.#land.height(x, y) - 0.01, toZ(y));
         mesh.setMatrixAt(i, at.compose(spot, spin, size));
+        lines.setMatrixAt(i, at);
         const tone = tones?.[Math.floor(rnd() * tones.length)];
         if (tone) mesh.setColorAt(i, new THREE.Color(tone));
       });
-      this.#scene.add(mesh);
-      this.#owned.push(mesh);
+      this.#scene.add(mesh, lines);
+      this.#owned.push(mesh, lines);
     };
 
     const round: [number, number][] = [];
     const palms: [number, number][] = [];
     const firs: [number, number][] = [];
-    const wanted = small ? 1500 : 2600;
+    const wanted = small ? 1000 : 1500;
     for (let i = 0; i < wanted; i++) {
       const x = rnd() * (W + EDGE * 1.8) - EDGE * 0.9;
       const y = rnd() * (H + EDGE * 1.8) - EDGE * 0.9;
@@ -206,9 +242,9 @@ export class BoardScene {
       else if (shore && rnd() < 0.75) palms.push([x, y]);
       else round.push([x, y]);
     }
-    scatter(tree('round'), round, 1.05, ['#4d8a45', '#5f9c4b', '#3f7a44', '#7ba650']);
-    if (palms.length > 0) scatter(tree('palm'), palms, 1.15, ['#5aa356', '#6fb35c']);
-    if (firs.length > 0) scatter(tree('fir'), firs, 1.2, ['#33684a', '#3f7853']);
+    scatter(tree('round'), round, 1.05, ['#4fbf7f', '#2fa37a', '#8ad27a', '#ffb84d']);
+    if (palms.length > 0) scatter(tree('palm'), palms, 1.15, ['#3fb58a', '#6fd08a']);
+    if (firs.length > 0) scatter(tree('fir'), firs, 1.2, ['#2f8f86', '#3fa796']);
 
     const homes: [number, number][][] = [[], []];
     for (const p of [...this.#map.towns, ...this.#map.markets]) {
@@ -218,6 +254,7 @@ export class BoardScene {
         const y = p.y + (rnd() - 0.62) * 74;
         const room = this.#land.room(x, y);
         if (room < 4.5 || room > 15) continue;
+        if (homes.flat().some((o) => Math.hypot(o[0] - x, o[1] - y) < 10)) continue;
         homes[built % 2]?.push([x, y]);
         built++;
       }
@@ -239,19 +276,15 @@ export class BoardScene {
   }
 
   #places(map: rr.MapId) {
-    const stone = this.#keep(new THREE.MeshLambertMaterial({ color: '#e7d8b8' }));
-    const slab = (x: number, y: number, w: number, d: number) => {
-      const m = new THREE.Mesh(
-        this.#keep(new THREE.BoxGeometry(w / SCALE, 0.07, d / SCALE)),
-        stone,
-      );
-      m.position.set(toX(x), 0.015, toZ(y));
-      m.receiveShadow = true;
+    const base = (x: number, y: number, w: number, d: number) => {
+      const m = this.#solid(this.#model(`slab${w}`, () => slab(w / SCALE, d / SCALE)));
+      m.castShadow = false;
+      m.position.set(toX(x), -0.02, toZ(y));
       this.#scene.add(m);
     };
     const flat = this.#keep(new THREE.PlaneGeometry(0.6, 0.6).rotateX(-Math.PI / 2));
     for (const t of this.#map.towns) {
-      slab(t.x, t.y, t.slots.length * PLOT + 4, PLOT + 4);
+      base(t.x, t.y, t.slots.length * PLOT + 4, PLOT + 4);
       t.slots.forEach((kinds, i) => {
         const sign = new THREE.Mesh(flat, this.#sign(kinds, false));
         const p = this.#plot(`${t.id}:${i}`);
@@ -262,7 +295,7 @@ export class BoardScene {
     }
     const gate = this.#model('landmark', () => landmark(map));
     for (const m of this.#map.markets) {
-      slab(m.x, m.y - 1, 64, 50);
+      base(m.x, m.y - 1, 64, 50);
       const g = this.#solid(gate);
       g.position.set(toX(m.x), 0.05, toZ(m.y - 13));
       this.#scene.add(g);
@@ -281,7 +314,7 @@ export class BoardScene {
   }
 
   /** The picture on an empty plot (what it takes) or a buyer's board (what it wants). */
-  #sign(kinds: readonly rr.Kind[], board: boolean): THREE.MeshLambertMaterial {
+  #sign(kinds: readonly rr.Kind[], board: boolean): THREE.Material {
     const key = `${board ? 'b' : 'p'}${kinds.join()}`;
     const old = this.#signPaint.get(key);
     if (old) return old;
@@ -289,9 +322,9 @@ export class BoardScene {
     canvas.width = canvas.height = 128;
     const ink = canvas.getContext('2d');
     if (ink) {
-      ink.fillStyle = kinds.length === 0 ? '#c9b996' : board ? '#fffaf0' : '#f6ecd6';
+      ink.fillStyle = kinds.length === 0 ? '#d9cfc0' : board ? '#ffffff' : '#fff3d6';
       ink.fillRect(0, 0, 128, 128);
-      ink.strokeStyle = board ? '#4a3a2c' : '#b59a6c';
+      ink.strokeStyle = board ? INK : '#b8a58f';
       ink.lineWidth = board ? 9 : 6;
       if (!board) ink.setLineDash([14, 10]);
       ink.strokeRect(5, 5, 118, 118);
@@ -315,7 +348,7 @@ export class BoardScene {
     const map = this.#keep(new THREE.CanvasTexture(canvas));
     map.colorSpace = THREE.SRGBColorSpace;
     map.anisotropy = 4;
-    const m = this.#keep(new THREE.MeshLambertMaterial({ map }));
+    const m = this.#keep(new THREE.MeshBasicMaterial({ map }));
     this.#signPaint.set(key, m);
     return m;
   }
@@ -399,23 +432,26 @@ export class BoardScene {
     }
     const line = focus ? rr.LINE.get(focus) : undefined;
     if (line) this.#marks.add(this.#strip(line, 0.3, 0.03, this.#glow));
-    this.#beacon.visible = focus !== null;
+    this.#beacon.visible = this.#pointer.visible = focus !== null;
     if (focus) {
       const a = placeOf(line ? line.a : focus);
       const b = placeOf(line ? line.b : focus);
-      this.#beacon.position.set(toX((a.x + b.x) / 2), 0.85, toZ((a.y + b.y) / 2));
-      const wide = line ? 0.5 : halfOf(focus) / 17;
-      this.#beacon.scale.set(wide, 1, line ? 0.5 : 1);
+      const x = toX((a.x + b.x) / 2);
+      const z = toZ((a.y + b.y) / 2);
+      const wide = line ? 0.55 : halfOf(focus) / 24;
+      this.#beacon.position.set(x, 0.022, z);
+      this.#beacon.scale.set(wide, 1, line ? 0.55 : Math.min(wide, 1.1));
+      this.#pointer.position.set(x, 1, z);
     }
     this.#renderer.shadowMap.needsUpdate = true;
     this.#dirty = true;
     this.#started = true;
   }
 
-  #leaf(): THREE.MeshLambertMaterial {
+  #leaf(): THREE.Material {
     const old = this.#signPaint.get('leaf');
     if (old) return old;
-    const m = this.#keep(new THREE.MeshLambertMaterial({ color: '#3f9a52' }));
+    const m = this.#tone('#3fae6a');
     this.#signPaint.set('leaf', m);
     return m;
   }
@@ -441,17 +477,13 @@ export class BoardScene {
     const plain = (tone: string) => {
       const key = `road${tone}`;
       let m = this.#signPaint.get(key);
-      if (!m)
-        this.#signPaint.set(key, (m = this.#keep(new THREE.MeshLambertMaterial({ color: tone }))));
+      if (!m) this.#signPaint.set(key, (m = this.#tone(tone)));
       return m;
     };
     const wagon = this.#solid(this.#model(`cart${color}`, () => cart(color)));
     let length = 0;
     if (l) {
-      group.add(
-        this.#strip(l, 0.2, 0.015, plain('#fff6e0')),
-        this.#strip(l, 0.13, 0.03, plain(color)),
-      );
+      group.add(this.#strip(l, 0.22, 0.015, plain(INK)), this.#strip(l, 0.15, 0.03, plain(color)));
       const a = placeOf(l.a);
       const b = placeOf(l.b);
       length = Math.hypot(a.x - b.x, a.y - b.y) / SCALE;
@@ -534,6 +566,12 @@ export class BoardScene {
       this.#home.z + 8.2 * reach,
     );
     this.#place(this.#target, this.#distance / this.#zoom, this.#turn, TILT - 0.3 * lean);
+    // Keep ink lines the same thickness on screen at any zoom.
+    const pixel =
+      (2 * Math.tan((this.#camera.fov * Math.PI) / 360) * this.#distance) /
+      this.#zoom /
+      this.#height;
+    this.#inkWidth.value = pixel * (this.#width < 520 ? 0.9 : 1.3) * (1 + 0.35 * lean);
     this.#moved = true;
     this.#dirty = true;
   }
@@ -671,16 +709,17 @@ export class BoardScene {
     }
     const m = new THREE.Matrix4();
     const puffs = calm ? 0 : Math.min(30, this.#chimneys.length) * 4;
-    this.#smoke.count = puffs;
+    for (const mesh of this.#smoke) mesh.count = puffs;
     for (let p = 0; p < puffs; p++) {
       const c = this.#chimneys[Math.floor(p / 4)];
       if (!c) continue;
       const t = (now * 0.32 + (p % 4) / 4 + p * 0.013) % 1;
       const s = (0.35 + t) * Math.min(1, (1 - t) * 3);
       m.makeScale(s, s, s).setPosition(c.x + t * 0.22, c.y + t * 0.55, c.z - t * 0.05);
-      this.#smoke.setMatrixAt(p, m);
+      for (const mesh of this.#smoke) mesh.setMatrixAt(p, m);
     }
-    this.#smoke.instanceMatrix.needsUpdate = true;
+    for (const mesh of this.#smoke) mesh.instanceMatrix.needsUpdate = true;
+    this.#pointer.position.y = 0.95 + (calm ? 0 : 0.1 * Math.abs(Math.sin(now * 4)));
   }
 
   dispose() {

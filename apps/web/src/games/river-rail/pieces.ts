@@ -8,6 +8,28 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 
 type Paint = THREE.ColorRepresentation;
 
+/** Outward directions shared by touching corners, so an inked outline has no gaps at the edges. */
+function outline(g: THREE.BufferGeometry): THREE.BufferAttribute {
+  const pos = g.getAttribute('position');
+  const normal = g.getAttribute('normal');
+  const sums = new Map<string, THREE.Vector3>();
+  const keys: string[] = [];
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    const key = [pos.getX(i), pos.getY(i), pos.getZ(i)].map((n) => Math.round(n * 2000)).join();
+    keys.push(key);
+    const sum = sums.get(key) ?? new THREE.Vector3();
+    sums.set(key, sum.add(v.fromBufferAttribute(normal, i)));
+  }
+  const out = new Float32Array(pos.count * 3);
+  keys.forEach((key, i) => {
+    v.copy(sums.get(key) ?? v)
+      .normalize()
+      .toArray(out, i * 3);
+  });
+  return new THREE.BufferAttribute(out, 3);
+}
+
 /** Collects coloured shapes and merges them into one geometry, so a building is one draw call. */
 export class Model {
   readonly #parts: THREE.BufferGeometry[] = [];
@@ -27,6 +49,7 @@ export class Model {
         3,
       ),
     );
+    g.setAttribute('outline', outline(g));
     this.#parts.push(g);
     return this;
   }
@@ -76,11 +99,11 @@ export class Model {
   }
 }
 
-const BRICK = '#a8553a';
-const LIME = '#f1e4cb';
-const WOOD = '#7a5535';
-const SOOT = '#2b2a2d';
-const GOLD = '#e2b23c';
+const BRICK = '#e0694a';
+const LIME = '#fff3d6';
+const WOOD = '#a8713f';
+const SOOT = '#3a3a48';
+const GOLD = '#ffcb2e';
 
 /** Where smoke rises from, relative to the plot, or null for buildings without a chimney. */
 export function chimneyOf(kind: riverRail.Kind): readonly [number, number, number] | null {
@@ -92,7 +115,7 @@ export function chimneyOf(kind: riverRail.Kind): readonly [number, number, numbe
 /** A building: the owner's colour is on its roof and flag, and gold trim means it has scored. */
 export function building(tile: riverRail.Tile, owner: string): THREE.BufferGeometry {
   const m = new Model();
-  m.box(0.66, 0.07, 0.66, 0, 0, 0, tile.flipped ? GOLD : '#d9c7a2');
+  m.box(0.66, 0.07, 0.66, 0, 0, 0, tile.flipped ? GOLD : '#fff3d6');
   m.box(0.6, 0.03, 0.6, 0, 0.06, 0, owner);
   const y = 0.09;
   const up = 1 + (tile.level - 1) * 0.14; // higher levels stand taller
@@ -140,7 +163,7 @@ export function building(tile: riverRail.Tile, owner: string): THREE.BufferGeome
             -0.24 + i * 0.12,
             y + 0.03,
             -0.02 + row * 0.13,
-            row % 2 ? '#3f8f4a' : '#4fa356',
+            row % 2 ? '#3fae6a' : '#6fd08a',
             0.8,
           );
       m.box(0.26, 0.15 * up, 0.16, 0.1, y, -0.2, LIME);
@@ -151,7 +174,7 @@ export function building(tile: riverRail.Tile, owner: string): THREE.BufferGeome
       for (let i = 0; i < 3; i++)
         m.roof(0.54, 0.12, 0.14, 0, y + 0.24 * up, -0.08 + i * 0.14, owner, -0.45);
       for (let i = 0; i < 4; i++)
-        m.box(0.06, 0.09, 0.02, -0.19 + i * 0.125, y + 0.07, 0.27, '#5b7f95');
+        m.box(0.06, 0.09, 0.02, -0.19 + i * 0.125, y + 0.07, 0.27, '#6fc7d9');
       m.tube(0.045, 0.07, 0.68, 0.24, y, -0.2, BRICK).tube(
         0.055,
         0.055,
@@ -163,7 +186,7 @@ export function building(tile: riverRail.Tile, owner: string): THREE.BufferGeome
       );
       break;
     case 'workshop':
-      m.box(0.36, 0.2 * up, 0.34, -0.08, y, -0.04, '#c98f5a');
+      m.box(0.36, 0.2 * up, 0.34, -0.08, y, -0.04, '#f0b268');
       m.roof(0.42, 0.18, 0.42, -0.08, y + 0.2 * up, -0.04, owner);
       m.box(0.11, 0.14, 0.02, -0.08, y, 0.14, WOOD);
       m.box(0.16, 0.13, 0.16, 0.2, y, 0.16, WOOD, 0.3).box(
@@ -221,20 +244,20 @@ export function landmark(map: riverRail.MapId): THREE.BufferGeometry {
     for (const x of [-0.07, 0, 0.07]) m.tube(0, 0.025, 0.09, x, 0.75, 0, GOLD, 6);
   } else if (map === 'north') {
     // A domed hall between four minarets.
-    m.box(0.62, 0.05, 0.5, 0, 0, 0, '#e9ddc7').box(0.36, 0.26, 0.32, 0, 0.05, 0, '#c4694d');
+    m.box(0.62, 0.05, 0.5, 0, 0, 0, '#e9ddc7').box(0.36, 0.26, 0.32, 0, 0.05, 0, '#e8674c');
     m.box(0.13, 0.19, 0.02, 0, 0.05, 0.165, '#f6ead6');
     m.tube(0.1, 0.11, 0.06, 0, 0.31, 0, '#f6ead6').ball(0.14, 0, 0.42, 0, '#fbf5ea', 1.05);
     m.tube(0, 0.02, 0.1, 0, 0.55, 0, GOLD, 6);
     for (const x of [-0.27, 0.27])
       for (const z of [-0.2, 0.2])
-        m.tube(0.024, 0.032, 0.46, x, 0.05, z, '#c4694d', 8).ball(0.04, x, 0.53, z, '#fbf5ea');
+        m.tube(0.024, 0.032, 0.46, x, 0.05, z, '#e8674c', 8).ball(0.04, x, 0.53, z, '#fbf5ea');
   } else {
     // A stone harbour arch with corner turrets.
-    for (const x of [-0.2, 0.2]) m.box(0.2, 0.42, 0.24, x, 0, 0, '#d9b071');
-    m.box(0.6, 0.16, 0.26, 0, 0.42, 0, '#d9b071').box(0.64, 0.03, 0.3, 0, 0.58, 0, '#b98b4c');
-    m.ball(0.12, 0, 0.62, 0, '#e8cd9a', 0.9);
+    for (const x of [-0.2, 0.2]) m.box(0.2, 0.42, 0.24, x, 0, 0, '#f7c768');
+    m.box(0.6, 0.16, 0.26, 0, 0.42, 0, '#f7c768').box(0.64, 0.03, 0.3, 0, 0.58, 0, '#e09a3e');
+    m.ball(0.12, 0, 0.62, 0, '#fff0c4', 0.9);
     for (const x of [-0.27, 0.27])
-      m.tube(0.035, 0.045, 0.66, x, 0, 0.1, '#c79a58', 8).ball(0.05, x, 0.69, 0.1, '#e8cd9a');
+      m.tube(0.035, 0.045, 0.66, x, 0, 0.1, '#f0ae4a', 8).ball(0.05, x, 0.69, 0.1, '#fff0c4');
   }
   return m.build();
 }
@@ -246,7 +269,7 @@ export function house(map: riverRail.MapId, i: number): THREE.BufferGeometry {
     south: ['#fbf3e2', '#b8d8d0'],
     north: ['#e7c9a0', '#f2e2c6'],
   };
-  const roofs = { west: '#b9785a', south: '#b06a50', north: '#a5825f' };
+  const roofs = { west: '#f08a5d', south: '#e8674c', north: '#c98d5b' };
   const m = new Model();
   m.box(0.17, 0.11, 0.13, 0, 0, 0, walls[map][i % 2] ?? LIME);
   m.roof(0.21, 0.08, 0.18, 0, 0.11, 0, roofs[map]);
@@ -302,4 +325,32 @@ export function boat(): THREE.BufferGeometry {
     0.3,
   );
   return m.build();
+}
+
+/** A comic-book burst, flat on the ground, behind whatever has just happened. */
+export function burst(): THREE.BufferGeometry {
+  const s = new THREE.Shape();
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2;
+    const r = i % 2 ? 0.72 : i % 4 ? 0.95 : 1.12;
+    if (i === 0) s.moveTo(r, 0);
+    else s.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  s.closePath();
+  return new THREE.ShapeGeometry(s).rotateX(-Math.PI / 2);
+}
+
+/** The bouncing arrow over the place in question. */
+export function arrow(color: string): THREE.BufferGeometry {
+  return new Model()
+    .tube(0.16, 0, 0.22, 0, 0, 0, color, 4)
+    .box(0.12, 0.2, 0.12, 0, 0.22, 0, color, Math.PI / 4)
+    .build();
+}
+
+export function slab(w: number, d: number): THREE.BufferGeometry {
+  return new Model().box(w, 0.07, d, 0, 0, 0, '#fff3d6').build();
+}
+export function puff(): THREE.BufferGeometry {
+  return new Model().ball(0.07, 0, 0, 0, '#ffffff').build();
 }

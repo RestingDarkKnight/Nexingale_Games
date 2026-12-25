@@ -3,10 +3,10 @@ import { riverRail } from '@trading-arena/engine';
 import { Anvil, Hammer, Leaf, Pickaxe, Shirt, Spool, type LucideIcon } from 'lucide-react';
 
 export const SEATS = [
-  { name: 'You', initial: 'Y', color: 'var(--color-accent)' },
-  { name: 'Asha', initial: 'A', color: 'var(--color-info)' },
-  { name: 'Bikram', initial: 'B', color: 'var(--color-warn)' },
-  { name: 'Charu', initial: 'C', color: 'var(--color-bid)' },
+  { name: 'You', initial: 'Y', color: '#d63d78' },
+  { name: 'Asha', initial: 'A', color: '#2f7fdc' },
+  { name: 'Bikram', initial: 'B', color: '#e88a14' },
+  { name: 'Charu', initial: 'C', color: '#249a5e' },
 ] as const;
 export const seat = (i: number) => SEATS[i] ?? SEATS[0];
 

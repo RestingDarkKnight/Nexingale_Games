@@ -60,38 +60,40 @@ interface Region {
 const REGIONS: Readonly<Record<rr.MapId, Region>> = {
   // Black-soil plains and the green Western Ghats, with the Arabian Sea on the left.
   west: {
-    low: '#d3b775',
-    mid: '#a9ab5b',
-    high: '#6f9150',
-    top: '#8d7a58',
-    fields: ['#c7a85a', '#b7b562', '#8fa552', '#d9c07c'],
+    low: '#ffdf9a',
+    mid: '#f6cb74',
+    high: '#a9cf7d',
+    top: '#72b07c',
+    fields: ['#ffb45e', '#ffe9a8', '#c9d97a', '#f79a68'],
     hills: 1,
     sea: (x, y) => 8 + 9 * Math.sin(y / 46) + 6 * Math.sin(y / 17) - x,
     range: (x, y) => 0.55 * smooth(60, 0, Math.abs(x - 96)) * smooth(230, 330, y),
   },
   // Wet green deltas and red earth, with the Bay of Bengal on the right.
   south: {
-    low: '#a9bf62',
-    mid: '#7fae54',
-    high: '#4f8f4c',
-    top: '#a8603f',
-    fields: ['#8fc05a', '#b9c763', '#c98a56', '#6fae5c'],
+    low: '#cfe79a',
+    mid: '#a8d98a',
+    high: '#6fc08a',
+    top: '#3f9f84',
+    fields: ['#e6f0a0', '#7fd08a', '#f2a76b', '#ffe08a'],
     hills: 0.9,
     sea: (x, y) => x - (393 + 8 * Math.sin(y / 52) + 5 * Math.sin(y / 19)),
     range: (x, y) => 0.6 * smooth(70, 0, Math.abs(x - 4)) * smooth(300, 380, y),
   },
   // Flat wheat country under the snow line.
   north: {
-    low: '#d8c677',
-    mid: '#b5bd66',
-    high: '#7ea25a',
-    top: '#8f8a80',
-    fields: ['#e0c661', '#c6c46a', '#9fb85e', '#e6d488'],
+    low: '#ffeb9c',
+    mid: '#f3dc78',
+    high: '#b9d67c',
+    top: '#a9b4c8',
+    fields: ['#ffd24d', '#fff3b8', '#c5dc7a', '#f9b85c'],
     hills: 0.45,
     sea: () => -99,
     range: (x, y) => 1.7 * smooth(90, -20, y + (400 - x) * 0.42),
   },
 };
+
+export const INK = '#2a2035';
 
 export interface Land {
   readonly mesh: THREE.Mesh;
@@ -113,7 +115,7 @@ export function placeOf(id: string): { x: number; y: number } {
   return rr.TOWN.get(id) ?? rr.MARKET.get(id) ?? { x: 0, y: 0 };
 }
 
-export function makeLand(id: rr.MapId, detail: number): Land {
+export function makeLand(id: rr.MapId, detail: number, steps: THREE.Texture): Land {
   const map = rr.MAPS[id];
   const region = REGIONS[id];
   const roads = map.lines.map((l) => [placeOf(l.a), placeOf(l.b)] as const);
@@ -158,74 +160,106 @@ export function makeLand(id: rr.MapId, detail: number): Land {
     return open * (hill + region.range(x, y) * (0.6 + 0.8 * noise(x / 20, y / 20))) + bank;
   };
 
-  /* ---------- the painting on top ---------- */
+  /* ---------- the drawing on top: flat colours, printed dots and ink ---------- */
   const px = 2.4;
   const wide = W + EDGE * 2;
   const tall = H + EDGE * 2;
-  const small = document.createElement('canvas');
-  small.width = Math.round(wide / 2);
-  small.height = Math.round(tall / 2);
-  const paint = small.getContext('2d');
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(wide * px);
   canvas.height = Math.round(tall * px);
   const ink = canvas.getContext('2d');
-  if (!paint || !ink) throw new Error('no 2D canvas');
+  if (!ink) throw new Error('no 2D canvas');
 
-  const c = (hex: string) => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
-  const tones = [c(region.low), c(region.mid), c(region.high), c(region.top)] as const;
-  const snow = c('#fbfaf6');
-  const sand = c('#ecd9a5');
-  const shallow = c('#7fc4c0');
-  const deep = c('#2f86a0');
-  const image = paint.createImageData(small.width, small.height);
-  const mixed = new THREE.Color();
-  for (let j = 0; j < small.height; j++)
-    for (let i = 0; i < small.width; i++) {
-      const x = i * 2 - EDGE;
-      const y = j * 2 - EDGE;
-      const shore = -region.sea(x, y);
-      if (shore < 0) mixed.copy(shallow).lerp(deep, smooth(0, -26, shore));
+  const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const bands = [region.low, region.mid, region.high, region.top].map(rgb);
+  const [snow, sand, foam, shallow, deep, black] = [
+    '#ffffff',
+    '#fff1c2',
+    '#ffffff',
+    '#7fdcd6',
+    '#43bcc4',
+    INK,
+  ].map(rgb);
+  // Ground tone on a coarse grid, then read smoothly for every printed pixel.
+  const gw = Math.ceil(wide / 4) + 2;
+  const gh = Math.ceil(tall / 4) + 2;
+  const tone = new Float32Array(gw * gh);
+  const coast = new Float32Array(gw * gh);
+  for (let j = 0; j < gh; j++)
+    for (let i = 0; i < gw; i++) {
+      const x = i * 4 - EDGE;
+      const y = j * 4 - EDGE;
+      const h = height(x, y);
+      // 0 to 1 is open plain, 1 to 2 rough ground, 2 to 3 hills, above that the tops.
+      tone[j * gw + i] =
+        0.15 + 0.95 * smooth(0.35, 0.72, noise(x / 34 + 40, y / 34)) + Math.max(0, h) * 3.4;
+      coast[j * gw + i] = -region.sea(x, y);
+    }
+  const read = (grid: Float32Array, x: number, y: number) => {
+    const gx = (x + EDGE) / 4;
+    const gy = (y + EDGE) / 4;
+    const i = Math.floor(gx);
+    const j = Math.floor(gy);
+    const u = gx - i;
+    const v = gy - j;
+    const g = (a: number, b: number) => grid[(j + b) * gw + i + a] ?? 0;
+    return (g(0, 0) * (1 - u) + g(1, 0) * u) * (1 - v) + (g(0, 1) * (1 - u) + g(1, 1) * u) * v;
+  };
+  const image = ink.createImageData(canvas.width, canvas.height);
+  const DOT = 5.2; // spacing of the printed dots, in map units
+  for (let j = 0; j < canvas.height; j++)
+    for (let i = 0; i < canvas.width; i++) {
+      const x = i / px - EDGE;
+      const y = j / px - EDGE;
+      const shore = read(coast, x, y);
+      // Distance to the middle of the nearest dot, on a grid turned by 45 degrees.
+      const p = ((x + y) / DOT / 1.414) % 1;
+      const q = ((x - y) / DOT / 1.414) % 1;
+      const dot = Math.hypot(p - Math.round(p), q - Math.round(q));
+      let c: readonly number[] | undefined;
+      if (shore < -0.9) {
+        const out = -shore;
+        const wave = Math.abs(out - 6 - Math.sin(y / 9) * 1.2) < 0.8;
+        c = wave ? foam : out > 17 || (out > 9 && dot < ((out - 9) / 8) * 0.6) ? deep : shallow;
+      } else if (shore < 0.9) c = black;
+      else if (shore < 6) c = sand;
       else {
-        const h = height(x, y);
-        const n = noise(x / 30 + 40, y / 30);
-        mixed.copy(tones[0]).lerp(tones[1], smooth(0.3, 0.65, n));
-        mixed.lerp(tones[2], smooth(0.1, 0.4, h)).lerp(tones[3], smooth(0.62, 0.95, h));
-        if (id === 'north') mixed.lerp(snow, smooth(0.85, 1.15, h + n * 0.2));
-        mixed.lerp(sand, smooth(9, 1, shore));
-        mixed.multiplyScalar(0.94 + hash(i, j) * 0.1);
+        const t = read(tone, x, y);
+        const band = Math.min(3, Math.floor(t));
+        const next = band < 3 ? smooth(0.55, 1, t - band) * 0.62 : 0;
+        c = bands[dot < next ? band + 1 : band];
+        if (id === 'north' && t > 4.1) c = t < 4.2 ? black : snow;
       }
-      const at = (j * small.width + i) * 4;
-      image.data[at] = mixed.r * 255;
-      image.data[at + 1] = mixed.g * 255;
-      image.data[at + 2] = mixed.b * 255;
+      const at = (j * canvas.width + i) * 4;
+      image.data[at] = c?.[0] ?? 0;
+      image.data[at + 1] = c?.[1] ?? 0;
+      image.data[at + 2] = c?.[2] ?? 0;
       image.data[at + 3] = 255;
     }
-  paint.putImageData(image, 0, 0);
-  ink.imageSmoothingQuality = 'high';
-  ink.drawImage(small, 0, 0, canvas.width, canvas.height);
+  ink.putImageData(image, 0, 0);
   ink.scale(px, px);
   ink.translate(EDGE, EDGE);
   ink.lineCap = 'round';
 
   // Ploughed fields on open, level ground.
   const rnd = random(id.length * 101 + id.charCodeAt(0));
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 230; i++) {
     const x = rnd() * W;
     const y = rnd() * H;
     const size = 7 + rnd() * 7;
-    const tone = region.fields[Math.floor(rnd() * region.fields.length)] ?? region.low;
+    const crop = region.fields[Math.floor(rnd() * region.fields.length)] ?? region.low;
     const turn = rnd() * 0.5 - 0.25;
     if (room(x, y) < size * 0.8 || height(x, y) > 0.14) continue;
     ink.save();
     ink.translate(x, y);
     ink.rotate(turn);
-    ink.globalAlpha = 0.85;
-    ink.fillStyle = tone;
+    ink.fillStyle = crop;
     ink.fillRect(-size, -size * 0.6, size * 2, size * 1.2);
-    ink.globalAlpha = 0.22;
-    ink.strokeStyle = '#5b4a22';
-    ink.lineWidth = 0.7;
+    ink.strokeStyle = INK;
+    ink.lineWidth = 0.9;
+    ink.strokeRect(-size, -size * 0.6, size * 2, size * 1.2);
+    ink.globalAlpha = 0.45;
+    ink.lineWidth = 0.6;
     for (let k = -size * 0.6 + 1.5; k < size * 0.6; k += 2.4) {
       ink.beginPath();
       ink.moveTo(-size, k);
@@ -236,21 +270,21 @@ export function makeLand(id: rr.MapId, detail: number): Land {
   }
   for (const r of map.rivers) {
     const p = new Path2D(r.d);
-    ink.strokeStyle = 'rgb(236 217 165 / 0.6)';
-    ink.lineWidth = 19;
+    ink.strokeStyle = INK;
+    ink.lineWidth = 16.5;
     ink.stroke(p);
-    ink.strokeStyle = '#4fa3b3';
+    ink.strokeStyle = '#7fdcd6';
     ink.lineWidth = 14;
     ink.stroke(p);
-    ink.strokeStyle = 'rgb(255 255 255 / 0.16)';
-    ink.lineWidth = 5;
-    ink.setLineDash([26, 44]);
+    ink.strokeStyle = '#ffffff';
+    ink.lineWidth = 1.3;
+    ink.setLineDash([14, 30]);
     ink.stroke(p);
     ink.setLineDash([]);
   }
   for (const [stroke, width] of [
-    ['#8a6a43', 7],
-    ['#e9d2a0', 4.6],
+    [INK, 7.4],
+    ['#fff6df', 4.8],
   ] as const) {
     ink.strokeStyle = stroke;
     ink.lineWidth = width;
@@ -261,6 +295,13 @@ export function makeLand(id: rr.MapId, detail: number): Land {
       ink.stroke();
     }
   }
+  // An ink edge around every town and market square.
+  ink.fillStyle = INK;
+  for (const t of map.towns) {
+    const w = t.slots.length * 28 + 8;
+    ink.fillRect(t.x - w / 2, t.y - 18, w, 36);
+  }
+  for (const m of map.markets) ink.fillRect(m.x - 34, m.y - 28, 68, 54);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
@@ -295,8 +336,8 @@ export function makeLand(id: rr.MapId, detail: number): Land {
   side.setAttribute('position', new THREE.Float32BufferAttribute(rim, 3));
   side.computeVertexNormals();
 
-  const ground = new THREE.MeshLambertMaterial({ map: texture });
-  const earth = new THREE.MeshLambertMaterial({ color: '#8b5f3f' });
+  const ground = new THREE.MeshToonMaterial({ map: texture, gradientMap: steps });
+  const earth = new THREE.MeshToonMaterial({ color: '#c9764e', gradientMap: steps });
   const mesh = new THREE.Mesh(top, ground);
   mesh.receiveShadow = true;
   mesh.castShadow = true;

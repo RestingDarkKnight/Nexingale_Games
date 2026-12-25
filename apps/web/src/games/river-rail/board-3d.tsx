@@ -30,7 +30,7 @@ interface Finger {
   y: number;
 }
 
-/** The painted 3D board. Names are ordinary buttons laid over it, so they work without a mouse. */
+/** The comic-book 3D board. Names are ordinary buttons laid over it, so they work without a mouse. */
 export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () => void }) {
   const { table, hotTowns, hotLines, focus, onTown, onLine, onFlat, onFail } = props;
   const map = rr.MAPS[table.map];
@@ -71,7 +71,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
           canvas.current,
           map.id,
           {
-            seats: SEATS.map((s) => css(s.color.slice(4, -1))),
+            seats: SEATS.map((s) => s.color),
             accent: css('--color-accent'),
             icons: pictures,
           },
@@ -165,7 +165,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
     else names.current.delete(id);
   };
   const tool =
-    'grid h-9 w-9 place-items-center rounded-lg border border-line-strong bg-ink/90 text-fg hover:bg-ink';
+    'grid h-9 w-9 place-items-center rounded-lg border-[1.5px] border-[#2a2035] bg-white text-[#2a2035] hover:bg-[#ffd93b]';
 
   return (
     <div
@@ -173,7 +173,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
       role="group"
       aria-label={`3D map of ${map.name}`}
       className={cn(
-        'relative h-[clamp(300px,calc(100svh-17.5rem),126vw)] w-full cursor-grab overflow-hidden rounded-xl bg-linear-to-b from-[#cfe3ea] to-[#f3e6cd] select-none active:cursor-grabbing lg:h-[min(84svh,860px)]',
+        'relative h-[clamp(300px,calc(100svh-17.5rem),126vw)] w-full cursor-grab overflow-hidden rounded-xl bg-[#ffd45e] bg-[radial-gradient(circle,#ffb53d_28%,transparent_30%)] bg-size-[14px_14px] select-none active:cursor-grabbing lg:h-[min(84svh,860px)]',
         near ? 'touch-none' : 'touch-pan-y',
       )}
       onPointerDown={down}
@@ -187,7 +187,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
       <div ref={icons} hidden>
         {rr.KINDS.map((k) => {
           const Icon = KIND_ICON[k];
-          return <Icon key={k} width={96} height={96} color="#4a3a2c" strokeWidth={2} />;
+          return <Icon key={k} width={96} height={96} color="#2a2035" strokeWidth={2} />;
         })}
       </div>
       <canvas
@@ -203,7 +203,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
         }}
       />
       {!ready && (
-        <p className="absolute inset-0 grid place-items-center text-sm text-[#4a3a2c]">
+        <p className="absolute inset-0 grid place-items-center text-sm text-[#2a2035]">
           Setting up the board…
         </p>
       )}
@@ -219,10 +219,10 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
               onTown(t.id);
             }}
             className={cn(
-              'absolute top-0 left-0 cursor-pointer rounded-sm px-1 text-[9.5px] leading-[1.35] font-semibold whitespace-nowrap sm:text-xs',
+              'absolute top-0 left-0 cursor-pointer border border-[#2a2035] px-1 text-[9.5px] leading-[1.35] font-semibold whitespace-nowrap sm:text-xs',
               hotTowns.has(t.id) || focus === t.id
                 ? 'z-1 bg-accent text-on-accent'
-                : 'bg-[#fffaf0]/85 text-[#33271c]',
+                : 'bg-white text-[#2a2035]',
             )}
           >
             {t.name}
@@ -238,8 +238,8 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
               onTown(m.id);
             }}
             className={cn(
-              'absolute top-0 left-0 cursor-pointer rounded-sm px-1.5 text-center text-[10px] leading-[1.3] font-bold whitespace-nowrap sm:text-[13px]',
-              focus === m.id ? 'bg-accent text-on-accent' : 'bg-[#33271c] text-[#fffaf0]',
+              'absolute top-0 left-0 cursor-pointer border-[1.5px] border-[#2a2035] px-1.5 shadow-[2px_2px_0_#2a2035] text-center text-[10px] leading-[1.3] font-bold whitespace-nowrap sm:text-[13px]',
+              focus === m.id ? 'bg-accent text-on-accent' : 'bg-[#ffd93b] text-[#2a2035]',
             )}
           >
             {m.name}
@@ -260,7 +260,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
               onClick={() => {
                 onLine(id);
               }}
-              className="absolute top-0 left-0 z-2 grid h-6 w-6 cursor-pointer place-items-center rounded-full border-2 border-[#fffaf0] bg-accent text-on-accent shadow-md"
+              className="absolute top-0 left-0 z-2 grid h-6 w-6 cursor-pointer place-items-center rounded-full border-2 border-[#2a2035] bg-accent text-on-accent shadow-md"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden />
             </button>
@@ -309,7 +309,7 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
         </button>
       </div>
       {ready && !touched && (
-        <p className="pointer-events-none absolute bottom-2 left-2 rounded-md bg-[#33271c]/75 px-2 py-0.5 text-[11px] text-[#fffaf0]">
+        <p className="pointer-events-none absolute top-2 left-2 rounded-md bg-[#2a2035] px-2 py-0.5 text-[11px] text-white">
           Drag to turn, pinch or scroll to zoom
         </p>
       )}

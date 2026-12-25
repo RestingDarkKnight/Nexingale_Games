@@ -101,7 +101,7 @@ describe('RiverRailGame (web)', () => {
   it('offers to continue an unfinished game', () => {
     const game = gameById('river_rail');
     if (!game) throw new Error('missing game');
-    markGuideSeen('river_rail', 1);
+    markGuideSeen('river_rail', 2);
     render(
       <MemoryRouter>
         <RiverRailScreen game={game} sessionOptions={{ seed: SEED, now: () => 1 }} />
@@ -116,5 +116,19 @@ describe('RiverRailGame (web)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Quit game' }));
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(screen.getByTestId('status')).toHaveTextContent('₹47');
+  });
+
+  it('plays on the map you pick', () => {
+    const game = gameById('river_rail');
+    if (!game) throw new Error('missing game');
+    render(
+      <MemoryRouter>
+        <RiverRailScreen game={game} sessionOptions={{ seed: SEED, now: () => 1 }} />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('radio', { name: /^South: Tamil Nadu/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Start game|New game|Play now)$/ }));
+    expect(screen.getByRole('group', { name: 'Map of Tamil Nadu & Andhra' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Chennai, market town/ })).toBeInTheDocument();
   });
 });

@@ -25,6 +25,20 @@ Pravir replaced the first Bengal map with three circuits on 25 Dec 2026. You cho
 Each has 18 towns, 2 tea gardens, 5 market towns and 37 or 38 routes, so one deck and one set of buyers
 fits all three. Places are real; positions are schematic, and what a town makes is chosen for play.
 
+## The 3D board
+
+Pravir picked a comic-book look on 25 Dec 2026: ink outlines, flat colours in three steps of light, and
+printed dots. Code is in `apps/web/src/games/river-rail/`.
+
+- `pieces.ts` builds every model from boxes, tubes and cones; `land.ts` makes the ground from the map
+  (hills keep clear of towns, routes and rivers) and prints its picture. There are no asset files.
+- `scene.ts` draws a table and answers taps. It knows no rules. `board-3d.tsx` lays the town names over
+  it as ordinary buttons, so keyboards and screen readers work as on the flat map.
+- One finger turns the map, or moves it once zoomed in; two fingers or the wheel zoom.
+- The flat map stays: it is one tap away and is used where WebGL 2 is missing.
+- With "reduce motion" on, or on a device that falls below about 11 frames a second, the scenery stops
+  moving and the board draws only when something changes. Speed on real phones is not yet measured.
+
 ## Rules in short
 
 - 10, 9 or 8 rounds at 2, 3 or 4 players. Two actions a turn (one in round 1); every action uses a card.

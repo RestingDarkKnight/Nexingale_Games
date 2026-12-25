@@ -284,7 +284,7 @@ export const GUIDES: Partial<Record<GuideId, GameGuide>> = {
     tutorial: [
       {
         kind: 'pick',
-        text: 'You start with nothing on the map. Which card can build a colliery in Chandrapur?',
+        text: 'Your map is empty. Which card can build a colliery in Chandrapur?',
         scene: '⛏ Chandrapur',
         options: ['Paithan town card', 'Colliery card', 'Tea garden card'],
         answer: 1,
