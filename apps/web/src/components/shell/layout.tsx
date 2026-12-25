@@ -34,6 +34,8 @@ export function Layout() {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
+  // Journeys run edge to edge and set their own padding.
+  const inJourney = pathname.startsWith('/journeys/');
   const wide = useMedia(WIDE);
   const collapsed = useSidebarCollapsed();
   const rail = !wide || collapsed;
@@ -49,8 +51,9 @@ export function Layout() {
         <MobileBar />
         <main
           className={cn(
-            'mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 md:pb-16 lg:px-10',
-            inGame ? 'pb-10' : 'pb-28',
+            'w-full flex-1',
+            !inJourney && 'mx-auto max-w-6xl px-4 sm:px-6 md:pb-16 lg:px-10',
+            !inJourney && (inGame ? 'pb-10' : 'pb-28'),
           )}
         >
           <Outlet />

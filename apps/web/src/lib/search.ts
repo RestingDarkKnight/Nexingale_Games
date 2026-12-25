@@ -2,6 +2,8 @@
 import { CODE_PROBLEMS } from '@/desk/code-problems';
 import { LESSONS } from '@/desk/lessons';
 import { PUZZLES, TOPICS } from '@/desk/puzzles';
+import { STAGES } from '@/journeys/option-stages';
+import { optionLink } from '@/journeys/catalog';
 import { BREAKDOWNS } from '@/research/papers';
 
 import { DAILY_GAMES } from './daily';
@@ -9,7 +11,7 @@ import { GAMES } from './games';
 import { ROLE_TRACKS } from './role-tracks';
 
 export interface SearchHit {
-  readonly kind: 'Game' | 'Puzzle' | 'Lesson' | 'Code' | 'Daily' | 'Paper' | 'Track';
+  readonly kind: 'Game' | 'Puzzle' | 'Lesson' | 'Code' | 'Daily' | 'Paper' | 'Track' | 'Journey';
   readonly title: string;
   readonly detail: string;
   readonly to: string;
@@ -59,6 +61,13 @@ function index(): readonly (SearchHit & { readonly text: string })[] {
       detail: p.authors,
       to: `/prep/research/${p.id}`,
       text: `${p.title} ${p.authors} paper research`,
+    })),
+    ...STAGES.map((s) => ({
+      kind: 'Journey' as const,
+      title: s.name,
+      detail: 'Coin flip to option price',
+      to: optionLink(s.id),
+      text: `${s.name} ${s.title} journey option pricing`,
     })),
     ...ROLE_TRACKS.map((t) => ({
       kind: 'Track' as const,

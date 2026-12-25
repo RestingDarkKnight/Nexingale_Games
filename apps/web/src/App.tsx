@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { createHashRouter, RouterProvider, useSearchParams } from 'react-router';
 
 import { Layout } from '@/components/shell/layout';
+import { JourneysPage } from '@/journeys/journeys-page';
 import { DashboardPage } from '@/pages/dashboard';
 import { ExploreGamesPage, GamesCatalogPage } from '@/pages/games';
 import { TrackRedirect } from '@/pages/home';
@@ -22,6 +23,9 @@ import { RoleTrackPage } from './pages/prep/track-page';
 
 const SudokuScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/sudoku-screen')).SudokuScreen,
+}));
+const OptionJourneyPage = lazy(async () => ({
+  default: (await import('@/journeys/journey-page')).OptionJourneyPage,
 }));
 const CrownsScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/crowns-screen')).CrownsScreen,
@@ -46,6 +50,15 @@ const router = createHashRouter([
       { path: '/prep/tracks/:role', element: <RoleTrackPage /> },
       { path: '/prep/research', element: <ResearchPage /> },
       { path: '/prep/research/:id', element: <PaperPage /> },
+      { path: '/journeys', element: <JourneysPage /> },
+      {
+        path: '/journeys/option-price',
+        element: (
+          <Suspense>
+            <OptionJourneyPage />
+          </Suspense>
+        ),
+      },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },
       { path: '/settings', element: <SettingsPage /> },

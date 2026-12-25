@@ -12,6 +12,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Library,
+  Orbit,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -35,6 +36,7 @@ export type NavKey =
   | 'daily'
   | 'boards'
   | 'games'
+  | 'journeys'
   | 'paths'
   | 'achievements'
   | 'profile'
@@ -66,6 +68,7 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
       label: 'Library',
       items: [
         { key: 'games', label: 'Games', icon: Library, to: '/games' },
+        { key: 'journeys', label: 'Journeys', icon: Orbit, to: '/journeys' },
         { key: 'paths', label: 'Learning Paths', icon: GraduationCap, to: '/desk' },
         { key: 'achievements', label: 'Achievements', icon: Award },
       ],
@@ -89,6 +92,7 @@ export function useNavKey(): NavKey | null {
   }
   if (pathname === '/play') return 'play';
   if (pathname.startsWith('/prep')) return 'prep';
+  if (pathname.startsWith('/journeys')) return 'journeys';
   if (pathname === '/games') return 'games';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/leaderboard')) return 'boards';

@@ -255,7 +255,8 @@ export function PaperPage() {
   );
 }
 
-function CheckCard({ paperId, index, c }: { paperId: string; index: number; c: CheckQ }) {
+/** One typed check. `paperId` is its key in the check store (journeys use `journey:<id>`). */
+export function CheckCard({ paperId, index, c }: { paperId: string; index: number; c: CheckQ }) {
   const { research, solve } = useResearch();
   const already = research.solved[paperId]?.includes(index) ?? false;
   const [value, setValue] = useState('');

@@ -25,6 +25,7 @@ describe('Sidebar', () => {
     expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/prep');
     expect(screen.getByRole('link', { name: 'Daily' })).toHaveAttribute('href', '/daily');
     expect(screen.getByRole('link', { name: 'Boards' })).toHaveAttribute('href', '/leaderboard');
+    expect(screen.getByRole('link', { name: 'Journeys' })).toHaveAttribute('href', '/journeys');
     expect(screen.getByRole('link', { name: 'Learning Paths' })).toHaveAttribute('href', '/desk');
     expect(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/progress');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
