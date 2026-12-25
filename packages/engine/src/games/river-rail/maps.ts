@@ -71,7 +71,7 @@ const SHORT: Readonly<Record<string, Kind>> = {
 /** 'w it' = a workshop space, then a space for ironworks or tea. */
 const spaces = (text: string): readonly (readonly Kind[])[] =>
   text.split(' ').map((s) =>
-    [...s].map((k) => {
+    s.split(/(?=.)/).map((k) => {
       const kind = SHORT[k];
       if (!kind) throw new Error(`river_rail: unknown industry ${k}`);
       return kind;
@@ -162,8 +162,8 @@ const WEST: GameMap = {
     Mysuru: Shivamogga, Bengaluru
   `),
   rivers: [
-    { name: 'Narmada', d: 'M410 130 C330 150 300 220 200 190 S100 190 90 186' },
-    { name: 'Krishna', d: 'M96 416 C170 410 210 480 270 446 S360 420 410 430' },
+    { name: 'Narmada', d: 'M440 126 C330 150 300 220 200 190 S60 190 -40 184' },
+    { name: 'Krishna', d: 'M96 416 C170 410 210 480 270 446 S360 420 440 430' },
   ],
 };
 
@@ -215,8 +215,8 @@ const SOUTH: GameMap = {
     Madurai: Coimbatore, Thoothukudi
   `),
   rivers: [
-    { name: 'Krishna', d: 'M-10 150 C60 140 130 230 220 220 S300 190 410 190' },
-    { name: 'Kaveri', d: 'M-10 470 C60 470 120 480 200 496 S320 540 410 536' },
+    { name: 'Krishna', d: 'M-40 150 C60 140 130 230 220 220 S300 190 440 190' },
+    { name: 'Kaveri', d: 'M-40 470 C60 470 120 480 200 496 S320 540 440 536' },
   ],
 };
 
@@ -269,8 +269,8 @@ const NORTH: GameMap = {
     Jhansi: Kalpi
   `),
   rivers: [
-    { name: 'Yamuna', d: 'M96 -10 C110 120 90 200 110 270 S130 420 150 470 S200 530 260 530' },
-    { name: 'Ganga', d: 'M200 -10 C190 110 280 200 260 290 S230 440 280 520 S360 530 410 540' },
+    { name: 'Yamuna', d: 'M96 -40 C110 120 90 200 110 270 S130 420 150 470 S200 530 260 530' },
+    { name: 'Ganga', d: 'M200 -40 C190 110 280 200 260 290 S230 440 280 520 S360 530 440 540' },
   ],
 };
 

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Segmented } from '@/components/ui/segmented';
 import type { GameInfo } from '@/lib/games';
 import { useProgress } from '@/lib/progress';
+import { cn } from '@/lib/utils';
 import type { SessionOptions } from '@/lib/use-engine-session';
 
 import { RiverRailGame, type RiverRailSaved } from './river-rail-game';
@@ -26,6 +27,57 @@ const SEATS = [
   { value: 3, label: '2 rivals' },
   { value: 4, label: '3 rivals' },
 ] as const;
+
+/** The three maps, each drawn from its own towns and routes. */
+function MapPicker({ value, onChange }: { value: rr.MapId; onChange: (m: rr.MapId) => void }) {
+  return (
+    <div role="radiogroup" aria-label="Map" className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+      {MAPS.map(({ value: id, label }) => {
+        const { name, lines, markets } = rr.MAPS[id];
+        const at = (p: string) => rr.TOWN.get(p) ?? rr.MARKET.get(p) ?? { x: 0, y: 0 };
+        const on = id === value;
+        return (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            aria-label={`${label}: ${name}`}
+            onClick={() => {
+              onChange(id);
+            }}
+            className={cn(
+              'flex flex-col items-center gap-1.5 rounded-xl border p-2.5 text-center sm:flex-row sm:gap-3 sm:text-left',
+              on ? 'border-accent bg-accent/8' : 'border-line bg-card hover:border-line-strong',
+            )}
+          >
+            <svg viewBox="20 20 360 600" className="h-16 shrink-0 sm:h-20" aria-hidden>
+              {lines.map((l) => (
+                <line
+                  key={l.id}
+                  x1={at(l.a).x}
+                  y1={at(l.a).y}
+                  x2={at(l.b).x}
+                  y2={at(l.b).y}
+                  stroke={on ? 'var(--color-accent)' : 'var(--color-muted)'}
+                  strokeWidth={11}
+                  strokeLinecap="round"
+                />
+              ))}
+              {markets.map((m) => (
+                <circle key={m.id} cx={m.x} cy={m.y} r={24} fill="var(--color-fg)" />
+              ))}
+            </svg>
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold">{label}</span>
+              <span className="block text-[11px] leading-snug text-muted sm:text-xs">{name}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function RiverRailScreen({
   game,
@@ -87,24 +139,27 @@ export function RiverRailScreen({
       onStart={begin}
       startLabel={open ? 'New game' : 'Start game'}
       banner={
-        open && (
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/8 p-3">
-            <p className="text-sm">
-              Unfinished game, {MAPS.find((m) => m.value === open.config.map)?.label}, round{' '}
-              {open.saved.session.state.table.round} of {open.saved.session.state.table.rounds}
-            </p>
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={() => {
-                setRun((r) => r + 1);
-                setPlaying(open);
-              }}
-            >
-              Continue
-            </Button>
-          </div>
-        )
+        <>
+          <MapPicker value={map} onChange={setMap} />
+          {open && (
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/8 p-3">
+              <p className="text-sm">
+                Unfinished game, {MAPS.find((m) => m.value === open.config.map)?.label}, round{' '}
+                {open.saved.session.state.table.round} of {open.saved.session.state.table.rounds}
+              </p>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  setRun((r) => r + 1);
+                  setPlaying(open);
+                }}
+              >
+                Continue
+              </Button>
+            </div>
+          )}
+        </>
       }
       rules={
         <>
@@ -145,10 +200,6 @@ export function RiverRailScreen({
       }
       options={
         <>
-          <OptionGroup label="Map">
-            <Segmented label="Map" options={MAPS} value={map} onChange={setMap} />
-            <p className="mt-1.5 text-sm text-muted">{rr.MAPS[map].name}</p>
-          </OptionGroup>
           <OptionGroup label="Rivals">
             <Segmented label="Rivals" options={SEATS} value={players} onChange={setPlayers} />
           </OptionGroup>

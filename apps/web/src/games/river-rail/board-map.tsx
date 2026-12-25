@@ -1,11 +1,11 @@
 import { riverRail as rr } from '@trading-arena/engine';
 import type { KeyboardEvent } from 'react';
 
-import { bonusText, KIND_ICON, ROMAN, seat } from './look';
+import { bonusText, KIND_ICON, marketLabel, ROMAN, seat, townLabel } from './look';
 
 const S = 28; // building space, in map units
 
-interface Props {
+export interface BoardMapProps {
   table: rr.Table;
   /** Places and routes that answer a tap for the action you are choosing. */
   hotTowns: ReadonlySet<string>;
@@ -130,12 +130,7 @@ function Space({
   );
 }
 
-function tileText(t: rr.Tile): string {
-  const what = `${seat(t.owner).name}: ${rr.KIND_NAME[t.kind]} level ${t.level}`;
-  return t.flipped ? `${what}, scored` : t.left > 0 ? `${what}, ${t.left} left` : what;
-}
-
-export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: Props) {
+export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: BoardMapProps) {
   const map = rr.MAPS[table.map];
   return (
     <svg
@@ -193,11 +188,7 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: P
         const x = t.x - w / 2;
         const y = t.y - S / 2;
         const hot = hotTowns.has(t.id);
-        const built = t.slots.flatMap((_, i) => {
-          const tile = table.tiles[`${t.id}:${i}`];
-          return tile ? [tileText(tile)] : [];
-        });
-        const label = [t.name, hot ? 'can build' : '', ...built].filter(Boolean).join('. ');
+        const label = townLabel(t, table, hot);
         const pick = () => {
           onTown(t.id);
         };
@@ -248,13 +239,6 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: P
         const w = Math.max(n * S, 52, m.name.length * 6);
         const x = m.x - w / 2;
         const y = m.y - S / 2;
-        const wants = buyers
-          .map((b) =>
-            b.wants.length === 0
-              ? 'no buyer'
-              : `buys ${b.wants.map((k) => rr.KIND_NAME[k].toLowerCase()).join(', ')}${b.tea ? ' and has tea' : ''}`,
-          )
-          .join('; ');
         const pick = () => {
           onTown(m.id);
         };
@@ -263,7 +247,7 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: P
             key={m.id}
             role="button"
             tabIndex={0}
-            aria-label={`${m.name}, market town. ${wants || 'no buyers in this game'}`}
+            aria-label={marketLabel(m, table)}
             onClick={pick}
             onKeyDown={onEnter(pick)}
             className="cursor-pointer"

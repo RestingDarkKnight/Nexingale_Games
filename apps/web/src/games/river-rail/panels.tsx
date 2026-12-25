@@ -37,7 +37,10 @@ export function Players({ table, cards }: { table: rr.Table; cards: readonly num
               <span className="min-w-0 flex-1 truncate font-medium">{seat(i).name}</span>
               <span className="num text-xs text-muted">
                 ₹{p.money} · {signed(rr.incomeLevel(p.income))}/round
-                <span className="hidden sm:inline"> · {cards[i] ?? 0} cards</span>
+                <span className="hidden sm:inline lg:hidden xl:inline">
+                  {' '}
+                  · {cards[i] ?? 0} cards
+                </span>
               </span>
               <span className="num w-14 text-right text-xs font-semibold">
                 {rr.scoreSeat(table, i).total} pts

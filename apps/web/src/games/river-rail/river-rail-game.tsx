@@ -20,7 +20,7 @@ import { Segmented } from '@/components/ui/segmented';
 import { useEngineSession, type SavedSession, type SessionOptions } from '@/lib/use-engine-session';
 import { cn } from '@/lib/utils';
 
-import { BoardMap } from './board-map';
+import { Board } from './board';
 import { ROMAN, seat, signed } from './look';
 import { Hand, KindIcon, Mat, PlaceInfo, Players, Prices, Results, TileFacts } from './panels';
 
@@ -273,8 +273,8 @@ export function RiverRailGame({
     : (draft?.town ?? draft?.line ?? look);
 
   const map = (
-    <div className="mx-auto w-full max-w-[560px] rounded-2xl border border-line bg-card p-1.5">
-      <BoardMap
+    <div className="w-full rounded-2xl border border-line bg-card p-1.5">
+      <Board
         table={shown}
         hotTowns={hotTowns}
         hotLines={hotLines}
@@ -289,7 +289,7 @@ export function RiverRailGame({
 
   if (result && !showing)
     return (
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="lg:order-last">
           <Results result={result} onPlayAgain={onPlayAgain} onExit={onExit} />
         </div>
@@ -631,7 +631,7 @@ export function RiverRailGame({
           )}
         </span>
       </GameBar>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
         <div className="lg:sticky lg:top-4">{map}</div>
         <div className="contents lg:block lg:space-y-4">
           {controls}
