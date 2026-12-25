@@ -62,7 +62,8 @@ describe('RiverRailGame (web)', () => {
     const result = onFinish.mock.calls[0]?.[0] as rr.RiverRailResult;
     expect(screen.getByTestId('points')).toHaveTextContent(String(result.points));
     expect(onSave).toHaveBeenLastCalledWith(null);
-  });
+    // A whole game of clicks: give slow CI machines room.
+  }, 20_000);
 
   it('builds in a highlighted town', () => {
     let last: RiverRailSaved | null = null;

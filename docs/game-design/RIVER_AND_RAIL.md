@@ -32,14 +32,14 @@ art, wording and numbers; computer rivals first; the river era first. "River & R
 
 Self-play, 60 games a line, 25 Dec 2026, engine 1.0.0. Rivals see only their own hand and the board.
 
-| Seats | Wins | Average points |
-| --- | --- | --- |
-| Normal, Normal | 31 / 29 | 66 / 67 |
-| Normal × 3 | 16 / 17 / 27 | 60 / 61 / 63 |
-| Normal × 4 | 20 / 14 / 15 / 11 | 55 / 55 / 52 / 53 |
-| Easy, Normal, Hard | 5 / 15 / 40 | 48 / 65 / 70 |
-| Easy, Normal | 14 / 46 | 47 / 63 |
-| Normal, Hard | 29 / 31 | 70 / 73 |
+| Seats              | Wins              | Average points    |
+| ------------------ | ----------------- | ----------------- |
+| Normal, Normal     | 31 / 29           | 66 / 67           |
+| Normal × 3         | 16 / 17 / 27      | 60 / 61 / 63      |
+| Normal × 4         | 20 / 14 / 15 / 11 | 55 / 55 / 52 / 53 |
+| Easy, Normal, Hard | 5 / 15 / 40       | 48 / 65 / 70      |
+| Easy, Normal       | 14 / 46           | 47 / 63           |
+| Normal, Hard       | 29 / 31           | 70 / 73           |
 
 - First player won 29 of 60 at 2 seats, 18 of 60 at 3 and 12 of 60 at 4: no sign of a head start.
 - Hard is clearly stronger than Normal at three seats, but only slightly so one against one.
