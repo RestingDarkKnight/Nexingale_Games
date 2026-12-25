@@ -142,7 +142,7 @@ export const LIBRARY: readonly LibraryEntry[] = [
   {
     id: 'river_rail',
     name: 'River & Rail',
-    description: 'Build mills, mines and boat links across Bengal before your rivals do.',
+    description: 'Build mills, mines and trade routes across India before your rivals do.',
     category: 'trading',
     difficulty: 3,
     minutes: '15–25 min',

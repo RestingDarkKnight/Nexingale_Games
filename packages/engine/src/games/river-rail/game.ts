@@ -1,5 +1,6 @@
 /**
- * River & Rail: an industry and network game set in Bengal, the traditional game of the pair.
+ * River & Rail: an industry and network game set in India before the railway, the traditional
+ * game of the pair, on a choice of three maps.
  * This version plays the river era on its own (8 to 10 rounds) against computer rivals.
  *
  * You are seat 0. Each action applies at once and can be undone until you end your turn; ending it
@@ -10,7 +11,8 @@ import { z } from 'zod';
 import type { Rng } from '../../core/rng';
 import { engineError, type GameDefinition, type GameEvent, type Step } from '../../types';
 import { chooseMove, type RivalLevel } from './ai';
-import { KIND_NAME, KINDS, placeName, TOWN } from './data';
+import { MAP_IDS, type MapId } from './maps';
+import { KIND_NAME, KINDS, LINE, placeName, TOWN } from './data';
 import {
   activeSeat,
   endTurn,
@@ -23,7 +25,7 @@ import {
   type Table,
 } from './rules';
 
-export const RIVER_RAIL_ENGINE_VERSION = '1.0.0';
+export const RIVER_RAIL_ENGINE_VERSION = '1.1.0';
 export const YOU = 0;
 
 export const riverRailConfigSchema = z
@@ -31,12 +33,17 @@ export const riverRailConfigSchema = z
     /** Seats at the table, you included. */
     players: z.number().int().min(2).max(4),
     rivals: z.enum(['easy', 'normal', 'hard']),
+    map: z.enum(MAP_IDS),
   })
   .strict();
 export type RiverRailConfig = z.infer<typeof riverRailConfigSchema>;
 
-export function defaultRiverRailConfig(rivals: RivalLevel = 'easy', players = 3): RiverRailConfig {
-  return { players, rivals };
+export function defaultRiverRailConfig(
+  rivals: RivalLevel = 'easy',
+  players = 3,
+  map: MapId = 'west',
+): RiverRailConfig {
+  return { players, rivals, map };
 }
 
 const card = z.string().max(40);
@@ -161,12 +168,12 @@ export function moveText(m: Move): string {
     case 'build': {
       const town = TOWN.get(townOf(m.at));
       const what = KIND_NAME[m.kind].toLowerCase();
-      if (town?.garden) return 'planted a tea garden';
+      if (town?.garden) return `planted tea at ${town.name}`;
       return `built ${/^[aeiou]/.test(what) ? 'an' : 'a'} ${what} in ${town?.name ?? ''}`;
     }
     case 'link': {
-      const [a = '', b = ''] = m.line.split('-');
-      return `linked ${placeName(a)} and ${placeName(b)}`;
+      const l = LINE.get(m.line);
+      return `linked ${placeName(l?.a ?? '')} and ${placeName(l?.b ?? '')}`;
     }
     case 'develop':
       return `developed ${m.kinds.map((k) => KIND_NAME[k].toLowerCase()).join(' and ')}`;
@@ -196,7 +203,7 @@ export const riverRail: GameDefinition<
   init: (cfg, rng) =>
     runRivals(
       cfg,
-      setupTable(cfg.players, (stream, xs) => rng.shuffle(stream, xs)),
+      setupTable(cfg.players, cfg.map, (stream, xs) => rng.shuffle(stream, xs)),
       rng,
     ),
 

@@ -6,7 +6,7 @@ import {
   Hammer,
   Hourglass,
   Search,
-  Ship,
+  Route,
   Store,
   Undo2,
   type LucideIcon,
@@ -28,7 +28,7 @@ export type RiverRailSaved = SavedSession<rr.RiverRailState, rr.RiverRailAction>
 
 const ACTIONS: readonly { id: rr.Move['type']; label: string; icon: LucideIcon }[] = [
   { id: 'build', label: 'Build', icon: Hammer },
-  { id: 'link', label: 'Link', icon: Ship },
+  { id: 'link', label: 'Link', icon: Route },
   { id: 'sell', label: 'Sell', icon: Store },
   { id: 'develop', label: 'Develop', icon: FlaskConical },
   { id: 'loan', label: 'Loan', icon: Banknote },
@@ -165,16 +165,18 @@ export function RiverRailGame({
   const hotTowns = useMemo(() => {
     if (!yourTurn || draft?.type !== 'build') return new Set<string>();
     return new Set(
-      rr.TOWNS.filter((x) => offersIn(t, x.id, order).some((o) => o.why === null)).map((x) => x.id),
+      rr.MAPS[t.map].towns
+        .filter((x) => offersIn(t, x.id, order).some((o) => o.why === null))
+        .map((x) => x.id),
     );
   }, [yourTurn, draft?.type, t, order]);
   const hotLines = useMemo(() => {
     const card = order[0];
     if (!yourTurn || draft?.type !== 'link' || card === undefined) return new Set<string>();
     return new Set(
-      rr.LINES.filter((l) => rr.tryMove(t, rr.YOU, { type: 'link', card, line: l.id }).ok).map(
-        (l) => l.id,
-      ),
+      rr.MAPS[t.map].lines
+        .filter((l) => rr.tryMove(t, rr.YOU, { type: 'link', card, line: l.id }).ok)
+        .map((l) => l.id),
     );
   }, [yourTurn, draft?.type, t, order]);
 
@@ -301,12 +303,12 @@ export function RiverRailGame({
   const incomeChange = after ? rr.incomeLevel(after.income) - rr.incomeLevel(me.income) : 0;
   const totals = after && draft && (
     <p className="num text-sm" data-testid="preview">
-      {change === 0 ? 'Free' : change < 0 ? `Costs £${-change}` : `You get £${change}`}
+      {change === 0 ? 'Free' : change < 0 ? `Costs ₹${-change}` : `You get ₹${change}`}
       <span className="text-muted">
         {' '}
-        · leaves £{after.money}
+        · leaves ₹{after.money}
         {incomeChange !== 0 &&
-          ` · income ${incomeChange > 0 ? '+' : '−'}£${Math.abs(incomeChange)}`}
+          ` · income ${incomeChange > 0 ? '+' : '−'}₹${Math.abs(incomeChange)}`}
         {points !== 0 && ` · ${points > 0 ? '+' : '−'}${Math.abs(points)} pts`}
       </span>
     </p>
@@ -370,8 +372,8 @@ export function RiverRailGame({
             {l
               ? `Link ${rr.placeName(l.a)} and ${rr.placeName(l.b)}. Worth ${rr.linkValue(t, l.id)} pts now.`
               : hotLines.size > 0
-                ? `Tap a highlighted waterway. ${me.links} boats left.`
-                : 'There is no waterway you can take now.'}
+                ? `Tap a highlighted route. ${me.links} links left.`
+                : 'There is no route you can take now.'}
           </p>
         );
       }
@@ -480,7 +482,7 @@ export function RiverRailGame({
         );
       }
       case 'loan':
-        return <p className="text-sm">Take £30 now. Your income drops by £3 a round.</p>;
+        return <p className="text-sm">Take ₹30 now. Your income drops by ₹3 a round.</p>;
       case 'scout':
         return (
           <p className="text-sm">
@@ -608,7 +610,7 @@ export function RiverRailGame({
           <span className={cn(last && 'font-semibold text-accent')}>
             {last ? 'Last round' : `Round ${t.round} of ${t.rounds}`}
           </span>
-          <b className="font-semibold text-fg">£{me.money}</b>
+          <b className="font-semibold text-fg">₹{me.money}</b>
           <span>{signed(rr.incomeLevel(me.income))}/round</span>
           {!showing && t.actionsLeft > 0 && (
             <span>

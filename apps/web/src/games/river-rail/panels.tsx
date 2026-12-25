@@ -36,7 +36,7 @@ export function Players({ table, cards }: { table: rr.Table; cards: readonly num
               />
               <span className="min-w-0 flex-1 truncate font-medium">{seat(i).name}</span>
               <span className="num text-xs text-muted">
-                £{p.money} · {signed(rr.incomeLevel(p.income))}/round
+                ₹{p.money} · {signed(rr.incomeLevel(p.income))}/round
                 <span className="hidden sm:inline"> · {cards[i] ?? 0} cards</span>
               </span>
               <span className="num w-14 text-right text-xs font-semibold">
@@ -59,7 +59,7 @@ function Ladder({ what, table }: { what: 'coal' | 'iron'; table: rr.Table }) {
       <p className="flex items-center gap-1.5 text-sm">
         <KindIcon kind={what} />
         <span className="flex-1">{what === 'coal' ? 'Coal' : 'Iron'}</span>
-        <b className="num">£{rr.priceOf(table, what)}</b>
+        <b className="num">₹{rr.priceOf(table, what)}</b>
       </p>
       <div className="mt-1 flex gap-0.5" aria-hidden>
         {spaces.map((price, i) => (
@@ -94,7 +94,7 @@ export function Prices({ table }: { table: rr.Table }) {
 /** What a tile costs and earns, in one compact card. */
 export function TileFacts({ kind, spec }: { kind: rr.Kind; spec: rr.TileSpec }) {
   const cost = [
-    `£${spec.cost}`,
+    `₹${spec.cost}`,
     spec.coal ? `${spec.coal} coal` : '',
     spec.iron ? `${spec.iron} iron` : '',
   ];

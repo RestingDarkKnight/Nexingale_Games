@@ -44,11 +44,11 @@ describe('RiverRailGame (web)', () => {
       />,
     );
     fireEvent.click(action('Loan'));
-    expect(screen.getByTestId('preview')).toHaveTextContent('You get £30');
+    expect(screen.getByTestId('preview')).toHaveTextContent('You get ₹30');
     confirm('Loan');
-    expect(screen.getByTestId('status')).toHaveTextContent('£47');
+    expect(screen.getByTestId('status')).toHaveTextContent('₹47');
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
-    expect(screen.getByTestId('status')).toHaveTextContent('£17');
+    expect(screen.getByTestId('status')).toHaveTextContent('₹17');
 
     for (let guard = 0; guard < 80 && onFinish.mock.calls.length === 0; guard++) {
       const end = screen.queryByRole('button', { name: 'End turn' });
@@ -115,6 +115,6 @@ describe('RiverRailGame (web)', () => {
     expect(loadGame()?.saved.seed).toBe(SEED);
     fireEvent.click(screen.getByRole('button', { name: 'Quit game' }));
     fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(screen.getByTestId('status')).toHaveTextContent('£47');
+    expect(screen.getByTestId('status')).toHaveTextContent('₹47');
   });
 });

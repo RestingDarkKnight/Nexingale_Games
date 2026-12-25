@@ -12,14 +12,12 @@ import {
   KIND_NAME,
   KINDS,
   LINE,
-  LINES,
   LINK_COST,
   LINKS_EACH,
   LOAN,
   LOAN_LEVELS,
   MARKET,
   MARKET_LINK_VP,
-  MARKETS,
   MAX_INCOME,
   MONEY_PER_VP,
   MONEY_VP_CAP,
@@ -31,7 +29,6 @@ import {
   TILES,
   topSpace,
   TOWN,
-  TOWNS,
   WILD_INDUSTRY,
   WILD_TOWN,
   type Card,
@@ -39,6 +36,8 @@ import {
   type Kind,
   type TileSpec,
 } from './data';
+
+import { MAPS, type MapId } from './maps';
 
 export interface Tile {
   readonly owner: number;
@@ -51,7 +50,7 @@ export interface Tile {
 
 export interface Player {
   money: number;
-  /** Space on the income track, not £. */
+  /** Space on the income track, not ₹. */
   income: number;
   vp: number;
   hand: Card[];
@@ -69,6 +68,7 @@ export interface Buyer {
 }
 
 export interface Table {
+  readonly map: MapId;
   readonly players: Player[];
   readonly buyers: Buyer[];
   readonly deck: Card[];
@@ -145,12 +145,13 @@ export const townOf = (key: string): string => key.slice(0, key.indexOf(':'));
 /** Builds the starting table. `shuffle` is the caller's seeded shuffle. */
 export function setupTable(
   players: number,
+  map: MapId,
   shuffle: <T>(stream: string, xs: readonly T[]) => T[],
 ): Table {
-  const deck = shuffle('deck', deckFor(players));
-  const spaces = MARKETS.filter((m) => m.from <= players).flatMap((m) =>
-    Array.from({ length: m.slots }, (_, slot) => ({ market: m.id, slot })),
-  );
+  const deck = shuffle('deck', deckFor(players, map));
+  const spaces = MAPS[map].markets
+    .filter((m) => m.from <= players)
+    .flatMap((m) => Array.from({ length: m.slots }, (_, slot) => ({ market: m.id, slot })));
   const wants = shuffle(
     'buyers',
     BUYERS.filter((b) => b.from <= players).map((b) => b.wants),
@@ -160,6 +161,7 @@ export function setupTable(
     Array.from({ length: players }, (_, i) => i),
   );
   const table: Table = {
+    map,
     players: Array.from({ length: players }, () => ({
       money: START_MONEY,
       income: START_INCOME,
@@ -229,7 +231,7 @@ const NEXT: ReadonlyMap<string, readonly { readonly line: string; readonly to: s
       list.push({ line, to });
       m.set(from, list);
     };
-    for (const l of LINES) {
+    for (const l of LINE.values()) {
       add(l.a, l.b, l.id);
       add(l.b, l.a, l.id);
     }
@@ -271,7 +273,7 @@ export function hasNothing(t: Table, seat: number): boolean {
 
 /** Coal can be bought or sold wherever a market town is reachable, buyers or not. */
 export const touchesMarket = (dist: ReadonlyMap<string, number>): boolean =>
-  MARKETS.some((m) => dist.has(m.id));
+  [...dist.keys()].some((place) => MARKET.has(place));
 
 /* ---------- money, cubes and flips ---------- */
 
@@ -281,7 +283,7 @@ export function priceOf(t: Table, what: 'coal' | 'iron'): number {
 }
 
 function pay(p: Player, amount: number) {
-  if (p.money < amount) no(`You need £${amount} and have £${p.money}.`);
+  if (p.money < amount) no(`You need ₹${amount} and have ₹${p.money}.`);
   p.money -= amount;
   p.spent += amount;
 }
@@ -422,7 +424,7 @@ function build(t: Table, seat: number, m: Extract<Move, { type: 'build' }>) {
     const key = `${town}:${i}`;
     return key !== m.at && t.tiles[key]?.owner === seat;
   });
-  if (other) no(`You already have a building in ${where.name}. One per town in the river era.`);
+  if (other) no(`You already have a building in ${where.name}. One per town in this era.`);
 
   const spec = specOf(m.kind, level);
   spendCard(t, seat, m.card);
@@ -440,10 +442,10 @@ function build(t: Table, seat: number, m: Extract<Move, { type: 'build' }>) {
 
 function link(t: Table, seat: number, m: Extract<Move, { type: 'link' }>) {
   const l = LINE.get(m.line);
-  if (!l) return no('There is no waterway there.');
-  if (t.links[m.line] !== undefined) no('That waterway is taken.');
+  if (!l) return no('There is no route there.');
+  if (t.links[m.line] !== undefined) no('That route is taken.');
   const p = seatOf(t, seat);
-  if (p.links === 0) no('You have no boats left.');
+  if (p.links === 0) no('You have no links left.');
   if (!hasNothing(t, seat)) {
     const net = networkOf(t, seat);
     if (!net.has(l.a) && !net.has(l.b)) no('A new link must touch your network.');
@@ -656,5 +658,6 @@ export function ranking(t: Table): number[] {
     );
 }
 
-export const ALL_SPACES: readonly { readonly key: string; readonly kinds: readonly Kind[] }[] =
-  TOWNS.flatMap((x) => x.slots.map((kinds, i) => ({ key: `${x.id}:${i}`, kinds })));
+/** Every building space on a map. */
+export const spacesOf = (map: MapId): readonly { key: string; kinds: readonly Kind[] }[] =>
+  MAPS[map].towns.flatMap((x) => x.slots.map((kinds, i) => ({ key: `${x.id}:${i}`, kinds })));

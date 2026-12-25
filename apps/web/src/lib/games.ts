@@ -138,7 +138,7 @@ export const GAMES: readonly GameInfo[] = [
     id: 'river_rail',
     tracks: ['play'],
     name: 'River & Rail',
-    tagline: 'Build Bengal. Outsell your rivals.',
+    tagline: 'Build mills. Outsell your rivals.',
     skills: ['Capital', 'Supply chains', 'Planning'],
     minutes: '15–25 min',
     playable: true,

@@ -9,7 +9,6 @@ import {
   isWild,
   KINDS,
   LINE,
-  LINES,
   MARKET,
   MONEY_PER_VP,
   MONEY_VP_CAP,
@@ -18,12 +17,13 @@ import {
   type Card,
   type Kind,
 } from './data';
+import { MAPS } from './maps';
 import {
-  ALL_SPACES,
   cardProblem,
   linkValue,
   networkOf,
   reach,
+  spacesOf,
   specOf,
   townOf,
   tryMove,
@@ -46,11 +46,11 @@ function actionsAhead(t: Table, seat: number): number {
  * better (docs/game-design/RIVER_AND_RAIL.md).
  */
 export interface Weights {
-  /** A useful £ while there is time to spend it. */
+  /** A useful ₹ while there is time to spend it. */
   readonly cash: number;
-  /** £ per action left that can still be put to use. */
+  /** ₹ per action left that can still be put to use. */
   readonly spendRate: number;
-  /** Per £ short of a working float. */
+  /** Per ₹ short of a working float. */
   readonly poor: number;
   readonly float: number;
   /** Chance a tile flips: goods with buyer and tea, buyer only, no route yet. */
@@ -304,14 +304,14 @@ export function options(t: Table, seat: number): Option[] {
     if (r.ok) out.push({ move, table: r.table });
   };
   const net = networkOf(t, seat);
-  for (const { key, kinds } of ALL_SPACES)
+  for (const { key, kinds } of spacesOf(t.map))
     for (const kind of kinds) {
       const level = p.mat[kind][0];
       if (level === undefined || p.money < specOf(kind, level).cost) continue;
       const card = hand.find((c) => cardProblem(t, seat, c, townOf(key), kind, net) === null);
       if (card !== undefined) add({ type: 'build', card, at: key, kind });
     }
-  for (const l of LINES)
+  for (const l of MAPS[t.map].lines)
     if (t.links[l.id] === undefined) add({ type: 'link', card: spare, line: l.id });
   for (const prefer of ['own', 'market'] as const) {
     const sales = planSales(t, seat, prefer);

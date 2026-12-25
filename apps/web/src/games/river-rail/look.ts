@@ -20,9 +20,9 @@ export const KIND_ICON: Readonly<Record<riverRail.Kind, LucideIcon>> = {
 };
 
 export const ROMAN = ['', 'I', 'II', 'III', 'IV'];
-export const signed = (n: number) => (n < 0 ? `−£${-n}` : `£${n}`);
+export const signed = (n: number) => (n < 0 ? `−₹${-n}` : `₹${n}`);
 
 export function bonusText(m: riverRail.Market): string {
-  if (m.bonus === 'money') return `+£${m.amount}`;
+  if (m.bonus === 'money') return `+₹${m.amount}`;
   return m.bonus === 'income' ? `+${m.amount} income` : `+${m.amount} pts`;
 }

@@ -1,8 +1,17 @@
 /**
- * River & Rail: the map, tiles, cards and markets. Everything here is our own: Bengal in the 1830s to
- * 1850s, when goods moved by river before the railway came. Numbers are tuned by simulation
- * (see docs/game-design/RIVER_AND_RAIL.md); bump the engine version when they change.
+ * River & Rail: tiles, cards and prices. The maps are in maps.ts. Everything here is our own.
+ * Numbers are tuned by simulation (see docs/game-design/RIVER_AND_RAIL.md); bump the engine version
+ * when they change.
  */
+import {
+  MAPS,
+  type GameMap,
+  type Line,
+  type MapId,
+  type Market,
+  type MinPlayers,
+  type Town,
+} from './maps';
 
 export const KINDS = ['coal', 'iron', 'tea', 'textile', 'workshop', 'silk'] as const;
 export type Kind = (typeof KINDS)[number];
@@ -102,86 +111,6 @@ export const TILES: Readonly<Record<Kind, readonly TileSpec[]>> = {
   ]),
 };
 
-/** Which player counts use a place: 2 = always, 3 = three or more, 4 = four only. */
-export type MinPlayers = 2 | 3 | 4;
-
-export interface Town {
-  readonly id: string;
-  readonly name: string;
-  /** Position on a 400 × 630 portrait map. */
-  readonly x: number;
-  readonly y: number;
-  /** Each building space lists the industries it takes. */
-  readonly slots: readonly (readonly Kind[])[];
-  /** Town cards are in the deck from this many players. You may build there at any count. */
-  readonly cardsFrom: MinPlayers;
-  /** An unnamed tea garden: no town card, so only a tea or wild industry card builds here. */
-  readonly garden?: true;
-}
-
-const town = (
-  id: string,
-  name: string,
-  x: number,
-  y: number,
-  slots: readonly (readonly Kind[])[],
-  cardsFrom: MinPlayers = 2,
-): Town => ({ id, name, x, y, slots, cardsFrom });
-
-export const TOWNS: readonly Town[] = [
-  town('darjeeling', 'Darjeeling', 238, 40, [['tea'], ['tea']], 4),
-  town('dinajpur', 'Dinajpur', 238, 118, [['textile', 'tea'], ['workshop']], 4),
-  town('rangpur', 'Rangpur', 336, 142, [['textile'], ['workshop', 'coal']], 4),
-  town('monghyr', 'Monghyr', 118, 112, [['workshop'], ['iron']]),
-  town('bhagalpur', 'Bhagalpur', 132, 192, [['silk'], ['textile', 'tea']]),
-  town('malda', 'Malda', 240, 204, [['silk', 'tea'], ['textile']]),
-  town('birbhum', 'Birbhum', 126, 276, [['iron'], ['coal']]),
-  town('murshidabad', 'Murshidabad', 240, 290, [['silk'], ['textile'], ['workshop']]),
-  town('jharia', 'Jharia', 40, 304, [['coal'], ['coal']]),
-  town('raniganj', 'Raniganj', 58, 384, [['coal'], ['coal'], ['workshop']]),
-  town('burdwan', 'Burdwan', 160, 364, [['textile'], ['iron', 'workshop']]),
-  town('krishnanagar', 'Krishnanagar', 256, 372, [['silk'], ['textile', 'tea']]),
-  town('jessore', 'Jessore', 346, 396, [['textile'], ['workshop', 'tea']]),
-  town('hooghly', 'Hooghly', 200, 444, [['textile'], ['workshop', 'textile']]),
-  town('khulna', 'Khulna', 332, 480, [['workshop'], ['textile', 'tea']]),
-  town('howrah', 'Howrah', 190, 520, [['workshop'], ['iron'], ['textile', 'workshop']]),
-  town('bankura', 'Bankura', 46, 462, [['silk'], ['textile', 'coal']], 3),
-  town('midnapore', 'Midnapore', 100, 520, [['workshop', 'tea'], ['textile']], 3),
-  { ...town('east_garden', 'Tea garden', 334, 222, [['tea']]), garden: true },
-  { ...town('west_garden', 'Tea garden', 126, 436, [['tea']]), garden: true },
-];
-
-export type Bonus = 'money' | 'income' | 'vp';
-
-export interface Market {
-  readonly id: string;
-  readonly name: string;
-  readonly x: number;
-  readonly y: number;
-  /** Buyer spaces. Each gets one buyer tile and, unless it is blank, one chest of tea. */
-  readonly slots: number;
-  readonly from: MinPlayers;
-  /** For using this market's own tea. */
-  readonly bonus: Bonus;
-  readonly amount: number;
-}
-
-export const MARKETS: readonly Market[] = [
-  {
-    id: 'calcutta',
-    name: 'Calcutta',
-    x: 290,
-    y: 578,
-    slots: 2,
-    from: 2,
-    bonus: 'money',
-    amount: 6,
-  },
-  { id: 'patna', name: 'Patna', x: 40, y: 58, slots: 2, from: 2, bonus: 'income', amount: 2 },
-  { id: 'dacca', name: 'Dacca', x: 360, y: 306, slots: 1, from: 2, bonus: 'vp', amount: 3 },
-  { id: 'cuttack', name: 'Cuttack', x: 40, y: 590, slots: 2, from: 3, bonus: 'vp', amount: 3 },
-  { id: 'gauhati', name: 'Gauhati', x: 356, y: 54, slots: 2, from: 4, bonus: 'income', amount: 3 },
-];
 /** Every link touching a market town scores this much from it. */
 export const MARKET_LINK_VP = 2;
 
@@ -197,49 +126,6 @@ export const BUYERS: readonly { readonly from: MinPlayers; readonly wants: reado
   { from: 4, wants: ['textile'] },
   { from: 4, wants: ['workshop'] },
 ];
-
-export interface Line {
-  readonly id: string;
-  readonly a: string;
-  readonly b: string;
-}
-
-/** Waterways. The railway lines arrive with the second era. */
-export const LINES: readonly Line[] = (
-  [
-    ['patna', 'monghyr'],
-    ['monghyr', 'bhagalpur'],
-    ['bhagalpur', 'malda'],
-    ['bhagalpur', 'birbhum'],
-    ['malda', 'dinajpur'],
-    ['dinajpur', 'darjeeling'],
-    ['dinajpur', 'rangpur'],
-    ['rangpur', 'gauhati'],
-    ['darjeeling', 'gauhati'],
-    ['malda', 'east_garden'],
-    ['malda', 'murshidabad'],
-    ['murshidabad', 'birbhum'],
-    ['murshidabad', 'krishnanagar'],
-    ['murshidabad', 'dacca'],
-    ['birbhum', 'burdwan'],
-    ['jharia', 'birbhum'],
-    ['jharia', 'raniganj'],
-    ['raniganj', 'burdwan'],
-    ['raniganj', 'bankura'],
-    ['burdwan', 'west_garden'],
-    ['burdwan', 'hooghly'],
-    ['krishnanagar', 'hooghly'],
-    ['krishnanagar', 'jessore'],
-    ['jessore', 'dacca'],
-    ['jessore', 'khulna'],
-    ['khulna', 'calcutta'],
-    ['hooghly', 'howrah'],
-    ['howrah', 'calcutta'],
-    ['howrah', 'midnapore'],
-    ['midnapore', 'bankura'],
-    ['midnapore', 'cuttack'],
-  ] as const
-).map(([a, b]) => ({ id: `${a}-${b}`, a, b }));
 
 /** Card ids: `t:<town>`, `i:<kind>` (or `i:<kind>+<kind>`), and the two wilds. */
 export type Card = string;
@@ -260,9 +146,9 @@ const INDUSTRY_CARDS: readonly (readonly [Card, number, number, number])[] = [
 export const ROUNDS: Readonly<Record<number, number>> = { 2: 10, 3: 9, 4: 8 };
 export const HAND = 8;
 
-export function deckFor(players: number): Card[] {
+export function deckFor(players: number, map: MapId): Card[] {
   const deck: Card[] = [];
-  for (const t of TOWNS)
+  for (const t of MAPS[map].towns)
     if (!t.garden && t.cardsFrom <= players) deck.push(`t:${t.id}`, `t:${t.id}`);
   for (const [card, two, three, four] of INDUSTRY_CARDS) {
     const n = players === 2 ? two : players === 3 ? three : four;
@@ -282,13 +168,13 @@ export const START_INCOME = 10;
 export const LOAN = 30;
 export const LOAN_LEVELS = 3;
 export const LINK_COST = 3;
-/** At the end, £10 left scores a point, up to 10. A late loan is then worth nothing. */
+/** At the end, ₹10 left scores a point, up to 10. A late loan is then worth nothing. */
 export const MONEY_PER_VP = 10;
 export const MONEY_VP_CAP = 10;
 export const LINKS_EACH = 12;
 export const MAX_INCOME = 99;
 
-/** Income level (£ a round) at a space of the income track: −10 at 0, 0 at 10, 30 at 97 and up. */
+/** Income level (₹ a round) at a space of the income track: −10 at 0, 0 at 10, 30 at 97 and up. */
 export function incomeLevel(space: number): number {
   if (space <= 10) return space - 10;
   if (space <= 30) return Math.ceil((space - 10) / 2);
@@ -304,11 +190,18 @@ export function topSpace(level: number): number {
   return Math.min(MAX_INCOME, 60 + 4 * (level - 20));
 }
 
-const byId = <T extends { readonly id: string }>(list: readonly T[]): ReadonlyMap<string, T> =>
-  new Map(list.map((x) => [x.id, x]));
-export const TOWN: ReadonlyMap<string, Town> = byId(TOWNS);
-export const MARKET: ReadonlyMap<string, Market> = byId(MARKETS);
-export const LINE: ReadonlyMap<string, Line> = byId(LINES);
+/** Places and routes of every map by id: ids are unique across maps. */
+const byId = <T extends { readonly id: string }>(
+  pick: (m: GameMap) => readonly T[],
+): ReadonlyMap<string, T> =>
+  new Map(
+    Object.values(MAPS)
+      .flatMap(pick)
+      .map((x) => [x.id, x]),
+  );
+export const TOWN: ReadonlyMap<string, Town> = byId((m) => m.towns);
+export const MARKET: ReadonlyMap<string, Market> = byId((m) => m.markets);
+export const LINE: ReadonlyMap<string, Line> = byId((m) => m.lines);
 
 export function placeName(id: string): string {
   return TOWN.get(id)?.name ?? MARKET.get(id)?.name ?? id;

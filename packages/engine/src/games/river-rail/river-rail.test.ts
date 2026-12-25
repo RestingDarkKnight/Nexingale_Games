@@ -9,12 +9,12 @@ import {
   HAND,
   incomeLevel,
   KINDS,
-  LINES,
-  MARKETS,
+  LINE,
+  MARKET,
   PRICES,
   ROUNDS,
   topSpace,
-  TOWNS,
+  TOWN,
   WILD_INDUSTRY,
   WILD_TOWN,
 } from './data';
@@ -27,6 +27,7 @@ import {
   type RiverRailConfig,
   type RiverRailState,
 } from './game';
+import { MAP_IDS, MAPS } from './maps';
 import {
   activeSeat,
   cloneTable,
@@ -45,11 +46,11 @@ const keep = <T>(_: string, xs: readonly T[]) => [...xs];
 
 /** A 2-player table with seat 0 to act, plenty of actions, money and wild cards. */
 function table(edit?: (t: Table) => void): Table {
-  const t = setupTable(2, keep);
+  const t = setupTable(2, 'west', keep);
   t.actionsLeft = 2;
   for (const p of t.players) {
     p.money = 100;
-    p.hand = [WILD_TOWN, WILD_TOWN, WILD_INDUSTRY, WILD_INDUSTRY, 'i:coal', 't:howrah', 'i:silk'];
+    p.hand = [WILD_TOWN, WILD_TOWN, WILD_INDUSTRY, WILD_INDUSTRY, 'i:coal', 't:pune', 'i:silk'];
   }
   edit?.(t);
   return t;
@@ -78,20 +79,22 @@ const at = (t: Table, key: string) => {
 };
 
 describe('River & Rail data', () => {
-  it('has a deck that runs out exactly at the end for every player count', () => {
+  it.each(MAP_IDS)('%s: the deck and buyers fit every player count', (map) => {
     for (const n of [2, 3, 4]) {
-      expect(deckFor(n)).toHaveLength(2 * n * (ROUNDS[n] ?? 0));
-      const spaces = MARKETS.filter((m) => m.from <= n).reduce((a, m) => a + m.slots, 0);
+      expect(deckFor(n, map)).toHaveLength(2 * n * (ROUNDS[n] ?? 0));
+      const spaces = MAPS[map].markets.filter((m) => m.from <= n).reduce((a, m) => a + m.slots, 0);
       expect(BUYERS.filter((b) => b.from <= n)).toHaveLength(spaces);
     }
   });
 
-  it('has lines that join known places and reach every town', () => {
-    const places = new Set([...TOWNS, ...MARKETS].map((x) => x.id));
-    const seen = new Set(['calcutta']);
+  it.each(MAP_IDS)('%s: routes join known places and reach every town', (map) => {
+    const { towns, markets, lines } = MAPS[map];
+    const places = new Set([...towns, ...markets].map((x) => x.id));
+    expect(places.size).toBe(towns.length + markets.length);
+    const seen = new Set([markets[0]?.id ?? '']);
     for (let grew = true; grew;) {
       grew = false;
-      for (const l of LINES) {
+      for (const l of lines) {
         expect(places.has(l.a) && places.has(l.b)).toBe(true);
         if (seen.has(l.a) !== seen.has(l.b)) {
           seen.add(l.a).add(l.b);
@@ -100,6 +103,14 @@ describe('River & Rail data', () => {
       }
     }
     expect(seen.size).toBe(places.size);
+  });
+
+  it('never uses an id on two maps', () => {
+    const maps = Object.values(MAPS);
+    expect(TOWN.size).toBe(maps.reduce((a, m) => a + m.towns.length, 0));
+    expect(MARKET.size).toBe(maps.reduce((a, m) => a + m.markets.length, 0));
+    expect(LINE.size).toBe(maps.reduce((a, m) => a + m.lines.length, 0));
+    expect([...MARKET.keys()].some((id) => TOWN.has(id))).toBe(false);
   });
 
   it('has an income track where topSpace is the last space of its level', () => {
@@ -116,104 +127,103 @@ describe('River & Rail data', () => {
 describe('Build', () => {
   it('uses a town card anywhere, and an industry card only in your network', () => {
     const t = table((x) => {
-      x.tiles['jharia:0'] = tile(0, 'coal', 1, 2);
+      x.tiles['chandrapur:0'] = tile(0, 'coal', 1, 2);
     });
-    expect(why(t, { type: 'build', card: 'i:silk', at: 'malda:0', kind: 'silk' })).toMatch(
+    expect(why(t, { type: 'build', card: 'i:silk', at: 'paithan:0', kind: 'silk' })).toMatch(
       /not in your network/,
     );
-    const built = play(t, { type: 'build', card: WILD_TOWN, at: 'malda:0', kind: 'silk' });
-    expect(at(built, 'malda:0')).toMatchObject({ owner: 0, kind: 'silk', level: 1 });
-    expect(why(t, { type: 'build', card: 't:howrah', at: 'malda:0', kind: 'silk' })).toMatch(
-      /only builds in Howrah/,
+    const built = play(t, { type: 'build', card: WILD_TOWN, at: 'paithan:0', kind: 'silk' });
+    expect(at(built, 'paithan:0')).toMatchObject({ owner: 0, kind: 'silk', level: 1 });
+    expect(why(t, { type: 'build', card: 't:pune', at: 'paithan:0', kind: 'silk' })).toMatch(
+      /only builds in Pune/,
     );
   });
 
   it('lets an industry card build anywhere while you have nothing on the map', () => {
-    expect(why(table(), { type: 'build', card: 'i:coal', at: 'jharia:0', kind: 'coal' })).toBe(
+    expect(why(table(), { type: 'build', card: 'i:coal', at: 'chandrapur:0', kind: 'coal' })).toBe(
       'allowed',
     );
   });
 
   it('allows one building per town, and the single-industry space comes first', () => {
     const t = table((x) => {
-      x.tiles['jharia:0'] = tile(0, 'coal', 1, 2);
+      x.tiles['chandrapur:0'] = tile(0, 'coal', 1, 2);
     });
-    expect(why(t, { type: 'build', card: 'i:coal', at: 'jharia:1', kind: 'coal' })).toMatch(
+    expect(why(t, { type: 'build', card: 'i:coal', at: 'chandrapur:1', kind: 'coal' })).toMatch(
       /One per town/,
     );
-    expect(
-      why(table(), { type: 'build', card: 't:howrah', at: 'howrah:2', kind: 'workshop' }),
-    ).toMatch(/first/);
+    expect(why(table(), { type: 'build', card: 't:pune', at: 'pune:2', kind: 'workshop' })).toMatch(
+      /first/,
+    );
   });
 
   it('keeps tea gardens for industry cards', () => {
-    const m = { type: 'build', at: 'west_garden:0', kind: 'tea' } as const;
+    const m = { type: 'build', at: 'panhala:0', kind: 'tea' } as const;
     expect(why(table(), { ...m, card: WILD_TOWN })).toMatch(/industry card/);
     expect(why(table(), { ...m, card: WILD_INDUSTRY })).toBe('allowed');
   });
 
   it('needs a coal route, takes the nearest colliery first and flips it when empty', () => {
-    const m = { type: 'build', card: WILD_TOWN, at: 'burdwan:0', kind: 'textile' } as const;
+    const m = { type: 'build', card: WILD_TOWN, at: 'solapur:0', kind: 'textile' } as const;
     expect(why(table(), m)).toMatch(/no link to a colliery/);
     const t = table((x) => {
-      x.tiles['raniganj:0'] = tile(1, 'coal', 1, 1);
-      x.tiles['jharia:0'] = tile(0, 'coal', 1, 1);
-      x.links['raniganj-burdwan'] = 1;
-      x.links['jharia-raniganj'] = 1;
+      x.tiles['ballari:1'] = tile(1, 'coal', 1, 1);
+      x.tiles['chandrapur:0'] = tile(0, 'coal', 1, 1);
+      x.links['solapur-ballari'] = 1;
+      x.links['paithan-solapur'] = 1;
+      x.links['paithan-chandrapur'] = 1;
     });
     const after = play(t, m);
     // The rival's colliery is nearer, so it is used even though you own one further away.
-    expect(at(after, 'raniganj:0')).toMatchObject({ left: 0, flipped: true });
-    expect(at(after, 'jharia:0').left).toBe(1);
+    expect(at(after, 'ballari:1')).toMatchObject({ left: 0, flipped: true });
+    expect(at(after, 'chandrapur:0').left).toBe(1);
     expect(after.players[1]?.income).toBe(14);
     expect(me(after).money).toBe(90);
   });
 
   it('buys coal from the market only when linked to a market town', () => {
     const t = table((x) => {
-      x.links['howrah-calcutta'] = 1;
+      x.links['mumbai-pune'] = 1;
     });
     const price = priceOf(t, 'coal');
-    const after = play(t, { type: 'build', card: 't:howrah', at: 'howrah:0', kind: 'workshop' });
+    const after = play(t, { type: 'build', card: 't:pune', at: 'pune:0', kind: 'workshop' });
     expect(me(after).money).toBe(100 - 8 - price);
     expect(after.market.coal).toBe(PRICES.coal.start - 1);
   });
 
   it('sells a new colliery into the market when linked, dearest space first', () => {
     const t = table((x) => {
-      x.links['patna-monghyr'] = 0;
-      x.links['monghyr-bhagalpur'] = 0;
-      x.links['bhagalpur-birbhum'] = 0;
+      x.links['nagpur-jalgaon'] = 0;
       x.market.coal = 8;
     });
-    const after = play(t, { type: 'build', card: WILD_INDUSTRY, at: 'birbhum:1', kind: 'coal' });
+    const after = play(t, { type: 'build', card: WILD_INDUSTRY, at: 'jalgaon:1', kind: 'coal' });
     expect(me(after).money).toBe(100 - 5 + 2 + 2);
-    expect(at(after, 'birbhum:1').flipped).toBe(true);
+    expect(at(after, 'jalgaon:1').flipped).toBe(true);
     expect(after.market.coal).toBe(10);
   });
 
   it('builds over a rival colliery only when no coal is left anywhere', () => {
     const t = table((x) => {
-      x.tiles['jharia:0'] = tile(1, 'coal', 1, 0, true);
+      x.tiles['chandrapur:0'] = tile(1, 'coal', 1, 0, true);
       me(x).mat.coal = [2, 2];
     });
-    const m = { type: 'build', card: WILD_TOWN, at: 'jharia:0', kind: 'coal' } as const;
+    const m = { type: 'build', card: WILD_TOWN, at: 'chandrapur:0', kind: 'coal' } as const;
     expect(why(t, m)).toMatch(/no coal is left/);
     t.market.coal = 0;
-    expect(at(play(t, m), 'jharia:0')).toMatchObject({ owner: 0, level: 2 });
+    expect(at(play(t, m), 'chandrapur:0')).toMatchObject({ owner: 0, level: 2 });
   });
 });
 
 describe('Link, develop, loan and scout', () => {
   it('links must touch your network', () => {
     const t = table((x) => {
-      x.tiles['howrah:0'] = tile(0, 'workshop');
+      x.tiles['pune:0'] = tile(0, 'workshop');
     });
-    expect(why(t, { type: 'link', card: 'i:coal', line: 'patna-monghyr' })).toMatch(/touch/);
-    const after = play(t, { type: 'link', card: 'i:coal', line: 'howrah-calcutta' });
-    expect(after.links['howrah-calcutta']).toBe(0);
+    expect(why(t, { type: 'link', card: 'i:coal', line: 'nagpur-chandrapur' })).toMatch(/touch/);
+    const after = play(t, { type: 'link', card: 'i:coal', line: 'mumbai-pune' });
+    expect(after.links['mumbai-pune']).toBe(0);
     expect(me(after).money).toBe(97);
-    expect(why(after, { type: 'link', card: 'i:silk', line: 'howrah-calcutta' })).toMatch(/taken/);
+    expect(why(after, { type: 'link', card: 'i:silk', line: 'mumbai-pune' })).toMatch(/taken/);
   });
 
   it('develops with iron, but never the first silk house', () => {
@@ -226,7 +236,7 @@ describe('Link, develop, loan and scout', () => {
     expect(why(t, { type: 'develop', card: 'i:coal', kinds: ['silk'] })).toMatch(/must be built/);
   });
 
-  it('a loan gives £30 and drops three income levels, never below −10', () => {
+  it('a loan gives ₹30 and drops three income levels, never below −10', () => {
     const after = play(table(), { type: 'loan', card: 'i:coal' });
     expect(me(after).money).toBe(130);
     expect(incomeLevel(me(after).income)).toBe(-3);
@@ -238,11 +248,11 @@ describe('Link, develop, loan and scout', () => {
 
   it('scouting swaps three cards for two wilds, one set at a time', () => {
     const t = table((x) => {
-      me(x).hand = ['i:coal', 'i:iron', 'i:tea', 't:malda'];
+      me(x).hand = ['i:coal', 'i:iron', 'i:tea', 't:paithan'];
     });
     const after = play(t, { type: 'scout', cards: ['i:coal', 'i:iron', 'i:tea'] });
-    expect(me(after).hand).toEqual(['t:malda', WILD_TOWN, WILD_INDUSTRY]);
-    expect(why(after, { type: 'scout', cards: ['t:malda', WILD_TOWN, WILD_INDUSTRY] })).toMatch(
+    expect(me(after).hand).toEqual(['t:paithan', WILD_TOWN, WILD_INDUSTRY]);
+    expect(why(after, { type: 'scout', cards: ['t:paithan', WILD_TOWN, WILD_INDUSTRY] })).toMatch(
       /wild/,
     );
   });
@@ -251,10 +261,10 @@ describe('Link, develop, loan and scout', () => {
 describe('Sell', () => {
   const ready = () =>
     table((x) => {
-      x.tiles['howrah:2'] = tile(0, 'textile');
-      x.links['howrah-calcutta'] = 1;
+      x.tiles['pune:2'] = tile(0, 'textile');
+      x.links['mumbai-pune'] = 1;
       x.buyers.splice(0, x.buyers.length, {
-        market: 'calcutta',
+        market: 'mumbai',
         slot: 0,
         wants: ['textile'],
         tea: true,
@@ -263,12 +273,12 @@ describe('Sell', () => {
   const sale = (tea: string[]): Move => ({
     type: 'sell',
     card: 'i:coal',
-    sales: [{ tile: 'howrah:2', buyer: 'calcutta:0', tea }],
+    sales: [{ tile: 'pune:2', buyer: 'mumbai:0', tea }],
   });
 
   it("uses the buyer's tea for a bonus and flips the tile", () => {
     const after = play(ready(), sale(['market']));
-    expect(at(after, 'howrah:2').flipped).toBe(true);
+    expect(at(after, 'pune:2').flipped).toBe(true);
     expect(me(after).money).toBe(106);
     expect(me(after).income).toBe(15);
     expect(after.buyers[0]?.tea).toBe(false);
@@ -279,16 +289,16 @@ describe('Sell', () => {
     const cut = { ...ready(), links: {} };
     expect(why(cut, sale(['market']))).toMatch(/not linked/);
     const wrong = ready();
-    wrong.tiles['howrah:2'] = tile(0, 'workshop');
+    wrong.tiles['pune:2'] = tile(0, 'workshop');
     expect(why(wrong, sale(['market']))).toMatch(/does not want/);
   });
 
   it("takes your own tea from anywhere, but a rival's only when linked", () => {
     const t = ready();
-    t.tiles['west_garden:0'] = tile(1, 'tea', 1, 1);
-    expect(why(t, sale(['west_garden:0']))).toMatch(/must be linked/);
-    t.tiles['west_garden:0'] = tile(0, 'tea', 1, 1);
-    expect(at(play(t, sale(['west_garden:0'])), 'west_garden:0').flipped).toBe(true);
+    t.tiles['panhala:0'] = tile(1, 'tea', 1, 1);
+    expect(why(t, sale(['panhala:0']))).toMatch(/must be linked/);
+    t.tiles['panhala:0'] = tile(0, 'tea', 1, 1);
+    expect(at(play(t, sale(['panhala:0'])), 'panhala:0').flipped).toBe(true);
   });
 });
 
@@ -298,7 +308,7 @@ describe('Turns and scoring', () => {
       x.actionsLeft = 1;
       me(x).income = 14;
     });
-    t = endTurn(play(t, { type: 'build', card: 'i:coal', at: 'jharia:0', kind: 'coal' }));
+    t = endTurn(play(t, { type: 'build', card: 'i:coal', at: 'chandrapur:0', kind: 'coal' }));
     expect(activeSeat(t)).toBe(1);
     t = endTurn(play(t, { type: 'pass', card: 'i:coal' }));
     expect(t.order).toEqual([1, 0]);
@@ -315,23 +325,23 @@ describe('Turns and scoring', () => {
       me(x).money = 1;
       me(x).income = 5;
       me(x).vp = 1;
-      x.tiles['jharia:0'] = tile(0, 'coal', 1, 2);
+      x.tiles['chandrapur:0'] = tile(0, 'coal', 1, 2);
     });
     const after = endTurn(t);
-    // Owes £5 with £1: the colliery (cost £5) brings £2, and the last £2 cost points.
-    expect(after.tiles['jharia:0']).toBeUndefined();
+    // Owes ₹5 with ₹1: the colliery (cost ₹5) brings ₹2, and the last ₹2 cost points.
+    expect(after.tiles['chandrapur:0']).toBeUndefined();
     expect(me(after)).toMatchObject({ money: 0, vp: 0 });
   });
 
   it('scores links from both ends and counts level 2 tiles twice', () => {
     const t = table((x) => {
-      x.links['howrah-calcutta'] = 0;
-      x.tiles['howrah:2'] = tile(0, 'textile', 2, 0, true);
-      x.tiles['howrah:0'] = tile(1, 'workshop', 1, 0, false);
+      x.links['mumbai-pune'] = 0;
+      x.tiles['pune:2'] = tile(0, 'textile', 2, 0, true);
+      x.tiles['pune:0'] = tile(1, 'workshop', 1, 0, false);
       me(x).money = 45;
       me(x).income = 14;
     });
-    expect(linkValue(t, 'howrah-calcutta')).toBe(4);
+    expect(linkValue(t, 'mumbai-pune')).toBe(4);
     expect(scoreSeat(t, 0)).toEqual({
       bonus: 0,
       links: 4,
@@ -372,24 +382,27 @@ function fullGame(cfg: RiverRailConfig, seed: string) {
 
 describe('River & Rail sessions', () => {
   it.each([
-    [2, 'easy'],
-    [3, 'normal'],
-    [4, 'hard'],
-  ] as const)('plays %i seats against %s rivals to the last card', (players, rivals) => {
-    const cfg = defaultRiverRailConfig(rivals, players);
-    const s = fullGame(cfg, SEED(players));
-    const t = s.state.table;
-    expect(t.deck).toHaveLength(0);
-    for (const p of t.players) {
-      expect(p.hand).toHaveLength(0);
-      expect(p.money).toBeGreaterThanOrEqual(0);
-    }
-    const r = riverRail.score(cfg, s.state, s.log);
-    expect(r.scores).toHaveLength(players);
-    expect(r.ranking[r.place - 1]).toBe(YOU);
-    const again = replay(riverRail, cfg, SEED(players), ms(0), s.log);
-    expect(again.state).toEqual(s.state);
-  });
+    [2, 'easy', 'west'],
+    [3, 'normal', 'south'],
+    [4, 'hard', 'north'],
+  ] as const)(
+    'plays %i seats against %s rivals on the %s map to the last card',
+    (players, rivals, map) => {
+      const cfg = defaultRiverRailConfig(rivals, players, map);
+      const s = fullGame(cfg, SEED(players));
+      const t = s.state.table;
+      expect(t.deck).toHaveLength(0);
+      for (const p of t.players) {
+        expect(p.hand).toHaveLength(0);
+        expect(p.money).toBeGreaterThanOrEqual(0);
+      }
+      const r = riverRail.score(cfg, s.state, s.log);
+      expect(r.scores).toHaveLength(players);
+      expect(r.ranking[r.place - 1]).toBe(YOU);
+      const again = replay(riverRail, cfg, SEED(players), ms(0), s.log);
+      expect(again.state).toEqual(s.state);
+    },
+  );
 
   it('hides rival hands and the deck, and its frames lead to the current table', () => {
     const cfg = defaultRiverRailConfig('normal', 4);
@@ -425,7 +438,7 @@ describe('River & Rail sessions', () => {
   });
 
   it('never lets a move change the table it was played from', () => {
-    const t = setupTable(3, keep);
+    const t = setupTable(3, 'north', keep);
     const copy = cloneTable(t);
     for (const o of options(t, activeSeat(t))) expect(o.table).not.toBe(t);
     expect(t).toEqual(copy);

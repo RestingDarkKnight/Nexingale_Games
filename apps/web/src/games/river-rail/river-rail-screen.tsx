@@ -16,6 +16,11 @@ const RIVALS = [
   { value: 'normal', label: 'Normal' },
   { value: 'hard', label: 'Hard' },
 ] as const satisfies readonly { value: rr.RivalLevel; label: string }[];
+const MAPS = [
+  { value: 'west', label: 'West' },
+  { value: 'south', label: 'South' },
+  { value: 'north', label: 'North' },
+] as const satisfies readonly { value: rr.MapId; label: string }[];
 const SEATS = [
   { value: 2, label: '1 rival' },
   { value: 3, label: '2 rivals' },
@@ -30,6 +35,7 @@ export function RiverRailScreen({
   sessionOptions?: SessionOptions;
 }) {
   const [rivals, setRivals] = useState<rr.RivalLevel>('easy');
+  const [map, setMap] = useState<rr.MapId>('west');
   const [players, setPlayers] = useState<number>(3);
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState<{
@@ -48,7 +54,7 @@ export function RiverRailScreen({
   );
   const begin = () => {
     setRun((r) => r + 1);
-    setPlaying({ config: rr.defaultRiverRailConfig(rivals, players) });
+    setPlaying({ config: rr.defaultRiverRailConfig(rivals, players, map) });
   };
 
   if (playing)
@@ -84,8 +90,8 @@ export function RiverRailScreen({
         open && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/8 p-3">
             <p className="text-sm">
-              Unfinished game, round {open.saved.session.state.table.round} of{' '}
-              {open.saved.session.state.table.rounds}
+              Unfinished game, {MAPS.find((m) => m.value === open.config.map)?.label}, round{' '}
+              {open.saved.session.state.table.round} of {open.saved.session.state.table.rounds}
             </p>
             <Button
               variant="primary"
@@ -103,7 +109,7 @@ export function RiverRailScreen({
       rules={
         <>
           <p>
-            Bengal, before the railway. Everything moves by river. You have <b>two actions</b> a
+            India, before the railway. Goods move by cart and boat. You have <b>two actions</b> a
             turn (one in round 1), and each uses up a card.
           </p>
           <ul className="list-disc space-y-1.5 pl-5">
@@ -112,7 +118,8 @@ export function RiverRailScreen({
               building per town.
             </li>
             <li>
-              <b>Link</b> two places by boat for £3. Links score for what stands at both ends.
+              <b>Link</b> two places on a trade route for ₹3. Links score for what stands at both
+              ends.
             </li>
             <li>
               <b>Sell</b> cloth, tools and silk to a linked buyer. Most sales use up tea.
@@ -121,7 +128,7 @@ export function RiverRailScreen({
               <b>Develop</b> uses iron to skip your weaker buildings.
             </li>
             <li>
-              <b>Loan</b> gives £30 for £3 less income a round. <b>Scout</b> swaps three cards for
+              <b>Loan</b> gives ₹30 for ₹3 less income a round. <b>Scout</b> swaps three cards for
               two wild ones.
             </li>
           </ul>
@@ -131,13 +138,17 @@ export function RiverRailScreen({
           </p>
           <p>
             Whoever spends least in a round goes first in the next. At the end, buildings of level
-            II and up score twice. £10 is worth a point, up to 10 points, and so is each £1 of
+            II and up score twice. ₹10 is worth a point, up to 10 points, and so is each ₹1 of
             income.
           </p>
         </>
       }
       options={
         <>
+          <OptionGroup label="Map">
+            <Segmented label="Map" options={MAPS} value={map} onChange={setMap} />
+            <p className="mt-1.5 text-sm text-muted">{rr.MAPS[map].name}</p>
+          </OptionGroup>
           <OptionGroup label="Rivals">
             <Segmented label="Rivals" options={SEATS} value={players} onChange={setPlayers} />
           </OptionGroup>

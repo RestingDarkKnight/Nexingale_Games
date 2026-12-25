@@ -7,7 +7,7 @@ const S = 28; // building space, in map units
 
 interface Props {
   table: rr.Table;
-  /** Places and waterways that answer a tap for the action you are choosing. */
+  /** Places and routes that answer a tap for the action you are choosing. */
   hotTowns: ReadonlySet<string>;
   hotLines: ReadonlySet<string>;
   /** Town, or line, that the current choice or the latest rival move is about. */
@@ -136,24 +136,29 @@ function tileText(t: rr.Tile): string {
 }
 
 export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: Props) {
+  const map = rr.MAPS[table.map];
   return (
     <svg
       viewBox="0 0 400 632"
       role="group"
-      aria-label="Map of Bengal"
+      aria-label={`Map of ${map.name}`}
       className="block w-full touch-manipulation select-none"
       fontFamily="var(--font-sans)"
     >
-      {/* The Ganges and the Hooghly, for a sense of place only. */}
-      <g fill="none" stroke="var(--color-info)" strokeLinecap="round" opacity={0.1}>
-        <path
-          d="M-10 78 C60 100 90 150 170 158 S230 250 300 268 S370 380 410 440"
-          strokeWidth={26}
-        />
-        <path d="M196 172 C176 250 212 330 218 430 S262 540 244 650" strokeWidth={16} />
+      {/* Rivers, for a sense of place only. */}
+      <g
+        fill="none"
+        stroke="var(--color-info)"
+        strokeLinecap="round"
+        strokeWidth={18}
+        opacity={0.1}
+      >
+        {map.rivers.map((r) => (
+          <path key={r.name} d={r.d} />
+        ))}
       </g>
 
-      {rr.LINES.map((l) => {
+      {map.lines.map((l) => {
         const a = pointOf(l.a);
         const b = pointOf(l.b);
         const owner = table.links[l.id];
@@ -182,7 +187,7 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: P
         );
       })}
 
-      {rr.TOWNS.map((t) => {
+      {map.towns.map((t) => {
         const w = t.slots.length * S;
         const box = Math.max(w + 6, 54);
         const x = t.x - w / 2;
@@ -237,10 +242,10 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: P
         );
       })}
 
-      {rr.MARKETS.map((m) => {
+      {map.markets.map((m) => {
         const buyers = table.buyers.filter((b) => b.market === m.id);
         const n = Math.max(1, buyers.length);
-        const w = Math.max(n * S, 52);
+        const w = Math.max(n * S, 52, m.name.length * 6);
         const x = m.x - w / 2;
         const y = m.y - S / 2;
         const wants = buyers
@@ -335,7 +340,7 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: P
         );
       })}
 
-      {/* Wide, invisible targets sit on top only while you are choosing a waterway. */}
+      {/* Wide, invisible targets sit on top only while you are choosing a route. */}
       {[...hotLines].map((id) => {
         const l = rr.LINE.get(id);
         if (!l) return null;

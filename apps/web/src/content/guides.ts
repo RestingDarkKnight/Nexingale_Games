@@ -275,18 +275,18 @@ export const GUIDES: Partial<Record<GuideId, GameGuide>> = {
     ],
   },
   river_rail: {
-    version: 1,
+    version: 2,
     rules: [
-      'Build, link towns by boat, then sell.',
+      'Build, link towns, then sell.',
       'Every action uses up a card.',
       'Most points after the last round wins.',
     ],
     tutorial: [
       {
         kind: 'pick',
-        text: 'You start with nothing on the map. Which card can build a colliery in Jharia?',
-        scene: '⛏ Jharia',
-        options: ['Malda town card', 'Colliery card', 'Tea garden card'],
+        text: 'You start with nothing on the map. Which card can build a colliery in Chandrapur?',
+        scene: '⛏ Chandrapur',
+        options: ['Paithan town card', 'Colliery card', 'Tea garden card'],
         answer: 1,
         why: 'An industry card builds anywhere for your first building. Later it needs your network.',
       },
@@ -309,14 +309,14 @@ export const GUIDES: Partial<Record<GuideId, GameGuide>> = {
       {
         kind: 'pick',
         text: 'Your mill is built. What does it need to sell?',
-        scene: 'mill ━━ Calcutta',
+        scene: 'mill ━━ Mumbai',
         options: ['Only a buyer', 'A linked buyer and tea'],
         answer: 1,
         why: 'Use a buyer’s tea for a bonus, or tea from a garden.',
       },
       {
         kind: 'pick',
-        text: 'You spent £20 this round. Asha spent £5. Who goes first next round?',
+        text: 'You spent ₹20 this round. Asha spent ₹5. Who goes first next round?',
         options: ['You', 'Asha'],
         answer: 1,
         why: 'Whoever spends least goes first.',
