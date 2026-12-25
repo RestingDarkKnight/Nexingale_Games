@@ -19,7 +19,7 @@ describe('HomePage', () => {
     renderHome();
     const hub = screen.getByRole('region', { name: 'Games' });
     const cards = within(hub).getAllByRole('article');
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(6);
     expect(cards[0]).toHaveTextContent('Daily Number');
     expect(within(hub).getByRole('link', { name: /Higher or Lower/ })).toHaveAttribute(
       'href',

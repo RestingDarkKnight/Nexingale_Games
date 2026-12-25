@@ -1,0 +1,152 @@
+import { riverRail as rr } from '@trading-arena/engine';
+import { useCallback, useState } from 'react';
+
+import { OptionGroup, Setup } from '@/components/game/setup';
+import { Button } from '@/components/ui/button';
+import { Segmented } from '@/components/ui/segmented';
+import type { GameInfo } from '@/lib/games';
+import { useProgress } from '@/lib/progress';
+import type { SessionOptions } from '@/lib/use-engine-session';
+
+import { RiverRailGame, type RiverRailSaved } from './river-rail-game';
+import { loadGame, storeGame, type SavedGame } from './save';
+
+const RIVALS = [
+  { value: 'easy', label: 'Easy' },
+  { value: 'normal', label: 'Normal' },
+  { value: 'hard', label: 'Hard' },
+] as const satisfies readonly { value: rr.RivalLevel; label: string }[];
+const SEATS = [
+  { value: 2, label: '1 rival' },
+  { value: 3, label: '2 rivals' },
+  { value: 4, label: '3 rivals' },
+] as const;
+
+export function RiverRailScreen({
+  game,
+  sessionOptions,
+}: {
+  game: GameInfo;
+  sessionOptions?: SessionOptions;
+}) {
+  const [rivals, setRivals] = useState<rr.RivalLevel>('easy');
+  const [players, setPlayers] = useState<number>(3);
+  const [run, setRun] = useState(0);
+  const [playing, setPlaying] = useState<{
+    config: rr.RiverRailConfig;
+    saved?: RiverRailSaved;
+  } | null>(null);
+  const [open, setOpen] = useState<SavedGame | null>(loadGame);
+  const { record } = useProgress();
+  const config = playing?.config;
+
+  const save = useCallback(
+    (saved: RiverRailSaved | null) => {
+      if (config) storeGame(saved ? { config, saved } : null);
+    },
+    [config],
+  );
+  const begin = () => {
+    setRun((r) => r + 1);
+    setPlaying({ config: rr.defaultRiverRailConfig(rivals, players) });
+  };
+
+  if (playing)
+    return (
+      <div className="pt-4">
+        <RiverRailGame
+          key={run}
+          config={playing.config}
+          saved={playing.saved}
+          onSave={save}
+          {...sessionOptions}
+          onExit={() => {
+            setPlaying(null);
+            setOpen(loadGame());
+          }}
+          onPlayAgain={() => {
+            setRun((r) => r + 1);
+            setPlaying({ config: playing.config });
+          }}
+          onFinish={(r) => {
+            record({ gameId: game.id, score: r.points, quality: r.quality, at: new Date() });
+          }}
+        />
+      </div>
+    );
+
+  return (
+    <Setup
+      game={game}
+      onStart={begin}
+      startLabel={open ? 'New game' : 'Start game'}
+      banner={
+        open && (
+          <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/8 p-3">
+            <p className="text-sm">
+              Unfinished game, round {open.saved.session.state.table.round} of{' '}
+              {open.saved.session.state.table.rounds}
+            </p>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => {
+                setRun((r) => r + 1);
+                setPlaying(open);
+              }}
+            >
+              Continue
+            </Button>
+          </div>
+        )
+      }
+      rules={
+        <>
+          <p>
+            Bengal, before the railway. Everything moves by river. You have <b>two actions</b> a
+            turn (one in round 1), and each uses up a card.
+          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              <b>Build</b> with a town card anywhere, or an industry card in your network. One
+              building per town.
+            </li>
+            <li>
+              <b>Link</b> two places by boat for £3. Links score for what stands at both ends.
+            </li>
+            <li>
+              <b>Sell</b> cloth, tools and silk to a linked buyer. Most sales use up tea.
+            </li>
+            <li>
+              <b>Develop</b> uses iron to skip your weaker buildings.
+            </li>
+            <li>
+              <b>Loan</b> gives £30 for £3 less income a round. <b>Scout</b> swaps three cards for
+              two wild ones.
+            </li>
+          </ul>
+          <p>
+            Collieries, ironworks and tea gardens score when they run empty, <b>even if a rival</b>{' '}
+            empties them. Coal must travel by link. Iron goes anywhere.
+          </p>
+          <p>
+            Whoever spends least in a round goes first in the next. At the end, buildings of level
+            II and up score twice. £10 is worth a point, up to 10 points, and so is each £1 of
+            income.
+          </p>
+        </>
+      }
+      options={
+        <>
+          <OptionGroup label="Rivals">
+            <Segmented label="Rivals" options={SEATS} value={players} onChange={setPlayers} />
+          </OptionGroup>
+          <OptionGroup label="Level">
+            <Segmented label="Level" options={RIVALS} value={rivals} onChange={setRivals} />
+          </OptionGroup>
+        </>
+      }
+      summary={<>{rr.ROUNDS[players]} rounds · no clock · saved on this device</>}
+    />
+  );
+}

@@ -9,6 +9,7 @@ import { makeMeAMarket } from './games/make-me-a-market';
 import { mentalMath } from './games/mental-math';
 import { priceGuess } from './games/price-guess';
 import { probabilityArena } from './games/probability-arena';
+import { riverRail } from './games/river-rail';
 import type { GameId } from './types';
 
 export const GAMES = {
@@ -22,6 +23,7 @@ export const GAMES = {
   price_guess: priceGuess,
   daily_number: dailyNumber,
   guesstimate,
+  river_rail: riverRail,
 } as const satisfies Partial<Record<GameId, { readonly id: GameId }>>;
 
 export type ImplementedGameId = keyof typeof GAMES;

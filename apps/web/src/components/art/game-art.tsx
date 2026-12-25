@@ -208,6 +208,17 @@ const ART: Record<ArtId, (label: string) => ReactNode> = {
       <path d="M132 118h68" />
     </Svg>
   ),
+  river_rail: (l) => (
+    <Svg label={l}>
+      <path d="M36 112c14 6 28 6 42 0s28-6 42 0 28 6 42 0 28-6 42 0" stroke={ACC} />
+      <path d="M50 126c12 5 24 5 36 0s24-5 36 0 24 5 36 0" opacity="0.4" />
+      <path d="M62 94h64l-10 14H74z" fill="var(--color-card)" />
+      <path d="M94 94V50c18 6 26 20 26 36H94" fill="var(--color-card)" />
+      <path d="M148 98V58l16 10V58l16 10V44h10v54z" fill="var(--color-card)" />
+      <path d="M185 38c-4-6 6-8 2-14" opacity="0.6" />
+      <path d="M156 84h6M170 84h6" />
+    </Svg>
+  ),
   market_of_cards: (l) => (
     <Svg label={l}>
       {card(70, 44, -18, <path d="M82 60h8" />)}

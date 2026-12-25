@@ -25,6 +25,8 @@ export const GAME_IDS = [
   'price_guess',
   'daily_number',
   'guesstimate',
+  // Strategy table games (2026-12-25)
+  'river_rail',
 ] as const;
 
 export type GameId = (typeof GAME_IDS)[number];

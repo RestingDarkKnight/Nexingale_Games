@@ -134,6 +134,15 @@ export const GAMES: readonly GameInfo[] = [
     playable: true,
     traderVersion: { id: 'fermi_estimation', name: 'Fermi Estimation' },
   },
+  {
+    id: 'river_rail',
+    tracks: ['play'],
+    name: 'River & Rail',
+    tagline: 'Build Bengal. Outsell your rivals.',
+    skills: ['Capital', 'Supply chains', 'Planning'],
+    minutes: '15–25 min',
+    playable: true,
+  },
 ];
 
 export function gamesFor(track: Track): readonly GameInfo[] {

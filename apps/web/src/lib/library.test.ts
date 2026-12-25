@@ -28,6 +28,7 @@ describe('library', () => {
     expect(names('trading')).toEqual(
       expect.arrayContaining([
         'Make Me a Market',
+        'River & Rail',
         'ETF Arbitrage',
         'Market of Cards',
         'Order Book Wars',

@@ -28,6 +28,9 @@ const GuesstimateScreen = lazy(async () => ({
 const DailyNumberScreen = lazy(async () => ({
   default: (await import('@/games/daily-number/daily-number-screen')).DailyNumberScreen,
 }));
+const RiverRailScreen = lazy(async () => ({
+  default: (await import('@/games/river-rail/river-rail-screen')).RiverRailScreen,
+}));
 
 const Loading = () => (
   <div className="grid place-items-center pt-32" role="status" aria-label="Loading game">
@@ -63,6 +66,8 @@ export function PlayPage() {
         <GuesstimateScreen key={game.id} game={game} />
       ) : game.id === 'daily_number' ? (
         <DailyNumberScreen key={game.id} game={game} />
+      ) : game.id === 'river_rail' ? (
+        <RiverRailScreen key={game.id} game={game} />
       ) : game.id === 'probability_arena' ? (
         <ProbabilityScreen key={game.id} game={game} />
       ) : (
