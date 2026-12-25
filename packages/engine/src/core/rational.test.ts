@@ -20,7 +20,9 @@ describe('rational', () => {
       fc.property(ratArb, ratArb, (a, b) => {
         expect(R.sub(R.add(a, b), b)).toEqual(a);
         if (b.n !== 0n) expect(R.div(R.mul(a, b), b)).toEqual(a);
-        expect(R.cmp(a, b)).toBe(-R.cmp(b, a) as -1 | 0 | 1);
+        // Added, not negated: for equal values -0 is not Object.is-equal to 0.
+        expect(R.cmp(a, b) + R.cmp(b, a)).toBe(0);
+        expect(R.cmp(a, a)).toBe(0);
       }),
     );
   });
