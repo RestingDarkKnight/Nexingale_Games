@@ -224,41 +224,6 @@ const ART: Record<ArtId, (label: string) => ReactNode> = {
       <path d="M120 40v76" strokeDasharray="2 4" />
     </Svg>
   ),
-  advanced_probability: (l) => (
-    <Svg label={l}>
-      <circle cx="56" cy="70" r="5" fill={INK} />
-      <path d="M60 68l52-26M60 72l52 26" />
-      <circle cx="116" cy="40" r="5" />
-      <circle cx="116" cy="100" r="5" />
-      <path d="M120 38l52-14M120 42l52 14M120 98l52-14M120 102l52 14" opacity="0.6" />
-      <circle cx="178" cy="56" r="5" stroke={ACC} fill={ACC} />
-    </Svg>
-  ),
-  ev_challenges: (l) => (
-    <Svg label={l}>
-      <path d="M120 30v80M84 110h72" />
-      <path d="M70 50h100" />
-      <path d="M70 50l-14 32h28zM170 50l-14 32h28z" />
-      <path d="M58 82h24" stroke={ACC} />
-      <circle cx="120" cy="30" r="4" fill={INK} />
-      <text x="62" y="76" fontSize="11" fontFamily="var(--font-mono)" fill={ACC} stroke="none">
-        E[X]
-      </text>
-    </Svg>
-  ),
-  mm_challenges: (l) => (
-    <Svg label={l}>
-      <path d="M40 100c40-6 60-54 160-60" />
-      <path d="M40 40c40 6 60 54 160 60" stroke={ACC} />
-      <circle cx="120" cy="70" r="5" fill="var(--color-card)" />
-    </Svg>
-  ),
-  risk_challenges: (l) => (
-    <Svg label={l}>
-      <path d="M120 28l38 14v28c0 24-18 38-38 46-20-8-38-22-38-46V42z" fill="var(--color-card)" />
-      <path d="M100 76l12-12 10 8 18-18" stroke={ACC} />
-    </Svg>
-  ),
 };
 
 export function GameArt({

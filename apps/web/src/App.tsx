@@ -1,10 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { createHashRouter, RouterProvider, useSearchParams } from 'react-router';
+import { createHashRouter, Navigate, RouterProvider, useSearchParams } from 'react-router';
 
 import { Layout } from '@/components/shell/layout';
-import { JourneysPage } from '@/journeys/journeys-page';
 import { DashboardPage } from '@/pages/dashboard';
-import { ExploreGamesPage, GamesCatalogPage } from '@/pages/games';
+import { GamesCatalogPage, GamesPage } from '@/pages/games';
 import { TrackRedirect } from '@/pages/home';
 import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
@@ -31,7 +30,7 @@ const CrownsScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/crowns-screen')).CrownsScreen,
 }));
 
-/** `/` is the dashboard; old `/?track=` links go to the Play or Prep list. */
+/** `/` is the dashboard; old `/?track=` links go to Games or Prep. */
 function Root() {
   const [params] = useSearchParams();
   const t = params.get('track');
@@ -44,13 +43,16 @@ const router = createHashRouter([
     element: <Layout />,
     children: [
       { path: '/', element: <Root /> },
-      { path: '/play', element: <ExploreGamesPage /> },
-      { path: '/games', element: <GamesCatalogPage /> },
+      // Games: a separate section. Its old address, /play, still works.
+      { path: '/games', element: <GamesPage /> },
+      { path: '/games/list', element: <GamesCatalogPage /> },
+      { path: '/play', element: <Navigate to="/games" replace /> },
       { path: '/prep', element: <PrepPage /> },
       { path: '/prep/tracks/:role', element: <RoleTrackPage /> },
       { path: '/prep/research', element: <ResearchPage /> },
       { path: '/prep/research/:id', element: <PaperPage /> },
-      { path: '/journeys', element: <JourneysPage /> },
+      // The journeys are listed on the dashboard.
+      { path: '/journeys', element: <Navigate to="/" replace /> },
       {
         path: '/journeys/option-price',
         element: (

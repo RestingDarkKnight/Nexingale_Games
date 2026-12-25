@@ -140,7 +140,7 @@ export function Setup({
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="pt-8">
       <div className="flex items-center justify-between">
         <Link
-          to={game.tracks.includes('play') ? '/play' : '/prep'}
+          to="/games"
           className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
         >
           <ArrowLeft className="h-4 w-4" /> Games

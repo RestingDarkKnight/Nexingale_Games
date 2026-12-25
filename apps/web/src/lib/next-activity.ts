@@ -45,11 +45,3 @@ export function nextActivity(p: Progress, now: Date): NextActivity {
     minutes: pick.minutes,
   };
 }
-
-/** Three games to try: unplayed first, then the least played. Skips the one already recommended. */
-export function suggestedGames(p: Progress, skip?: string): readonly GameInfo[] {
-  return playable()
-    .filter((g) => g.id !== skip && g.id !== 'daily_number')
-    .sort((a, b) => (p.games[a.id]?.plays ?? 0) - (p.games[b.id]?.plays ?? 0))
-    .slice(0, 3);
-}

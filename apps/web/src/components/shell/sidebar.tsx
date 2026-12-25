@@ -1,6 +1,7 @@
 /**
  * Left sidebar (editorial redesign, Stage 1, 11 Dec 2026). Fixed on desktop, collapsible to an icon
- * rail; the same list opens as a drawer on phones. Groups: Main, Library, Account. Entries whose page
+ * rail; the same list opens as a drawer on phones. Learning and games are separate groups
+ * (Pravir, 25 Dec 2026), then Account. Entries whose page
  * is not built yet show "Soon" and are not links, so nothing leads to a mock page.
  */
 import {
@@ -11,8 +12,6 @@ import {
   Gamepad2,
   GraduationCap,
   LayoutDashboard,
-  Library,
-  Orbit,
   PanelLeftClose,
   PanelLeftOpen,
   Settings,
@@ -31,12 +30,10 @@ import type { SectionId } from './tab-bar';
 
 export type NavKey =
   | 'dashboard'
-  | 'play'
   | 'prep'
   | 'daily'
   | 'boards'
   | 'games'
-  | 'journeys'
   | 'paths'
   | 'achievements'
   | 'profile'
@@ -55,28 +52,26 @@ export interface NavItem {
 export const NAV_GROUPS: readonly { readonly label: string; readonly items: readonly NavItem[] }[] =
   [
     {
-      label: 'Main',
+      label: 'Learn',
       items: [
         { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, to: '/' },
-        { key: 'play', label: 'Play', icon: Gamepad2, to: '/play', tour: 'play' },
         { key: 'prep', label: 'Prep', icon: BookOpenCheck, to: '/prep', tour: 'prep' },
-        { key: 'daily', label: 'Daily', icon: CalendarDays, to: '/daily', tour: 'daily' },
-        { key: 'boards', label: 'Boards', icon: Trophy, to: '/leaderboard', tour: 'boards' },
+        { key: 'paths', label: 'Learning Paths', icon: GraduationCap, to: '/desk' },
       ],
     },
     {
-      label: 'Library',
+      label: 'Games',
       items: [
-        { key: 'games', label: 'Games', icon: Library, to: '/games' },
-        { key: 'journeys', label: 'Journeys', icon: Orbit, to: '/journeys' },
-        { key: 'paths', label: 'Learning Paths', icon: GraduationCap, to: '/desk' },
-        { key: 'achievements', label: 'Achievements', icon: Award },
+        { key: 'games', label: 'All games', icon: Gamepad2, to: '/games', tour: 'play' },
+        { key: 'daily', label: 'Daily', icon: CalendarDays, to: '/daily', tour: 'daily' },
+        { key: 'boards', label: 'Boards', icon: Trophy, to: '/leaderboard', tour: 'boards' },
       ],
     },
     {
       label: 'Account',
       items: [
         { key: 'profile', label: 'Profile', icon: UserRound, to: '/progress', tour: 'me' },
+        { key: 'achievements', label: 'Achievements', icon: Award },
         { key: 'settings', label: 'Settings', icon: Settings, to: '/settings' },
       ],
     },
@@ -88,13 +83,12 @@ export function useNavKey(): NavKey | null {
   const [params] = useSearchParams();
   if (pathname === '/') {
     const t = params.get('track');
-    return t === 'play' || t === 'prep' ? t : 'dashboard';
+    return t === 'play' ? 'games' : t === 'prep' ? 'prep' : 'dashboard';
   }
-  if (pathname === '/play') return 'play';
   if (pathname.startsWith('/prep')) return 'prep';
-  if (pathname.startsWith('/journeys')) return 'journeys';
-  if (pathname === '/games') return 'games';
+  if (pathname.startsWith('/journeys')) return 'dashboard';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
+  if (pathname.startsWith('/games') || pathname.startsWith('/play')) return 'games';
   if (pathname.startsWith('/leaderboard')) return 'boards';
   if (pathname.startsWith('/desk')) return 'paths';
   if (pathname.startsWith('/progress')) return 'profile';
@@ -162,8 +156,8 @@ export function SidebarNav({
   const current = useNavKey();
   return (
     <nav aria-label="Main" className="flex flex-col gap-5">
-      {NAV_GROUPS.map((g) => (
-        <div key={g.label}>
+      {NAV_GROUPS.map((g, i) => (
+        <div key={g.label} className={cn(!rail && i > 0 && 'border-t border-line pt-4')}>
           {rail ? (
             <div className="mx-auto mb-2 h-px w-6 bg-line" aria-hidden />
           ) : (

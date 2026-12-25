@@ -10,7 +10,6 @@ import { Link } from 'react-router';
 import { PrepArt, type PrepArtId } from '@/components/art/game-art';
 import { PUZZLES, TOPICS, puzzlePoints, type Puzzle, type Topic } from '@/desk/puzzles';
 import { useDesk, type DeskState } from '@/desk/store';
-import { JourneyCard } from '@/journeys/journeys-page';
 import { useProgress } from '@/lib/progress';
 import { ROLE_TRACKS, trackProgress } from '@/lib/role-tracks';
 import { cn } from '@/lib/utils';
@@ -57,9 +56,6 @@ export function PrepPage() {
           Pick a role, read the research, solve real interview questions.
         </p>
       </header>
-      <section aria-label="Journeys" className="mt-8">
-        <JourneyCard />
-      </section>
       <ResearchTeaser />
       <RoleTracks />
       <QuestionLibrary />
@@ -73,7 +69,7 @@ function RoleTracks() {
   return (
     <section aria-label="Role tracks" className="mt-12">
       <SectionHead title="Role tracks" />
-      <div className="grid gap-5 md:grid-cols-3" data-tour="games">
+      <div className="grid gap-5 md:grid-cols-3">
         {ROLE_TRACKS.map((t, i) => {
           const pr = trackProgress(t, progress, desk);
           return (

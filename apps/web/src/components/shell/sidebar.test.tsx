@@ -17,15 +17,14 @@ describe('Sidebar', () => {
     localStorage.clear();
   });
 
-  it('groups the sections under Main, Library and Account', () => {
+  it('keeps learning and games in separate groups', () => {
     at('/');
-    for (const g of ['Main', 'Library', 'Account']) expect(screen.getByText(g)).toBeInTheDocument();
+    for (const g of ['Learn', 'Games', 'Account']) expect(screen.getByText(g)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Play' })).toHaveAttribute('href', '/play');
+    expect(screen.getByRole('link', { name: 'All games' })).toHaveAttribute('href', '/games');
     expect(screen.getByRole('link', { name: 'Prep' })).toHaveAttribute('href', '/prep');
     expect(screen.getByRole('link', { name: 'Daily' })).toHaveAttribute('href', '/daily');
     expect(screen.getByRole('link', { name: 'Boards' })).toHaveAttribute('href', '/leaderboard');
-    expect(screen.getByRole('link', { name: 'Journeys' })).toHaveAttribute('href', '/journeys');
     expect(screen.getByRole('link', { name: 'Learning Paths' })).toHaveAttribute('href', '/desk');
     expect(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/progress');
     expect(screen.getByRole('link', { name: 'Settings' })).toHaveAttribute('href', '/settings');
@@ -33,7 +32,6 @@ describe('Sidebar', () => {
 
   it('shows unbuilt pages as Soon, not as links', () => {
     at('/');
-    expect(screen.getByRole('link', { name: 'Games' })).toHaveAttribute('href', '/games');
     expect(screen.getByLabelText('Achievements (soon)')).toHaveAttribute('aria-disabled', 'true');
   });
 
@@ -51,19 +49,28 @@ describe('Sidebar', () => {
     );
   });
 
+  it.each([
+    ['/play/higher_lower', 'All games'],
+    ['/games/list', 'All games'],
+    ['/journeys/option-price', 'Dashboard'],
+  ])('marks %s as %s', (path, name) => {
+    at(path);
+    expect(screen.getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
+  });
+
   it('collapses to an icon rail and remembers it', async () => {
     at('/');
     await userEvent.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
-    expect(screen.queryByText('Main')).toBeNull();
-    expect(screen.getByRole('link', { name: 'Play' })).toBeInTheDocument();
+    expect(screen.queryByText('Learn')).toBeNull();
+    expect(screen.getByRole('link', { name: 'All games' })).toBeInTheDocument();
     expect(localStorage.getItem('nexingale.sidebar.collapsed')).toBe('1');
     await userEvent.click(screen.getByRole('button', { name: 'Expand sidebar' }));
-    expect(screen.getByText('Main')).toBeInTheDocument();
+    expect(screen.getByText('Learn')).toBeInTheDocument();
   });
 
   it('is always a rail on tablets, with no collapse toggle', () => {
     at('/', false);
-    expect(screen.queryByText('Main')).toBeNull();
+    expect(screen.queryByText('Learn')).toBeNull();
     expect(screen.queryByRole('button', { name: /sidebar/ })).toBeNull();
   });
 

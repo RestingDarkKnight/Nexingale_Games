@@ -154,11 +154,8 @@ export function OptionJourneyPage() {
   return (
     <article aria-label="Coin flip to option price">
       <header className="mx-auto max-w-6xl px-4 pt-6 pb-8 sm:px-6 sm:pt-10 lg:px-10">
-        <Link
-          to="/journeys"
-          className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden /> Journeys
+        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Dashboard
         </Link>
         <h1 className="display mt-5 max-w-3xl text-5xl sm:text-7xl">
           From coin flip to <span className="text-accent">option price</span>

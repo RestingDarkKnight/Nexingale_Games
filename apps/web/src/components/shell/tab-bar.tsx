@@ -13,8 +13,8 @@ import { Link, useLocation, useSearchParams } from 'react-router';
 import { cn } from '@/lib/utils';
 
 export const SECTIONS = [
-  { id: 'play', label: 'Play', to: '/play', icon: Gamepad2 },
   { id: 'prep', label: 'Prep', to: '/prep', icon: BookOpenCheck },
+  { id: 'play', label: 'Games', to: '/games', icon: Gamepad2 },
   { id: 'daily', label: 'Daily', to: '/daily', icon: CalendarDays },
   { id: 'boards', label: 'Boards', to: '/leaderboard', icon: Trophy },
   { id: 'me', label: 'Me', to: '/progress', icon: UserRound },
@@ -36,11 +36,12 @@ export function useSection(): SectionId | 'home' | null {
     const q = params.get('track');
     return q === 'prep' || q === 'play' ? q : 'home';
   }
-  if (pathname === '/play') return 'play';
+  if (pathname.startsWith('/games')) return 'play';
   if (pathname.startsWith('/prep')) return 'prep';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
-  // The Desk (quant prep hub) and Journeys live under Prep.
-  if (pathname.startsWith('/desk') || pathname.startsWith('/journeys')) return 'prep';
+  if (pathname.startsWith('/journeys')) return 'home';
+  // The Desk (quant prep hub) lives under Prep.
+  if (pathname.startsWith('/desk')) return 'prep';
   if (pathname.startsWith('/leaderboard')) return 'boards';
   if (pathname.startsWith('/progress')) return 'me';
   return null;

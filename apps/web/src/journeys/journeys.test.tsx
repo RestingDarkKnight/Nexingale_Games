@@ -20,7 +20,7 @@ import {
   weeklyPrices,
 } from './hedge';
 import { HedgeDesk } from './hedge-desk';
-import { JourneysPage } from './journeys-page';
+import { JourneyCard, PlannedJourneys, QuestionLinks } from './journeys-hub';
 import {
   binomialCall,
   bsCall,
@@ -197,10 +197,12 @@ describe('hedging', () => {
 });
 
 describe('pages', () => {
-  it('hub links the live journey, marks the rest as Soon, and every answer link exists', () => {
+  it('the dashboard sections link the live journey, marks the rest as Soon, and every answer link exists', () => {
     render(
       <MemoryRouter>
-        <JourneysPage />
+        <JourneyCard />
+        <PlannedJourneys />
+        <QuestionLinks />
       </MemoryRouter>,
     );
     expect(screen.getByRole('link', { name: 'Coin flip to option price' })).toHaveAttribute(

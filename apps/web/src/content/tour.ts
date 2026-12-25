@@ -12,13 +12,13 @@ export interface TourStop {
 
 /** In-page anchors (`data-tour="…"`), toured before the sections. */
 export const TOUR_ANCHORS = {
-  games: { title: 'Games', text: 'Tap any card to play.' },
+  journeys: { title: 'Journeys', text: 'Scroll through one idea in 3D.' },
   goal: { title: 'Streak', text: '3 rounds a day keeps it alive.' },
 } as const satisfies Record<string, TourStop>;
 
 export const TOUR_SECTIONS: Record<SectionId, TourStop> = {
-  play: { title: 'Play', text: 'Quick games for everyone.' },
   prep: { title: 'Prep', text: 'Interview drills, puzzles and code.' },
+  play: { title: 'Games', text: 'Every game in one place.' },
   daily: { title: 'Daily', text: 'New puzzles every day.' },
   boards: { title: 'Boards', text: 'Your best scores.' },
   me: { title: 'Profile', text: 'Level, streak and bests.' },

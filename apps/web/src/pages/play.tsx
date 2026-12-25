@@ -45,7 +45,7 @@ export function PlayPage() {
       <div className="pt-24 text-center">
         <h1 className="text-2xl font-semibold">That desk is not open yet</h1>
         <p className="mt-2 text-muted">It is coming to the arena soon.</p>
-        <Link to="/" className={buttonVariants({ variant: 'primary', size: 'lg' }) + ' mt-6'}>
+        <Link to="/games" className={buttonVariants({ variant: 'primary', size: 'lg' }) + ' mt-6'}>
           Back to games
         </Link>
       </div>

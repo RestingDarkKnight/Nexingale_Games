@@ -1,7 +1,7 @@
 /**
  * Games library (editorial redesign, Stage 3, 11 Dec 2026).
- *   /play  = "Explore the Games": featured game, filters, illustrated three-column cards.
- *   /games = the same library as a dense catalogue table (TraderMath-style list view).
+ *   /games      = the Games section's front page: featured game, dailies, illustrated cards.
+ *   /games/list = the same library as a dense table (TraderMath-style list view).
  * Progress shown is this device's own: a best score or solved count, never a made-up figure.
  */
 import { ArrowRight, ChevronDown, Clock, ExternalLink, X } from 'lucide-react';
@@ -11,7 +11,6 @@ import { Link } from 'react-router';
 
 import { GameArt } from '@/components/art/game-art';
 import { buttonVariants } from '@/components/ui/button';
-import { useDesk } from '@/desk/store';
 import {
   CATEGORIES,
   DIFFICULTY,
@@ -27,6 +26,8 @@ import {
 } from '@/lib/library';
 import { useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
+
+import { RecentRounds, SavedGames, TodayStrip } from './games-activity';
 
 const catLabel = (e: LibraryEntry) => CATEGORIES.find((c) => c.id === e.category)?.label ?? '';
 
@@ -224,8 +225,8 @@ function Empty({ reset }: { reset: () => void }) {
   );
 }
 
-/** /play: Explore the Games. */
-export function ExploreGamesPage() {
+/** /games: the front page of the Games section. */
+export function GamesPage() {
   const [f, set, reset] = useFilter();
   const list = filterLibrary(f);
   const featured = LIBRARY.find((e) => e.id === FEATURED_ID);
@@ -235,14 +236,18 @@ export function ExploreGamesPage() {
   const groups = CATEGORIES.map((c) => ({ ...c, items: shown.filter((e) => e.category === c.id) }));
   return (
     <div className="pt-8 sm:pt-12">
-      <PageHead title="Explore the Games">
+      <PageHead title="Games">
         Train your intuition, sharpen your mathematics and learn to think like a trader.
       </PageHead>
       {featured && !filtering && <Featured e={featured} />}
-      <div className="mt-8">
+      {!filtering && <TodayStrip />}
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
         <Toolbar f={f} set={set} reset={reset} />
+        <Link to="/games/list" className="text-sm text-accent hover:underline">
+          List view
+        </Link>
       </div>
-      <div className="mt-8 space-y-12" data-tour="games">
+      <div className="mt-8 space-y-12">
         {list.length === 0 && <Empty reset={reset} />}
         {groups
           .filter((g) => g.items.length > 0)
@@ -260,14 +265,17 @@ export function ExploreGamesPage() {
             </section>
           ))}
       </div>
+      <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <RecentRounds />
+        <SavedGames />
+      </div>
     </div>
   );
 }
 
 function Featured({ e }: { e: LibraryEntry }) {
   const { progress } = useProgress();
-  const { desk } = useDesk();
-  const prog = entryProgress(e, progress, desk);
+  const prog = entryProgress(e, progress);
   return (
     <motion.section
       aria-label="Featured game"
@@ -307,8 +315,7 @@ function Featured({ e }: { e: LibraryEntry }) {
 
 function GameCard({ e, index }: { e: LibraryEntry; index: number }) {
   const { progress } = useProgress();
-  const { desk } = useDesk();
-  const prog = entryProgress(e, progress, desk);
+  const prog = entryProgress(e, progress);
   const today = new Date();
   const soon = e.status === 'soon';
   return (
@@ -368,20 +375,19 @@ function GameCard({ e, index }: { e: LibraryEntry; index: number }) {
   );
 }
 
-/** /games: the catalogue as a table. */
+/** /games/list: the catalogue as a table. */
 export function GamesCatalogPage() {
   const [f, set, reset] = useFilter();
   const list = filterLibrary(f);
   const { progress } = useProgress();
-  const { desk } = useDesk();
   const today = new Date();
   const live = LIBRARY.filter((e) => e.status === 'live').length;
   return (
     <div className="pt-8 sm:pt-12">
-      <PageHead title="Games">
-        {LIBRARY.length} games and practice packs, {live} playable here.
+      <PageHead title="All games">
+        {LIBRARY.length} games, {live} playable here.
       </PageHead>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {CATEGORIES.map((c) => {
           const n = LIBRARY.filter((e) => e.category === c.id);
           const first = n[0];
@@ -409,10 +415,13 @@ export function GamesCatalogPage() {
           );
         })}
       </div>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <Toolbar f={f} set={set} reset={reset} />
+        <Link to="/games" className="text-sm text-accent hover:underline">
+          Card view
+        </Link>
       </div>
-      <div className="mt-5" data-tour="games">
+      <div className="mt-5">
         {list.length === 0 ? (
           <Empty reset={reset} />
         ) : (
@@ -429,7 +438,7 @@ export function GamesCatalogPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 {list.map((e) => {
-                  const prog = entryProgress(e, progress, desk);
+                  const prog = entryProgress(e, progress);
                   return (
                     <tr key={e.id} className={cn(e.status !== 'soon' && 'hover:bg-fg/[0.03]')}>
                       <td className="px-5 py-3.5">
