@@ -50,14 +50,21 @@ describe('RiverRailGame (web)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(screen.getByTestId('status')).toHaveTextContent('₹17');
 
-    for (let guard = 0; guard < 80 && onFinish.mock.calls.length === 0; guard++) {
+    let eras = 0;
+    for (let guard = 0; guard < 160 && onFinish.mock.calls.length === 0; guard++) {
       const end = screen.queryByRole('button', { name: 'End turn' });
-      if (end) fireEvent.click(end);
+      const rail = screen.queryByRole('button', { name: 'Start the railway era' });
+      if (rail) {
+        expect(screen.getByRole('list', { name: 'River era points' })).toBeInTheDocument();
+        eras++;
+        fireEvent.click(rail);
+      } else if (end) fireEvent.click(end);
       else {
         fireEvent.click(action('Pass'));
         confirm('Pass');
       }
     }
+    expect(eras).toBe(1);
     expect(onFinish).toHaveBeenCalledTimes(1);
     const result = onFinish.mock.calls[0]?.[0] as rr.RiverRailResult;
     expect(screen.getByTestId('points')).toHaveTextContent(String(result.points));
@@ -101,7 +108,7 @@ describe('RiverRailGame (web)', () => {
   it('offers to continue an unfinished game', () => {
     const game = gameById('river_rail');
     if (!game) throw new Error('missing game');
-    markGuideSeen('river_rail', 2);
+    markGuideSeen('river_rail', 3);
     render(
       <MemoryRouter>
         <RiverRailScreen game={game} sessionOptions={{ seed: SEED, now: () => 1 }} />

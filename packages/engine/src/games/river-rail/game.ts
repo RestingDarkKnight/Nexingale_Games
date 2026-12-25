@@ -1,7 +1,8 @@
 /**
- * River & Rail: an industry and network game set in India before the railway, the traditional
+ * River & Rail: an industry and network game set in India before and after the railway came, the traditional
  * game of the pair, on a choice of three maps.
- * This version plays the river era on its own (8 to 10 rounds) against computer rivals.
+ * The full game plays a river era and a railway era (8 to 10 rounds each); the short game stops
+ * after the first. Rivals are played by the computer.
  *
  * You are seat 0. Each action applies at once and can be undone until you end your turn; ending it
  * plays every rival up to your next turn. Points only: never purchasable, never redeemable.
@@ -25,7 +26,7 @@ import {
   type Table,
 } from './rules';
 
-export const RIVER_RAIL_ENGINE_VERSION = '1.1.0';
+export const RIVER_RAIL_ENGINE_VERSION = '1.2.0';
 export const YOU = 0;
 
 export const riverRailConfigSchema = z
@@ -34,6 +35,8 @@ export const riverRailConfigSchema = z
     players: z.number().int().min(2).max(4),
     rivals: z.enum(['easy', 'normal', 'hard']),
     map: z.enum(MAP_IDS),
+    /** 1 = river era only, 2 = river and railway. */
+    eras: z.union([z.literal(1), z.literal(2)]),
   })
   .strict();
 export type RiverRailConfig = z.infer<typeof riverRailConfigSchema>;
@@ -42,15 +45,23 @@ export function defaultRiverRailConfig(
   rivals: RivalLevel = 'easy',
   players = 3,
   map: MapId = 'west',
+  eras: 1 | 2 = 2,
 ): RiverRailConfig {
-  return { players, rivals, map };
+  return { players, rivals, map, eras };
 }
 
 const card = z.string().max(40);
 const kind = z.enum(KINDS);
 const moveSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('build'), card, at: z.string().max(40), kind }).strict(),
-  z.object({ type: z.literal('link'), card, line: z.string().max(60) }).strict(),
+  z
+    .object({
+      type: z.literal('link'),
+      card,
+      line: z.string().max(60),
+      second: z.string().max(60).optional(),
+    })
+    .strict(),
   z.object({ type: z.literal('develop'), card, kinds: z.array(kind).min(1).max(2) }).strict(),
   z
     .object({
@@ -126,7 +137,12 @@ export interface RiverRailResult {
 }
 
 function redact(t: Table): Table {
-  return { ...t, deck: [], players: t.players.map((p, i) => (i === YOU ? p : { ...p, hand: [] })) };
+  return {
+    ...t,
+    deck: [],
+    railDeck: [],
+    players: t.players.map((p, i) => (i === YOU ? p : { ...p, hand: [] })),
+  };
 }
 
 /** Plays rivals until it is your turn or the game ends. */
@@ -172,8 +188,11 @@ export function moveText(m: Move): string {
       return `built ${/^[aeiou]/.test(what) ? 'an' : 'a'} ${what} in ${town?.name ?? ''}`;
     }
     case 'link': {
-      const l = LINE.get(m.line);
-      return `linked ${placeName(l?.a ?? '')} and ${placeName(l?.b ?? '')}`;
+      const ends = (id: string) => {
+        const l = LINE.get(id);
+        return `${placeName(l?.a ?? '')} and ${placeName(l?.b ?? '')}`;
+      };
+      return `linked ${ends(m.line)}${m.second === undefined ? '' : `, then ${ends(m.second)}`}`;
     }
     case 'develop':
       return `developed ${m.kinds.map((k) => KIND_NAME[k].toLowerCase()).join(' and ')}`;
@@ -203,7 +222,7 @@ export const riverRail: GameDefinition<
   init: (cfg, rng) =>
     runRivals(
       cfg,
-      setupTable(cfg.players, cfg.map, (stream, xs) => rng.shuffle(stream, xs)),
+      setupTable(cfg.players, cfg.map, cfg.eras, (stream, xs) => rng.shuffle(stream, xs)),
       rng,
     ),
 

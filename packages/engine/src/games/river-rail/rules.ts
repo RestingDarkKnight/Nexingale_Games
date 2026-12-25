@@ -23,6 +23,9 @@ import {
   MONEY_VP_CAP,
   placeName,
   PRICES,
+  RAIL_COST,
+  RAIL_PAIR,
+  RAILS_EACH,
   ROUNDS,
   START_INCOME,
   START_MONEY,
@@ -58,7 +61,11 @@ export interface Player {
   mat: Record<Kind, number[]>;
   links: number;
   spent: number;
+  /** Points scored when the river era ended. */
+  river: { links: number; tiles: number };
 }
+
+export type Era = 'river' | 'rail';
 
 export interface Buyer {
   readonly market: string;
@@ -69,18 +76,24 @@ export interface Buyer {
 
 export interface Table {
   readonly map: MapId;
+  /** 1 = the short game, river era only. 2 = the railway era follows. */
+  readonly eras: 1 | 2;
+  era: Era;
+  /** The deck for the railway era, shuffled at the start so that a game can be replayed. */
+  railDeck: Card[];
   readonly players: Player[];
   readonly buyers: Buyer[];
-  readonly deck: Card[];
+  deck: Card[];
   /** `<town>:<slot>` → tile. */
   readonly tiles: Record<string, Tile>;
   /** `<line id>` → owner. */
-  readonly links: Record<string, number>;
+  links: Record<string, number>;
   readonly market: { coal: number; iron: number };
   order: number[];
   /** Index into `order`. */
   turn: number;
   round: number;
+  /** Rounds in each era. */
   readonly rounds: number;
   actionsLeft: number;
   done: boolean;
@@ -91,6 +104,8 @@ export interface Table {
 export interface Breakdown {
   /** Bonus points won during play. */
   readonly bonus: number;
+  /** Links and buildings scored at the end of the river era. */
+  readonly river: number;
   readonly links: number;
   readonly tiles: number;
   /** Level 2+ tiles count a second time in the one-era game. */
@@ -115,7 +130,13 @@ export type Move =
       readonly at: string;
       readonly kind: Kind;
     }
-  | { readonly type: 'link'; readonly card: Card; readonly line: string }
+  | {
+      readonly type: 'link';
+      readonly card: Card;
+      readonly line: string;
+      /** Railway era: a second track laid with the same action. */
+      readonly second?: string | undefined;
+    }
   | { readonly type: 'develop'; readonly card: Card; readonly kinds: readonly Kind[] }
   | { readonly type: 'sell'; readonly card: Card; readonly sales: readonly Sale[] }
   | { readonly type: 'loan'; readonly card: Card }
@@ -146,6 +167,7 @@ export const townOf = (key: string): string => key.slice(0, key.indexOf(':'));
 export function setupTable(
   players: number,
   map: MapId,
+  eras: 1 | 2,
   shuffle: <T>(stream: string, xs: readonly T[]) => T[],
 ): Table {
   const deck = shuffle('deck', deckFor(players, map));
@@ -162,6 +184,9 @@ export function setupTable(
   );
   const table: Table = {
     map,
+    eras,
+    era: 'river',
+    railDeck: eras === 2 ? shuffle('rail deck', deckFor(players, map)) : [],
     players: Array.from({ length: players }, () => ({
       money: START_MONEY,
       income: START_INCOME,
@@ -175,6 +200,7 @@ export function setupTable(
       ) as Record<Kind, number[]>,
       links: LINKS_EACH,
       spent: 0,
+      river: { links: 0, tiles: 0 },
     })),
     buyers: spaces.map((s, i) => {
       const w = wants[i] ?? [];
@@ -203,6 +229,7 @@ export function cloneTable(t: Table): Table {
     players: t.players.map((p) => ({
       ...p,
       hand: [...p.hand],
+      river: { ...p.river },
       mat: {
         coal: [...p.mat.coal],
         iron: [...p.mat.iron],
@@ -214,6 +241,7 @@ export function cloneTable(t: Table): Table {
     })),
     buyers: t.buyers.map((b) => ({ ...b })),
     deck: [...t.deck],
+    railDeck: [...t.railDeck],
     tiles: Object.fromEntries(Object.entries(t.tiles).map(([k, v]) => [k, { ...v }])),
     links: { ...t.links },
     market: { ...t.market },
@@ -390,6 +418,10 @@ export function cardProblem(
   return `${placeName(town)} is not in your network. Link to it, or use its town card.`;
 }
 
+/** Level I buildings cannot be built once the railway has come, unless they can only be built. */
+export const outdated = (t: Table, kind: Kind, level: number): boolean =>
+  t.era === 'rail' && level === 1 && !specOf(kind, level).fixed;
+
 function build(t: Table, seat: number, m: Extract<Move, { type: 'build' }>) {
   const p = seatOf(t, seat);
   const town = townOf(m.at);
@@ -400,6 +432,8 @@ function build(t: Table, seat: number, m: Extract<Move, { type: 'build' }>) {
     return no(`That space does not take a ${KIND_NAME[m.kind].toLowerCase()}.`);
   const level = p.mat[m.kind][0];
   if (level === undefined) return no(`You have no ${KIND_NAME[m.kind].toLowerCase()} left.`);
+  if (outdated(t, m.kind, level))
+    no('Level I buildings belong to the river era. Develop to reach the next level.');
   const why = cardProblem(t, seat, m.card, town, m.kind);
   if (why) no(why);
 
@@ -420,11 +454,13 @@ function build(t: Table, seat: number, m: Extract<Move, { type: 'build' }>) {
     )
   )
     no(`Use the space that only takes a ${KIND_NAME[m.kind].toLowerCase()} first.`);
-  const other = where.slots.some((_, i) => {
-    const key = `${town}:${i}`;
-    return key !== m.at && t.tiles[key]?.owner === seat;
-  });
-  if (other) no(`You already have a building in ${where.name}. One per town in this era.`);
+  const other =
+    t.era === 'river' &&
+    where.slots.some((_, i) => {
+      const key = `${town}:${i}`;
+      return key !== m.at && t.tiles[key]?.owner === seat;
+    });
+  if (other) no(`You already have a building in ${where.name}. One per town in the river era.`);
 
   const spec = specOf(m.kind, level);
   spendCard(t, seat, m.card);
@@ -450,10 +486,34 @@ function link(t: Table, seat: number, m: Extract<Move, { type: 'link' }>) {
     const net = networkOf(t, seat);
     if (!net.has(l.a) && !net.has(l.b)) no('A new link must touch your network.');
   }
+  if (m.second !== undefined && t.era === 'river') no('Only railways are laid two at a time.');
   spendCard(t, seat, m.card);
-  pay(p, LINK_COST);
+  if (t.era === 'river') pay(p, LINK_COST);
+  else pay(p, m.second === undefined ? RAIL_COST : RAIL_PAIR);
   p.links--;
   t.links[m.line] = seat;
+  if (t.era === 'river') return;
+  useCoal(t, seat, l.a, 1);
+  if (m.second === undefined) return;
+
+  const l2 = LINE.get(m.second);
+  if (!l2) return no('There is no route there.');
+  if (t.links[m.second] !== undefined) no('That route is taken.');
+  if (p.links === 0) no('You have no links left.');
+  const net = networkOf(t, seat);
+  if (!net.has(l2.a) && !net.has(l2.b)) no('A new link must touch your network.');
+  p.links--;
+  t.links[m.second] = seat;
+  useCoal(t, seat, l2.a, 1);
+  const dist = reach(t, l2.a);
+  const garden = kindest(
+    t,
+    seat,
+    stocked(t, 'tea').filter((k) => t.tiles[k]?.owner === seat || dist.has(townOf(k))),
+  );
+  const tile = garden === undefined ? undefined : t.tiles[garden];
+  if (!tile) return no('Two tracks at once need 1 tea from a garden: yours, or one they reach.');
+  takeOne(t, tile);
 }
 
 function develop(t: Table, seat: number, m: Extract<Move, { type: 'develop' }>) {
@@ -576,6 +636,27 @@ function payDebt(t: Table, seat: number) {
   }
 }
 
+/** Scores the river era, clears what does not last, and deals the railway era. */
+function startRailEra(t: Table) {
+  t.players.forEach((p, seat) => {
+    const s = scoreSeat(t, seat);
+    p.river = { links: s.links, tiles: s.tiles };
+  });
+  t.links = {};
+  for (const [key, x] of Object.entries(t.tiles))
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- the board is a plain JSON map
+    if (x.level === 1) delete t.tiles[key];
+  for (const b of t.buyers) b.tea = b.wants.length > 0;
+  t.deck = t.railDeck;
+  t.railDeck = [];
+  for (const p of t.players) {
+    p.links = RAILS_EACH;
+    p.hand = t.deck.splice(0, HAND);
+  }
+  t.era = 'rail';
+  t.round = 1;
+}
+
 /** Ends the active seat's turn: draw up, pass the turn, and close the round or the game. */
 export function endTurn(t0: Table): Table {
   const t = cloneTable(t0);
@@ -586,7 +667,8 @@ export function endTurn(t0: Table): Table {
     // Whoever spent least goes first next round; ties keep their order (sort is stable).
     t.order.sort((a, b) => seatOf(t, a).spent - seatOf(t, b).spent);
     t.turn = 0;
-    const last = t.round === t.rounds;
+    const eraOver = t.round === t.rounds;
+    const last = eraOver && (t.eras === 1 || t.era === 'rail');
     t.players.forEach((x, seat) => {
       x.spent = 0;
       if (last) return;
@@ -599,9 +681,10 @@ export function endTurn(t0: Table): Table {
       t.scores = t.players.map((_, seat) => scoreSeat(t, seat));
       return t;
     }
-    t.round++;
+    if (eraOver) startRailEra(t);
+    else t.round++;
   }
-  t.actionsLeft = t.round === 1 ? 1 : 2;
+  t.actionsLeft = t.era === 'river' && t.round === 1 ? 1 : 2;
   return t;
 }
 
@@ -630,18 +713,20 @@ export function scoreSeat(t: Table, seat: number): Breakdown {
     if (x.owner === seat && x.flipped) {
       const vp = specOf(x.kind, x.level).vp;
       tiles += vp;
-      if (x.level >= 2) again += vp;
+      if (x.level >= 2 && t.eras === 1) again += vp;
     }
   const money = Math.min(MONEY_VP_CAP, Math.floor(p.money / MONEY_PER_VP));
   const income = incomeLevel(p.income);
+  const river = p.river.links + p.river.tiles;
   return {
     bonus: p.vp,
+    river,
     links,
     tiles,
     again,
     money,
     income,
-    total: p.vp + links + tiles + again + money + income,
+    total: p.vp + river + links + tiles + again + money + income,
   };
 }
 

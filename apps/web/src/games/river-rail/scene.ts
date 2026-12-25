@@ -18,6 +18,8 @@ import {
   landmark,
   puff,
   slab,
+  track,
+  train,
   tree,
 } from './pieces';
 
@@ -64,7 +66,10 @@ export class BoardScene {
   readonly #inkWidth = { value: 0.02 };
   readonly #glow: THREE.MeshBasicMaterial;
   readonly #tiles = new Map<string, { key: string; mesh: THREE.Mesh; born: number }>();
-  readonly #links = new Map<string, { group: THREE.Group; cart: THREE.Mesh; length: number }>();
+  readonly #links = new Map<
+    string,
+    { key: string; group: THREE.Group; cart: THREE.Mesh; from: number; to: number }
+  >();
   readonly #signs = new Map<string, { key: string; mesh: THREE.Mesh; tea: THREE.Mesh }>();
   readonly #signPaint = new Map<string, THREE.Material>();
   readonly #models = new Map<string, THREE.BufferGeometry>();
@@ -379,12 +384,16 @@ export class BoardScene {
     });
 
     for (const [id, old] of this.#links)
-      if (table.links[id] === undefined) {
+      if (old.key !== `${table.era}${table.links[id] ?? ''}`) {
         this.#scene.remove(old.group);
         this.#links.delete(id);
       }
     for (const [id, owner] of Object.entries(table.links))
-      if (!this.#links.has(id)) this.#links.set(id, this.#road(id, color(owner)));
+      if (!this.#links.has(id))
+        this.#links.set(id, {
+          key: `${table.era}${owner}`,
+          ...this.#road(id, color(owner), table.era === 'rail'),
+        });
 
     const counts = new Map<string, number>();
     for (const b of table.buyers) counts.set(b.market, (counts.get(b.market) ?? 0) + 1);
@@ -470,8 +479,8 @@ export class BoardScene {
     return mesh;
   }
 
-  /** An owned link: a kerbed road in the owner's colour with a bullock cart on it. */
-  #road(id: string, color: string) {
+  /** An owned link in the owner's colour: a road with a bullock cart, or a track with a train. */
+  #road(id: string, color: string, rail: boolean) {
     const l = rr.LINE.get(id);
     const group = new THREE.Group();
     const plain = (tone: string) => {
@@ -480,21 +489,43 @@ export class BoardScene {
       if (!m) this.#signPaint.set(key, (m = this.#tone(tone)));
       return m;
     };
-    const wagon = this.#solid(this.#model(`cart${color}`, () => cart(color)));
-    let length = 0;
+    const wagon = this.#solid(
+      this.#model(`${rail ? 'train' : 'cart'}${color}`, () => (rail ? train(color) : cart(color))),
+    );
+    let from = 0;
+    let to = 0;
     if (l) {
-      group.add(this.#strip(l, 0.22, 0.015, plain(INK)), this.#strip(l, 0.15, 0.03, plain(color)));
+      group.add(
+        this.#strip(l, 0.22, rail ? 0 : 0.015, plain(INK)),
+        this.#strip(l, 0.15, rail ? 0.006 : 0.03, plain(color)),
+      );
       const a = placeOf(l.a);
       const b = placeOf(l.b);
-      length = Math.hypot(a.x - b.x, a.y - b.y) / SCALE;
+      const length = Math.hypot(a.x - b.x, a.y - b.y) / SCALE;
+      // Traffic keeps to the open road between the two town squares.
+      const inside = (id: string) =>
+        Math.min(
+          halfOf(id) / Math.max(1, Math.abs(a.x - b.x)),
+          (rr.MARKET.has(id) ? 27 : 18) / Math.max(1, Math.abs(a.y - b.y)),
+        ) * length;
+      const car = rail ? 0.32 : 0.2;
+      from = inside(l.a) + car - length / 2;
+      to = length / 2 - inside(l.b) - car;
+      if (to < from) from = to = (from + to) / 2;
       const lane = new THREE.Group();
       lane.position.set(toX((a.x + b.x) / 2), 0.045, toZ((a.y + b.y) / 2));
       lane.rotation.y = -Math.atan2(b.y - a.y, b.x - a.x);
       lane.add(wagon);
+      if (rail) {
+        // Low enough to slip under the town squares at both ends.
+        const rails = this.#solid(this.#model(`track${length.toFixed(2)}`, () => track(length)));
+        rails.position.y = -0.052;
+        lane.add(rails);
+      }
       group.add(lane);
     }
     this.#scene.add(group);
-    return { group, cart: wagon, length };
+    return { group, cart: wagon, from, to };
   }
 
   /* ---------- looking around ---------- */
@@ -696,9 +727,9 @@ export class BoardScene {
     this.#glow.opacity = calm ? 0.85 : 0.65 + 0.3 * Math.sin(now * 4);
     let i = 0;
     for (const l of this.#links.values()) {
-      const run = Math.max(0.1, l.length - 0.9);
+      const run = Math.max(0.1, l.to - l.from);
       const t = calm ? 0.25 : ((now * 0.22) / run + i++ * 0.37) % 2;
-      l.cart.position.x = (t < 1 ? t : 2 - t) * run - run / 2;
+      l.cart.position.x = l.from + (t < 1 ? t : 2 - t) * (l.to - l.from);
       l.cart.rotation.y = t < 1 ? 0 : Math.PI;
     }
     for (const b of this.#boats) {

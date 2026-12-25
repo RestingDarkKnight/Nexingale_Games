@@ -354,3 +354,25 @@ export function slab(w: number, d: number): THREE.BufferGeometry {
 export function puff(): THREE.BufferGeometry {
   return new Model().ball(0.07, 0, 0, 0, '#ffffff').build();
 }
+
+/** Sleepers and two rails, `length` long, centred. */
+export function track(length: number): THREE.BufferGeometry {
+  const m = new Model();
+  const n = Math.max(2, Math.round(length / 0.13));
+  for (let i = 0; i < n; i++)
+    m.box(0.045, 0.02, 0.2, ((i + 0.5) / n - 0.5) * length, 0, 0, '#a8713f');
+  for (const z of [-0.055, 0.055]) m.box(length, 0.025, 0.018, 0, 0.018, z, '#e4e6f0');
+  return m.build();
+}
+
+export function train(color: string): THREE.BufferGeometry {
+  const m = new Model();
+  m.box(0.2, 0.05, 0.12, 0.1, 0.05, 0, SOOT).box(0.13, 0.08, 0.09, 0.14, 0.1, 0, color);
+  m.box(0.08, 0.14, 0.12, 0.03, 0.1, 0, color).box(0.1, 0.02, 0.14, 0.03, 0.24, 0, GOLD);
+  m.tube(0.03, 0.02, 0.09, 0.17, 0.18, 0, SOOT, 8);
+  for (const x of [-0.11, -0.29]) {
+    m.box(0.15, 0.04, 0.11, x, 0.05, 0, SOOT).box(0.14, 0.07, 0.1, x, 0.09, 0, color);
+    m.box(0.11, 0.03, 0.07, x, 0.15, 0, x > -0.2 ? SOOT : '#ffcb2e');
+  }
+  return m.build();
+}

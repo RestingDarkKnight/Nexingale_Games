@@ -275,11 +275,11 @@ export const GUIDES: Partial<Record<GuideId, GameGuide>> = {
     ],
   },
   river_rail: {
-    version: 2,
+    version: 3,
     rules: [
       'Build, link towns, then sell.',
       'Every action uses up a card.',
-      'Most points after the last round wins.',
+      'Score after the river era, then again after the railway era.',
     ],
     tutorial: [
       {
@@ -320,6 +320,14 @@ export const GUIDES: Partial<Record<GuideId, GameGuide>> = {
         options: ['You', 'Asha'],
         answer: 1,
         why: 'Whoever spends least goes first.',
+      },
+      {
+        kind: 'pick',
+        text: 'The river era ends. Which mill stays on the map?',
+        scene: 'mill I · mill II',
+        options: ['The level I mill', 'The level II mill'],
+        answer: 1,
+        why: 'Level II and up stay, and score again in the railway era.',
       },
     ],
   },

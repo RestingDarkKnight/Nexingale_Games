@@ -1,5 +1,5 @@
 import { riverRail as rr } from '@trading-arena/engine';
-import { Map as MapIcon, Minus, Plus, RotateCcw } from 'lucide-react';
+import { Check, Map as MapIcon, Minus, Plus, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 
 import { cn } from '@/lib/utils';
@@ -32,7 +32,7 @@ interface Finger {
 
 /** The comic-book 3D board. Names are ordinary buttons laid over it, so they work without a mouse. */
 export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () => void }) {
-  const { table, hotTowns, hotLines, focus, onTown, onLine, onFlat, onFail } = props;
+  const { table, hotTowns, hotLines, chosenLines, focus, onTown, onLine, onFlat, onFail } = props;
   const map = rr.MAPS[table.map];
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -257,12 +257,20 @@ export function Board3D(props: BoardMapProps & { onFlat: () => void; onFail: () 
               ref={named(id)}
               type="button"
               aria-label={`Link ${rr.placeName(l.a)} and ${rr.placeName(l.b)}`}
+              aria-pressed={chosenLines.has(id)}
               onClick={() => {
                 onLine(id);
               }}
-              className="absolute top-0 left-0 z-2 grid h-6 w-6 cursor-pointer place-items-center rounded-full border-2 border-[#2a2035] bg-accent text-on-accent shadow-md"
+              className={cn(
+                'absolute top-0 left-0 z-2 grid h-6 w-6 cursor-pointer place-items-center rounded-full border-2 border-[#2a2035] shadow-md',
+                chosenLines.has(id) ? 'bg-[#ffd93b] text-[#2a2035]' : 'bg-accent text-on-accent',
+              )}
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden />
+              {chosenLines.has(id) ? (
+                <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+              ) : (
+                <Plus className="h-3.5 w-3.5" aria-hidden />
+              )}
             </button>
           );
         })}

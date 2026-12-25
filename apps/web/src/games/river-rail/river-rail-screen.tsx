@@ -22,6 +22,10 @@ const MAPS = [
   { value: 'south', label: 'South' },
   { value: 'north', label: 'North' },
 ] as const satisfies readonly { value: rr.MapId; label: string }[];
+const LENGTHS = [
+  { value: 2, label: 'Full game' },
+  { value: 1, label: 'Short game' },
+] as const satisfies readonly { value: 1 | 2; label: string }[];
 const SEATS = [
   { value: 2, label: '1 rival' },
   { value: 3, label: '2 rivals' },
@@ -88,6 +92,7 @@ export function RiverRailScreen({
 }) {
   const [rivals, setRivals] = useState<rr.RivalLevel>('easy');
   const [map, setMap] = useState<rr.MapId>('west');
+  const [eras, setEras] = useState<1 | 2>(2);
   const [players, setPlayers] = useState<number>(3);
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState<{
@@ -106,7 +111,7 @@ export function RiverRailScreen({
   );
   const begin = () => {
     setRun((r) => r + 1);
-    setPlaying({ config: rr.defaultRiverRailConfig(rivals, players, map) });
+    setPlaying({ config: rr.defaultRiverRailConfig(rivals, players, map, eras) });
   };
 
   if (playing)
@@ -141,10 +146,17 @@ export function RiverRailScreen({
       banner={
         <>
           <MapPicker value={map} onChange={setMap} />
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <Segmented label="Length" options={LENGTHS} value={eras} onChange={setEras} />
+            <p className="text-sm text-muted">
+              {eras === 2 ? 'River era, then railway era' : 'River era only'}
+            </p>
+          </div>
           {open && (
             <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/8 p-3">
               <p className="text-sm">
-                Unfinished game, {MAPS.find((m) => m.value === open.config.map)?.label}, round{' '}
+                Unfinished game, {MAPS.find((m) => m.value === open.config.map)?.label},{' '}
+                {open.saved.session.state.table.era === 'rail' ? 'railway era' : 'river era'}, round{' '}
                 {open.saved.session.state.table.round} of {open.saved.session.state.table.rounds}
               </p>
               <Button
@@ -164,13 +176,13 @@ export function RiverRailScreen({
       rules={
         <>
           <p>
-            India, before the railway. Goods move by cart and boat. You have <b>two actions</b> a
-            turn (one in round 1), and each uses up a card.
+            India, before and after the railway came. You have <b>two actions</b> a turn (one in the
+            very first round), and each uses up a card.
           </p>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               <b>Build</b> with a town card anywhere, or an industry card in your network. One
-              building per town.
+              building per town in the river era.
             </li>
             <li>
               <b>Link</b> two places on a trade route for ₹3. Links score for what stands at both
@@ -192,9 +204,13 @@ export function RiverRailScreen({
             empties them. Coal must travel by link. Iron goes anywhere.
           </p>
           <p>
-            Whoever spends least in a round goes first in the next. At the end, buildings of level
-            II and up score twice. ₹10 is worth a point, up to 10 points, and so is each ₹1 of
-            income.
+            When the river era ends, links and buildings score. Then links and level I buildings are
+            cleared, and tracks need coal: ₹5 for one, or ₹13 and 1 tea for two. In a short game,
+            buildings of level II and up score twice instead.
+          </p>
+          <p>
+            Whoever spends least in a round goes first in the next. At the end, ₹10 is worth a
+            point, up to 10 points, and so is each ₹1 of income.
           </p>
         </>
       }
@@ -208,7 +224,12 @@ export function RiverRailScreen({
           </OptionGroup>
         </>
       }
-      summary={<>{rr.ROUNDS[players]} rounds · no clock · saved on this device</>}
+      summary={
+        <>
+          {eras === 2 ? `2 eras of ${rr.ROUNDS[players]} rounds` : `${rr.ROUNDS[players]} rounds`} ·
+          no clock · saved on this device
+        </>
+      }
     />
   );
 }

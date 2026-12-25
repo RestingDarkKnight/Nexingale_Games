@@ -42,9 +42,9 @@ item). `[~]` means in progress or built but not yet verified. `[ ]` means not st
       ([sims](game-design/PLAY_TRACK_SIMULATIONS.md))
 - [x] **Balloon Pop (basic)** listed in Play, opens straight into basic mode (game shipped in PR 7)
 - [x] **River & Rail** (25 Dec 2026, working title): industry and network board game set in India, on three maps,
-      river era, against 1 to 3 computer rivals (Easy / Normal / Hard); no clock, saved on the device
+      river and railway eras or a short one-era game, on a 3D comic-book board, against 1 to 3 computer rivals (Easy / Normal / Hard); no clock, saved on the device
       ([rules and sims](game-design/RIVER_AND_RAIL.md))
-- [ ] River & Rail: rail era, then the modern India game with live markets
+- [ ] River & Rail: the modern India game with live markets
 - [ ] Bid or Fold (Grow phase)
 - [ ] Spot the Deal (Grow phase)
 

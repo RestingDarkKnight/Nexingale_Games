@@ -10,6 +10,8 @@ export interface BoardMapProps {
   /** Places and routes that answer a tap for the action you are choosing. */
   hotTowns: ReadonlySet<string>;
   hotLines: ReadonlySet<string>;
+  /** Routes already picked for the action being chosen. */
+  chosenLines: ReadonlySet<string>;
   /** Town, or line, that the current choice or the latest rival move is about. */
   focus: string | null;
   onTown: (id: string) => void;
@@ -130,7 +132,15 @@ function Space({
   );
 }
 
-export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: BoardMapProps) {
+export function BoardMap({
+  table,
+  hotTowns,
+  hotLines,
+  chosenLines,
+  focus,
+  onTown,
+  onLine,
+}: BoardMapProps) {
   const map = rr.MAPS[table.map];
   return (
     <svg
@@ -166,13 +176,21 @@ export function BoardMap({ table, hotTowns, hotLines, focus, onTown, onLine }: B
                 {...line}
                 stroke={hot ? 'var(--color-accent)' : 'var(--color-info)'}
                 strokeWidth={hot ? 5 : 2}
-                strokeDasharray={hot ? '7 5' : '3 4'}
+                strokeDasharray={chosenLines.has(l.id) ? undefined : hot ? '7 5' : '3 4'}
                 opacity={hot ? 1 : 0.55}
               />
             ) : (
               <>
                 <line {...line} stroke="var(--color-card)" strokeWidth={9} />
                 <line {...line} stroke={seat(owner).color} strokeWidth={5} />
+                {table.era === 'rail' && (
+                  <line
+                    {...line}
+                    stroke="var(--color-fg)"
+                    strokeWidth={8}
+                    strokeDasharray="1.5 5"
+                  />
+                )}
               </>
             )}
             {focus === l.id && (

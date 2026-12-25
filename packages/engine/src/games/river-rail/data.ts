@@ -172,6 +172,10 @@ export const LINK_COST = 3;
 export const MONEY_PER_VP = 10;
 export const MONEY_VP_CAP = 10;
 export const LINKS_EACH = 12;
+/** Railway era: a track costs this and 1 coal; two at once cost RAIL_PAIR, 2 coal and 1 tea. */
+export const RAIL_COST = 5;
+export const RAIL_PAIR = 13;
+export const RAILS_EACH = 14;
 export const MAX_INCOME = 99;
 
 /** Income level (₹ a round) at a space of the income track: −10 at 0, 0 at 10, 30 at 97 and up. */

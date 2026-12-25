@@ -118,10 +118,12 @@ export function TileFacts({ kind, spec }: { kind: rr.Kind; spec: rr.TileSpec }) 
 /** The next tile of each industry. With `onPick` it doubles as the Develop chooser. */
 export function Mat({
   player,
+  table,
   picked = [],
   onPick,
 }: {
   player: rr.Player;
+  table: rr.Table;
   picked?: readonly rr.Kind[];
   onPick?: (kind: rr.Kind) => void;
 }) {
@@ -141,7 +143,9 @@ export function Mat({
                 </span>
                 <span className="num text-xs text-muted">{player.mat[kind].length} left</span>
               </span>
-              {spec ? (
+              {level !== undefined && rr.outdated(table, kind, level) ? (
+                <span className="text-xs text-muted">River era only. Develop to move on.</span>
+              ) : spec ? (
                 <TileFacts kind={kind} spec={spec} />
               ) : (
                 <span className="text-xs text-muted">All used</span>
@@ -235,6 +239,7 @@ export function Hand({
 }
 
 const ROWS = [
+  ['river', 'River era'],
   ['links', 'Links'],
   ['tiles', 'Buildings'],
   ['again', 'Level II and up, again'],
@@ -242,6 +247,40 @@ const ROWS = [
   ['money', 'Money'],
   ['income', 'Income'],
 ] as const;
+
+/** Shown once, when the river era has been scored and the railway arrives. */
+export function RailwayBreak({ table, onGo }: { table: rr.Table; onGo: () => void }) {
+  const seats = table.players
+    .map((p, i) => ({ i, points: p.river.links + p.river.tiles }))
+    .sort((a, b) => b.points - a.points);
+  return (
+    <div className="space-y-3 py-1" role="status">
+      <h2 className="display text-2xl">The railway arrives</h2>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="River era points">
+        {seats.map(({ i, points }) => (
+          <li key={i} className="flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className="h-2.5 w-2.5 rounded-xs"
+              style={{ background: seat(i).color }}
+            />
+            {seat(i).name} <b className="num font-semibold">{points}</b>
+          </li>
+        ))}
+      </ul>
+      <ul className="list-disc space-y-1 pl-5 text-sm">
+        <li>Old roads and level I buildings are gone. Level II and up will score again.</li>
+        <li>
+          A track costs ₹{rr.RAIL_COST} and 1 coal. Lay two for ₹{rr.RAIL_PAIR}, 2 coal and 1 tea.
+        </li>
+        <li>You may now have several buildings in one town.</li>
+      </ul>
+      <Button variant="primary" className="w-full" onClick={onGo}>
+        Start the railway era
+      </Button>
+    </div>
+  );
+}
 
 export function Results({
   result,
@@ -279,7 +318,10 @@ export function Results({
             </tr>
           </thead>
           <tbody>
-            {ROWS.map(([key, label]) => (
+            {ROWS.filter(
+              ([key]) =>
+                (key !== 'river' && key !== 'again') || result.scores.some((s) => s[key] !== 0),
+            ).map(([key, label]) => (
               <tr key={key} className="border-b border-line">
                 <td className="py-1.5 pr-2 text-muted">{label}</td>
                 {result.ranking.map((i) => (

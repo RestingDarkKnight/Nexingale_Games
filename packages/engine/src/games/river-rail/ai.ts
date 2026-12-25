@@ -12,6 +12,7 @@ import {
   MARKET,
   MONEY_PER_VP,
   MONEY_VP_CAP,
+  RAIL_PAIR,
   TILES,
   TOWN,
   type Card,
@@ -22,6 +23,7 @@ import {
   cardProblem,
   linkValue,
   networkOf,
+  outdated,
   reach,
   spacesOf,
   specOf,
@@ -34,10 +36,14 @@ import {
 
 export type RivalLevel = 'easy' | 'normal' | 'hard';
 
-/** Actions seat still has in the game, this turn included. */
+/** Rounds of the railway era still to come. */
+const later = (t: Table) => (t.eras === 2 && t.era === 'river' ? t.rounds : 0);
+
+/** Actions seat still has in this era, this turn included. */
 function actionsAhead(t: Table, seat: number): number {
   const at = t.order.indexOf(seat);
-  const now = at === t.turn ? t.actionsLeft : at > t.turn ? (t.round === 1 ? 1 : 2) : 0;
+  const first = t.era === 'river' && t.round === 1 ? 1 : 2;
+  const now = at === t.turn ? t.actionsLeft : at > t.turn ? first : 0;
   return now + 2 * (t.rounds - t.round);
 }
 
@@ -69,6 +75,8 @@ export interface Weights {
   readonly spread: number;
   readonly atMarket: number;
   readonly wild: number;
+  /** Paydays to look ahead when valuing income. */
+  readonly horizon: number;
 }
 
 export const WEIGHTS: Weights = {
@@ -89,23 +97,27 @@ export const WEIGHTS: Weights = {
   spread: 0.15,
   atMarket: 0.8,
   wild: 0.35,
+  horizon: 10,
 };
 
-const doubled = (level: number) => (level >= 2 ? 2 : 1);
+/** How often a tile built now can score: level II and up twice, except in the railway era. */
+const times = (t: Table, level: number) => (level >= 2 && t.era === 'river' ? 2 : 1);
 
 /** Rough worth of the table to `seat`, in final points. */
 export function estimate(t: Table, seat: number, w: Weights = WEIGHTS): number {
   const p = t.players[seat];
   if (!p) return 0;
+  // `ahead` counts this era, because links and level I buildings last no longer.
   const ahead = actionsAhead(t, seat);
-  const paydays = t.rounds - t.round;
+  const all = ahead + 2 * later(t);
+  const paydays = Math.min(w.horizon, t.rounds - t.round + later(t));
 
   // Money that can still be spent well is worth more than money at the end.
   const flow = p.money + incomeLevel(p.income) * paydays;
-  const useful = Math.min(flow, w.spendRate * ahead);
+  const useful = Math.min(flow, w.spendRate * all);
   const spare = Math.max(0, Math.min(flow - useful, MONEY_PER_VP * MONEY_VP_CAP));
   let v = p.vp + w.cash * useful + spare / MONEY_PER_VP + incomeLevel(p.income);
-  if (ahead > 2) v -= Math.max(0, w.float - p.money) * w.poor;
+  if (all > 2) v -= Math.max(0, w.float - p.money) * w.poor;
 
   const tiles = Object.entries(t.tiles);
   let ownTea = 0;
@@ -121,12 +133,14 @@ export function estimate(t: Table, seat: number, w: Weights = WEIGHTS): number {
   for (const [key, x] of tiles) {
     if (x.owner !== seat) continue;
     const s = specOf(x.kind, x.level);
-    const points = s.vp * doubled(x.level);
+    const points = s.vp * times(t, x.level);
     if (x.flipped) {
       v += points;
       continue;
     }
-    if (ahead === 0) continue;
+    // A better building that is still unsold can be sold in the next era.
+    const left = x.level >= 2 ? all : ahead;
+    if (left === 0) continue;
     let chance: number;
     if (isGood(x.kind)) {
       const kind = x.kind;
@@ -139,12 +153,12 @@ export function estimate(t: Table, seat: number, w: Weights = WEIGHTS): number {
           ([k, g]) => g.kind === 'tea' && g.owner !== seat && g.left > 0 && dist.has(townOf(k)),
         ).length;
       if (linked.length > 0 && tea >= s.tea) chance = w.ready;
-      else if (linked.length > 0) chance = w.route * Math.min(1, (ahead - 1) / 3);
-      else chance = w.hope * Math.min(1, (ahead - 1) / 5);
+      else if (linked.length > 0) chance = w.route * Math.min(1, (left - 1) / 3);
+      else chance = w.hope * Math.min(1, (left - 1) / 5);
       if (unsold > tea + 1) chance *= 0.7;
     } else {
       const used = 1 - x.left / s.makes;
-      const time = Math.min(1, ahead / 6);
+      const time = Math.min(1, left / 6);
       const base =
         x.kind === 'tea'
           ? unsold > 0
@@ -177,15 +191,16 @@ export function estimate(t: Table, seat: number, w: Weights = WEIGHTS): number {
   for (const kind of KINDS) {
     const level = p.mat[kind][0];
     if (level === undefined) continue;
+    if (outdated(t, kind, level)) continue;
     const s = specOf(kind, level);
-    const worth = s.vp * doubled(level) + s.income * step - s.cost * w.cash;
-    v += (isGood(kind) ? w.matGoods : w.matOther) * Math.min(1, ahead / 12) * worth;
+    const worth = s.vp * times(t, level) + s.income * step - s.cost * w.cash;
+    v += (isGood(kind) ? w.matGoods : w.matOther) * Math.min(1, all / 12) * worth;
   }
   if (ahead > 1) {
+    v += w.wild * p.hand.filter(isWild).length;
     const net = networkOf(t, seat);
     v += w.spread * net.size;
     if ([...net].some((n) => MARKET.has(n))) v += w.atMarket;
-    v += w.wild * p.hand.filter(isWild).length;
   }
   return v;
 }
@@ -254,7 +269,7 @@ export function planSales(
     const x = t0.tiles[key];
     if (!x) return 0;
     const s = specOf(x.kind, x.level);
-    return s.vp * (x.level >= 2 ? 2 : 1) + s.income;
+    return s.vp * times(t0, x.level) + s.income;
   };
   const goods = Object.entries(t0.tiles)
     .filter(([k, x]) => x.owner === seat && !x.flipped && isGood(x.kind) && !skip.includes(k))
@@ -291,6 +306,22 @@ interface Option {
   readonly table: Table;
 }
 
+/** How many first tracks a rival tries to extend with a second one. */
+const PAIRS = 4;
+
+/** Points a link could be worth once the buildings beside it have scored. */
+function promise(t: Table, line: string): number {
+  const l = LINE.get(line);
+  if (!l) return 0;
+  let n = linkValue(t, line);
+  for (const end of [l.a, l.b])
+    TOWN.get(end)?.slots.forEach((_, i) => {
+      const x = t.tiles[`${end}:${i}`];
+      if (x && !x.flipped) n += specOf(x.kind, x.level).link * 0.5;
+    });
+  return n;
+}
+
 /** Moves worth thinking about for the active seat, each already played on a copy. */
 export function options(t: Table, seat: number): Option[] {
   const hand = discardOrder(t, seat);
@@ -308,11 +339,24 @@ export function options(t: Table, seat: number): Option[] {
     for (const kind of kinds) {
       const level = p.mat[kind][0];
       if (level === undefined || p.money < specOf(kind, level).cost) continue;
+      if (outdated(t, kind, level)) continue;
       const card = hand.find((c) => cardProblem(t, seat, c, townOf(key), kind, net) === null);
       if (card !== undefined) add({ type: 'build', card, at: key, kind });
     }
-  for (const l of MAPS[t.map].lines)
-    if (t.links[l.id] === undefined) add({ type: 'link', card: spare, line: l.id });
+  const open = MAPS[t.map].lines.filter((l) => t.links[l.id] === undefined);
+  const before = out.length;
+  for (const l of open) add({ type: 'link', card: spare, line: l.id });
+  if (t.era === 'rail' && p.money >= RAIL_PAIR) {
+    // Two tracks at once: follow up only the most promising first tracks.
+    const best = out
+      .slice(before)
+      .flatMap(({ move }) => (move.type === 'link' ? [move.line] : []))
+      .sort((a, b) => promise(t, b) - promise(t, a))
+      .slice(0, PAIRS);
+    for (const line of best)
+      for (const l of open)
+        if (l.id !== line) add({ type: 'link', card: spare, line, second: l.id });
+  }
   for (const prefer of ['own', 'market'] as const) {
     const sales = planSales(t, seat, prefer);
     if (sales.length > 0) add({ type: 'sell', card: spare, sales });

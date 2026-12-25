@@ -22,7 +22,17 @@ import { cn } from '@/lib/utils';
 
 import { Board } from './board';
 import { ROMAN, seat, signed } from './look';
-import { Hand, KindIcon, Mat, PlaceInfo, Players, Prices, Results, TileFacts } from './panels';
+import {
+  Hand,
+  KindIcon,
+  Mat,
+  PlaceInfo,
+  Players,
+  Prices,
+  RailwayBreak,
+  Results,
+  TileFacts,
+} from './panels';
 
 export type RiverRailSaved = SavedSession<rr.RiverRailState, rr.RiverRailAction>;
 
@@ -54,6 +64,8 @@ interface Draft {
   readonly at?: string;
   readonly kind?: rr.Kind;
   readonly line?: string;
+  /** Railway era: the second track of a pair. */
+  readonly second?: string;
   readonly kinds: readonly rr.Kind[];
   readonly keep: readonly string[];
   readonly tea: 'own' | 'market';
@@ -127,16 +139,24 @@ export function RiverRailGame({
   );
   const frame = step === null ? undefined : view.frames[step];
   const showing = frame !== undefined;
+  // The railway era opens with a pause: the score so far and what changes.
+  const [met, setMet] = useState(false);
+  const pause =
+    !met &&
+    view.table.era === 'rail' &&
+    view.table.round === 1 &&
+    view.table.actionsLeft === 2 &&
+    (frame?.table.era ?? 'rail') === 'rail';
 
   useEffect(() => {
-    if (step === null) return undefined;
+    if (step === null || pause) return undefined;
     const id = setTimeout(() => {
       setStep(step + 1 < view.frames.length ? step + 1 : null);
     }, stepMs);
     return () => {
       clearTimeout(id);
     };
-  }, [step, stepMs, view.frames.length]);
+  }, [step, stepMs, view.frames.length, pause]);
 
   // The setup page is long: start at the top of the game.
   useEffect(() => {
@@ -160,7 +180,7 @@ export function RiverRailGame({
   const me = t.players[rr.YOU];
   const hand = useMemo(() => me?.hand ?? [], [me]);
   const order = useMemo(() => rr.discardOrder(t, rr.YOU), [t]);
-  const yourTurn = !showing && !t.done && t.actionsLeft > 0;
+  const yourTurn = !showing && !pause && !t.done && t.actionsLeft > 0;
 
   const hotTowns = useMemo(() => {
     if (!yourTurn || draft?.type !== 'build') return new Set<string>();
@@ -170,15 +190,22 @@ export function RiverRailGame({
         .map((x) => x.id),
     );
   }, [yourTurn, draft?.type, t, order]);
-  const hotLines = useMemo(() => {
+  const type = draft?.type;
+  const line = draft?.line;
+  /** Routes you could take now, and those that could follow the chosen one as a second track. */
+  const { hotLines, pairs } = useMemo(() => {
+    const none = { hotLines: new Set<string>(), pairs: new Set<string>() };
     const card = order[0];
-    if (!yourTurn || draft?.type !== 'link' || card === undefined) return new Set<string>();
-    return new Set(
-      rr.MAPS[t.map].lines
-        .filter((l) => rr.tryMove(t, rr.YOU, { type: 'link', card, line: l.id }).ok)
-        .map((l) => l.id),
-    );
-  }, [yourTurn, draft?.type, t, order]);
+    if (!yourTurn || type !== 'link' || card === undefined) return none;
+    const { lines } = rr.MAPS[t.map];
+    const works = (id: string, second?: string) =>
+      rr.tryMove(t, rr.YOU, { type: 'link', card, line: id, second }).ok;
+    if (line !== undefined && t.era === 'rail') {
+      const next = new Set(lines.filter((l) => works(line, l.id)).map((l) => l.id));
+      if (next.size > 0) return { hotLines: new Set([line, ...next]), pairs: next };
+    }
+    return { ...none, hotLines: new Set(lines.filter((l) => works(l.id)).map((l) => l.id)) };
+  }, [yourTurn, type, line, t, order]);
 
   if (!me) return null;
 
@@ -199,7 +226,9 @@ export function RiverRailGame({
         return offer && card ? { type: 'build', card, at: offer.at, kind: offer.kind } : null;
       }
       case 'link':
-        return draft.line ? { type: 'link', card: spare, line: draft.line } : null;
+        return draft.line
+          ? { type: 'link', card: spare, line: draft.line, second: draft.second }
+          : null;
       case 'develop':
         return draft.kinds.length > 0 ? { type: 'develop', card: spare, kinds: draft.kinds } : null;
       case 'sell':
@@ -262,6 +291,17 @@ export function RiverRailGame({
     setLook(look === id ? null : id);
   };
 
+  const pickLine = (id: string) => {
+    if (!draft) return;
+    const base = { ...draftOf('link'), card: draft.card };
+    const { line: first, second } = draft;
+    // Tapping a chosen route takes it back.
+    if (first && id === second) setDraft({ ...base, line: first });
+    else if (id === first) setDraft(second ? { ...base, line: second } : base);
+    else if (first && pairs.has(id)) setDraft({ ...base, line: first, second: id });
+    else setDraft({ ...base, line: id });
+  };
+
   const focus = frame
     ? frame.move.type === 'build'
       ? rr.townOf(frame.move.at)
@@ -278,11 +318,10 @@ export function RiverRailGame({
         table={shown}
         hotTowns={hotTowns}
         hotLines={hotLines}
+        chosenLines={new Set([draft?.line, draft?.second].filter((x) => x !== undefined))}
         focus={focus}
         onTown={pickTown}
-        onLine={(line) => {
-          edit({ line });
-        }}
+        onLine={pickLine}
       />
     </div>
   );
@@ -369,11 +408,13 @@ export function RiverRailGame({
         const l = draft.line ? rr.LINE.get(draft.line) : undefined;
         return (
           <p className="text-sm">
-            {l
-              ? `Link ${rr.placeName(l.a)} and ${rr.placeName(l.b)}. Worth ${rr.linkValue(t, l.id)} pts now.`
-              : hotLines.size > 0
-                ? `Tap a highlighted route. ${me.links} links left.`
-                : 'There is no route you can take now.'}
+            {draft.second && l
+              ? `Two tracks for ₹${rr.RAIL_PAIR}, 2 coal and 1 tea. Worth ${rr.linkValue(t, l.id) + rr.linkValue(t, draft.second)} pts now.`
+              : l
+                ? `Link ${rr.placeName(l.a)} and ${rr.placeName(l.b)}. Worth ${rr.linkValue(t, l.id)} pts now.${pairs.size > 0 ? ' Tap another route to lay two at once.' : ''}`
+                : hotLines.size > 0
+                  ? `Tap a highlighted route. ${t.era === 'rail' ? `A track costs ₹${rr.RAIL_COST} and 1 coal. ` : ''}${me.links} left.`
+                  : 'There is no route you can take now.'}
           </p>
         );
       }
@@ -385,6 +426,7 @@ export function RiverRailGame({
             </p>
             <Mat
               player={me}
+              table={t}
               picked={draft.kinds}
               onPick={(k) => {
                 // Tap once for one, twice for two, a third time to clear.
@@ -497,10 +539,18 @@ export function RiverRailGame({
 
   const problem = preview && !preview.ok ? preview.why : (error?.message ?? null);
   const last = t.round === t.rounds;
+  const era = t.eras === 2 ? (shown.era === 'rail' ? 'Railway era' : 'River era') : null;
 
   const controls = (
     <div className="sticky bottom-0 z-20 -mx-4 border-t border-line-strong bg-ink/95 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur sm:mx-0 lg:static lg:rounded-2xl lg:border lg:bg-panel lg:p-4">
-      {showing ? (
+      {pause ? (
+        <RailwayBreak
+          table={t}
+          onGo={() => {
+            setMet(true);
+          }}
+        />
+      ) : showing ? (
         <div className="flex min-h-24 items-center gap-3">
           <span
             aria-hidden
@@ -590,7 +640,7 @@ export function RiverRailGame({
           </div>
         </>
       )}
-      {!showing && (
+      {!showing && !pause && (
         <div className="mt-1.5">
           <Hand cards={hand} chosen={yourTurn ? chosen : new Set()} onPick={pickCard} />
           {draft && draft.type !== 'scout' && move && (
@@ -608,11 +658,12 @@ export function RiverRailGame({
       <GameBar msLeft={null} totalMs={1} onQuit={onExit}>
         <span className="num flex flex-wrap gap-x-3" data-testid="status">
           <span className={cn(last && 'font-semibold text-accent')}>
+            {era && `${era} · `}
             {last ? 'Last round' : `Round ${t.round} of ${t.rounds}`}
           </span>
           <b className="font-semibold text-fg">₹{me.money}</b>
           <span>{signed(rr.incomeLevel(me.income))}/round</span>
-          {!showing && t.actionsLeft > 0 && (
+          {!showing && !pause && t.actionsLeft > 0 && (
             <span>
               {t.actionsLeft} {t.actionsLeft === 1 ? 'action' : 'actions'} left
             </span>
@@ -660,7 +711,7 @@ export function RiverRailGame({
             {draft?.type !== 'develop' && (
               <Panel className="p-3 sm:p-4">
                 <Eyebrow className="mb-2">Your next buildings</Eyebrow>
-                <Mat player={me} />
+                <Mat player={me} table={t} />
               </Panel>
             )}
           </div>

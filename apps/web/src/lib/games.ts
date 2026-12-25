@@ -140,7 +140,7 @@ export const GAMES: readonly GameInfo[] = [
     name: 'River & Rail',
     tagline: 'Build mills. Outsell your rivals.',
     skills: ['Capital', 'Supply chains', 'Planning'],
-    minutes: '15–25 min',
+    minutes: '15–45 min',
     playable: true,
   },
 ];
