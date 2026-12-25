@@ -7,6 +7,7 @@ import { GoalRing } from '@/components/fx/goal-ring';
 import { BRAND } from '@/lib/brand';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
+import { WordLookup } from '@/words/word-lookup';
 
 import { Logo, ProfileFooter, Sidebar, SidebarNav, useSidebarCollapsed } from './sidebar';
 import { TabBar } from './tab-bar';
@@ -34,8 +35,9 @@ export function Layout() {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
-  // Journeys run edge to edge and set their own padding.
-  const inJourney = pathname.startsWith('/journeys/');
+  // Scroll stories run edge to edge and set their own padding.
+  const inJourney =
+    pathname.startsWith('/journeys/') || /^\/learn\/(hedging|volatility)\/?$/.test(pathname);
   const wide = useMedia(WIDE);
   const collapsed = useSidebarCollapsed();
   const rail = !wide || collapsed;
@@ -69,6 +71,7 @@ export function Layout() {
       </div>
       <TabBar />
       <Tour />
+      <WordLookup />
     </div>
   );
 }

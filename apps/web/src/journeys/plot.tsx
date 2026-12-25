@@ -23,6 +23,9 @@ export function StagePlot({ plot }: { plot: Plot }) {
       <figcaption className="mb-1 text-xs text-muted">{plot.title}</figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" role="img" aria-label={plot.title}>
         <line x1={PAD.l} x2={W - PAD.r} y1={zero} y2={zero} stroke="var(--color-line-strong)" />
+        {plot.cloud?.map(([x, y]) => (
+          <circle key={x} cx={px(x)} cy={py(y)} r="2.5" fill="var(--color-info)" />
+        ))}
         {plot.lines.map((l, i) => (
           <polyline
             key={i}

@@ -1,0 +1,258 @@
+/**
+ * Every book and paper behind the learning pages: one entry each, so a source tag is only an id and
+ * a place in the text. Words, drawings, code and problems here are Nexingale's own; a source says
+ * where the idea can be read in full. Links go to the public page, never to a copy.
+ */
+export type SubjectId =
+  'pricing' | 'volatility' | 'hedging' | 'order-book' | 'learning-machines' | 'crowds' | 'mixed';
+
+export interface Source {
+  readonly title: string;
+  /** What the tag shows. */
+  readonly short: string;
+  readonly authors: string;
+  readonly year: number;
+  readonly kind: 'book' | 'paper' | 'thesis';
+  readonly url?: string;
+  /** The subjects that draw on it, now or later. */
+  readonly subjects: readonly SubjectId[];
+}
+
+const arxiv = (id: string) => `https://arxiv.org/abs/${id}`;
+const doi = (d: string) => `https://doi.org/${d}`;
+
+export const SOURCES = {
+  hull: {
+    title: 'Options, Futures, and Other Derivatives, 11th global edition',
+    short: 'Hull',
+    authors: 'John C. Hull',
+    year: 2021,
+    kind: 'book',
+    url: 'https://www-2.rotman.utoronto.ca/~hull/ofodnew/index.html',
+    subjects: ['pricing', 'volatility', 'hedging', 'mixed'],
+  },
+  natenberg: {
+    title: 'Option Volatility and Pricing, 2nd edition',
+    short: 'Natenberg',
+    authors: 'Sheldon Natenberg',
+    year: 2014,
+    kind: 'book',
+    url: 'https://www.mhprofessional.com/9780071818780-usa-option-volatility-and-pricing-second-edition-group',
+    subjects: ['volatility', 'hedging', 'mixed'],
+  },
+  'hilpisch-rl': {
+    title: 'Reinforcement Learning for Finance',
+    short: 'Hilpisch, RL',
+    authors: 'Yves Hilpisch',
+    year: 2024,
+    kind: 'book',
+    url: 'https://www.oreilly.com/library/view/reinforcement-learning-for/9781098169169/',
+    subjects: ['hedging', 'learning-machines'],
+  },
+  'deep-hedging': {
+    title: 'Deep Hedging',
+    short: 'Deep Hedging',
+    authors: 'Hans Buehler, Lukas Gonon, Josef Teichmann, Ben Wood',
+    year: 2018,
+    kind: 'paper',
+    url: arxiv('1802.03042'),
+    subjects: ['hedging', 'learning-machines'],
+  },
+  'min-max': {
+    title: 'Robust hedging of path-dependent options using a min-max algorithm',
+    short: 'Banerjee, Iyer & Jain',
+    authors: 'Purba Banerjee, Srikanth Iyer, Shashi Jain',
+    year: 2025,
+    kind: 'paper',
+    url: arxiv('2511.00781'),
+    subjects: ['hedging'],
+  },
+  incomplete: {
+    title: 'Robust Hedging in Incomplete Markets',
+    short: 'Shen, Pelsser & Schotman',
+    authors: 'Sally Shen, Antoon Pelsser, Peter Schotman',
+    year: 2013,
+    kind: 'paper',
+    url: 'https://cris.maastrichtuniversity.nl/en/publications/robust-hedging-in-incomplete-markets/',
+    subjects: ['hedging'],
+  },
+  'state-dependent': {
+    title: 'Optimal Hedging When Preferences Are State Dependent',
+    short: 'Briys & Schlesinger',
+    authors: 'Eric Briys, Harris Schlesinger',
+    year: 1993,
+    kind: 'paper',
+    url: 'https://ideas.repec.org/a/wly/jfutmk/v13y1993i5p441-451.html',
+    subjects: ['hedging'],
+  },
+  rough: {
+    title: 'Volatility is rough',
+    short: 'Volatility is Rough',
+    authors: 'Jim Gatheral, Thibault Jaisson, Mathieu Rosenbaum',
+    year: 2014,
+    kind: 'paper',
+    url: arxiv('1410.3394'),
+    subjects: ['volatility'],
+  },
+  signatures: {
+    title:
+      'Volatility Modeling with Rough Paths: A Signature-Based Alternative to Classical Expansions',
+    short: 'Alòs et al.',
+    authors: 'Elisa Alòs, Òscar Burés, Rafael de Santiago, Josep Vives',
+    year: 2025,
+    kind: 'paper',
+    url: arxiv('2507.23392'),
+    subjects: ['volatility'],
+  },
+  'markov-switching': {
+    title: 'Volatility modelling in a Markov-switching environment',
+    short: 'Behme',
+    authors: 'Anita Behme',
+    year: 2025,
+    kind: 'paper',
+    url: doi('10.1007/s00780-025-00567-3'),
+    subjects: ['volatility'],
+  },
+  'shreve-1': {
+    title: 'Stochastic Calculus for Finance I: The Binomial Asset Pricing Model',
+    short: 'Shreve I',
+    authors: 'Steven E. Shreve',
+    year: 2004,
+    kind: 'book',
+    subjects: ['pricing'],
+  },
+  'shreve-2': {
+    title: 'Stochastic Calculus for Finance II: Continuous-Time Models',
+    short: 'Shreve II',
+    authors: 'Steven E. Shreve',
+    year: 2004,
+    kind: 'book',
+    subjects: ['pricing'],
+  },
+  oosterlee: {
+    title: 'Mathematical Modeling and Computation in Finance',
+    short: 'Oosterlee & Grzelak',
+    authors: 'Cornelis W. Oosterlee, Lech A. Grzelak',
+    year: 2019,
+    kind: 'book',
+    subjects: ['pricing', 'volatility'],
+  },
+  'carr-madan': {
+    title: 'Option valuation using the fast Fourier transform',
+    short: 'Carr & Madan',
+    authors: 'Peter Carr, Dilip B. Madan',
+    year: 1999,
+    kind: 'paper',
+    subjects: ['pricing'],
+  },
+  'trades-quotes': {
+    title: 'Trades, Quotes and Prices',
+    short: 'Trades, Quotes and Prices',
+    authors: 'Jean-Philippe Bouchaud, Julius Bonart, Jonathan Donier, Martin Gould',
+    year: 2018,
+    kind: 'book',
+    subjects: ['order-book', 'mixed'],
+  },
+  aldridge: {
+    title: 'High-Frequency Trading',
+    short: 'Aldridge',
+    authors: 'Irene Aldridge',
+    year: 2013,
+    kind: 'book',
+    subjects: ['order-book'],
+  },
+  'avellaneda-stoikov': {
+    title: 'High-frequency trading in a limit order book',
+    short: 'Avellaneda & Stoikov',
+    authors: 'Marco Avellaneda, Sasha Stoikov',
+    year: 2008,
+    kind: 'paper',
+    url: doi('10.1080/14697680701381228'),
+    subjects: ['order-book'],
+  },
+  'cont-stoikov-talreja': {
+    title: 'A stochastic model for order book dynamics',
+    short: 'Cont, Stoikov & Talreja',
+    authors: 'Rama Cont, Sasha Stoikov, Rishi Talreja',
+    year: 2010,
+    kind: 'paper',
+    subjects: ['order-book'],
+  },
+  'hf-market-making': {
+    title: 'Optimal high-frequency market making',
+    short: 'Fushimi et al.',
+    authors: 'Takahiro Fushimi, Christian González Rojas, Molly Herman',
+    year: 2018,
+    kind: 'paper',
+    subjects: ['order-book'],
+  },
+  'hf-options': {
+    title: 'High-frequency options trading with portfolio optimization',
+    short: 'Bhatia',
+    authors: 'Sid Bhatia',
+    year: 2024,
+    kind: 'paper',
+    url: arxiv('2408.08866'),
+    subjects: ['learning-machines'],
+  },
+  'deep-learning': {
+    title: 'Deep Learning',
+    short: 'Goodfellow et al.',
+    authors: 'Ian Goodfellow, Yoshua Bengio, Aaron Courville',
+    year: 2016,
+    kind: 'book',
+    url: 'https://www.deeplearningbook.org/',
+    subjects: ['learning-machines'],
+  },
+  'hilpisch-py': {
+    title: 'Python for Algorithmic Trading',
+    short: 'Hilpisch, Python',
+    authors: 'Yves Hilpisch',
+    year: 2020,
+    kind: 'book',
+    subjects: ['learning-machines'],
+  },
+  'power-laws': {
+    title: 'Power Laws in the Stock Market',
+    short: 'Morar',
+    authors: 'Daniela Morar',
+    year: 2009,
+    kind: 'thesis',
+    subjects: ['crowds'],
+  },
+  smith: {
+    title: 'The Wealth of Nations',
+    short: 'Smith',
+    authors: 'Adam Smith',
+    year: 1776,
+    kind: 'book',
+    subjects: ['crowds'],
+  },
+  bhansali: {
+    title: 'Non-Consensus Investing',
+    short: 'Bhansali',
+    authors: 'Rupal J. Bhansali',
+    year: 2019,
+    kind: 'book',
+    subjects: ['crowds'],
+  },
+  'hedge-fund': {
+    title: 'The Option Trader’s Hedge Fund',
+    short: 'Chen & Sebastian',
+    authors: 'Dennis A. Chen, Mark Sebastian',
+    year: 2012,
+    kind: 'book',
+    subjects: ['crowds', 'mixed'],
+  },
+} as const satisfies Record<string, Source>;
+
+export type SourceId = keyof typeof SOURCES;
+
+export interface SourceRef {
+  readonly id: SourceId;
+  /** Chapter or section, as printed. */
+  readonly at?: string;
+}
+
+export const sourceOf = (id: SourceId): Source => SOURCES[id];
+export const tagText = (r: SourceRef) => sourceOf(r.id).short + (r.at ? `, ${r.at}` : '');

@@ -11,6 +11,7 @@ import {
   Flame,
   Gamepad2,
   GraduationCap,
+  LibraryBig,
   LayoutDashboard,
   PanelLeftClose,
   PanelLeftOpen,
@@ -30,6 +31,7 @@ import type { SectionId } from './tab-bar';
 
 export type NavKey =
   | 'dashboard'
+  | 'subjects'
   | 'prep'
   | 'daily'
   | 'boards'
@@ -55,6 +57,7 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
       label: 'Learn',
       items: [
         { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, to: '/' },
+        { key: 'subjects', label: 'Subjects', icon: LibraryBig, to: '/learn' },
         { key: 'prep', label: 'Prep', icon: BookOpenCheck, to: '/prep', tour: 'prep' },
         { key: 'paths', label: 'Learning Paths', icon: GraduationCap, to: '/desk' },
       ],
@@ -87,6 +90,7 @@ export function useNavKey(): NavKey | null {
   }
   if (pathname.startsWith('/prep')) return 'prep';
   if (pathname.startsWith('/journeys')) return 'dashboard';
+  if (pathname.startsWith('/learn')) return 'subjects';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/games') || pathname.startsWith('/play')) return 'games';
   if (pathname.startsWith('/leaderboard')) return 'boards';
