@@ -16,6 +16,7 @@ import { LADDERS, QUESTIONS } from './ladders';
 import { PASS, answer, cleared, dueNow, finishRung, pointsFor, unlocked, useQuiz } from './store';
 import type { Choice, LadderId, Numeric, Question } from './types';
 
+const newSeed = () => Math.floor(Math.random() * 1e9);
 const isLadder = (id: string | undefined): id is LadderId =>
   id === 'hedging' || id === 'volatility';
 
@@ -50,7 +51,6 @@ function Ladder({ id }: { id: LadderId }) {
     const found = QUESTIONS.get(q)?.q;
     return found && rungs.some((r) => r.questions.includes(found)) ? [found] : [];
   });
-  const newSeed = () => Math.floor(Math.random() * 1e9);
   if (round)
     return (
       <Play

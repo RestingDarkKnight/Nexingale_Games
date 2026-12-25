@@ -32,11 +32,6 @@ export const JOURNEYS: readonly JourneyEntry[] = [
     blurb: 'Quote, get filled, manage inventory, survive informed traders.',
   },
   {
-    id: 'volatility',
-    name: 'Where volatility lives',
-    blurb: 'From daily returns to GARCH and a full volatility surface.',
-  },
-  {
     id: 'portfolio',
     name: 'Building a portfolio',
     blurb: 'Correlation, the efficient frontier, Kelly bets and drawdowns.',

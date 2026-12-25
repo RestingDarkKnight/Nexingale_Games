@@ -14,6 +14,7 @@ import { LESSONS } from '@/desk/lessons';
 import { PUZZLES } from '@/desk/puzzles';
 import { useDesk } from '@/desk/store';
 import { JourneyCard, PlannedJourneys, QuestionLinks } from '@/journeys/journeys-hub';
+import { SubjectStrip } from '@/learn/subject-strip';
 import { achievements } from '@/lib/achievements';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { search } from '@/lib/search';
@@ -37,6 +38,9 @@ export function DashboardPage() {
       <section aria-label="Journeys" className="mt-8" data-tour="journeys">
         <JourneyCard />
       </section>
+      <div className="mt-8">
+        <SubjectStrip />
+      </div>
       {/* Phones get one column in reading order: journey, progress, then the rest. */}
       <div className="mt-8 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="contents lg:block lg:min-w-0 lg:space-y-10">

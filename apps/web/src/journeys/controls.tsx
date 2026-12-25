@@ -104,7 +104,8 @@ export function Histogram({
       })}
       <line x1="0" x2={w} y1={h} y2={h} stroke="var(--color-line-strong)" />
       <line x1={x(mean)} x2={x(mean)} y1="0" y2={h} stroke="var(--color-fg)" strokeWidth="1.5" />
-      {ticks.map((v) => (
+      {/* Long scales label every other tick, counted back from the end, so they never touch. */}
+      {ticks.map((v, i) => (
         <text
           key={v}
           x={x(v)}
@@ -114,7 +115,7 @@ export function Histogram({
           fill="var(--color-muted)"
           className="num"
         >
-          {money(v)}
+          {(ticks.length - 1 - i) % (ticks.length > 7 ? 2 : 1) === 0 && money(v)}
         </text>
       ))}
     </svg>

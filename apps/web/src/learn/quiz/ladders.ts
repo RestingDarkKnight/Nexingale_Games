@@ -492,7 +492,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
           source: { id: 'hull', at: '23.2' },
           ask: 'Your daily volatility estimate was 1%. You keep λ = 0.94. Today the share moved 4%. What is the new estimate, in percent a day?',
           answer: 1.378,
-          within: 0.02,
+          within: 0.03,
           shown: '1.38%',
           unit: 'in %',
           hint: 'Mix the squares, then take the root.',

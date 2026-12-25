@@ -136,13 +136,16 @@ function Meaning({ picked, path, onLeave }: { picked: Picked; path: string; onLe
       <h2 className="display pr-10 text-3xl break-words">{entry?.word ?? picked.text}</h2>
       {entry ? (
         <>
-          <p className="mt-3 text-[15px] leading-relaxed">{entry.means}</p>
           {here && (
             <div className="mt-4 rounded-xl bg-well px-4 py-3">
-              <p className="text-xs font-medium text-accent">In this sentence</p>
+              <p className="text-xs font-medium text-accent">In this place</p>
               <p className="mt-1 text-[15px] leading-relaxed">{here}</p>
             </div>
           )}
+          <p className="mt-4 text-[15px] leading-relaxed">
+            {here && <span className="block text-xs font-medium text-muted">In general</span>}
+            {entry.means}
+          </p>
         </>
       ) : (
         <Everyday word={clean(picked.text)} sentence={place.sentence} />

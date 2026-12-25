@@ -364,6 +364,12 @@ export const GLOSSARY: readonly Entry[] = [
     word: 'call',
     also: ['call option'],
     means: 'An option to buy at a fixed price. It pays when the price ends higher.',
+    here: [
+      {
+        near: ['sold', 'sell', 'short', 'owe'],
+        text: 'Here you are the seller: if the price climbs, the buyer gains and you pay.',
+      },
+    ],
     to: option('promise'),
   },
   {

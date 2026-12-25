@@ -302,24 +302,37 @@ export function surface(set: SurfaceSettings): readonly (readonly number[])[] {
   return EXPIRIES.map((tau) => {
     const scale = wild * tau ** h;
     const sums = new Float64Array(STRIKES.length);
+    // The same futures with volatility standing still, where the true price is known. Their error
+    // is nearly the same, so taking it off leaves little noise, and none at all when wild is 0.
+    const still = new Float64Array(STRIKES.length);
+    const stillVol = Math.sqrt(1 - lean ** 2) * level;
     for (let f = 0; f < FUTURES; f++) {
       let total = 0;
       let mart = 0;
+      let steady = 0;
       for (let i = 0; i < STEPS; i++) {
         const v =
           level ** 2 *
           Math.exp(scale * (x[f * STEPS + i] ?? 0) - 0.5 * scale ** 2 * (spread[i] ?? 0));
         total += v * dt * tau;
-        mart += Math.sqrt(v * dt * tau) * (main[f * STEPS + i] ?? 0);
+        const z = main[f * STEPS + i] ?? 0;
+        mart += Math.sqrt(v * dt * tau) * z;
+        steady += z;
       }
       const s = 100 * Math.exp(lean * mart - 0.5 * lean ** 2 * total);
       const vol = Math.sqrt(((1 - lean ** 2) * total) / tau);
+      const s0 =
+        100 *
+        Math.exp(lean * level * Math.sqrt(dt * tau) * steady - 0.5 * lean ** 2 * level ** 2 * tau);
       for (let j = 0; j < STRIKES.length; j++) {
-        sums[j] = (sums[j] ?? 0) + bsCall(s, STRIKES[j] ?? 100, tau, vol).price;
+        const k = STRIKES[j] ?? 100;
+        sums[j] = (sums[j] ?? 0) + bsCall(s, k, tau, vol).price;
+        still[j] = (still[j] ?? 0) + bsCall(s0, k, tau, stillVol).price;
       }
     }
     return STRIKES.map((k, j) => {
-      const iv = impliedVol((sums[j] ?? 0) / FUTURES, 100, k, tau);
+      const drift = (still[j] ?? 0) / FUTURES - bsCall(100, k, tau, level).price;
+      const iv = impliedVol((sums[j] ?? 0) / FUTURES - drift, 100, k, tau);
       return Number.isNaN(iv) ? level : iv;
     });
   });

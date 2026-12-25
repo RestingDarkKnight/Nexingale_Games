@@ -72,9 +72,9 @@ export abstract class Stage3D<P extends object> implements StoryScene<P> {
     this.apply(p);
     const [px, py, pz] = cam.pos;
     const [lx, ly, lz] = cam.look;
-    // Narrow views step back so the whole year still fits.
+    // Narrow views step back so the whole picture still fits.
     const free = this.#camera.aspect * (1 - room.left);
-    const back = clamp(1.25 / free, 1, 2.1);
+    const back = clamp(1.42 / free, 1, 2.3);
     this.#camera.position.set(lx + (px - lx) * back, ly + (py - ly) * back, lz + (pz - lz) * back);
     this.#camera.lookAt(lx, ly, lz);
     this.#camera.setViewOffset(

@@ -52,7 +52,7 @@ export function PlannedJourneys() {
   return (
     <section aria-label="Next journeys">
       <h2 className="display mb-3 text-2xl">Next journeys</h2>
-      <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+      <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
         {JOURNEYS.filter((j) => !j.to).map((j) => (
           <li key={j.id} className="bg-card p-5" aria-label={`${j.name} (soon)`}>
             <span className="flex items-baseline justify-between gap-3">

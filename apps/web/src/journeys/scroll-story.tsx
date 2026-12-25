@@ -3,7 +3,7 @@
  * drives the camera, the scene and every number (blend.ts). The words are ordinary page text, so a
  * story still reads without WebGL. Stages with `mathWords` keep their maths behind a tap.
  */
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { SourceTags } from '@/learn/source-tags';
@@ -17,8 +17,8 @@ import type { Palette, ScenePoint, StoryScene, StoryStage } from './story';
 export const two = (n: number) => String(n).padStart(2, '0');
 const NO_ROOM = { left: 0, bottom: 0 };
 /** Room for the words on the left and the panel below; the panel takes more of a short screen. */
-const wideRoom = () => ({
-  left: 0.36,
+const wideRoom = (width: number) => ({
+  left: clamp(410 / Math.max(width, 1), 0.3, 0.46),
   bottom: clamp(0.14 + (900 - window.innerHeight) / 1500, 0.14, 0.28),
 });
 const isPhone = () => window.innerWidth < 768;
@@ -56,6 +56,17 @@ interface Props<P extends object> {
 
 type Open = 'numbers' | 'maths' | 'wrong';
 
+/** Brings a stage, or a section after the story, into view. */
+function goTo(id: string): void {
+  const el = document.getElementById(`stage-${id}`);
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const view = document.querySelector<HTMLElement>('[data-slot="story-view"]');
+  const isStage = el.closest('[data-slot="story"]') !== null;
+  const top = isStage ? r.top + r.height / 2 - viewCentre(view) : r.top - 72;
+  window.scrollTo({ top: window.scrollY + top });
+}
+
 export function ScrollStory<P extends object>({ stages, rest, load, children }: Props<P>) {
   const count = stages.length;
   const maxLabels = Math.max(...stages.map((s) => s.labels.length));
@@ -69,15 +80,6 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
   const [params] = useSearchParams();
   const wanted = params.get('stage');
 
-  const goTo = useCallback((id: string) => {
-    const el = document.getElementById(`stage-${id}`);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const isStage = track.current?.contains(el);
-    const top = isStage ? r.top + r.height / 2 - viewCentre(view.current) : r.top - 72;
-    window.scrollTo({ top: window.scrollY + top });
-  }, []);
-
   // The layout scrolls new pages to the top; deep links go to their stage just after that.
   useEffect(() => {
     if (!wanted) return;
@@ -87,7 +89,7 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
     return () => {
       cancelAnimationFrame(id);
     };
-  }, [wanted, goTo]);
+  }, [wanted]);
 
   useEffect(() => {
     let scene: StoryScene<P> | null = null;
@@ -119,7 +121,11 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
         setHud({ index: frame.index, u: Math.round(frame.u * 60) / 60 });
       }
       if (!scene) return;
-      scene.render(frame.params, frame.camera, isPhone() ? NO_ROOM : wideRoom());
+      scene.render(
+        frame.params,
+        frame.camera,
+        isPhone() ? NO_ROOM : wideRoom(view.current?.clientWidth ?? 1200),
+      );
       const x = f - frame.index;
       const seen = clamp((0.5 - Math.abs(x - 0.5) - 0.1) / 0.08, 0, 1);
       const width = view.current?.clientWidth ?? 0;
@@ -172,6 +178,7 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
       <div className="relative border-t border-line [--view:40svh] [@media(max-height:700px)]:[--view:30svh]">
         <div
           ref={view}
+          data-slot="story-view"
           className="sticky top-14 z-10 h-(--view) overflow-hidden border-b border-line bg-ink md:top-0 md:z-0 md:h-svh md:border-b-0"
         >
           <canvas ref={canvas} className="block h-full w-full" aria-hidden />
@@ -203,7 +210,7 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
           </div>
         </div>
 
-        <div ref={track} className="pointer-events-none relative md:-mt-[100svh]">
+        <div ref={track} data-slot="story" className="pointer-events-none relative md:-mt-[100svh]">
           {stages.map((s, i) => (
             <section
               key={s.id}

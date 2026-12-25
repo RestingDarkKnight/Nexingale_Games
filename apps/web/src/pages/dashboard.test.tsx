@@ -42,7 +42,7 @@ describe('DashboardPage', () => {
     renderDash();
     const lvl = screen.getByRole('region', { name: 'Level and streak' });
     expect(within(lvl).getByText('0-day streak')).toBeInTheDocument();
-    expect(within(screen.getByRole('region', { name: 'Achievements' })).getByText('0/9'));
+    expect(within(screen.getByRole('region', { name: 'Achievements' })).getByText('0/11'));
     expect(within(screen.getByRole('region', { name: 'Your track' })).getByText(/^0\/\d+ done$/));
   });
 
