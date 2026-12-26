@@ -13,11 +13,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r --parallel run typecheck",
-    "test": "pnpm -r run test",
+    "test": "pnpm -r --workspace-concurrency=1 run test",
     "build": "pnpm -r run build",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "dev:mobile": "pnpm --filter @trading-arena/mobile start",
     "dev:admin": "pnpm --filter @trading-arena/admin dev",
+    "dev:web": "pnpm --filter @trading-arena/web dev",
     "supabase:start": "supabase start",
     "supabase:stop": "supabase stop"
   },
