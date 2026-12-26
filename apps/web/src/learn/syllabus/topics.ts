@@ -136,6 +136,11 @@ export const LIVE: Readonly<Record<string, string>> = {
   '15.10': '/learn/machines/fake-markets',
   '15.11': '/learn/machines/vol-networks',
   '15.12': '/learn/machines/deep-hedging',
+  '16.1': '/learn/crowds-course/value',
+  '16.2': '/learn/crowds-course/efficient',
+  '16.3': '/learn/crowds-course/herding',
+  '16.4': '/learn/crowds-course/crashes',
+  '16.5': '/learn/crowds-course/against',
   '10.4': '/learn/black-scholes',
 };
 
