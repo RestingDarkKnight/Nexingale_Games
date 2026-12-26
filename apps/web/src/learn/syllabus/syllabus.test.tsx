@@ -46,6 +46,9 @@ import { WIDGETS as BEYOND_WIDGETS } from '../beyond/widgets';
 import { RISK } from '../risk/course';
 import { RiskPage } from '../risk/page';
 import { WIDGETS as RISK_WIDGETS } from '../risk/widgets';
+import { MACHINES } from '../machines/course';
+import { MachinesPage } from '../machines/page';
+import { WIDGETS as MACHINES_WIDGETS } from '../machines/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -56,6 +59,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: MACHINES, widgets: MACHINES_WIDGETS, page: <MachinesPage /> },
   { course: RISK, widgets: RISK_WIDGETS, page: <RiskPage /> },
   { course: BEYOND, widgets: BEYOND_WIDGETS, page: <BeyondPage /> },
   { course: VOLATILITY_COURSE, widgets: VOLATILITY_COURSE_WIDGETS, page: <VolatilityCoursePage /> },
