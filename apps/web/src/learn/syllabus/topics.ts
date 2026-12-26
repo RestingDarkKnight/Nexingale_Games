@@ -40,6 +40,15 @@ export const LIVE: Readonly<Record<string, string>> = {
   '4.3': '/learn/limits/large-numbers',
   '4.4': '/learn/limits/central-limit',
   '4.5': '/learn/limits/power-law',
+  '5.1': '/learn/data/estimators',
+  '5.2': '/learn/data/likelihood',
+  '5.3': '/learn/data/confidence',
+  '5.4': '/learn/data/testing',
+  '5.5': '/learn/data/least-squares',
+  '5.6': '/learn/data/prior-posterior',
+  '5.7': '/learn/data/autocorrelation',
+  '5.8': '/learn/data/arma',
+  '5.9': '/learn/data/cointegration',
   '10.4': '/learn/black-scholes',
 };
 

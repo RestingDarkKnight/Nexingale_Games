@@ -189,6 +189,15 @@ export const SOURCES = {
     url: 'https://doi.org/10.1007/978-1-4939-2614-5',
     subjects: ['foundations', 'mixed'],
   },
+  tsay: {
+    title: 'Analysis of Financial Time Series, 1st edition',
+    short: 'Tsay',
+    authors: 'Ruey S. Tsay',
+    year: 2002,
+    kind: 'book',
+    url: doi('10.1002/0471264105'),
+    subjects: ['foundations', 'volatility'],
+  },
   manjunath: {
     title: 'Probability theory',
     short: 'Krishnapur',
