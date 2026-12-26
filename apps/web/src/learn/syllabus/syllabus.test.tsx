@@ -13,12 +13,16 @@ import { asksOf, placed, type Course } from '../course/types';
 import { RANDOM_VARIABLES } from '../random-variables/course';
 import { RandomVariablesPage } from '../random-variables/page';
 import { WIDGETS as VARIABLE_WIDGETS } from '../random-variables/widgets';
+import { SEVERAL_VARIABLES } from '../several-variables/course';
+import { SeveralVariablesPage } from '../several-variables/page';
+import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
 import { SyllabusPage } from './syllabus-page';
 import { LIVE, LIVE_COUNT, PARTS, TOPICS, topicsOf } from './topics';
 
 const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }[] = [
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
+  { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
 ];
 
 beforeEach(() => {

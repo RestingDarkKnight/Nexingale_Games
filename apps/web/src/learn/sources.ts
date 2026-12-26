@@ -180,6 +180,15 @@ export const SOURCES = {
     url: 'https://www.probabilitycourse.com/',
     subjects: ['foundations'],
   },
+  ruppert: {
+    title: 'Statistics and Data Analysis for Financial Engineering, 2nd edition',
+    short: 'Ruppert & Matteson',
+    authors: 'David Ruppert, David S. Matteson',
+    year: 2015,
+    kind: 'book',
+    url: 'https://doi.org/10.1007/978-1-4939-2614-5',
+    subjects: ['foundations'],
+  },
   manjunath: {
     title: 'Probability theory',
     short: 'Krishnapur',

@@ -69,7 +69,7 @@ export function Bars({
                   fill="var(--color-muted)"
                   className="num"
                 >
-                  {k}
+                  {String(k).replace('-', '−')}
                 </text>
               )}
             </g>

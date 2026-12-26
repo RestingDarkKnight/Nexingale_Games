@@ -29,6 +29,12 @@ export const LIVE: Readonly<Record<string, string>> = {
   '2.4': '/learn/random-variables/density',
   '2.5': '/learn/random-variables/exponential',
   '2.6': '/learn/random-variables/lognormal',
+  '3.1': '/learn/several-variables/joint',
+  '3.2': '/learn/several-variables/conditional-mean',
+  '3.3': '/learn/several-variables/covariance',
+  '3.4': '/learn/several-variables/covariance-matrix',
+  '3.5': '/learn/several-variables/moment-generating',
+  '3.6': '/learn/several-variables/copula',
   '10.4': '/learn/black-scholes',
 };
 
