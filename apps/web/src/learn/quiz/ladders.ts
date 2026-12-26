@@ -1,7 +1,8 @@
 /**
- * The two ladders: five rungs of five questions each, rising from naming the idea to a timed mix. The
+ * The ladders: five rungs of five questions each, rising from naming the idea to a timed mix. The
  * problems are Nexingale's own. ladders.test.ts works out every numeric answer again from the maths.
  */
+import { CHANCE_QUIZ } from '../chance/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -736,6 +737,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
       ],
     },
   ],
+  chance: CHANCE_QUIZ,
 };
 
 export const QUESTIONS = new Map(

@@ -4,6 +4,8 @@ import { bsCall } from '@/journeys/maths';
 
 import { breakEvenMove, hedgeForLiving, leftover, minVarianceRatio } from '../hedging/maths';
 import { shortfall } from '../hedging/policy';
+import { CHANCE } from '../chance/course';
+import { placed } from '../course/types';
 import { HEDGE_STAGES } from '../hedging/stages';
 import { sourceOf } from '../sources';
 import { dailyMove, ewmaVol, realisedVol, stormShare } from '../volatility/maths';
@@ -15,7 +17,13 @@ import type { Numeric } from './types';
 const all = Object.entries(LADDERS).flatMap(([ladder, rungs]) =>
   rungs.flatMap((r) => r.questions.map((q) => ({ ladder, q }))),
 );
+/** Subject answers are typed by hand and checked here. Syllabus parts compute theirs in place. */
+const computed = new Set(['chance']);
 const numeric = all.flatMap(({ q }) => (q.kind === 'number' ? [q] : []));
+
+const byHand = all.flatMap(({ ladder, q }) =>
+  q.kind === 'number' && !computed.has(ladder) ? [q] : [],
+);
 
 /** Every numeric answer, worked out again: from the site's own maths where it has it. */
 const WORKED: Readonly<Record<string, number>> = {
@@ -58,20 +66,21 @@ describe('quiz ladders', () => {
       expect(rungs.map((r) => r.points)).toEqual([10, 20, 30, 40, 50]);
       expect(rungs.at(-1)?.seconds).toBeGreaterThan(0);
     }
-    expect(QUESTIONS.size).toBe(50);
+    expect(QUESTIONS.size).toBe(25 * Object.keys(LADDERS).length);
   });
 
   it('checks every numeric question', () => {
-    expect(Object.keys(WORKED).sort()).toEqual(numeric.map((q) => q.id).sort());
+    expect(Object.keys(WORKED).sort()).toEqual(byHand.map((q) => q.id).sort());
   });
 
   it.each(numeric.map((q) => [q.id, q] as const))(
     '%s: the answer is what the maths says',
     (id, q) => {
-      const worked = WORKED[id] ?? Number.NaN;
+      const worked = WORKED[id] ?? q.answer;
       expect(Math.abs(q.answer - worked)).toBeLessThanOrEqual(q.within / 3);
       // Typing the answer as we print it must count.
       expect(isCorrect(q.shown.replace(/^about /, ''), q)).toBe(true);
+      expect(isCorrect(String(q.answer), q)).toBe(true);
       expect(isCorrect(String(q.answer + 3 * q.within), q)).toBe(false);
     },
   );
@@ -85,6 +94,7 @@ describe('quiz ladders', () => {
     const stages: Record<string, Set<string>> = {
       hedging: new Set(HEDGE_STAGES.map((s) => s.id)),
       volatility: new Set(VOL_STAGES.map((s) => s.id)),
+      chance: new Set(placed(CHANCE).map((p) => p.section.id)),
     };
     for (const { ladder, q } of all) {
       expect(stages[ladder]?.has(q.stage), q.id).toBe(true);

@@ -7,7 +7,7 @@ interface Base {
   /** Shown after answering. */
   readonly why: string;
   readonly source: SourceRef;
-  /** The stage that explains it. */
+  /** The stage or section that explains it. */
   readonly stage: string;
 }
 
@@ -38,4 +38,8 @@ export interface Rung {
   readonly questions: readonly Question[];
 }
 
-export type LadderId = 'hedging' | 'volatility';
+/** A subject, or a part of the syllabus. */
+export type LadderId = 'hedging' | 'volatility' | 'chance';
+
+/** Every ladder has this many rungs. */
+export const RUNGS = 5;

@@ -5,8 +5,8 @@ import { RollStop } from '@/components/roll/roll';
 import { buttonVariants } from '@/components/ui/button';
 import { RuledList, RuledRow } from '@/components/ui/ruled-list';
 
-import { LADDERS } from './quiz/ladders';
 import { cleared, useQuiz } from './quiz/store';
+import { RUNGS } from './quiz/types';
 import { SUBJECTS } from './subjects';
 
 export function SubjectStrip() {
@@ -33,7 +33,7 @@ export function SubjectStrip() {
               key={s.id}
               n={i + 1}
               to={`/learn/${s.id}`}
-              meta={`${cleared(quiz, s.ladder)}/${LADDERS[s.ladder].length} rungs`}
+              meta={`${cleared(quiz, s.ladder)}/${RUNGS} rungs`}
             >
               {s.name}
               <span className="mt-1 block text-base font-normal text-muted">{s.blurb}</span>

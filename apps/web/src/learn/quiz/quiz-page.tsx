@@ -11,14 +11,19 @@ import { useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
 import { SourceTags } from '../source-tags';
+import type { SubjectId } from '../sources';
 import { subjectOf } from '../subjects';
+import { PARTS } from '../syllabus/topics';
 import { LADDERS, QUESTIONS } from './ladders';
 import { PASS, answer, cleared, dueNow, finishRung, pointsFor, unlocked, useQuiz } from './store';
 import type { Choice, LadderId, Numeric, Question } from './types';
 
 const newSeed = () => Math.floor(Math.random() * 1e9);
-const isLadder = (id: string | undefined): id is LadderId =>
-  id === 'hedging' || id === 'volatility';
+const isLadder = (id: string | undefined): id is LadderId => id !== undefined && id in LADDERS;
+/** A subject explains itself in a story with stages; a syllabus part has a page for each section. */
+const partOf = (id: LadderId) => PARTS.find((p) => p.id === id);
+const linkTo = (id: LadderId, stage: string) =>
+  partOf(id) ? `/learn/${id}/${stage}` : `/learn/${id}?stage=${stage}`;
 
 /** Reads "₹300", "−5", "1.5%" or "1/4". A percent sign is dropped where the question asks for percent. */
 export function isCorrect(raw: string, q: Numeric): boolean {
@@ -46,7 +51,7 @@ function Ladder({ id }: { id: LadderId }) {
   const { quiz } = useQuiz();
   const [round, setRound] = useState<Round | null>(null);
   const rungs = LADDERS[id];
-  const subject = subjectOf(id);
+  const name = partOf(id)?.name ?? subjectOf(id as SubjectId)?.name;
   const due = dueNow(quiz, new Date()).flatMap((q) => {
     const found = QUESTIONS.get(q)?.q;
     return found && rungs.some((r) => r.questions.includes(found)) ? [found] : [];
@@ -82,7 +87,7 @@ function Ladder({ id }: { id: LadderId }) {
         to={`/learn/${id}`}
         className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden /> {subject?.name}
+        <ArrowLeft className="h-4 w-4" aria-hidden /> {name}
       </Link>
       <h1 className="display mt-5 text-5xl sm:text-6xl">Climb the ladder</h1>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
@@ -151,11 +156,17 @@ function Ladder({ id }: { id: LadderId }) {
       </ol>
       {cleared(quiz, id) === rungs.length && (
         <p className="mt-6 text-[15px]">
-          Ladder cleared. The badge is in your{' '}
-          <Link to="/" className="text-accent hover:underline">
-            achievements
-          </Link>
-          .
+          Ladder cleared.
+          {!partOf(id) && (
+            <>
+              {' '}
+              The badge is in your{' '}
+              <Link to="/" className="text-accent hover:underline">
+                achievements
+              </Link>
+              .
+            </>
+          )}
         </p>
       )}
     </div>
@@ -260,10 +271,7 @@ function Play({
                 {marks[i] ? (marks[i].right ? 'Right' : 'Missed') : 'Not yet'}
               </span>
               <span className="min-w-0 flex-1">{x.ask}</span>
-              <Link
-                to={`/learn/${id}?stage=${x.stage}`}
-                className="shrink-0 text-accent hover:underline"
-              >
+              <Link to={linkTo(id, x.stage)} className="shrink-0 text-accent hover:underline">
                 See it
               </Link>
             </li>
@@ -397,11 +405,8 @@ function Ask({
             <p className="mt-1.5 text-[15px] leading-relaxed">{q.why}</p>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <SourceTags refs={[q.source]} />
-              <Link
-                to={`/learn/${id}?stage=${q.stage}`}
-                className="text-sm text-accent hover:underline"
-              >
-                See it in the story
+              <Link to={linkTo(id, q.stage)} className="text-sm text-accent hover:underline">
+                {partOf(id) ? 'Read the section' : 'See it in the story'}
               </Link>
             </div>
           </div>
