@@ -43,6 +43,9 @@ import { WIDGETS as VOLATILITY_COURSE_WIDGETS } from '../volatility-course/widge
 import { BEYOND } from '../beyond/course';
 import { BeyondPage } from '../beyond/page';
 import { WIDGETS as BEYOND_WIDGETS } from '../beyond/widgets';
+import { RISK } from '../risk/course';
+import { RiskPage } from '../risk/page';
+import { WIDGETS as RISK_WIDGETS } from '../risk/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -53,6 +56,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: RISK, widgets: RISK_WIDGETS, page: <RiskPage /> },
   { course: BEYOND, widgets: BEYOND_WIDGETS, page: <BeyondPage /> },
   { course: VOLATILITY_COURSE, widgets: VOLATILITY_COURSE_WIDGETS, page: <VolatilityCoursePage /> },
   { course: GREEKS, widgets: GREEKS_WIDGETS, page: <GreeksPage /> },
