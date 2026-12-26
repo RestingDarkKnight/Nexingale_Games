@@ -119,6 +119,8 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
       if (k !== key) {
         key = k;
         setHud({ index: frame.index, u: Math.round(frame.u * 60) / 60 });
+        // A new stage has new label text: draw once more to measure it.
+        dirty = true;
       }
       if (!scene) return;
       scene.render(

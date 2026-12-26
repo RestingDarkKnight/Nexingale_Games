@@ -8,7 +8,7 @@ import { LIBRARY } from '@/lib/library';
 import { BREAKDOWNS } from '@/research/papers';
 
 import { REST, frameAt } from './blend';
-import { JOURNEYS, QUESTIONS } from './catalog';
+import { JOURNEYS, QUESTIONS, stageLink } from './catalog';
 import {
   CALLS,
   DESK_DAYS,
@@ -20,7 +20,7 @@ import {
   weeklyPrices,
 } from './hedge';
 import { HedgeDesk } from './hedge-desk';
-import { PlannedJourneys, QuestionLinks } from './journeys-hub';
+import { MoreJourneys, QuestionLinks } from './journeys-hub';
 import {
   binomialCall,
   bsCall,
@@ -197,17 +197,18 @@ describe('hedging', () => {
 });
 
 describe('pages', () => {
-  it('the dashboard sections mark the rest as Soon, and every answer link exists', () => {
+  it('the dashboard links the live journeys, marks the rest as Soon, and every answer link exists', () => {
     render(
       <MemoryRouter>
-        <PlannedJourneys />
+        <MoreJourneys />
         <QuestionLinks />
       </MemoryRouter>,
     );
-    expect(screen.getAllByText('Soon')).toHaveLength(JOURNEYS.filter((j) => !j.to).length);
+    expect(screen.queryAllByText('Soon')).toHaveLength(JOURNEYS.filter((j) => !j.to).length);
     const known = new Set([
       ...STAGES.map((s) => `/journeys/option-price?stage=${s.id}`),
       '/journeys/option-price?stage=desk',
+      ...JOURNEYS.flatMap((j) => (j.outline?.stages ?? []).map(([id]) => stageLink(j.id, id))),
       ...BREAKDOWNS.map((p) => `/prep/research/${p.id}`),
       ...PUZZLES.map((p) => `/desk/puzzles/${p.id}`),
       ...LIBRARY.flatMap((l) => (l.status === 'live' && l.href ? [l.href] : [])),

@@ -1,18 +1,24 @@
 /** Every journey, live or planned, and the questions that lead into the platform. */
 import { OPTION_CHECKS, STAGES } from './option-stages';
+import { ORDER_OUTLINE, type Outline } from './outlines';
+
+export type JourneyId = 'option-price' | 'order-life' | 'market-maker' | 'portfolio';
 
 export interface JourneyEntry {
-  readonly id: string;
+  readonly id: JourneyId;
   readonly name: string;
   readonly blurb: string;
   /** Missing = planned: shown as "Soon" and not a link. */
   readonly to?: string;
+  readonly outline?: Outline;
 }
 
 export const OPTION_JOURNEY = 'option-price';
 /** Key for the end-of-journey checks in the shared check store. */
-export const OPTION_CHECKS_ID = `journey:${OPTION_JOURNEY}`;
-export const optionLink = (stage: string) => `/journeys/${OPTION_JOURNEY}?stage=${stage}`;
+export const checksKey = (id: JourneyId) => `journey:${id}`;
+export const OPTION_CHECKS_ID = checksKey(OPTION_JOURNEY);
+export const stageLink = (id: JourneyId, stage: string) => `/journeys/${id}?stage=${stage}`;
+export const optionLink = (stage: string) => stageLink(OPTION_JOURNEY, stage);
 
 export const JOURNEYS: readonly JourneyEntry[] = [
   {
@@ -25,6 +31,8 @@ export const JOURNEYS: readonly JourneyEntry[] = [
     id: 'order-life',
     name: 'Life of an order',
     blurb: 'One order, from click to fill, inside a live order book.',
+    to: '/journeys/order-life',
+    outline: ORDER_OUTLINE,
   },
   {
     id: 'market-maker',
@@ -86,7 +94,15 @@ export const QUESTIONS: readonly { readonly ask: string; readonly answers: reado
   {
     ask: 'Which way will the book tick?',
     answers: [
+      { kind: 'Journey', label: 'The race', to: stageLink('order-life', 'race') },
       { kind: 'Paper', label: 'Cont and de Larrard', to: '/prep/research/cont-de-larrard' },
+    ],
+  },
+  {
+    ask: 'What does a trade really cost?',
+    answers: [
+      { kind: 'Journey', label: 'The receipt', to: stageLink('order-life', 'receipt') },
+      { kind: 'Journey', label: 'Market impact', to: stageLink('order-life', 'impact') },
     ],
   },
   {

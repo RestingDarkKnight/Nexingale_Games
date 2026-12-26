@@ -150,6 +150,39 @@ export abstract class Stage3D<P extends object> implements StoryScene<P> {
     return l;
   }
 
+  /** A see-through sheet to hang with `curtain`. */
+  protected wall(color: THREE.Color): THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial> {
+    return this.mesh(
+      new THREE.BufferGeometry(),
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, depthWrite: false }),
+    );
+  }
+
+  /** A pale grid on the floor, half a unit apart, out to `x` and `z` from the middle. */
+  protected floorGrid(x = 3, z = 2): void {
+    const pts: number[] = [];
+    for (let i = -x; i <= x; i += 0.5) pts.push(i, 0, -z, i, 0, z);
+    for (let i = -z; i <= z; i += 0.5) pts.push(-x, 0, i, x, 0, i);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    this.track(
+      new THREE.LineSegments(
+        geo,
+        new THREE.LineBasicMaterial({ color: this.colors.muted, transparent: true, opacity: 0.25 }),
+      ),
+    );
+  }
+
+  /** A round marker that is never hidden behind a sheet. */
+  protected marker(color: THREE.Color, size = 0.095): THREE.Mesh {
+    const m = this.mesh(
+      new THREE.SphereGeometry(size, 24, 16),
+      new THREE.MeshLambertMaterial({ color, depthTest: false }),
+    );
+    m.renderOrder = 6;
+    return m;
+  }
+
   /** Line2 geometries are fixed-size, so a new shape means a new geometry. */
   protected setLine(l: Line2, points: number[]): void {
     l.geometry.dispose();

@@ -16,7 +16,7 @@ import { LESSONS } from '@/desk/lessons';
 import { PUZZLES } from '@/desk/puzzles';
 import { useDesk } from '@/desk/store';
 import { JOURNEYS, JOURNEY_FACTS, OPTION_CHECKS_ID } from '@/journeys/catalog';
-import { PlannedJourneys, QuestionLinks } from '@/journeys/journeys-hub';
+import { MoreJourneys, QuestionLinks } from '@/journeys/journeys-hub';
 import { SubjectStrip } from '@/learn/subject-strip';
 import { BRAND } from '@/lib/brand';
 import { useResearch } from '@/research/store';
@@ -25,7 +25,7 @@ export function DashboardPage() {
   return (
     <Roll kind="coin">
       <Hero />
-      <PlannedJourneys />
+      <MoreJourneys />
       <SubjectStrip />
       <Track />
       <QuestionLinks />
