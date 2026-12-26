@@ -63,7 +63,7 @@ export function SurfaceDesk() {
           <section data-slot="card" className="rounded-2xl border border-line bg-card p-4">
             <StagePlot
               plot={{
-                title: 'By strike: two weeks (plum), one year (blue)',
+                title: 'By strike: two weeks (violet), one year (teal)',
                 x: [84, 116],
                 y: [0, Math.max(0.5, readSurface(grid, 84, 0.04))],
                 xLabel: 'strike, ₹84 to ₹116',

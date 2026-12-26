@@ -4,7 +4,14 @@
  * where the idea can be read in full. Links go to the public page, never to a copy.
  */
 export type SubjectId =
-  'pricing' | 'volatility' | 'hedging' | 'order-book' | 'learning-machines' | 'crowds' | 'mixed';
+  | 'foundations'
+  | 'pricing'
+  | 'volatility'
+  | 'hedging'
+  | 'order-book'
+  | 'learning-machines'
+  | 'crowds'
+  | 'mixed';
 
 export interface Source {
   readonly title: string;
@@ -163,6 +170,15 @@ export const SOURCES = {
     kind: 'paper',
     url: doi('10.1111/j.1540-6261.1985.tb02383.x'),
     subjects: ['pricing', 'hedging'],
+  },
+  'pishro-nik': {
+    title: 'Introduction to Probability, Statistics, and Random Processes',
+    short: 'Pishro-Nik',
+    authors: 'Hossein Pishro-Nik',
+    year: 2014,
+    kind: 'book',
+    url: 'https://www.probabilitycourse.com/',
+    subjects: ['foundations'],
   },
   manjunath: {
     title: 'Probability theory',

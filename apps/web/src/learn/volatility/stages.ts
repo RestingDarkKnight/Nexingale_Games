@@ -59,7 +59,7 @@ const typical = (h: number, lag: number) => moment(roughPath(h), 1, lag);
 const DAYS_CAMERA = { pos: [-3.4, 3, 6.6], look: [0.1, 0.35, 0.2] } as const;
 const SURFACE_CAMERA = { pos: [-4.6, 3.2, 6.6], look: [0.1, 0.75, 0.3] } as const;
 const dayLines = (keep: number) => ({
-  title: 'Estimate (plum) against the truth (grey)',
+  title: 'Estimate (violet) against the truth (grey)',
   x: [0, YEAR] as const,
   y: [0, 60] as const,
   xLabel: 'trading days',
@@ -212,7 +212,7 @@ export const VOL_STAGES: readonly Stage[] = [
     name: 'Fading memory',
     title: 'Let old news fade',
     text: 'To estimate today’s volatility, trust recent days more. Each day, keep most of yesterday’s estimate and mix in a little of today’s move. Forget too fast and you panic. Too slowly and you miss the storm.',
-    points: ['Dark line: the running estimate.', 'A keep rate near 0.94 is a common choice.'],
+    points: ['White line: the running estimate.', 'A keep rate near 0.94 is a common choice.'],
     math: 'σ²(new) = λ·σ²(old) + (1 − λ)·r²',
     mathWords:
       'λ (lambda) is how much of the old estimate you keep. GARCH adds a pull back towards a long-run level.',
@@ -249,7 +249,7 @@ export const VOL_STAGES: readonly Stage[] = [
     name: 'Two moods',
     title: 'Or it just switches',
     text: 'Another view: the market has moods. Calm for weeks, then stormy for days, flipping at random. You never see the mood, only the moves it leaves behind.',
-    points: ['Blue: calm. Plum: storm.', 'Tomorrow’s mood depends only on today’s.'],
+    points: ['Teal: calm. Violet: storm.', 'Tomorrow’s mood depends only on today’s.'],
     math: 'P(calm → calm) = 98.5%, P(storm → storm) = 95%',
     mathWords:
       'This is a Markov chain: the next mood depends on the current one and nothing older. Inside each mood, volatility follows its own rules.',
@@ -364,7 +364,7 @@ export const VOL_STAGES: readonly Stage[] = [
     name: 'The whole surface',
     title: 'Every date too',
     text: 'Add expiry dates and the curve becomes a surface. The lean is steep for options that end soon and gentle for those a year out. Traders carry this whole shape in their heads.',
-    points: ['Front: two weeks. Back: one year.', 'The dark line slides back in time.'],
+    points: ['Front: two weeks. Back: one year.', 'The white line slides back in time.'],
     math: 'σ(implied) = σ(K, T)',
     mathWords: 'One implied volatility for each pair of strike K and time to expiry T.',
     wrong: {
