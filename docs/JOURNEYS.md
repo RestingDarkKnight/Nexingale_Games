@@ -1,6 +1,6 @@
 # Journeys
 
-Scroll-driven 3D explainers. The dashboard lists them (`journeys-hub.tsx`); each opens at
+Scroll-driven 3D explainers. Home lists them (`journeys-hub.tsx`); each opens at
 `/journeys/<id>`. The pattern comes from studying
 [SEMInsight](https://nivasponnada.github.io/SEMInsight/); the code, words and scenes are our own.
 

@@ -48,7 +48,7 @@ const priceTag = (l: string) => (
   <Svg label={l}>
     <path d="M70 46h70l34 24-34 24H70z" fill="var(--color-card)" />
     <circle cx="84" cy="70" r="5" />
-    <text x="104" y="78" fontSize="22" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+    <text x="104" y="78" fontSize="22" fontFamily="var(--font-display)" fill={INK} stroke="none">
       ₹?
     </text>
     <path d="M40 120h160" />
@@ -59,7 +59,7 @@ const priceTag = (l: string) => (
 const ART: Record<ArtId, (label: string) => ReactNode> = {
   mental_math: (l) => (
     <Svg label={l}>
-      <text x="58" y="82" fontSize="34" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+      <text x="58" y="82" fontSize="34" fontFamily="var(--font-display)" fill={INK} stroke="none">
         17 × 24
       </text>
       <path d="M58 96h124" />
@@ -285,7 +285,7 @@ const PREP_ART: Record<PrepArtId, (label: string) => ReactNode> = {
       <path d="M40 112h160M40 112V28" />
       <path d="M44 110C80 108 96 36 120 36s40 72 76 74" />
       <path d="M120 36v76" strokeDasharray="3 4" stroke={ACC} />
-      <text x="128" y="30" fontSize="16" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+      <text x="128" y="30" fontSize="16" fontFamily="var(--font-display)" fill={INK} stroke="none">
         μ
       </text>
     </Svg>

@@ -4,7 +4,7 @@ import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { resetDeskCache } from '@/desk/store';
 import { resetBookmarksCache } from '@/lib/bookmarks';
-import { EMPTY_PROGRESS, recordSession, resetProgressCache, saveProgress } from '@/lib/progress';
+import { resetProgressCache } from '@/lib/progress';
 import { App } from '@/App';
 
 import { DashboardPage } from './dashboard';
@@ -24,41 +24,31 @@ describe('DashboardPage', () => {
     resetBookmarksCache();
   });
 
-  it('greets, leads with the journeys, and leaves games to their own section', () => {
+  it('leads with the journeys, and leaves games to their own section', () => {
     renderDash();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/\S/);
+    expect(screen.getByRole('heading', { level: 1, name: 'Nexingale' })).toBeInTheDocument();
     const lead = screen.getByRole('region', { name: 'Journeys' });
-    expect(within(lead).getByRole('link', { name: 'Coin flip to option price' })).toHaveAttribute(
-      'href',
-      '/journeys/option-price',
-    );
+    expect(
+      within(lead).getByRole('link', { name: 'Open journey: Coin flip to option price' }),
+    ).toHaveAttribute('href', '/journeys/option-price');
     expect(screen.getByRole('region', { name: 'Next journeys' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Start from the question' })).toBeInTheDocument();
     for (const name of ['Featured game', 'Suggested games', 'Daily puzzles', 'Saved games'])
       expect(screen.queryByRole('region', { name })).toBeNull();
   });
 
-  it('shows empty states instead of made-up numbers for a new player', () => {
+  it('counts the prep track from zero for a new player, and links the next puzzle', () => {
     renderDash();
-    const lvl = screen.getByRole('region', { name: 'Level and streak' });
-    expect(within(lvl).getByText('0-day streak')).toBeInTheDocument();
-    expect(within(screen.getByRole('region', { name: 'Achievements' })).getByText('0/9'));
-    expect(within(screen.getByRole('region', { name: 'Your track' })).getByText(/^0\/\d+ done$/));
-  });
-
-  it('shows real progress: XP, streak and the first achievements', () => {
-    let p = EMPTY_PROGRESS;
-    for (let i = 0; i < 3; i++)
-      p = recordSession(p, { gameId: 'mental_math', score: 14, quality: 1, at: new Date() });
-    saveProgress(p);
-    resetProgressCache();
-    renderDash();
-    const lvl = screen.getByRole('region', { name: 'Level and streak' });
-    expect(within(lvl).getByText('150')).toBeInTheDocument();
-    expect(within(lvl).getByText('1-day streak')).toBeInTheDocument();
-    const ach = screen.getByRole('region', { name: 'Achievements' });
-    expect(within(ach).getByText('First round')).toBeInTheDocument();
-    expect(within(ach).getByText('Daily goal')).toBeInTheDocument();
+    const track = screen.getByRole('region', { name: 'Your track' });
+    expect(within(track).getByText(/^0\/\d+$/, { selector: 'p' })).toBeInTheDocument();
+    expect(within(track).getByRole('link', { name: /^Puzzles/ })).toHaveAttribute(
+      'href',
+      '/desk/puzzles',
+    );
+    expect(within(track).getByRole('link', { name: /^Solve / })).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^\/desk\/puzzles\/./),
+    );
   });
 
   it('searches games and Desk puzzles', () => {
