@@ -1,0 +1,193 @@
+/** /learn: the seven subjects, which question leads where, and the way into the sources. */
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router';
+
+import { HedgeArt, VolArt } from './art';
+import { HEDGE_STAGES } from './hedging/stages';
+import { LADDERS } from './quiz/ladders';
+import { cleared, useQuiz } from './quiz/store';
+import { SOURCES, sourceOf, type SourceId } from './sources';
+import { SUBJECTS, type Subject } from './subjects';
+import { VOL_STAGES } from './volatility/stages';
+
+const booksFor = (id: Subject['id']) =>
+  (Object.keys(SOURCES) as SourceId[]).filter((s) => sourceOf(s).subjects.includes(id));
+const STAGES = { hedging: HEDGE_STAGES.length, volatility: VOL_STAGES.length };
+const isBuilt = (id: string): id is keyof typeof STAGES => id in STAGES;
+
+/** Which stages answer a question: the main one first, then where to go deeper. */
+const QUESTIONS: readonly {
+  readonly ask: string;
+  readonly go: readonly { readonly to: string; readonly label: string; readonly main?: true }[];
+}[] = [
+  {
+    ask: 'How many shares hedge an option?',
+    go: [
+      { to: '/learn/hedging?stage=delta', label: 'Delta', main: true },
+      { to: '/learn/hedging?stage=rebalance', label: 'Keep adjusting' },
+    ],
+  },
+  {
+    ask: 'What if the price jumps overnight?',
+    go: [
+      { to: '/learn/hedging?stage=gap', label: 'The gap', main: true },
+      { to: '/learn/hedging?stage=worst', label: 'The worst case' },
+      { to: '/learn/hedging?stage=desk', label: 'Risky desk' },
+    ],
+  },
+  {
+    ask: 'How big is a normal day?',
+    go: [
+      { to: '/learn/volatility?stage=sixteen', label: 'Rule of sixteen', main: true },
+      { to: '/learn/volatility?stage=clumps', label: 'Storms cluster' },
+    ],
+  },
+  {
+    ask: 'What does the market expect?',
+    go: [
+      { to: '/learn/volatility?stage=implied', label: 'Implied volatility', main: true },
+      { to: '/learn/volatility?stage=smile', label: 'The lean' },
+      { to: '/learn/volatility?stage=desk', label: 'Bend the surface' },
+    ],
+  },
+  {
+    ask: 'Can a machine hedge better than a formula?',
+    go: [
+      { to: '/learn/hedging?stage=replay', label: 'Deep Hedging replay', main: true },
+      { to: '/learn/hedging?stage=learn', label: 'Let it learn' },
+    ],
+  },
+];
+
+export function LearnHubPage() {
+  const live = SUBJECTS.filter((s) => s.live);
+  const later = SUBJECTS.filter((s) => !s.live);
+  return (
+    <div className="pt-8 sm:pt-12">
+      <header>
+        <h1 className="display text-5xl sm:text-6xl">Seven subjects</h1>
+        <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+          Built from {Object.keys(SOURCES).length} books and papers. Every item says which one it
+          comes from.{' '}
+          <Link to="/learn/sources" className="text-accent hover:underline">
+            See the shelf
+          </Link>
+        </p>
+      </header>
+      <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+        {live.map((s) => (
+          <li key={s.id}>
+            <LiveCard s={s} />
+          </li>
+        ))}
+      </ul>
+      <section aria-label="Next subjects" className="mt-14">
+        <h2 className="display text-3xl">Next subjects</h2>
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {later.map((s) => (
+            <li
+              key={s.id}
+              aria-label={`${s.name} (soon)`}
+              className="grid gap-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+            >
+              <span className="display text-2xl">{s.name}</span>
+              <span className="text-[15px] text-muted">
+                {s.blurb}{' '}
+                {booksFor(s.id).length > 0 &&
+                  `From ${booksFor(s.id)
+                    .map((b) => sourceOf(b).short)
+                    .join(', ')}.`}
+              </span>
+              <span className="num text-xs text-muted">Soon</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <div className="mt-14 grid gap-14 lg:grid-cols-2">
+        <section aria-label="Start from a question">
+          <h2 className="display text-3xl">Start from a question</h2>
+          <ul className="mt-4 divide-y divide-line border-y border-line">
+            {QUESTIONS.map((q) => (
+              <li key={q.ask} className="py-4">
+                <p className="text-[15px]">{q.ask}</p>
+                <p className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  {q.go.map((g) => (
+                    <Link
+                      key={g.to}
+                      to={g.to}
+                      className={
+                        g.main
+                          ? 'text-accent hover:underline'
+                          : 'text-muted hover:text-fg hover:underline'
+                      }
+                    >
+                      {g.label}
+                    </Link>
+                  ))}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-label="Side by side" className="min-w-0">
+          <h2 className="display text-3xl">Side by side</h2>
+          <table className="mt-4 w-full border-y border-line text-left text-sm">
+            <thead className="sr-only">
+              <tr>
+                <th>Subject</th>
+                <th>Question</th>
+                <th>Try it</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {SUBJECTS.map((s) => (
+                <tr key={s.id} className="align-top">
+                  <th scope="row" className="py-3 pr-4 font-medium">
+                    {s.name}
+                  </th>
+                  <td className="py-3 pr-4 text-muted">{s.ask}</td>
+                  <td className="py-3 text-muted">{s.instrument}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  );
+}
+
+function LiveCard({ s }: { s: Subject }) {
+  const { quiz } = useQuiz();
+  if (!isBuilt(s.id)) return null;
+  const Art = s.id === 'hedging' ? HedgeArt : VolArt;
+  return (
+    <Link
+      to={`/learn/${s.id}`}
+      aria-label={s.name}
+      data-slot="card"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent"
+    >
+      <span className="block border-b border-line bg-surface/50">
+        <Art className="block h-52 w-full" />
+      </span>
+      <span className="flex flex-1 flex-col p-6">
+        <span className="display text-4xl">{s.name}</span>
+        <span className="mt-2 text-[15px] leading-relaxed text-muted">{s.blurb}</span>
+        <span className="mt-4 text-sm">
+          {s.instrument}. {s.replay}.
+        </span>
+        <span className="num mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5 text-xs text-muted">
+          <span>{STAGES[s.id]} stages</span>
+          <span>{booksFor(s.id).length} sources</span>
+          <span>
+            {cleared(quiz, s.id)}/{LADDERS[s.id].length} rungs
+          </span>
+          <span className="ml-auto inline-flex items-center gap-1 text-sm text-accent">
+            Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </span>
+        </span>
+      </span>
+    </Link>
+  );
+}

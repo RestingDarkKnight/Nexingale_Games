@@ -14,7 +14,15 @@ import { cn } from '@/lib/utils';
 import type { SectionId } from './tab-bar';
 
 export type NavKey =
-  'dashboard' | 'prep' | 'daily' | 'boards' | 'games' | 'paths' | 'profile' | 'settings';
+  | 'dashboard'
+  | 'subjects'
+  | 'prep'
+  | 'daily'
+  | 'boards'
+  | 'games'
+  | 'paths'
+  | 'profile'
+  | 'settings';
 
 export interface NavItem {
   readonly key: NavKey;
@@ -30,6 +38,7 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
       label: 'Learn',
       items: [
         { key: 'dashboard', label: 'Home', to: '/' },
+        { key: 'subjects', label: 'Subjects', to: '/learn' },
         { key: 'prep', label: 'Prep', to: '/prep', tour: 'prep' },
         { key: 'paths', label: 'Learning Paths', to: '/desk' },
       ],
@@ -54,12 +63,17 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
 /** The top row, in order, with the short names that fit it. */
 const TOP_ITEMS = [
   { key: 'dashboard', short: 'Home', to: '/' },
+  { key: 'subjects', short: 'Subjects', to: '/learn' },
   { key: 'prep', short: 'Prep', to: '/prep', tour: 'prep' },
   { key: 'paths', short: 'Paths', to: '/desk' },
   { key: 'games', short: 'Games', to: '/games', tour: 'play' },
   { key: 'daily', short: 'Daily', to: '/daily', tour: 'daily' },
   { key: 'boards', short: 'Boards', to: '/leaderboard', tour: 'boards' },
 ] as const satisfies readonly { key: NavKey; short: string; to: string; tour?: SectionId }[];
+
+/** Scroll stories run edge to edge and pin their own 3D view to the top of the screen. */
+export const isStory = (pathname: string) =>
+  pathname.startsWith('/journeys/') || /^\/learn\/(hedging|volatility)\/?$/.test(pathname);
 
 /** Which menu entry the current URL belongs to. */
 export function useNavKey(): NavKey | null {
@@ -71,6 +85,7 @@ export function useNavKey(): NavKey | null {
   }
   if (pathname.startsWith('/prep')) return 'prep';
   if (pathname.startsWith('/journeys')) return 'dashboard';
+  if (pathname.startsWith('/learn')) return 'subjects';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/games') || pathname.startsWith('/play')) return 'games';
   if (pathname.startsWith('/leaderboard')) return 'boards';
@@ -168,8 +183,7 @@ export function TopNav() {
         'z-30 hidden bg-ink md:block',
         // Prep opens on a lilac section; the bar joins it.
         pathname === '/prep' && 'lilac',
-        // Journeys pin their own 3D view to the top of the screen.
-        !pathname.startsWith('/journeys/') && 'sticky top-0',
+        !isStory(pathname) && 'sticky top-0',
       )}
     >
       <div className="grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-6 px-[3.6%]">
@@ -185,7 +199,7 @@ export function TopNav() {
           )}
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-5 lg:gap-7">
+          <ul className="flex gap-4 lg:gap-7">
             {TOP_ITEMS.map((item) => (
               <li key={item.key}>
                 <Link

@@ -5,8 +5,9 @@ import { Link, Outlet, useLocation } from 'react-router';
 
 import { BRAND } from '@/lib/brand';
 import { cn } from '@/lib/utils';
+import { WordLookup } from '@/words/word-lookup';
 
-import { DrawerNav, Logo, StreakChip, TopNav } from './nav';
+import { DrawerNav, isStory, Logo, StreakChip, TopNav } from './nav';
 import { TabBar } from './tab-bar';
 import { Tour } from './tour';
 
@@ -17,7 +18,7 @@ export function Layout() {
   }, [pathname]);
   const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
   // These pages run edge to edge and set their own padding.
-  const bleed = ['/', '/games', '/prep'].includes(pathname) || pathname.startsWith('/journeys/');
+  const bleed = ['/', '/games', '/prep'].includes(pathname) || isStory(pathname);
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <TopNav />
@@ -41,6 +42,7 @@ export function Layout() {
       </footer>
       <TabBar />
       <Tour />
+      <WordLookup />
     </div>
   );
 }

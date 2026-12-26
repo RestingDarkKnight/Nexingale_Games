@@ -6,6 +6,8 @@ Scroll-driven 3D explainers. Home lists them (`journeys-hub.tsx`); each opens at
 
 ## How it works
 
+- `scroll-story.tsx`, `stage3d.ts`, `story.ts`: the shared engine. The subjects in `learn/` use it
+  too (see [LEARN.md](LEARN.md)).
 - `option-stages.ts`: one row per stage (words, camera, scene settings, readouts, formula, chart).
 - `blend.ts`: turns scroll position into one frame. Stages hold in the middle and blend at the edges.
 - `scene.ts`: the Three.js scene. It draws `SceneParams` and knows nothing about stages. It is

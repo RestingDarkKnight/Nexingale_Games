@@ -24,7 +24,7 @@ describe('ProgressPage achievements', () => {
   });
 
   it('shows none earned for a new player', () => {
-    expect(achievementsPanel().getByText('0/9')).toBeInTheDocument();
+    expect(achievementsPanel().getByText('0/11')).toBeInTheDocument();
   });
 
   it('shows the first ones after a daily goal', () => {

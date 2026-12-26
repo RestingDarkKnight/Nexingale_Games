@@ -51,7 +51,7 @@ export function QuestionLinks() {
   return (
     <section
       aria-label="Start from the question"
-      className="lilac grid gap-10 px-4 py-12 md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
+      className="grid gap-10 px-4 py-12 md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
     >
       <div className="flex flex-col gap-8">
         <h2 className={HEADLINE}>

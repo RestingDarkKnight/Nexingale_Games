@@ -26,6 +26,21 @@ const SudokuScreen = lazy(async () => ({
 const OptionJourneyPage = lazy(async () => ({
   default: (await import('@/journeys/journey-page')).OptionJourneyPage,
 }));
+const HedgingPage = lazy(async () => ({
+  default: (await import('@/learn/hedging/page')).HedgingPage,
+}));
+const VolatilityPage = lazy(async () => ({
+  default: (await import('@/learn/volatility/page')).VolatilityPage,
+}));
+const LearnHubPage = lazy(async () => ({
+  default: (await import('@/learn/learn-page')).LearnHubPage,
+}));
+const QuizPage = lazy(async () => ({
+  default: (await import('@/learn/quiz/quiz-page')).QuizPage,
+}));
+const SourcesPage = lazy(async () => ({
+  default: (await import('@/learn/sources-page')).SourcesPage,
+}));
 const CrownsScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/crowns-screen')).CrownsScreen,
 }));
@@ -58,6 +73,47 @@ const router = createHashRouter([
         element: (
           <Suspense>
             <OptionJourneyPage />
+          </Suspense>
+        ),
+      },
+      // The subjects built from books and papers.
+      {
+        path: '/learn',
+        element: (
+          <Suspense>
+            <LearnHubPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/sources',
+        element: (
+          <Suspense>
+            <SourcesPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/hedging',
+        element: (
+          <Suspense>
+            <HedgingPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/volatility',
+        element: (
+          <Suspense>
+            <VolatilityPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/:subject/quiz',
+        element: (
+          <Suspense>
+            <QuizPage />
           </Suspense>
         ),
       },

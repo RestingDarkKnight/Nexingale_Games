@@ -101,9 +101,9 @@ describe('maths', () => {
 
 describe('blend', () => {
   it('moves without jumps across the whole journey', () => {
-    let prev = frameAt(STAGES, 0);
+    let prev = frameAt(STAGES, 0, REST);
     for (let f = 0.002; f < STAGES.length; f += 0.002) {
-      const next = frameAt(STAGES, f);
+      const next = frameAt(STAGES, f, REST);
       for (const k of ['surface', 'payoff', 'rise', 'lift', 't', 'paths'] as const)
         expect(Math.abs(next.params[k] - prev.params[k])).toBeLessThan(0.02);
       next.camera.pos.forEach((v, i) => {
@@ -114,9 +114,9 @@ describe('blend', () => {
   });
 
   it('holds each stage in its middle and clamps the ends', () => {
-    expect(frameAt(STAGES, 6.5).camera).toBe(STAGES[6]?.camera);
-    expect(frameAt(STAGES, -3).index).toBe(0);
-    expect(frameAt(STAGES, 99).index).toBe(STAGES.length - 1);
+    expect(frameAt(STAGES, 6.5, REST).camera).toBe(STAGES[6]?.camera);
+    expect(frameAt(STAGES, -3, REST).index).toBe(0);
+    expect(frameAt(STAGES, 99, REST).index).toBe(STAGES.length - 1);
   });
 });
 

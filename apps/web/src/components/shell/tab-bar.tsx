@@ -39,7 +39,7 @@ export function useSection(): SectionId | 'home' | null {
   if (pathname.startsWith('/games')) return 'play';
   if (pathname.startsWith('/prep')) return 'prep';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
-  if (pathname.startsWith('/journeys')) return 'home';
+  if (pathname.startsWith('/journeys') || pathname.startsWith('/learn')) return 'home';
   // The Desk (quant prep hub) lives under Prep.
   if (pathname.startsWith('/desk')) return 'prep';
   if (pathname.startsWith('/leaderboard')) return 'boards';

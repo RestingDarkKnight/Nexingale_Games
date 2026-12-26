@@ -3,7 +3,7 @@
  * settings, live numbers, one equation and one small chart. Adding a stage means adding a row.
  * Rates are zero throughout, which keeps the picture clean without changing the idea.
  */
-import type { SceneParams, SceneStage } from './blend';
+import type { SceneParams } from './blend';
 import {
   SPOT,
   STRIKE,
@@ -21,44 +21,10 @@ import {
   payoff,
   smileVol,
 } from './maths';
+import type { StoryStage } from './story';
 
-export type Tone = 'stock' | 'option' | 'muted' | 'strike';
-
-export interface Readout {
-  readonly label: string;
-  readonly value: string;
-}
-
-export interface Plot {
-  readonly title: string;
-  readonly x: readonly [number, number];
-  readonly y: readonly [number, number];
-  readonly xLabel: string;
-  readonly lines: readonly {
-    readonly points: readonly (readonly [number, number])[];
-    readonly tone: Tone;
-  }[];
-  readonly dot?: readonly [number, number];
-}
-
-/** A label pinned to a point in the scene: time (0 to 1), share price, height in rupees. */
-export interface PinnedLabel {
-  readonly text: string;
-  readonly at: (p: SceneParams) => readonly [number, number, number];
-}
-
-export interface JourneyStage extends SceneStage {
-  readonly id: string;
-  /** Short name for the stage list. */
-  readonly name: string;
-  readonly title: string;
-  readonly text: string;
-  readonly points: readonly string[];
-  readonly math: string;
-  readonly labels: readonly PinnedLabel[];
-  readonly readouts: (p: SceneParams, u: number) => readonly Readout[];
-  readonly plot: (p: SceneParams, u: number) => Plot;
-}
+export type { Plot, PinnedLabel, Readout, Tone } from './story';
+export type JourneyStage = StoryStage;
 
 const rs = (x: number, d = 2) => `${x < 0 ? '−' : ''}₹${Math.abs(x).toFixed(d)}`;
 const pc = (x: number, d = 0) => `${(x * 100).toFixed(d)}%`;

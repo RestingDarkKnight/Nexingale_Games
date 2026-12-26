@@ -32,6 +32,11 @@ describe('DashboardPage', () => {
       within(lead).getByRole('link', { name: 'Open journey: Coin flip to option price' }),
     ).toHaveAttribute('href', '/journeys/option-price');
     expect(screen.getByRole('region', { name: 'Next journeys' })).toBeInTheDocument();
+    const subjects = screen.getByRole('region', { name: 'Subjects' });
+    expect(within(subjects).getByRole('link', { name: /^Hedging/ })).toHaveAttribute(
+      'href',
+      '/learn/hedging',
+    );
     expect(screen.getByRole('region', { name: 'Start from the question' })).toBeInTheDocument();
     for (const name of ['Featured game', 'Suggested games', 'Daily puzzles', 'Saved games'])
       expect(screen.queryByRole('region', { name })).toBeNull();

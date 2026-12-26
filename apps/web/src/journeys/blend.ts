@@ -65,27 +65,31 @@ export interface Camera {
   readonly look: Vec3;
 }
 
-export interface SceneStage {
+export interface SceneStage<P extends object = SceneParams> {
   readonly camera: Camera;
   /** Scene settings at progress `u` (0 to 1) through the stage's hold. */
-  readonly scene: (u: number) => Partial<SceneParams>;
+  readonly scene: (u: number) => Partial<P>;
 }
 
-export interface Frame {
+export interface Frame<P extends object = SceneParams> {
   readonly index: number;
   /** Progress through the current stage's hold, 0 to 1. */
   readonly u: number;
-  readonly params: SceneParams;
+  readonly params: P;
   readonly camera: Camera;
 }
 
 const EDGE = 0.2;
-const KEYS = Object.keys(REST) as (keyof SceneParams)[];
 
-export function mixParams(a: SceneParams, b: SceneParams, w: number): SceneParams {
+/** Blends two sets of scene numbers. Both must hold the same keys, all of them numbers. */
+export function mixParams<P extends object>(a: P, b: P, w: number): P {
   if (w <= 0) return a;
   if (w >= 1) return b;
-  return Object.fromEntries(KEYS.map((k) => [k, mix(a[k], b[k], w)])) as unknown as SceneParams;
+  const from = a as Record<string, number>;
+  const to = b as Record<string, number>;
+  return Object.fromEntries(
+    Object.keys(from).map((k) => [k, mix(from[k] ?? 0, to[k] ?? 0, w)]),
+  ) as P;
 }
 
 const mixVec = (a: Vec3, b: Vec3, w: number): Vec3 => [
@@ -94,7 +98,12 @@ const mixVec = (a: Vec3, b: Vec3, w: number): Vec3 => [
   mix(a[2], b[2], w),
 ];
 
-export function frameAt(stages: readonly SceneStage[], f: number): Frame {
+/** `rest` is every scene setting at its resting value; a stage names only what it changes. */
+export function frameAt<P extends object>(
+  stages: readonly SceneStage<P>[],
+  f: number,
+  rest: P,
+): Frame<P> {
   const last = stages.length - 1;
   const at = clamp(f, 0, last + 0.999);
   const index = Math.floor(at);
@@ -103,7 +112,7 @@ export function frameAt(stages: readonly SceneStage[], f: number): Frame {
   const here = stages[index];
   if (!here) throw new Error('frameAt: a journey needs at least one stage');
   const u = hold(x);
-  const params = { ...REST, ...here.scene(u) };
+  const params = { ...rest, ...here.scene(u) };
   // Within EDGE of a boundary, blend with the neighbour; the boundary itself is the halfway point.
   const after = x > 1 - EDGE ? stages[index + 1] : undefined;
   if (after) {
@@ -111,7 +120,7 @@ export function frameAt(stages: readonly SceneStage[], f: number): Frame {
     return {
       index,
       u,
-      params: mixParams(params, { ...REST, ...after.scene(0) }, w),
+      params: mixParams(params, { ...rest, ...after.scene(0) }, w),
       camera: {
         pos: mixVec(here.camera.pos, after.camera.pos, w),
         look: mixVec(here.camera.look, after.camera.look, w),
@@ -124,7 +133,7 @@ export function frameAt(stages: readonly SceneStage[], f: number): Frame {
     return {
       index,
       u,
-      params: mixParams({ ...REST, ...before.scene(1) }, params, w),
+      params: mixParams({ ...rest, ...before.scene(1) }, params, w),
       camera: {
         pos: mixVec(before.camera.pos, here.camera.pos, w),
         look: mixVec(before.camera.look, here.camera.look, w),

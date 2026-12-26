@@ -1,7 +1,8 @@
 /**
  * Home (Arcade redesign, 26 Dec 2026): the learning side of the app. One giant headline with the coin in
- * front, which rolls down the page as it scrolls; lilac and night sections with ruled lists. Games have their own section at /games
- * (Pravir, 25 Dec); level and achievements live on the profile. Every number comes from this device.
+ * front, which rolls down the page as it scrolls, then lilac and night sections with ruled lists.
+ * Games have their own section at /games (Pravir, 25 Dec); level and achievements live on the profile.
+ * Every number comes from this device.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -16,6 +17,7 @@ import { PUZZLES } from '@/desk/puzzles';
 import { useDesk } from '@/desk/store';
 import { JOURNEYS, JOURNEY_FACTS, OPTION_CHECKS_ID } from '@/journeys/catalog';
 import { PlannedJourneys, QuestionLinks } from '@/journeys/journeys-hub';
+import { SubjectStrip } from '@/learn/subject-strip';
 import { BRAND } from '@/lib/brand';
 import { useResearch } from '@/research/store';
 
@@ -24,6 +26,7 @@ export function DashboardPage() {
     <Roll kind="coin">
       <Hero />
       <PlannedJourneys />
+      <SubjectStrip />
       <Track />
       <QuestionLinks />
     </Roll>
@@ -107,7 +110,7 @@ function Track() {
   return (
     <section
       aria-label="Your track"
-      className="grid gap-10 px-4 py-12 md:min-h-[38rem] md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
+      className="lilac grid gap-10 px-4 py-12 md:min-h-[38rem] md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
     >
       <div className="flex flex-col justify-between gap-8">
         <h2 className="relative z-10 text-xl md:text-2xl">Your interview prep track</h2>

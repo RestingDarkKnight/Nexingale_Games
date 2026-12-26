@@ -14,7 +14,7 @@ const at = (path: string) =>
 const row = () => within(screen.getByRole('navigation', { name: 'Main' }));
 
 describe('TopNav', () => {
-  it('links the six sections', () => {
+  it('links the seven sections', () => {
     at('/');
     expect(
       row()
@@ -22,6 +22,7 @@ describe('TopNav', () => {
         .map((a) => [a.textContent, a.getAttribute('href')]),
     ).toEqual([
       ['Home', '/'],
+      ['Subjects', '/learn'],
       ['Prep', '/prep'],
       ['Paths', '/desk'],
       ['Games', '/games'],
@@ -32,6 +33,7 @@ describe('TopNav', () => {
 
   it.each([
     ['/', 'Home'],
+    ['/learn/hedging', 'Subjects'],
     ['/prep', 'Prep'],
     ['/desk/puzzles', 'Paths'],
     ['/play/higher_lower', 'Games'],
