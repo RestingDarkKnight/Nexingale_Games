@@ -8,6 +8,8 @@ import { CodeRunner } from '@/pages/desk/code-runner';
 import { cn } from '@/lib/utils';
 
 import { SourceTags } from '../source-tags';
+import { LectureList } from '../syllabus/lecture-list';
+import { lecturesFor } from '../syllabus/lectures';
 import { Derive } from './derive';
 import { LineList, Rich } from './tex';
 import { placed, type Block, type Course, type Placed, type Problem } from './types';
@@ -65,6 +67,7 @@ export function SectionPage({
             </ol>
           </section>
         )}
+        <LectureList lectures={lecturesFor(course.id, part.name)} />
         <Onward course={course} n={n} />
       </article>
     </div>
