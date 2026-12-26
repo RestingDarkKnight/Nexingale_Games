@@ -61,6 +61,15 @@ export const LIVE: Readonly<Record<string, string>> = {
   '7.3': '/learn/rigour/information',
   '7.4': '/learn/rigour/change-of-measure',
   '7.5': '/learn/rigour/zero-one',
+  '8.1': '/learn/ito/brownian-motion',
+  '8.2': '/learn/ito/quadratic-variation',
+  '8.3': '/learn/ito/ito-integral',
+  '8.4': '/learn/ito/itos-formula',
+  '8.5': '/learn/ito/sdes',
+  '8.6': '/learn/ito/girsanov',
+  '8.7': '/learn/ito/feynman-kac',
+  '8.8': '/learn/ito/heat-equation',
+  '8.9': '/learn/ito/kolmogorov',
   '10.4': '/learn/black-scholes',
 };
 

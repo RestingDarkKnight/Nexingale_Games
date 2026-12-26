@@ -66,7 +66,7 @@ const lln: Section = {
       ],
       work: [
         t`$\theta=\E[e^{U^2}]$ with $U$ even on $[0,1]$. Draw many $U_i$ and average $e^{U_i^2}$. The variance of one draw is about $0.225$, so with $n=10{,}000$ the error is about $\tfrac{0.474}{100}=0.005$. The answer is $1.4627$.`,
-        t`To gain one more digit you need $100$ times as many draws. This is Monte Carlo, and topic 10.6 prices options with it.`,
+        t`To gain one more digit you need $100$ times as many draws. This is Monte Carlo, and topic 10.8 prices options with it.`,
       ],
     },
     {

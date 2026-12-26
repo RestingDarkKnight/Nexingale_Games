@@ -85,7 +85,7 @@ const arrivals: Section = {
       kind: 'care',
       title: 'Real trades come in bursts',
       lines: [
-        t`If arrivals were Poisson, the count per minute would have variance equal to its mean. In real markets the variance is many times larger, since trades set off other trades. Two repairs: let $\lambda$ change with the time of day, and let each arrival raise the rate for a while (a Hawkes process, in topic 17.4). Always compare variance and mean before you use this model.`,
+        t`If arrivals were Poisson, the count per minute would have variance equal to its mean. In real markets the variance is many times larger, since trades set off other trades. Two repairs: let $\lambda$ change with the time of day, and let each arrival raise the rate for a while (a Hawkes process, in topic 17.5). Always compare variance and mean before you use this model.`,
       ],
     },
   ],

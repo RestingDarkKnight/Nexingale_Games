@@ -48,7 +48,8 @@ export type LadderId =
   | 'limits'
   | 'data'
   | 'processes'
-  | 'rigour';
+  | 'rigour'
+  | 'ito';
 
 /** Every ladder has this many rungs. */
 export const RUNGS = 5;
