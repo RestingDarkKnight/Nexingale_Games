@@ -148,6 +148,15 @@ export const LIVE: Readonly<Record<string, string>> = {
   '17.5': '/learn/book/order-flow',
   '17.6': '/learn/book/limit',
   '17.7': '/learn/book/simulate',
+  '18.1': '/learn/execution/spread',
+  '18.2': '/learn/execution/quoting',
+  '18.3': '/learn/execution/account',
+  '18.4': '/learn/execution/impact',
+  '18.5': '/learn/execution/optimal-execution',
+  '18.6': '/learn/execution/stat-arb',
+  '18.7': '/learn/execution/fast-options',
+  '18.8': '/learn/execution/system',
+  '18.9': '/learn/execution/fair',
   '10.4': '/learn/black-scholes',
 };
 
