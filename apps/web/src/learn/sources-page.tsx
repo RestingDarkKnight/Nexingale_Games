@@ -21,6 +21,7 @@ import { PROCESSES } from './processes/course';
 import { RIGOUR } from './rigour/course';
 import { ITO } from './ito/course';
 import { CONTRACTS } from './contracts/course';
+import { PRICING_OPTIONS } from './pricing-options/course';
 import { SEVERAL_VARIABLES } from './several-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
@@ -49,6 +50,7 @@ const COURSES = [
   RIGOUR,
   ITO,
   CONTRACTS,
+  PRICING_OPTIONS,
   BLACK_SCHOLES,
 ];
 

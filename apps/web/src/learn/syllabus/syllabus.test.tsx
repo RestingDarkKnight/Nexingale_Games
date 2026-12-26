@@ -31,6 +31,9 @@ import { WIDGETS as ITO_WIDGETS } from '../ito/widgets';
 import { CONTRACTS } from '../contracts/course';
 import { ContractsPage } from '../contracts/page';
 import { WIDGETS as CONTRACTS_WIDGETS } from '../contracts/widgets';
+import { PRICING_OPTIONS } from '../pricing-options/course';
+import { PricingPage } from '../pricing-options/page';
+import { WIDGETS as PRICING_OPTIONS_WIDGETS } from '../pricing-options/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -41,6 +44,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: PRICING_OPTIONS, widgets: PRICING_OPTIONS_WIDGETS, page: <PricingPage /> },
   { course: CONTRACTS, widgets: CONTRACTS_WIDGETS, page: <ContractsPage /> },
   { course: ITO, widgets: ITO_WIDGETS, page: <ItoPage /> },
   { course: RIGOUR, widgets: RIGOUR_WIDGETS, page: <RigourPage /> },
@@ -71,7 +75,7 @@ describe('the syllabus', () => {
     'opens exactly the finished topics of %s, at their first section',
     (id, course) => {
       const part = PARTS.find((p) => p.id === id);
-      const live = part ? topicsOf(part).filter((t) => t.to) : [];
+      const live = part ? topicsOf(part).filter((t) => t.to?.startsWith(`/learn/${id}/`)) : [];
       expect(live.map((t) => [`${t.n} ${t.name}`, t.to])).toEqual(
         course.parts.map((p) => [p.name, `/learn/${id}/${p.sections[0]?.id}`]),
       );

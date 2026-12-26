@@ -79,6 +79,15 @@ export const LIVE: Readonly<Record<string, string>> = {
   '9.7': '/learn/contracts/options-from-zero',
   '9.8': '/learn/contracts/option-limits',
   '9.9': '/learn/contracts/strategies',
+  '10.1': '/learn/pricing-options/one-step',
+  '10.2': '/learn/pricing-options/many-steps',
+  '10.3': '/learn/pricing-options/tree-to-formula',
+  '10.5': '/learn/pricing-options/risk-neutral',
+  '10.6': '/learn/pricing-options/american-options',
+  '10.7': '/learn/pricing-options/grids',
+  '10.8': '/learn/pricing-options/monte-carlo-pricing',
+  '10.9': '/learn/pricing-options/longstaff-schwartz',
+  '10.10': '/learn/pricing-options/pricing-game',
   '10.4': '/learn/black-scholes',
 };
 
