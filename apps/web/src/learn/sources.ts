@@ -83,6 +83,15 @@ export const SOURCES = {
     url: 'https://cris.maastrichtuniversity.nl/en/publications/robust-hedging-in-incomplete-markets/',
     subjects: ['hedging'],
   },
+  'dolinsky-soner': {
+    title: 'Martingale optimal transport and robust hedging in continuous time',
+    short: 'Dolinsky & Soner',
+    authors: 'Yan Dolinsky, H. Mete Soner',
+    year: 2014,
+    kind: 'paper',
+    url: 'https://doi.org/10.1007/s00440-013-0531-y',
+    subjects: ['hedging'],
+  },
   'state-dependent': {
     title: 'Optimal Hedging When Preferences Are State Dependent',
     short: 'Briys & Schlesinger',
