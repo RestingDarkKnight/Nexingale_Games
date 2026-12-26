@@ -1,7 +1,11 @@
 /** /journeys/portfolio */
+import { BrandRow } from '@/brands/brand-mark';
+
 import { JourneyFrame } from '../journey-frame';
 import type { SceneLoader } from '../scroll-story';
 import { FolioDesk } from './desk';
+import { FolioInside } from './inside';
+import { HOLDINGS } from './maths';
 import { FOLIO_REST, type FolioParams } from './space';
 import { FOLIO_CHECKS, FOLIO_STAGES } from './stages';
 import { FOLIO_WORKINGS } from './working';
@@ -25,6 +29,17 @@ export function FolioJourneyPage() {
       stages={FOLIO_STAGES}
       rest={FOLIO_REST}
       load={load}
+      brands={
+        <BrandRow
+          label="Names you could find inside a portfolio"
+          ids={['hdfc', 'icici', 'airtel', 'ather', 'airbus', 'embassy']}
+        />
+      }
+      real={{
+        title: 'What is inside',
+        lead: 'The six holdings are baskets. Here are real names of the kind you would find in each.',
+        body: <FolioInside names={HOLDINGS.map((h) => h.name)} />,
+      }}
       desk={{
         title: 'Put money down',
         lead: 'Eight bets. Some are good, some are not. Choose how much of your money each one deserves.',
