@@ -94,6 +94,13 @@ export const LIVE: Readonly<Record<string, string>> = {
   '11.4': '/learn/greeks/costs-and-gaps',
   '11.5': '/learn/greeks/incomplete-markets',
   '11.6': '/learn/greeks/who-should-hedge',
+  '12.1': '/learn/volatility-course/measuring-volatility',
+  '12.2': '/learn/volatility-course/implied-volatility',
+  '12.3': '/learn/volatility-course/smiles-and-surfaces',
+  '12.4': '/learn/volatility-course/local-volatility',
+  '12.5': '/learn/volatility-course/trading-volatility',
+  '12.6': '/learn/volatility-course/regime-switching',
+  '12.7': '/learn/volatility-course/rough-volatility',
   '10.4': '/learn/black-scholes',
 };
 
