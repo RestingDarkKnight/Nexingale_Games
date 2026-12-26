@@ -26,6 +26,7 @@ export interface Entry {
 const hedge = (stage: string) => `/learn/hedging?stage=${stage}`;
 const vol = (stage: string) => `/learn/volatility?stage=${stage}`;
 const order = (stage: string) => `/journeys/order-life?stage=${stage}`;
+const maker = (stage: string) => `/journeys/market-maker?stage=${stage}`;
 const option = (stage: string) => `/journeys/option-price?stage=${stage}`;
 
 export const GLOSSARY: readonly Entry[] = [
@@ -948,5 +949,37 @@ export const GLOSSARY: readonly Entry[] = [
     word: 'matching engine',
     means: 'The computer at the exchange that keeps the order book and pairs buyers with sellers.',
     to: order('wire'),
+  },
+  {
+    word: 'reservation price',
+    means:
+      'What a share is worth to you, given what you already hold. If you hold too many, it is below the market price.',
+    to: maker('fair'),
+  },
+  {
+    word: 'lean',
+    also: ['leaning', 'leans', 'skew the quotes'],
+    means:
+      'Moving both your quotes the same way, so that the trade you need becomes the attractive one.',
+    to: maker('lean'),
+  },
+  {
+    word: 'informed',
+    also: ['informed trader', 'informed traders', 'informed callers'],
+    means:
+      'Trading with better knowledge of where the price is going. A market maker loses to these traders on average.',
+    to: maker('informed'),
+  },
+  {
+    word: 'kill switch',
+    means:
+      'A control that cancels every order and stops the trading program at once, usually run by a separate system.',
+    to: maker('crash'),
+  },
+  {
+    word: 'odds',
+    means:
+      'The chance that something happens divided by the chance that it does not. A chance of 75% is odds of 3.',
+    to: maker('learn'),
   },
 ];

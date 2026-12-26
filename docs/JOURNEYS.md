@@ -23,6 +23,10 @@ Scroll-driven 3D explainers. Home lists them (`journeys-hub.tsx`); each opens at
   match their table 3. Their table 4 (fill chances) does not match their own equation 26, so
   `fillChance` follows the equation and is checked by simulation. NSE tax and fee rates sit in
   `RATES` with the month they were checked; look at them again each April.
+- **Inside a market maker** (`maker/`): eleven stages from two prices to a day's accounts, two
+  derivations, and the "Set the quotes" game. The simulated days use Avellaneda and Stoikov's
+  settings and the tests compare them with the paper's tables. The game solves a one-step version of
+  the same trade-off exactly, so its best quotes are not guesses.
 
 ## Adding a journey
 

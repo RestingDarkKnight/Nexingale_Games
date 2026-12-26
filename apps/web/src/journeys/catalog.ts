@@ -1,6 +1,6 @@
 /** Every journey, live or planned, and the questions that lead into the platform. */
 import { OPTION_CHECKS, STAGES } from './option-stages';
-import { ORDER_OUTLINE, type Outline } from './outlines';
+import { MAKER_OUTLINE, ORDER_OUTLINE, type Outline } from './outlines';
 
 export type JourneyId = 'option-price' | 'order-life' | 'market-maker' | 'portfolio';
 
@@ -38,6 +38,8 @@ export const JOURNEYS: readonly JourneyEntry[] = [
     id: 'market-maker',
     name: 'Inside a market maker',
     blurb: 'Quote, get filled, manage inventory, survive informed traders.',
+    to: '/journeys/market-maker',
+    outline: MAKER_OUTLINE,
   },
   {
     id: 'portfolio',

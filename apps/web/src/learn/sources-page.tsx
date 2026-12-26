@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { stageLink } from '@/journeys/catalog';
+import { MAKER_STAGES } from '@/journeys/maker/stages';
 import { ORDER_STAGES } from '@/journeys/order/stages';
 import { cn } from '@/lib/utils';
 
@@ -26,6 +27,7 @@ const STORIES = [
   { link: (s: string) => `/learn/hedging?stage=${s}`, stages: HEDGE_STAGES },
   { link: (s: string) => `/learn/volatility?stage=${s}`, stages: VOL_STAGES },
   { link: (s: string) => stageLink('order-life', s), stages: ORDER_STAGES },
+  { link: (s: string) => stageLink('market-maker', s), stages: MAKER_STAGES },
 ] as const;
 const COURSES = [CHANCE, BLACK_SCHOLES];
 

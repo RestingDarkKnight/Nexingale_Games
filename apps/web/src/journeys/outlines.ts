@@ -24,3 +24,20 @@ export const ORDER_OUTLINE: Outline = {
   ],
   checks: 6,
 };
+
+export const MAKER_OUTLINE: Outline = {
+  stages: [
+    ['stall', 'The stall', 'Buy here, sell there'],
+    ['width', 'The gap', 'Too greedy, too empty'],
+    ['inventory', 'Inventory', 'The leftovers pile up'],
+    ['risk', 'Risk', 'Holding is betting'],
+    ['fair', 'Your own price', 'Worth less to you'],
+    ['lean', 'Leaning', 'Let the price rebalance'],
+    ['results', '1,000 days', 'Same pay, calmer nights'],
+    ['informed', 'The informed', 'Some callers know'],
+    ['learn', 'Learning', 'Every trade teaches'],
+    ['crash', 'The bad day', 'Rules for the worst'],
+    ['books', 'The accounts', 'What the maker keeps'],
+  ],
+  checks: 6,
+};

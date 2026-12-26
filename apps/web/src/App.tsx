@@ -29,6 +29,9 @@ const OptionJourneyPage = lazy(async () => ({
 const OrderJourneyPage = lazy(async () => ({
   default: (await import('@/journeys/order/page')).OrderJourneyPage,
 }));
+const MakerJourneyPage = lazy(async () => ({
+  default: (await import('@/journeys/maker/page')).MakerJourneyPage,
+}));
 const HedgingPage = lazy(async () => ({
   default: (await import('@/learn/hedging/page')).HedgingPage,
 }));
@@ -93,6 +96,14 @@ const router = createHashRouter([
         element: (
           <Suspense>
             <OrderJourneyPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/journeys/market-maker',
+        element: (
+          <Suspense>
+            <MakerJourneyPage />
           </Suspense>
         ),
       },
