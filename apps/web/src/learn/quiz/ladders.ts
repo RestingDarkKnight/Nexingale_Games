@@ -13,6 +13,7 @@ import { ITO_QUIZ } from '../ito/quiz';
 import { CONTRACTS_QUIZ } from '../contracts/quiz';
 import { PRICING_OPTIONS_QUIZ } from '../pricing-options/quiz';
 import { GREEKS_QUIZ } from '../greeks/quiz';
+import { VOLATILITY_COURSE_QUIZ } from '../volatility-course/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -758,6 +759,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
   contracts: CONTRACTS_QUIZ,
   'pricing-options': PRICING_OPTIONS_QUIZ,
   greeks: GREEKS_QUIZ,
+  'volatility-course': VOLATILITY_COURSE_QUIZ,
 };
 
 export const QUESTIONS = new Map(

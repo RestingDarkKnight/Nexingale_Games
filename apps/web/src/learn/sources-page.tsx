@@ -23,6 +23,7 @@ import { ITO } from './ito/course';
 import { CONTRACTS } from './contracts/course';
 import { PRICING_OPTIONS } from './pricing-options/course';
 import { GREEKS } from './greeks/course';
+import { VOLATILITY_COURSE } from './volatility-course/course';
 import { SEVERAL_VARIABLES } from './several-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
@@ -53,6 +54,7 @@ const COURSES = [
   CONTRACTS,
   PRICING_OPTIONS,
   GREEKS,
+  VOLATILITY_COURSE,
   BLACK_SCHOLES,
 ];
 
