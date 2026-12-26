@@ -52,6 +52,9 @@ import { WIDGETS as MACHINES_WIDGETS } from '../machines/widgets';
 import { CROWDS } from '../crowds-course/course';
 import { CrowdsCoursePage } from '../crowds-course/page';
 import { WIDGETS as CROWDS_WIDGETS } from '../crowds-course/widgets';
+import { BOOK } from '../book/course';
+import { BookPage } from '../book/page';
+import { WIDGETS as BOOK_WIDGETS } from '../book/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -62,6 +65,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: BOOK, widgets: BOOK_WIDGETS, page: <BookPage /> },
   { course: CROWDS, widgets: CROWDS_WIDGETS, page: <CrowdsCoursePage /> },
   { course: MACHINES, widgets: MACHINES_WIDGETS, page: <MachinesPage /> },
   { course: RISK, widgets: RISK_WIDGETS, page: <RiskPage /> },
