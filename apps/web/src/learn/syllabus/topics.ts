@@ -88,6 +88,12 @@ export const LIVE: Readonly<Record<string, string>> = {
   '10.8': '/learn/pricing-options/monte-carlo-pricing',
   '10.9': '/learn/pricing-options/longstaff-schwartz',
   '10.10': '/learn/pricing-options/pricing-game',
+  '11.1': '/learn/greeks/the-greeks',
+  '11.2': '/learn/greeks/futures-hedge',
+  '11.3': '/learn/greeks/delta-hedging',
+  '11.4': '/learn/greeks/costs-and-gaps',
+  '11.5': '/learn/greeks/incomplete-markets',
+  '11.6': '/learn/greeks/who-should-hedge',
   '10.4': '/learn/black-scholes',
 };
 
