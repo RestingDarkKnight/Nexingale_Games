@@ -4,6 +4,7 @@ import { LESSONS } from '@/desk/lessons';
 import { PUZZLES, TOPICS } from '@/desk/puzzles';
 import { STAGES } from '@/journeys/option-stages';
 import { optionLink } from '@/journeys/catalog';
+import { OUTLINE } from '@/learn/black-scholes/outline';
 import { HEDGE_STAGES } from '@/learn/hedging/stages';
 import { SUBJECTS } from '@/learn/subjects';
 import { VOL_STAGES } from '@/learn/volatility/stages';
@@ -92,6 +93,13 @@ function index(): readonly (SearchHit & { readonly text: string })[] {
         text: `${s.name} ${s.title} ${name}`,
       })),
     ),
+    ...OUTLINE.map(([id, title]) => ({
+      kind: 'Subject' as const,
+      title,
+      detail: 'Black–Scholes',
+      to: `/learn/black-scholes/${id}`,
+      text: `${title} Black–Scholes Black Scholes derivation pricing`,
+    })),
     ...ROLE_TRACKS.map((t) => ({
       kind: 'Track' as const,
       title: t.name,

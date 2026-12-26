@@ -32,6 +32,9 @@ const HedgingPage = lazy(async () => ({
 const VolatilityPage = lazy(async () => ({
   default: (await import('@/learn/volatility/page')).VolatilityPage,
 }));
+const BlackScholesPage = lazy(async () => ({
+  default: (await import('@/learn/black-scholes/page')).BlackScholesPage,
+}));
 const LearnHubPage = lazy(async () => ({
   default: (await import('@/learn/learn-page')).LearnHubPage,
 }));
@@ -109,6 +112,15 @@ const router = createHashRouter([
           </Suspense>
         ),
       },
+      // A course: the cover and its numbered sections.
+      ...['/learn/black-scholes', '/learn/black-scholes/:section'].map((path) => ({
+        path,
+        element: (
+          <Suspense>
+            <BlackScholesPage />
+          </Suspense>
+        ),
+      })),
       {
         path: '/learn/:subject/quiz',
         element: (
