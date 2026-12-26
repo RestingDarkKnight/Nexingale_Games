@@ -5,6 +5,8 @@ import { Link, useSearchParams } from 'react-router';
 
 import { cn } from '@/lib/utils';
 
+import { BLACK_SCHOLES } from './black-scholes/course';
+import { placed } from './course/types';
 import { HEDGE_STAGES } from './hedging/stages';
 import { LADDERS } from './quiz/ladders';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
@@ -22,7 +24,7 @@ const STORIES = [
   { id: 'volatility', stages: VOL_STAGES },
 ] as const;
 
-/** Stages that draw on a source, and how many quiz questions do. */
+/** Stages and course sections that draw on a source, and how many quiz questions do. */
 export function usesOf(id: SourceId): { stages: readonly Use[]; questions: number } {
   const stages = STORIES.flatMap(({ id: subject, stages: all }) =>
     all.flatMap((s) =>
@@ -35,11 +37,20 @@ export function usesOf(id: SourceId): { stages: readonly Use[]; questions: numbe
         })),
     ),
   );
+  const sections = placed(BLACK_SCHOLES).flatMap(({ section: s }) =>
+    s.sources
+      .filter((r) => r.id === id)
+      .map((r) => ({
+        to: `/learn/${BLACK_SCHOLES.id}/${s.id}`,
+        label: s.title,
+        ...(r.at ? { at: r.at } : {}),
+      })),
+  );
   const questions = Object.values(LADDERS)
     .flat()
     .flatMap((r) => r.questions)
     .filter((q) => q.source.id === id).length;
-  return { stages, questions };
+  return { stages: [...stages, ...sections], questions };
 }
 
 export function SourcesPage() {

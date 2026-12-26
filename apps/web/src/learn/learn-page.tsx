@@ -2,6 +2,8 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 
+import payoff from '@/assets/payoff.webp';
+
 import { HedgeArt, VolArt } from './art';
 import { HEDGE_STAGES } from './hedging/stages';
 import { LADDERS } from './quiz/ladders';
@@ -20,6 +22,14 @@ const QUESTIONS: readonly {
   readonly ask: string;
   readonly go: readonly { readonly to: string; readonly label: string; readonly main?: true }[];
 }[] = [
+  {
+    ask: 'Where does the option formula come from?',
+    go: [
+      { to: '/learn/black-scholes', label: 'Solve it yourself', main: true },
+      { to: '/learn/black-scholes/average', label: 'The price as an average' },
+      { to: '/journeys/option-price', label: 'The story in 3D' },
+    ],
+  },
   {
     ask: 'How many shares hedge an option?',
     go: [
@@ -81,6 +91,25 @@ export function LearnHubPage() {
           </li>
         ))}
       </ul>
+      <Link
+        to="/learn/black-scholes"
+        aria-label="Can you solve Black–Scholes?"
+        className="lilac group mt-6 grid items-center gap-6 overflow-hidden rounded-2xl p-6 sm:p-9 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+      >
+        <span>
+          <span className="display block text-3xl leading-[1.02] sm:text-5xl">
+            Can you solve Black–Scholes?
+          </span>
+          <span className="mt-4 block max-w-lg text-[15px] leading-relaxed text-muted">
+            The centrepiece of Pricing, open early. Derive the formula line by line, check it with
+            your own code, then break it.
+          </span>
+          <span className="mt-6 inline-flex items-center gap-1.5 font-medium">
+            Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </span>
+        </span>
+        <img src={payoff} alt="" className="mx-auto w-full max-w-xs" />
+      </Link>
       <section aria-label="Next subjects" className="mt-14">
         <h2 className="display text-3xl">Next subjects</h2>
         <ul className="mt-4 divide-y divide-line border-y border-line">
