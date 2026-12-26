@@ -37,6 +37,19 @@ centrepiece of the Pricing subject.
 - To add a section: write it, add it to `course.ts` and `outline.ts` (search reads the outline). The
   tests typeset every formula, check every option and open every section.
 
+## The syllabus (`apps/web/src/learn/syllabus/`)
+
+142 topics in 19 parts, from probability to market execution. `/learn/syllabus` lists them all, and
+the bar on `/learn` counts the ones that are open.
+
+- `topics.ts` holds the parts and topics. A topic is open once `LIVE` gives its address.
+- A part is a course in its own folder (`learn/chance/` is part 1). Each finished topic is one `Part`
+  of that course, named exactly as in the syllabus (`1.1 Sets and outcomes`).
+- `part-page.tsx` draws the part's cover and its sections. `syllabus.test.tsx` checks every section
+  of every part and that `LIVE` matches what is built, so add a new part to its list.
+- `course/try.tsx` is the frame for a widget. `course/check-section.ts` is the shared test.
+- Every section needs at least five solved problems and a source.
+
 ## Word meanings (`apps/web/src/words/`)
 
 Selecting a word or short phrase shows a Meaning button. `glossary.ts` is written by hand: a general

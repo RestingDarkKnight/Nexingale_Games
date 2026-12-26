@@ -35,6 +35,12 @@ const HedgingPage = lazy(async () => ({
 const VolatilityPage = lazy(async () => ({
   default: (await import('@/learn/volatility/page')).VolatilityPage,
 }));
+const SyllabusPage = lazy(async () => ({
+  default: (await import('@/learn/syllabus/syllabus-page')).SyllabusPage,
+}));
+const ChancePage = lazy(async () => ({
+  default: (await import('@/learn/chance/page')).ChancePage,
+}));
 const BlackScholesPage = lazy(async () => ({
   default: (await import('@/learn/black-scholes/page')).BlackScholesPage,
 }));
@@ -123,6 +129,23 @@ const router = createHashRouter([
           </Suspense>
         ),
       },
+      {
+        path: '/learn/syllabus',
+        element: (
+          <Suspense>
+            <SyllabusPage />
+          </Suspense>
+        ),
+      },
+      // The syllabus parts: a list of topics and their numbered sections.
+      ...['/learn/chance', '/learn/chance/:section'].map((path) => ({
+        path,
+        element: (
+          <Suspense>
+            <ChancePage />
+          </Suspense>
+        ),
+      })),
       // A course: the cover and its numbered sections.
       ...['/learn/black-scholes', '/learn/black-scholes/:section'].map((path) => ({
         path,

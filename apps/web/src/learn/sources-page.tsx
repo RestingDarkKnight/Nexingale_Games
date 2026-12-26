@@ -8,6 +8,7 @@ import { ORDER_STAGES } from '@/journeys/order/stages';
 import { cn } from '@/lib/utils';
 
 import { BLACK_SCHOLES } from './black-scholes/course';
+import { CHANCE } from './chance/course';
 import { placed } from './course/types';
 import { HEDGE_STAGES } from './hedging/stages';
 import { LADDERS } from './quiz/ladders';
@@ -26,6 +27,7 @@ const STORIES = [
   { link: (s: string) => `/learn/volatility?stage=${s}`, stages: VOL_STAGES },
   { link: (s: string) => stageLink('order-life', s), stages: ORDER_STAGES },
 ] as const;
+const COURSES = [CHANCE, BLACK_SCHOLES];
 
 /** Stages and course sections that draw on a source, and how many quiz questions do. */
 export function usesOf(id: SourceId): { stages: readonly Use[]; questions: number } {
@@ -40,14 +42,16 @@ export function usesOf(id: SourceId): { stages: readonly Use[]; questions: numbe
         })),
     ),
   );
-  const sections = placed(BLACK_SCHOLES).flatMap(({ section: s }) =>
-    s.sources
-      .filter((r) => r.id === id)
-      .map((r) => ({
-        to: `/learn/${BLACK_SCHOLES.id}/${s.id}`,
-        label: s.title,
-        ...(r.at ? { at: r.at } : {}),
-      })),
+  const sections = COURSES.flatMap((c) =>
+    placed(c).flatMap(({ section: s }) =>
+      s.sources
+        .filter((r) => r.id === id)
+        .map((r) => ({
+          to: `/learn/${c.id}/${s.id}`,
+          label: s.title,
+          ...(r.at ? { at: r.at } : {}),
+        })),
+    ),
   );
   const questions = Object.values(LADDERS)
     .flat()

@@ -10,6 +10,8 @@ import { LADDERS } from './quiz/ladders';
 import { cleared, useQuiz } from './quiz/store';
 import { SOURCES, sourceOf, type SourceId } from './sources';
 import { SUBJECTS, type Subject } from './subjects';
+import { Completion } from './syllabus/completion';
+import { PARTS, topicsOf } from './syllabus/topics';
 import { VOL_STAGES } from './volatility/stages';
 
 const booksFor = (id: Subject['id']) =>
@@ -84,7 +86,52 @@ export function LearnHubPage() {
           </Link>
         </p>
       </header>
-      <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+      <section aria-label="The syllabus" className="mt-10 rounded-2xl bg-panel-strong p-6 sm:p-8">
+        <Completion />
+        <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <span className="text-[15px] text-muted">
+            The full path, from probability to market execution.
+          </span>
+          <Link to="/learn/syllabus" className="font-medium text-accent hover:underline">
+            See every topic
+          </Link>
+        </p>
+      </section>
+      <section aria-label="Foundations" className="mt-14">
+        <h2 className="display text-3xl">Foundations</h2>
+        <p className="mt-2 max-w-xl text-[15px] text-muted">
+          The maths under all seven subjects, from the first coin toss.
+        </p>
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {PARTS.filter((p) => p.shelf === 'foundations').map((p) => {
+            const all = topicsOf(p);
+            const live = all.filter((t) => t.to).length;
+            const row = (
+              <>
+                <span className="display min-w-0 flex-1 text-xl sm:text-2xl">{p.name}</span>
+                <span className="num shrink-0 text-xs text-muted">
+                  {live > 0 ? `${live}/${all.length} topics` : 'Soon'}
+                </span>
+              </>
+            );
+            return (
+              <li key={p.id}>
+                {live > 0 ? (
+                  <Link
+                    to={`/learn/${p.id}`}
+                    className="flex items-baseline gap-4 py-4 hover:text-accent"
+                  >
+                    {row}
+                  </Link>
+                ) : (
+                  <span className="flex items-baseline gap-4 py-4 text-muted">{row}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <ul className="mt-14 grid gap-6 lg:grid-cols-2">
         {live.map((s) => (
           <li key={s.id}>
             <LiveCard s={s} />

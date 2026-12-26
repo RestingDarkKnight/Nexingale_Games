@@ -7,6 +7,7 @@ import { JOURNEYS, optionLink, stageLink } from '@/journeys/catalog';
 import { OUTLINE } from '@/learn/black-scholes/outline';
 import { HEDGE_STAGES } from '@/learn/hedging/stages';
 import { SUBJECTS } from '@/learn/subjects';
+import { TOPICS as SYLLABUS } from '@/learn/syllabus/topics';
 import { VOL_STAGES } from '@/learn/volatility/stages';
 import { BREAKDOWNS } from '@/research/papers';
 
@@ -109,6 +110,19 @@ function index(): readonly (SearchHit & { readonly text: string })[] {
       to: `/learn/black-scholes/${id}`,
       text: `${title} Black–Scholes Black Scholes derivation pricing`,
     })),
+    ...SYLLABUS.flatMap((t) =>
+      t.to
+        ? [
+            {
+              kind: 'Subject' as const,
+              title: t.name,
+              detail: `Syllabus ${t.n}`,
+              to: t.to,
+              text: `${t.name} ${t.part.name} syllabus`,
+            },
+          ]
+        : [],
+    ),
     ...ROLE_TRACKS.map((t) => ({
       kind: 'Track' as const,
       title: t.name,
