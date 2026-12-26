@@ -141,6 +141,13 @@ export const LIVE: Readonly<Record<string, string>> = {
   '16.3': '/learn/crowds-course/herding',
   '16.4': '/learn/crowds-course/crashes',
   '16.5': '/learn/crowds-course/against',
+  '17.1': '/learn/book/organised',
+  '17.2': '/learn/book/orders',
+  '17.3': '/learn/book/real-books',
+  '17.4': '/learn/book/queues',
+  '17.5': '/learn/book/order-flow',
+  '17.6': '/learn/book/limit',
+  '17.7': '/learn/book/simulate',
   '10.4': '/learn/black-scholes',
 };
 
