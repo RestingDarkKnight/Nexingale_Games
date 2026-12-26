@@ -1,6 +1,8 @@
 /** Part 1 of the syllabus. Each finished topic is one part here, named as in the syllabus. */
 import type { Course } from '../course/types';
 
+import { COUNTING } from './topics/counting';
+import { RULES } from './topics/rules';
 import { SETS } from './topics/sets';
 
 export const CHANCE: Course = {
@@ -11,6 +13,16 @@ export const CHANCE: Course = {
       name: '1.1 Sets and outcomes',
       blurb: 'Say what can happen before you ask how likely it is.',
       sections: SETS,
+    },
+    {
+      name: '1.2 The rules of probability',
+      blurb: 'Three axioms, and everything that follows from them.',
+      sections: RULES,
+    },
+    {
+      name: '1.3 Counting',
+      blurb: 'How many ways, with and without order.',
+      sections: COUNTING,
     },
   ],
 };

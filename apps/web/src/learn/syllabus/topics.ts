@@ -18,6 +18,8 @@ export interface SyllabusPart {
 export const LIVE: Readonly<Record<string, string>> = {
   '0.1': '/learn/black-scholes',
   '1.1': '/learn/chance/experiments',
+  '1.2': '/learn/chance/axioms',
+  '1.3': '/learn/chance/ordered',
   '10.4': '/learn/black-scholes',
 };
 
