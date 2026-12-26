@@ -8,6 +8,7 @@ import { SEVERAL_VARIABLES_QUIZ } from '../several-variables/quiz';
 import { LIMITS_QUIZ } from '../limits/quiz';
 import { DATA_QUIZ } from '../data/quiz';
 import { PROCESSES_QUIZ } from '../processes/quiz';
+import { RIGOUR_QUIZ } from '../rigour/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -748,6 +749,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
   limits: LIMITS_QUIZ,
   data: DATA_QUIZ,
   processes: PROCESSES_QUIZ,
+  rigour: RIGOUR_QUIZ,
 };
 
 export const QUESTIONS = new Map(

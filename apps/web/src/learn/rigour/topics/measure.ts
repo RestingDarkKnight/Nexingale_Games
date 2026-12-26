@@ -1,0 +1,235 @@
+/** 7.1 Measures and sigma-algebras and 7.2 expectation as an integral. */
+import type { Section } from '../../course/types';
+
+const t = String.raw;
+
+const measures: Section = {
+  id: 'measures',
+  title: 'Zero is not impossible',
+  plain:
+    'Throw a dart at a line. Every single point has chance zero, and yet the dart lands somewhere. Naive rules break down here. Measure theory repairs them by saying exactly which sets get a chance, and how those chances add.',
+  sources: [
+    { id: 'manjunath', at: 'ch. 1, sections 1 to 3' },
+    { id: 'shreve-2', at: '1.1' },
+  ],
+  blocks: [
+    {
+      kind: 'definition',
+      term: 'Sigma-algebra and probability measure',
+      lines: [
+        t`A sigma-algebra $\mathcal F$ on $\Omega$ is a collection of subsets that contains $\Omega$, contains the complement of each of its members, and contains every union of countably many of them. Its members are the events.`,
+        t`A probability measure $P$ gives each event a number in $[0,1]$, with $P(\Omega)=1$, and for events $A_1,A_2,\dots$ that do not overlap`,
+        { tex: t`P\Big(\bigcup_{i=1}^\infty A_i\Big)=\sum_{i=1}^\infty P(A_i)` },
+      ],
+    },
+    {
+      kind: 'text',
+      lines: [
+        t`Why countably many? With finitely many you could never take a limit, and events such as “the price ever reaches $100$” are limits. With all unions allowed, the interval $[0,1]$, as a union of single points with chance $0$, would have chance $0$. Countable is the right middle.`,
+        t`Why not simply give every subset a chance? For length on $[0,1]$ it cannot be done. Vitali built a set in 1905 for which any value leads to a contradiction. So we keep to the Borel sets: everything you can make from intervals with countably many steps. You will never meet a set outside them by accident.`,
+      ],
+    },
+    {
+      kind: 'derive',
+      id: 'continuity',
+      title: 'Chances of limits',
+      steps: [
+        {
+          say: t`Let $A_1\subset A_2\subset\dots$ grow towards $A=\bigcup A_n$. Cut $A$ into rings that do not overlap.`,
+          tex: t`B_1=A_1,\quad B_n=A_n\setminus A_{n-1}`,
+        },
+        {
+          say: 'Countable adding gives',
+          tex: t`P(A)=\sum_{i=1}^\infty P(B_i)=\lim_{n\to\infty}\sum_{i=1}^nP(B_i)`,
+        },
+        {
+          say: t`The first $n$ rings make up exactly $A_n$.`,
+          tex: t`P(A)=\lim_{n\to\infty}P(A_n)`,
+          ask: {
+            prompt: t`What is $\sum_{i=1}^nP(B_i)$?`,
+            options: [
+              { tex: t`P(A_n)` },
+              { tex: t`nP(A_n)`, no: 'The rings do not overlap, so nothing is counted twice.' },
+              { tex: t`P(A)`, no: 'Only after infinitely many.' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      kind: 'example',
+      title: 'Example: chance zero, and still possible',
+      ask: [
+        t`Pick $U$ evenly on $[0,1]$. Find the chance that $U$ is one given number, that it is a fraction, and that it is not.`,
+      ],
+      work: [
+        t`$\{x\}$ lies in intervals as short as you like, so $P(U=x)=0$. The fractions can be listed, so their chance is a countable sum of zeros: $0$. So $U$ is irrational with probability one, although fractions are everywhere.`,
+        t`An event with chance one is said to happen almost surely. Two variables that differ only on a set of chance zero are treated as equal.`,
+      ],
+    },
+    { kind: 'widget', id: 'cantor' },
+    {
+      kind: 'example',
+      title: 'Example: one number holds every coin toss',
+      ask: [t`Where can you find a probability space for infinitely many coin tosses?`],
+      work: [
+        t`Write $U$ in binary: $0.d_1d_2d_3\dots$ Each digit is $0$ or $1$ with chance $\tfrac12$, and they are independent. A single even number contains a whole infinite sequence. From it you can make any number of random variables, and in the end a whole path of a share.`,
+      ],
+    },
+  ],
+  problems: [
+    {
+      ask: [t`List the smallest sigma-algebra on $\{1,2,3,4,5,6\}$ that contains $\{2,4,6\}$.`],
+      work: [
+        t`$\varnothing,\ \{2,4,6\},\ \{1,3,5\},\ \Omega$. It is what someone knows who is told only whether the roll is even.`,
+      ],
+    },
+    {
+      ask: [
+        t`Show that if $P(A_i)=1$ for $i=1,2,\dots$ then all of them happen at once with probability one.`,
+      ],
+      work: [
+        t`The complements have chance $0$, and so has their countable union. The complement of that union is “all happen”. For uncountably many events it can fail: “$U\ne x$” has chance one for each $x$.`,
+      ],
+    },
+    {
+      ask: [
+        t`Toss a fair coin for ever. Show that the chance of never seeing heads is $0$, with the limit rule.`,
+      ],
+      work: [
+        t`The events “no heads in the first $n$” shrink, with chances $2^{-n}\to0$. (For shrinking events use the rule on the complements.)`,
+      ],
+    },
+    {
+      ask: [t`Can a sigma-algebra on a finite set have exactly $6$ members?`],
+      work: [t`No. It is generated by a partition into $k$ blocks and has $2^k$ members.`],
+    },
+    {
+      ask: [t`Is there a way to pick a whole number $1,2,3,\dots$ evenly at random?`],
+      work: [
+        t`No. If each has chance $c$, the total is $0$ for $c=0$ and infinite for $c>0$, never one.`,
+      ],
+    },
+  ],
+};
+
+const integral: Section = {
+  id: 'integral',
+  title: 'Adding up from the side',
+  plain:
+    'The integral from school cuts the ground into strips. The one used in probability cuts the height into layers, and asks how much ground lies under each layer. It works for any kind of variable, and it tells you when a limit may be moved inside a mean.',
+  sources: [
+    { id: 'manjunath', at: 'ch. 1, section 6' },
+    { id: 'shreve-2', at: '1.3 to 1.5' },
+  ],
+  blocks: [
+    {
+      kind: 'definition',
+      term: 'Expectation as an integral',
+      lines: [
+        t`$X$ is a random variable if $\{X\le x\}$ is an event for every $x$. If $X$ takes finitely many values $x_i$, then $\E X=\sum x_iP(X=x_i)$.`,
+        t`For $X\ge0$, $\E X$ is the largest value (the supremum) that simple variables below $X$ can reach. For general $X$, split it into positive and negative parts, $\E X=\E X^+-\E X^-$, if both are finite.`,
+        { tex: t`\E X=\int_\Omega X\,dP` },
+      ],
+    },
+    { kind: 'widget', id: 'layers' },
+    {
+      kind: 'text',
+      lines: [
+        t`Now discrete, continuous and mixed variables are one thing. An option payoff that is $0$ with chance $0.6$ and otherwise continuous needs no special treatment. To prove something about all variables, prove it for indicators, extend it to simple ones by linearity, to positive ones by limits, and to all by subtraction. This is called the standard machine. For example it shows $\E[g(X)]=\int g(x)f(x)\,dx$.`,
+      ],
+    },
+    { kind: 'head', title: 'May the limit go inside?' },
+    {
+      kind: 'example',
+      title: 'Example: a limit that leaks',
+      ask: [
+        t`Let $X_n=n$ if $U<\tfrac1n$ and $0$ otherwise. Compare $\lim\E X_n$ with $\E[\lim X_n]$.`,
+      ],
+      work: [
+        t`$\E X_n=1$ for each $n$. But for any $U>0$, $X_n=0$ as soon as $n>\tfrac1U$. So $\lim X_n=0$ and its mean is $0$. The mass escaped upwards through an ever thinner chimney. The doubling strategy of topic 6.5 is the same thing.`,
+      ],
+    },
+    {
+      kind: 'result',
+      title: 'Three convergence theorems',
+      lines: [
+        t`Let $X_n\to X$ almost surely.`,
+        t`Monotone: if $0\le X_1\le X_2\le\dots$, then $\E X_n\to\E X$.`,
+        t`Dominated: if $|X_n|\le Y$ for all $n$, with $\E Y$ finite, then $\E X_n\to\E X$.`,
+        t`Fatou: if $X_n\ge0$, then $\E X\le\liminf\E X_n$. Mass can be lost in the limit, never gained.`,
+      ],
+    },
+    {
+      kind: 'derive',
+      id: 'pathwise-delta',
+      title: 'Delta by moving a derivative inside',
+      steps: [
+        {
+          say: t`A call is worth $V(s)=e^{-rT}\,\E[(sG-K)^+]$ with $G=S_T/S_0$, which does not depend on $s$. We want $V'(s)$, the limit for small $h$ of`,
+          tex: t`e^{-rT}\,\E\!\left[\frac{((s+h)G-K)^+-(sG-K)^+}h\right]`,
+        },
+        {
+          say: t`Inside, for almost every outcome, the quotient has a limit.`,
+          tex: t`\to\;G\,\mathbf1_{sG>K}`,
+          ask: {
+            prompt: t`What is the slope of $(sG-K)^+$ in $s$?`,
+            options: [
+              { tex: t`G\text{ if }sG>K\text{, else }0` },
+              { tex: t`1\text{ if }sG>K\text{, else }0`, no: t`$s$ is multiplied by $G$.` },
+              { tex: t`S_T\text{ if }sG>K`, no: t`That is $s$ times too large.` },
+            ],
+          },
+        },
+        {
+          say: t`May the limit go inside? The quotient is never larger than $G$, and $\E G$ is finite. Dominated convergence says yes. (The one point $sG=K$ has chance zero.)`,
+          tex: t`\Delta=e^{-rT}\,\E\!\left[\tfrac{S_T}{S_0}\,\mathbf1_{S_T>K}\right]=N(d_1)`,
+        },
+        {
+          say: t`For a digital option, which pays $1$ if $S_T>K$, the same step gives $0$, which is plainly wrong.`,
+          tex: t`\left|\frac{\mathbf1_{(s+h)G>K}-\mathbf1_{sG>K}}h\right|\text{ can be }\frac1h`,
+          why: t`No fixed $Y$ lies above all the quotients, so the theorem does not apply. This is a real bug in real systems: the simulated delta of a digital by this method is always zero.`,
+        },
+      ],
+    },
+  ],
+  problems: [
+    {
+      ask: [
+        t`Let $f=1$ on the fractions in $[0,1]$ and $0$ elsewhere. Find the integral. Why does the school integral fail?`,
+      ],
+      work: [
+        t`$0$, since $f=0$ almost everywhere. In every strip, however thin, $f$ takes both values, so the upper sums are $1$ and the lower ones $0$.`,
+      ],
+    },
+    {
+      ask: [
+        t`Show by monotone convergence that for $X\ge0$ with whole values $\E X=\sum_{k\ge1}P(X\ge k)$.`,
+      ],
+      work: [
+        t`$X=\sum_{k\ge1}\mathbf1_{X\ge k}$. The partial sums grow to $X$, so the mean may be taken term by term.`,
+      ],
+    },
+    {
+      ask: [t`$X_n\to X$ almost surely and $0\le X_n\le100$ always. Do the means converge?`],
+      work: [
+        t`Yes: take $Y=100$ in the dominated theorem. A put, whose payoff is at most $K$, is safe in this way. A call is not, by itself.`,
+      ],
+    },
+    {
+      ask: [t`Find $\lim_{n\to\infty}\int_0^1\tfrac{nx}{1+n^2x^2}\,dx$.`],
+      work: [
+        t`The integrand goes to $0$ for each $x$ and is at most $\tfrac12$. So the limit is $0$. Direct: $\tfrac{\ln(1+n^2)}{2n}\to0$.`,
+      ],
+    },
+    {
+      ask: [t`A profit $X$ has $\E X^+=\infty$ and $\E X^-=\infty$. What is $\E X$?`],
+      work: [
+        t`It is not defined. The average of a long run does not settle. The Cauchy distribution is an example.`,
+      ],
+    },
+  ],
+};
+
+export const MEASURES: readonly Section[] = [measures];
+export const INTEGRAL: readonly Section[] = [integral];
