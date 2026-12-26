@@ -10,6 +10,7 @@ import { DATA_QUIZ } from '../data/quiz';
 import { PROCESSES_QUIZ } from '../processes/quiz';
 import { RIGOUR_QUIZ } from '../rigour/quiz';
 import { ITO_QUIZ } from '../ito/quiz';
+import { CONTRACTS_QUIZ } from '../contracts/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -752,6 +753,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
   processes: PROCESSES_QUIZ,
   rigour: RIGOUR_QUIZ,
   ito: ITO_QUIZ,
+  contracts: CONTRACTS_QUIZ,
 };
 
 export const QUESTIONS = new Map(

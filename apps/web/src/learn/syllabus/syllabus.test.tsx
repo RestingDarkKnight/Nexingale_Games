@@ -28,6 +28,9 @@ import { WIDGETS as RIGOUR_WIDGETS } from '../rigour/widgets';
 import { ITO } from '../ito/course';
 import { ItoPage } from '../ito/page';
 import { WIDGETS as ITO_WIDGETS } from '../ito/widgets';
+import { CONTRACTS } from '../contracts/course';
+import { ContractsPage } from '../contracts/page';
+import { WIDGETS as CONTRACTS_WIDGETS } from '../contracts/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -38,6 +41,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: CONTRACTS, widgets: CONTRACTS_WIDGETS, page: <ContractsPage /> },
   { course: ITO, widgets: ITO_WIDGETS, page: <ItoPage /> },
   { course: RIGOUR, widgets: RIGOUR_WIDGETS, page: <RigourPage /> },
   { course: PROCESSES, widgets: PROCESSES_WIDGETS, page: <ProcessesPage /> },
