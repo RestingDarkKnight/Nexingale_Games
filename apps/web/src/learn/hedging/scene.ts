@@ -121,7 +121,7 @@ export class HedgeScene extends Stage3D<HedgeParams> {
     );
   }
 
-  /** Gains in blue, losses in the accent colour, both paler near zero. */
+  /** Gains in teal, losses in the accent colour, both paler near zero. */
   #tint(c: THREE.Color, profit: number, full: number): void {
     const w = clamp(Math.abs(profit) / full, 0, 1);
     c.copy(this.colors.ink).lerp(

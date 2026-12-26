@@ -57,7 +57,7 @@ export const HEDGE_STAGES: readonly Stage[] = [
     name: 'The worry',
     title: 'You own the risk',
     text: 'You hold 100 shares at ₹100. If the price drops ₹10, you lose ₹1,000. You did not choose that number. It came with the shares.',
-    points: ['Blue is profit, plum is loss.', 'The cut shows where you stand.'],
+    points: ['Teal is profit, violet is loss.', 'The cut shows where you stand.'],
     math: 'profit = N·(S − S₀)',
     mathWords:
       'Your profit is the number of shares, N, times how far the price S has moved from today’s S₀.',
@@ -213,7 +213,7 @@ export const HEDGE_STAGES: readonly Stage[] = [
     name: 'Keep adjusting',
     title: 'Chase the slope',
     text: 'The price moves, so the slope moves, so your hedge is stale. Buy more shares as the price climbs, sell as it falls. This is dynamic hedging.',
-    points: ['Blue on the floor: the share price.', 'The plum wall: shares you hold.'],
+    points: ['Teal on the floor: the share price.', 'The violet wall: shares you hold.'],
     math: 'trade = Δ(today) − Δ(last time)',
     mathWords: 'Each time you look, you trade only the change in delta since you last looked.',
     wrong: {
@@ -414,7 +414,7 @@ export const HEDGE_STAGES: readonly Stage[] = [
     name: 'Set it once',
     title: 'Fight options with options',
     text: 'Shares are straight lines, so they never match a curve. Other options bend too. Buy a few at the right strikes, then leave them alone, even through a jump.',
-    points: ['Blue: what you owe in three months.', 'Plum: your hedge, one bend per option.'],
+    points: ['Teal: what you owe in three months.', 'Violet: your hedge, one bend per option.'],
     math: 'min over hedges of max |target − hedge|',
     mathWords:
       'Among all hedges you could set once, take the one whose biggest miss, at any price, is smallest.',
@@ -509,7 +509,7 @@ export const HEDGE_STAGES: readonly Stage[] = [
     name: 'Let it learn',
     title: 'Doing nothing pays',
     text: 'With costs, no neat formula says when to trade. So let a program practise on thousands of futures and keep what works. It learns to sit still until the hedge is far off.',
-    points: ['Plum: leave the hedge alone.', 'Blue: trade, but only to the edge.'],
+    points: ['Violet: leave the hedge alone.', 'Teal: trade, but only to the edge.'],
     math: 'min over networks of ρ(−payoff + trades − costs)',
     mathWords:
       'Try many trading rules, written as a small neural network, and keep the one whose bad outcomes, measured by ρ, are least bad.',
