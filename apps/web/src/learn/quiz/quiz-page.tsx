@@ -22,8 +22,9 @@ const newSeed = () => Math.floor(Math.random() * 1e9);
 const isLadder = (id: string | undefined): id is LadderId => id !== undefined && id in LADDERS;
 /** A subject explains itself in a story with stages; a syllabus part has a page for each section. */
 const partOf = (id: LadderId) => PARTS.find((p) => p.id === id);
+const isStory = (id: LadderId) => id === 'hedging' || id === 'volatility';
 const linkTo = (id: LadderId, stage: string) =>
-  partOf(id) ? `/learn/${id}/${stage}` : `/learn/${id}?stage=${stage}`;
+  !isStory(id) ? `/learn/${id}/${stage}` : `/learn/${id}?stage=${stage}`;
 
 /** Reads "₹300", "−5", "1.5%" or "1/4". A percent sign is dropped where the question asks for percent. */
 export function isCorrect(raw: string, q: Numeric): boolean {
@@ -157,7 +158,7 @@ function Ladder({ id }: { id: LadderId }) {
       {cleared(quiz, id) === rungs.length && (
         <p className="mt-6 text-[15px]">
           Ladder cleared.
-          {!partOf(id) && (
+          {isStory(id) && (
             <>
               {' '}
               The badge is in your{' '}
@@ -406,7 +407,7 @@ function Ask({
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
               <SourceTags refs={[q.source]} />
               <Link to={linkTo(id, q.stage)} className="text-sm text-accent hover:underline">
-                {partOf(id) ? 'Read the section' : 'See it in the story'}
+                {!isStory(id) ? 'Read the section' : 'See it in the story'}
               </Link>
             </div>
           </div>

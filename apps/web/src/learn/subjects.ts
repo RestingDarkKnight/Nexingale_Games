@@ -75,7 +75,7 @@ export const SUBJECTS: readonly Subject[] = [
     ask: 'Can I put it all together?',
     instrument: 'One trade, end to end',
     replay: 'Problems that need two books at once',
-    live: false,
+    live: true,
   },
 ];
 

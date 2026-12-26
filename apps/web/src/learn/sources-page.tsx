@@ -30,6 +30,7 @@ import { MACHINES } from './machines/course';
 import { CROWDS } from './crowds-course/course';
 import { BOOK } from './book/course';
 import { EXECUTION } from './execution/course';
+import { MIXED } from './mixed/course';
 import { SEVERAL_VARIABLES } from './several-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
@@ -67,6 +68,7 @@ const COURSES = [
   CROWDS,
   BOOK,
   EXECUTION,
+  MIXED,
   BLACK_SCHOLES,
 ];
 

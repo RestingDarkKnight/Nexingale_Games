@@ -20,6 +20,7 @@ import { MACHINES_QUIZ } from '../machines/quiz';
 import { CROWDS_QUIZ } from '../crowds-course/quiz';
 import { BOOK_QUIZ } from '../book/quiz';
 import { EXECUTION_QUIZ } from '../execution/quiz';
+import { MIXED_QUIZ } from '../mixed/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -772,6 +773,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
   'crowds-course': CROWDS_QUIZ,
   book: BOOK_QUIZ,
   execution: EXECUTION_QUIZ,
+  mixed: MIXED_QUIZ,
 };
 
 export const QUESTIONS = new Map(

@@ -93,6 +93,7 @@ const PART_PAGES = [
     lazy(async () => ({ default: (await import('@/learn/crowds-course/page')).CrowdsCoursePage })),
   ],
   ['book', lazy(async () => ({ default: (await import('@/learn/book/page')).BookPage }))],
+  ['mixed', lazy(async () => ({ default: (await import('@/learn/mixed/page')).MixedPage }))],
   [
     'execution',
     lazy(async () => ({ default: (await import('@/learn/execution/page')).ExecutionPage })),

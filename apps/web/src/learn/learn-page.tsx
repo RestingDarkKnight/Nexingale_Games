@@ -72,8 +72,7 @@ const QUESTIONS: readonly {
 ];
 
 export function LearnHubPage() {
-  const live = SUBJECTS.filter((s) => s.live);
-  const later = SUBJECTS.filter((s) => !s.live);
+  const stories = SUBJECTS.filter((s) => isBuilt(s.id));
   return (
     <div className="pt-8 sm:pt-12">
       <header>
@@ -132,7 +131,7 @@ export function LearnHubPage() {
         </ul>
       </section>
       <ul className="mt-14 grid gap-6 lg:grid-cols-2">
-        {live.map((s) => (
+        {stories.map((s) => (
           <li key={s.id}>
             <LiveCard s={s} />
           </li>
@@ -148,8 +147,8 @@ export function LearnHubPage() {
             Can you solve Black–Scholes?
           </span>
           <span className="mt-4 block max-w-lg text-[15px] leading-relaxed text-muted">
-            The centrepiece of Pricing, open early. Derive the formula line by line, check it with
-            your own code, then break it.
+            The centrepiece of Pricing. Derive the formula line by line, check it with your own
+            code, then break it.
           </span>
           <span className="mt-6 inline-flex items-center gap-1.5 font-medium">
             Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -157,24 +156,51 @@ export function LearnHubPage() {
         </span>
         <img src={payoff} alt="" className="mx-auto w-full max-w-xs" />
       </Link>
-      <section aria-label="Next subjects" className="mt-14">
-        <h2 className="display text-3xl">Next subjects</h2>
+      <Link
+        to="/learn/mixed"
+        aria-label="One trade, end to end"
+        data-slot="card"
+        className="group mt-6 flex flex-wrap items-center gap-x-10 gap-y-5 rounded-2xl border border-line bg-card p-6 hover:border-accent sm:p-9"
+      >
+        <span className="min-w-0 flex-1 basis-80">
+          <span className="display block text-3xl sm:text-5xl">One trade, end to end</span>
+          <span className="mt-4 block max-w-lg text-[15px] leading-relaxed text-muted">
+            The last subject mixes the other six. Take one idea from the first thought to the
+            verdict, then live your plan two thousand times.
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-1.5 text-accent">
+          Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      </Link>
+      <section aria-label="Courses by subject" className="mt-14">
+        <h2 className="display text-3xl">Courses by subject</h2>
         <ul className="mt-4 divide-y divide-line border-y border-line">
-          {later.map((s) => (
+          {SUBJECTS.filter((s) => s.id !== 'mixed').map((s) => (
             <li
               key={s.id}
-              aria-label={`${s.name} (soon)`}
-              className="grid gap-1 py-4 sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+              aria-label={s.name}
+              className="grid gap-2 py-5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6"
             >
               <span className="display text-2xl">{s.name}</span>
-              <span className="text-[15px] text-muted">
-                {s.blurb}{' '}
-                {booksFor(s.id).length > 0 &&
-                  `From ${booksFor(s.id)
-                    .map((b) => sourceOf(b).short)
-                    .join(', ')}.`}
-              </span>
-              <span className="num text-xs text-muted">Soon</span>
+              <div>
+                <p className="text-[15px] text-muted">{s.blurb}</p>
+                <ul className="mt-2 space-y-1.5">
+                  {PARTS.filter((p) => p.shelf === s.id && p.n > 0).map((p) => (
+                    <li key={p.id}>
+                      <Link
+                        to={`/learn/${p.id}`}
+                        className="flex items-baseline gap-4 py-0.5 hover:text-accent"
+                      >
+                        <span className="min-w-0 flex-1 font-medium">{p.name}</span>
+                        <span className="num shrink-0 text-xs text-muted">
+                          {p.topics.length} topics
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ul>
