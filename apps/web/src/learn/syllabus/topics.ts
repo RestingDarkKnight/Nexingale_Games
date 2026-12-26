@@ -35,6 +35,11 @@ export const LIVE: Readonly<Record<string, string>> = {
   '3.4': '/learn/several-variables/covariance-matrix',
   '3.5': '/learn/several-variables/moment-generating',
   '3.6': '/learn/several-variables/copula',
+  '4.1': '/learn/limits/chebyshev',
+  '4.2': '/learn/limits/convergence',
+  '4.3': '/learn/limits/large-numbers',
+  '4.4': '/learn/limits/central-limit',
+  '4.5': '/learn/limits/power-law',
   '10.4': '/learn/black-scholes',
 };
 
