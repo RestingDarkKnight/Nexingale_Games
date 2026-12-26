@@ -187,7 +187,7 @@ export const SOURCES = {
     year: 2015,
     kind: 'book',
     url: 'https://doi.org/10.1007/978-1-4939-2614-5',
-    subjects: ['foundations'],
+    subjects: ['foundations', 'mixed'],
   },
   manjunath: {
     title: 'Probability theory',
@@ -348,15 +348,6 @@ export const SOURCES = {
     kind: 'paper',
     url: doi('10.21314/JOR.2001.041'),
     subjects: ['order-book'],
-  },
-  ruppert: {
-    title: 'Statistics and Data Analysis for Financial Engineering, 2nd edition',
-    short: 'Ruppert & Matteson',
-    authors: 'David Ruppert, David S. Matteson',
-    year: 2015,
-    kind: 'book',
-    url: doi('10.1007/978-1-4939-2614-5'),
-    subjects: ['foundations', 'mixed'],
   },
   markowitz: {
     title: 'Portfolio Selection',
