@@ -61,6 +61,10 @@ const PART_PAGES = [
   ],
   ['limits', lazy(async () => ({ default: (await import('@/learn/limits/page')).LimitsPage }))],
   ['data', lazy(async () => ({ default: (await import('@/learn/data/page')).DataPage }))],
+  [
+    'processes',
+    lazy(async () => ({ default: (await import('@/learn/processes/page')).ProcessesPage })),
+  ],
 ] as const;
 
 const BlackScholesPage = lazy(async () => ({
