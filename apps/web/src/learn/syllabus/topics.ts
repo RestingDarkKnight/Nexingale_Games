@@ -20,6 +20,9 @@ export const LIVE: Readonly<Record<string, string>> = {
   '1.1': '/learn/chance/experiments',
   '1.2': '/learn/chance/axioms',
   '1.3': '/learn/chance/ordered',
+  '1.4': '/learn/chance/given',
+  '1.5': '/learn/chance/bayes',
+  '1.6': '/learn/chance/first-step',
   '10.4': '/learn/black-scholes',
 };
 
