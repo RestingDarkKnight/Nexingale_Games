@@ -29,7 +29,7 @@ export function HomePage({ track }: { track: Track }) {
 
 /** Old links (/?track=prep) land on the right list. */
 export function TrackRedirect({ track }: { track: Track }) {
-  return <Navigate to={`/${track}`} replace />;
+  return <Navigate to={track === 'play' ? '/games' : '/prep'} replace />;
 }
 
 function Hub({ track }: { track: Track }) {

@@ -28,7 +28,7 @@ describe('Prep hub', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Interview Prep' })).toBeInTheDocument();
     const tracks = screen.getByRole('region', { name: 'Role tracks' });
     for (const n of ['Quant Trader', 'Quant Researcher', 'Quant Developer'])
-      expect(within(tracks).getByRole('link', { name: n })).toBeInTheDocument();
+      expect(within(tracks).getByRole('link', { name: new RegExp(n) })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Research Lab/ })).toHaveAttribute(
       'href',
       '/prep/research',

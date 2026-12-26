@@ -21,6 +21,7 @@ export * as priceGuess from './games/price-guess';
 export * as dailyNumber from './games/daily-number';
 export * as puzzles from './puzzles';
 export * as guesstimate from './games/guesstimate';
+export * as riverRail from './games/river-rail';
 
 /**
  * Package version, bumped whenever any game's replay output could change (architecture/03 §9).

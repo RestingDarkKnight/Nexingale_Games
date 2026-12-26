@@ -189,7 +189,7 @@ export function PaperPage() {
         className="mt-6 grid overflow-hidden rounded-2xl border border-line bg-card sm:grid-cols-[1fr_200px]"
       >
         <div className="p-6">
-          <p className="display text-2xl leading-snug">{b.oneLine}</p>
+          <p className="text-2xl leading-snug font-medium">{b.oneLine}</p>
           <p className="mt-3 text-sm text-muted">
             <span className="font-medium text-fg">Why it matters. </span>
             {b.why}
@@ -255,7 +255,8 @@ export function PaperPage() {
   );
 }
 
-function CheckCard({ paperId, index, c }: { paperId: string; index: number; c: CheckQ }) {
+/** One typed check. `paperId` is its key in the check store (journeys use `journey:<id>`). */
+export function CheckCard({ paperId, index, c }: { paperId: string; index: number; c: CheckQ }) {
   const { research, solve } = useResearch();
   const already = research.solved[paperId]?.includes(index) ?? false;
   const [value, setValue] = useState('');

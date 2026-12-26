@@ -1,11 +1,11 @@
-import { ArrowLeft, Bookmark, ChevronDown, Clock, GraduationCap, Play } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useState, type ReactNode } from 'react';
+import { ArrowLeft, Bookmark, ChevronDown, GraduationCap } from 'lucide-react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
-import { GameArt } from '@/components/art/game-art';
+import { GAME_OBJECT, ROLL_KINDS } from '@/components/roll/kinds';
+import { Beam, Roll, RollStop } from '@/components/roll/roll';
 import { Button } from '@/components/ui/button';
-import { Eyebrow, Panel } from '@/components/ui/panel';
+import { Eyebrow } from '@/components/ui/panel';
 import { GUIDE_TEXT, guideFor } from '@/content/guides';
 import { useBookmarks } from '@/lib/bookmarks';
 import type { GameInfo } from '@/lib/games';
@@ -108,11 +108,7 @@ export function Setup({
       : []),
     {
       label: 'Duration',
-      value: (
-        <span className="inline-flex items-center gap-1">
-          <Clock className="h-3 w-3" aria-hidden /> {game.minutes}
-        </span>
-      ),
+      value: game.minutes,
     },
     { label: best?.label ?? 'Your best', value: best ? best.value : '–' },
     { label: 'Played', value: record ? `${record.plays}×` : '0×' },
@@ -123,157 +119,188 @@ export function Setup({
   // jsdom has no matchMedia; read it defensively.
   const mm = (window as { matchMedia?: Window['matchMedia'] }).matchMedia;
   const wide = mm ? mm('(min-width: 1024px)').matches : false;
-  const controls = (
-    <>
-      {options}
-      <div className="num rounded-xl border border-line bg-well p-3 text-xs leading-relaxed text-muted">
-        {summary}
-      </div>
-    </>
-  );
-  const start = (
-    <Button variant="primary" size="lg" shine className="w-full" onClick={onStart}>
-      <Play className="h-4 w-4" /> {startLabel}
-    </Button>
-  );
+  const kind = GAME_OBJECT[game.id] ?? 'coin';
+  const lines = nameLines(game.name);
+  // Sized so the longest line fills its half of the screen (the whole width on phones).
+  const longest = Math.max(...lines.map((w) => w.length), 5);
+  const size = {
+    '--name': `${Math.min(7.4, 50 / longest).toFixed(2)}vw`,
+    '--name-sm': `${Math.min(16, 104 / longest).toFixed(2)}vw`,
+  } as CSSProperties;
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="pt-8">
-      <div className="flex items-center justify-between">
-        <Link
-          to={game.tracks.includes('play') ? '/play' : '/prep'}
-          className="inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
-        >
-          <ArrowLeft className="h-4 w-4" /> Games
-        </Link>
-        <button
-          type="button"
-          aria-pressed={isSaved}
-          onClick={() => {
-            toggleSaved(game.id);
-          }}
-          className={cn(
-            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs transition-colors',
-            isSaved
-              ? 'border-accent/40 bg-accent/10 text-accent'
-              : 'border-line text-muted hover:text-fg',
-          )}
-        >
-          <Bookmark className={cn('h-3.5 w-3.5', isSaved && 'fill-current')} />
-          {isSaved ? 'Saved' : 'Save'}
-        </button>
-      </div>
+    <Roll
+      kind={kind}
+      className="full-bleed -mb-10 grid grid-cols-[minmax(0,1fr)] md:-mb-16 md:min-h-[calc(100svh-4.5rem)] md:grid-cols-2"
+    >
       <section
         aria-label="About this game"
         data-tone={tone}
-        className="mt-5 grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-[1fr_minmax(0,20rem)]"
-        data-slot="card"
+        className="relative flex flex-col px-4 pt-3 pb-8 md:px-[7.2%] md:pb-10"
       >
-        <div className="flex flex-col justify-center p-6 sm:p-8">
+        <Beam />
+        <Link
+          to="/games"
+          className="relative z-10 inline-flex min-h-11 items-center gap-1 self-start text-sm text-muted hover:text-fg"
+        >
+          <ArrowLeft className="h-4 w-4" /> All games
+        </Link>
+        <h1
+          aria-label={game.name}
+          style={size}
+          className="display relative mt-2 text-[length:var(--name-sm)] leading-[0.95] md:text-[length:var(--name)]"
+        >
+          {lines.map((w) => (
+            <span key={w} className="block">
+              {w}
+            </span>
+          ))}
+        </h1>
+        <div className="relative z-10 mt-5 max-w-lg">
           <p
             className={cn(
-              'num text-xs',
-              tone === 'trader' ? 'tracking-[0.2em] text-accent uppercase' : 'text-accent',
+              'num text-xs uppercase',
+              tone === 'trader' ? 'text-accent' : 'text-muted',
             )}
           >
             {eyebrow ?? category}
           </p>
-          <h1 className="display mt-2 text-4xl text-balance sm:text-5xl">{game.name}</h1>
-          <p className="mt-2 text-[15px] text-muted">{game.tagline}</p>
-          {headerAction && <div className="mt-5">{headerAction}</div>}
-          <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 sm:grid-cols-5">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-[11px] text-muted">{f.label}</dt>
-                <dd className="num mt-0.5 text-sm">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="mt-2 text-xl leading-tight md:text-2xl">{game.tagline}</p>
         </div>
-        <GameArt
-          id={game.id}
-          label={`${game.name} illustration`}
-          className="order-first h-36 border-b border-line md:order-none md:h-auto md:border-b-0 md:border-l"
-        />
+        <div
+          className="relative mx-auto my-6 h-[24svh] max-w-full md:h-[42svh]"
+          style={{ aspectRatio: ROLL_KINDS[kind].aspect }}
+        >
+          <RollStop still={kind} className="h-full w-full" />
+        </div>
+        {headerAction && <div className="relative z-10 mt-4 max-w-lg">{headerAction}</div>}
+        <RollStop className="mx-auto mt-auto hidden h-[34svh] w-full md:block" />
       </section>
-      {banner}
-      {guide && view === 'intro' && (
-        <Instructions
-          guide={guide}
-          updated={seenVersion > 0}
-          onTutorial={() => {
-            setView('tutorial');
-          }}
-          onPlay={() => {
-            seen();
-            setView('setup');
-            onStart();
-          }}
-        />
-      )}
-      {guide && view === 'tutorial' && (
-        <Tutorial
-          steps={guide.tutorial}
-          onSkip={() => {
-            seen();
-            setView('setup');
-          }}
-          onDone={() => {
-            seen();
-            setView('setup');
-            onStart();
-          }}
-        />
-      )}
-      {view === 'setup' && (
-        <div className="mt-6 grid gap-4 lg:grid-cols-5">
-          <Panel className="space-y-5 lg:order-last lg:col-span-2">
-            {controls}
-            {start}
-          </Panel>
-          <Panel className="text-[15px] leading-relaxed text-fg/90 lg:col-span-3">
-            <details open={wide} className="group space-y-3">
-              <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
-                <Eyebrow>How to play</Eyebrow>
-                <ChevronDown className="h-4 w-4 text-muted transition-transform group-open:rotate-180" />
-              </summary>
-              <div className="mt-3 space-y-3">{rules}</div>
-            </details>
-            <div className="mt-5 grid gap-4 border-t border-line pt-4 text-sm sm:grid-cols-2">
-              <div>
-                <p className="text-[11px] text-muted">Objective</p>
-                <p className="mt-1">{objective ?? entry?.description ?? game.tagline}</p>
-              </div>
-              <div>
-                <p className="text-[11px] text-muted">Skills tested</p>
-                <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label="Skills tested">
-                  {game.skills.map((k) => (
-                    <li
-                      key={k}
-                      className="rounded-full border border-line bg-well px-2.5 py-0.5 text-xs"
-                    >
-                      {k}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            {guide && (
+
+      <div className="lilac flex flex-col gap-10 px-4 pt-6 pb-10 md:px-[7.2%]">
+        <div className="flex-1">
+          <div
+            className={cn(
+              'relative z-10 space-y-10',
+              // The short first-visit screen stays in view while the object comes down beside it.
+              view !== 'setup' && 'md:sticky md:top-[6rem]',
+            )}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <dl className="num grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-[13px] uppercase">
+                {facts.map((f) => (
+                  <div key={f.label} className="contents">
+                    <dt className="text-muted">{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <Button
-                variant="ghost"
-                size="sm"
-                className="mt-3"
+                variant="primary"
+                aria-pressed={isSaved}
                 onClick={() => {
-                  setView('tutorial');
+                  toggleSaved(game.id);
                 }}
               >
-                <GraduationCap className="h-4 w-4" /> {GUIDE_TEXT.howToPlay}
+                <Bookmark className={cn('h-4 w-4', isSaved && 'fill-current')} />
+                {isSaved ? 'Saved' : 'Save'}
               </Button>
-            )}
-          </Panel>
+            </div>
+
+            {banner}
+            <div>
+              {guide && view === 'intro' && (
+                <Instructions
+                  guide={guide}
+                  updated={seenVersion > 0}
+                  onTutorial={() => {
+                    setView('tutorial');
+                  }}
+                  onPlay={() => {
+                    seen();
+                    setView('setup');
+                    onStart();
+                  }}
+                />
+              )}
+              {guide && view === 'tutorial' && (
+                <Tutorial
+                  steps={guide.tutorial}
+                  onSkip={() => {
+                    seen();
+                    setView('setup');
+                  }}
+                  onDone={() => {
+                    seen();
+                    setView('setup');
+                    onStart();
+                  }}
+                />
+              )}
+              {view === 'setup' && (
+                <div className="space-y-10">
+                  <div className="space-y-6">
+                    {options}
+                    <p className="num text-xs leading-relaxed text-muted">{summary}</p>
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      className="h-14 w-full text-lg"
+                      onClick={onStart}
+                    >
+                      {startLabel}
+                    </Button>
+                  </div>
+                  <details open={wide} className="group border-y border-line py-5">
+                    <summary className="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+                      <h2 className="display text-2xl md:text-3xl">How to play</h2>
+                      <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <div className="mt-5 space-y-3 text-[17px] leading-relaxed">{rules}</div>
+                    {guide && (
+                      <Button
+                        className="mt-5"
+                        onClick={() => {
+                          setView('tutorial');
+                        }}
+                      >
+                        <GraduationCap className="h-4 w-4" /> {GUIDE_TEXT.howToPlay}
+                      </Button>
+                    )}
+                  </details>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
-      )}
-    </motion.div>
+        <dl className="relative z-10 space-y-4 border-t border-line pt-5">
+          <div>
+            <dt className="num text-xs text-muted uppercase">Objective</dt>
+            <dd className="mt-1 text-lg leading-snug">
+              {objective ?? entry?.description ?? game.tagline}
+            </dd>
+          </div>
+          <div>
+            <dt className="num text-xs text-muted uppercase">Skills tested</dt>
+            <dd className="mt-1 text-lg">{game.skills.join(', ')}</dd>
+          </div>
+        </dl>
+        <RollStop className="mx-auto h-40 w-full md:hidden" />
+      </div>
+    </Roll>
   );
+}
+
+/** Breaks a name into lines, keeping short words together: Make / Me a / Market. */
+function nameLines(name: string): string[] {
+  const words = name.split(' ');
+  const longest = Math.max(...words.map((w) => w.length));
+  const lines: string[] = [];
+  for (const w of words) {
+    const joined = `${lines.at(-1) ?? ''} ${w}`;
+    if (lines.length > 0 && joined.length <= longest) lines[lines.length - 1] = joined;
+    else lines.push(w);
+  }
+  return lines;
 }
 
 export function OptionGroup({ label, children }: { label: string; children: ReactNode }) {

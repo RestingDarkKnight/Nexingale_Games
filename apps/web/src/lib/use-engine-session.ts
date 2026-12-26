@@ -23,6 +23,12 @@ export interface SessionOptions {
   tickMs?: number;
 }
 
+/** A saved session to carry on with. Its seed must come with it. */
+export interface SavedSession<S, A> {
+  readonly seed: string;
+  readonly session: Session<S, A>;
+}
+
 /**
  * Runs one game session in the browser with the real engine (local practice; rated play will go
  * through the API). Deadlines are caught up on a tick, exactly as the server's lazy clock does.
@@ -32,12 +38,13 @@ export function useEngineSession<Cfg, S, A, V, R>(
   def: GameDefinition<Cfg, S, A, V, R>,
   cfg: Cfg,
   opts: SessionOptions = {},
+  saved?: SavedSession<S, A>,
 ) {
   const now = opts.now ?? Date.now;
   const tickMs = opts.tickMs ?? 200;
-  const [seed] = useState(() => opts.seed ?? randomSeed());
-  const [session, setSession] = useState<Session<S, A>>(() =>
-    startSession(def, cfg, seed, ms(now())),
+  const [seed] = useState(() => saved?.seed ?? opts.seed ?? randomSeed());
+  const [session, setSession] = useState<Session<S, A>>(
+    () => saved?.session ?? startSession(def, cfg, seed, ms(now())),
   );
   const ref = useRef(session);
   const commit = useCallback((s: Session<S, A>) => {
@@ -82,5 +89,5 @@ export function useEngineSession<Cfg, S, A, V, R>(
     setError(null);
   }, []);
 
-  return { view, result, error, clock, send, clearError, session };
+  return { view, result, error, clock, send, clearError, session, seed };
 }

@@ -2,6 +2,7 @@ import { ChevronRight, Flame, Trophy, Zap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
+import { AchievementsCard } from '@/components/achievements-card';
 import { NumberTicker } from '@/components/fx/number-ticker';
 import { GAME_ICONS } from '@/components/shell/game-icon';
 import { Eyebrow, Panel } from '@/components/ui/panel';
@@ -85,6 +86,7 @@ export function ProgressPage() {
             {info.goal} rounds a day keeps it. One free miss a week.
           </p>
         </Panel>
+        <AchievementsCard now={today} className="md:col-span-3" />
       </div>
 
       <h2 className="mt-10 text-lg font-semibold">By game</h2>

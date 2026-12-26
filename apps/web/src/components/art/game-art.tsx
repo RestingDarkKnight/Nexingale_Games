@@ -48,7 +48,7 @@ const priceTag = (l: string) => (
   <Svg label={l}>
     <path d="M70 46h70l34 24-34 24H70z" fill="var(--color-card)" />
     <circle cx="84" cy="70" r="5" />
-    <text x="104" y="78" fontSize="22" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+    <text x="104" y="78" fontSize="22" fontFamily="var(--font-display)" fill={INK} stroke="none">
       ₹?
     </text>
     <path d="M40 120h160" />
@@ -59,7 +59,7 @@ const priceTag = (l: string) => (
 const ART: Record<ArtId, (label: string) => ReactNode> = {
   mental_math: (l) => (
     <Svg label={l}>
-      <text x="58" y="82" fontSize="34" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+      <text x="58" y="82" fontSize="34" fontFamily="var(--font-display)" fill={INK} stroke="none">
         17 × 24
       </text>
       <path d="M58 96h124" />
@@ -208,6 +208,17 @@ const ART: Record<ArtId, (label: string) => ReactNode> = {
       <path d="M132 118h68" />
     </Svg>
   ),
+  river_rail: (l) => (
+    <Svg label={l}>
+      <path d="M36 112c14 6 28 6 42 0s28-6 42 0 28 6 42 0 28-6 42 0" stroke={ACC} />
+      <path d="M50 126c12 5 24 5 36 0s24-5 36 0 24 5 36 0" opacity="0.4" />
+      <path d="M62 94h64l-10 14H74z" fill="var(--color-card)" />
+      <path d="M94 94V50c18 6 26 20 26 36H94" fill="var(--color-card)" />
+      <path d="M148 98V58l16 10V58l16 10V44h10v54z" fill="var(--color-card)" />
+      <path d="M185 38c-4-6 6-8 2-14" opacity="0.6" />
+      <path d="M156 84h6M170 84h6" />
+    </Svg>
+  ),
   market_of_cards: (l) => (
     <Svg label={l}>
       {card(70, 44, -18, <path d="M82 60h8" />)}
@@ -222,41 +233,6 @@ const ART: Record<ArtId, (label: string) => ReactNode> = {
       <path d="M200 112c-30 0-40-60-80-60" stroke={ACC} />
       <path d="M40 112h160" />
       <path d="M120 40v76" strokeDasharray="2 4" />
-    </Svg>
-  ),
-  advanced_probability: (l) => (
-    <Svg label={l}>
-      <circle cx="56" cy="70" r="5" fill={INK} />
-      <path d="M60 68l52-26M60 72l52 26" />
-      <circle cx="116" cy="40" r="5" />
-      <circle cx="116" cy="100" r="5" />
-      <path d="M120 38l52-14M120 42l52 14M120 98l52-14M120 102l52 14" opacity="0.6" />
-      <circle cx="178" cy="56" r="5" stroke={ACC} fill={ACC} />
-    </Svg>
-  ),
-  ev_challenges: (l) => (
-    <Svg label={l}>
-      <path d="M120 30v80M84 110h72" />
-      <path d="M70 50h100" />
-      <path d="M70 50l-14 32h28zM170 50l-14 32h28z" />
-      <path d="M58 82h24" stroke={ACC} />
-      <circle cx="120" cy="30" r="4" fill={INK} />
-      <text x="62" y="76" fontSize="11" fontFamily="var(--font-mono)" fill={ACC} stroke="none">
-        E[X]
-      </text>
-    </Svg>
-  ),
-  mm_challenges: (l) => (
-    <Svg label={l}>
-      <path d="M40 100c40-6 60-54 160-60" />
-      <path d="M40 40c40 6 60 54 160 60" stroke={ACC} />
-      <circle cx="120" cy="70" r="5" fill="var(--color-card)" />
-    </Svg>
-  ),
-  risk_challenges: (l) => (
-    <Svg label={l}>
-      <path d="M120 28l38 14v28c0 24-18 38-38 46-20-8-38-22-38-46V42z" fill="var(--color-card)" />
-      <path d="M100 76l12-12 10 8 18-18" stroke={ACC} />
     </Svg>
   ),
 };
@@ -309,7 +285,7 @@ const PREP_ART: Record<PrepArtId, (label: string) => ReactNode> = {
       <path d="M40 112h160M40 112V28" />
       <path d="M44 110C80 108 96 36 120 36s40 72 76 74" />
       <path d="M120 36v76" strokeDasharray="3 4" stroke={ACC} />
-      <text x="128" y="30" fontSize="16" fontFamily="var(--font-serif)" fill={INK} stroke="none">
+      <text x="128" y="30" fontSize="16" fontFamily="var(--font-display)" fill={INK} stroke="none">
         μ
       </text>
     </Svg>

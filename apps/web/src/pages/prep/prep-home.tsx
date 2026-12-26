@@ -1,13 +1,15 @@
 /**
- * /prep: the reworked Prep hub (11 Dec 2026). Role tracks, the Research Lab and the question
- * library, in the editorial style of the games library. Every number is this device's own.
+ * /prep: the Research Lab, role tracks and the question library, with the dice tumbling down past them. Every number is this device's own.
  */
-import { ArrowRight, Check, Circle, CircleDot } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Check, Circle, CircleDot } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-import { PrepArt, type PrepArtId } from '@/components/art/game-art';
+import papers from '@/assets/papers.webp';
+import { Roll, RollStop } from '@/components/roll/roll';
+import { SplitHero } from '@/components/roll/split-hero';
+import { buttonVariants } from '@/components/ui/button';
+import { RuledList, RuledRow } from '@/components/ui/ruled-list';
 import { PUZZLES, TOPICS, puzzlePoints, type Puzzle, type Topic } from '@/desk/puzzles';
 import { useDesk, type DeskState } from '@/desk/store';
 import { useProgress } from '@/lib/progress';
@@ -47,64 +49,34 @@ export function Bar({ done, total }: { done: number; total: number }) {
   );
 }
 
-export function PrepPage() {
-  return (
-    <div className="pt-8 sm:pt-12">
-      <header className="max-w-2xl">
-        <h1 className="display text-4xl sm:text-5xl">Interview Prep</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted">
-          Pick a role, read the research, solve real interview questions.
-        </p>
-      </header>
-      <ResearchTeaser />
-      <RoleTracks />
-      <QuestionLibrary />
-    </div>
-  );
-}
+const HEADLINE = 'display text-[11.5vw] md:text-[4.4vw]';
 
-function RoleTracks() {
-  const { progress } = useProgress();
+export function PrepPage() {
   const { desk } = useDesk();
+  const solved = PUZZLES.filter((p) => isDone(desk, p.id)).length;
+  const next = [...PUZZLES].sort((a, b) => a.level - b.level).find((p) => !isDone(desk, p.id));
   return (
-    <section aria-label="Role tracks" className="mt-12">
-      <SectionHead title="Role tracks" />
-      <div className="grid gap-5 md:grid-cols-3" data-tour="games">
-        {ROLE_TRACKS.map((t, i) => {
-          const pr = trackProgress(t, progress, desk);
-          return (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.04 * i }}
-            >
-              <Link
-                to={`/prep/tracks/${t.id}`}
-                aria-label={t.name}
-                data-slot="card"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-line-strong"
-              >
-                <PrepArt id={t.id} label="" className="h-32 border-b border-line" />
-                <span className="flex flex-1 flex-col p-5">
-                  <span className="display text-2xl">{t.name}</span>
-                  <span className="mt-1 text-sm text-muted">{t.blurb}</span>
-                  <span className="mt-auto pt-5">
-                    <span className="num mb-1.5 flex justify-between text-xs text-muted">
-                      <span>{t.modules.length} modules</span>
-                      <span>
-                        {pr.done}/{pr.total}
-                      </span>
-                    </span>
-                    <Bar done={pr.done} total={pr.total} />
-                  </span>
-                </span>
-              </Link>
-            </motion.div>
-          );
-        })}
+    <Roll kind="dice">
+      <h1 className="sr-only">Interview Prep</h1>
+      <SplitHero
+        label="Interview prep"
+        kind="dice"
+        title="Interview Prep"
+        top="Interview"
+        bottom="Prep"
+        className="lilac"
+        size="text-[13vw] md:text-[13.2vw]"
+        stop="h-[min(40svh,64vw)] md:h-[min(56svh,38vw)]"
+        meta={['Question library', `${solved} of ${PUZZLES.length} solved`]}
+        text="Pick a role, read the research, solve real interview questions."
+        action={next ? { to: `/desk/puzzles/${next.id}`, label: `Next: ${next.title}` } : null}
+      />
+      <ResearchTeaser />
+      <div className="lilac px-4 pt-12 pb-32 md:px-[3.6%] md:pt-14 md:pb-16">
+        <RoleTracks />
+        <QuestionLibrary />
       </div>
-    </section>
+    </Roll>
   );
 }
 
@@ -112,38 +84,83 @@ function ResearchTeaser() {
   const { research } = useResearch();
   const read = BREAKDOWNS.filter((p) => (research.solved[p.id]?.length ?? 0) > 0).length;
   return (
-    <section aria-label="Research Lab" className="mt-8">
-      <Link
-        to="/prep/research"
-        data-slot="card"
-        className="group grid overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-line-strong md:grid-cols-[1fr_minmax(0,1.1fr)]"
-      >
-        <span className="flex flex-col justify-center p-6 sm:p-8">
-          <span className="num text-xs text-accent">Only on Nexingale</span>
-          <span className="display mt-2 text-3xl sm:text-4xl">Research Lab</span>
-          <span className="mt-3 text-[15px] leading-relaxed text-muted">
-            Landmark quant papers, broken down. The idea, the maths, then check yourself.
-          </span>
-          <span className="num mt-4 flex gap-4 text-xs text-muted">
-            <span>{BREAKDOWNS.length} breakdowns</span>
-            <span>{PAPERS.length} on the shelf</span>
-            {read > 0 && <span>{read} started</span>}
-          </span>
-          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+    <section
+      aria-label="Research Lab"
+      className="grid items-center gap-10 px-4 py-12 md:min-h-[40rem] md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
+    >
+      <img
+        src={papers}
+        alt=""
+        width={1200}
+        height={1072}
+        loading="lazy"
+        className="relative z-10 w-full max-w-[38rem] max-md:order-last"
+      />
+      <div className="flex flex-col gap-7">
+        <h2 className="display text-[14vw] md:text-[6.6vw]">
+          Research
+          <br />
+          Lab
+        </h2>
+        <p className="relative z-10 max-w-lg text-xl leading-tight md:text-2xl">
+          Landmark quant papers, broken down. The idea, the maths, then check yourself.
+        </p>
+        <p className="num relative z-10 text-[13px] text-muted uppercase">
+          {BREAKDOWNS.length} breakdowns, {PAPERS.length} on the shelf
+          {read > 0 && `, ${read} started`}
+        </p>
+        <div className="flex items-start justify-between gap-4">
+          <Link
+            to="/prep/research"
+            aria-label="Open the Research Lab"
+            className={buttonVariants({
+              variant: 'primary',
+              size: 'lg',
+              className: 'relative z-10',
+            })}
+          >
             Open the Lab
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </span>
-        <PrepArt id="papers" label="" className="order-first h-44 md:order-none md:h-auto" />
-      </Link>
+          </Link>
+          <RollStop className="hidden h-56 w-72 md:block" />
+        </div>
+      </div>
     </section>
   );
 }
 
-const COLLECTIONS: readonly { level: 1 | 2 | 3; name: string; text: string; art: PrepArtId }[] = [
-  { level: 1, name: 'Warm-ups', text: 'Short questions to get the reflexes going.', art: 'warmup' },
-  { level: 2, name: 'Interview core', text: 'The questions desks actually ask.', art: 'core' },
-  { level: 3, name: 'Hard ones', text: 'For the final round.', art: 'hard' },
+function RoleTracks() {
+  const { progress } = useProgress();
+  const { desk } = useDesk();
+  return (
+    <section aria-label="Role tracks" className="grid gap-8 md:grid-cols-2 md:gap-14">
+      <h2 className={HEADLINE}>
+        Pick
+        <br className="hidden md:block" /> a role
+      </h2>
+      <RuledList className="relative z-10">
+        {ROLE_TRACKS.map((t, i) => {
+          const pr = trackProgress(t, progress, desk);
+          return (
+            <RuledRow
+              key={t.id}
+              n={i + 1}
+              to={`/prep/tracks/${t.id}`}
+              meta={`${pr.done}/${pr.total}`}
+            >
+              {t.name}
+              <span className="mt-1 block text-base font-normal text-muted">{t.blurb}</span>
+            </RuledRow>
+          );
+        })}
+      </RuledList>
+    </section>
+  );
+}
+
+const COLLECTIONS: readonly { level: 1 | 2 | 3; name: string }[] = [
+  { level: 1, name: 'Warm-ups' },
+  { level: 2, name: 'Interview core' },
+  { level: 3, name: 'Hard ones' },
 ];
 
 type Status = 'all' | 'solved' | 'open';
@@ -165,40 +182,60 @@ function QuestionLibrary() {
   const solved = PUZZLES.filter((p) => isDone(desk, p.id)).length;
   const filtering = level !== 'all' || topic !== 'all' || status !== 'all';
   return (
-    <section aria-label="Question library" className="mt-12">
-      <SectionHead title="Question library" count={`${solved}/${PUZZLES.length} solved`} />
-      <div className="grid gap-4 sm:grid-cols-3">
-        {COLLECTIONS.map((c) => {
-          const pack = PUZZLES.filter((p) => p.level === c.level);
-          const on = level === c.level;
-          return (
-            <button
-              key={c.level}
-              type="button"
-              aria-pressed={on}
-              onClick={() => {
-                setLevel(on ? 'all' : c.level);
-              }}
-              data-slot="card"
-              className={cn(
-                'overflow-hidden rounded-2xl border bg-card text-left transition-colors',
-                on ? 'border-accent' : 'border-line hover:border-line-strong',
-              )}
-            >
-              <PrepArt id={c.art} label="" className="h-24 border-b border-line" />
-              <span className="block p-4">
-                <span className="display block text-xl">{c.name}</span>
-                <span className="mt-1 block text-sm text-muted">{c.text}</span>
-                <span className="num mt-2 block text-xs text-muted">
-                  {pack.filter((p) => isDone(desk, p.id)).length}/{pack.length}
-                </span>
-              </span>
-            </button>
-          );
-        })}
+    <section aria-label="Question library" className="mt-16 md:mt-24">
+      <div className="grid items-end gap-8 md:grid-cols-2 md:gap-14">
+        <div className="flex h-full flex-col justify-between gap-8">
+          <div>
+            <h2 className={HEADLINE}>Questions</h2>
+            <p className="num mt-4 text-[13px] text-muted uppercase">
+              {solved}/{PUZZLES.length} solved
+            </p>
+          </div>
+          <RollStop className="mx-auto h-36 w-48 md:mx-0 md:h-56 md:w-72" />
+        </div>
+        <ol className="relative z-10 border-b border-line">
+          {COLLECTIONS.map((c) => {
+            const pack = PUZZLES.filter((p) => p.level === c.level);
+            const on = level === c.level;
+            return (
+              <li key={c.level} className="border-t border-line">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    setLevel(on ? 'all' : c.level);
+                  }}
+                  className={cn(
+                    'flex w-full items-baseline gap-4 py-4 text-left transition-[padding] hover:pl-2 md:gap-5',
+                    on && 'pl-2',
+                  )}
+                >
+                  <span aria-hidden className="num w-7 shrink-0 text-[13px] text-muted">
+                    {String(c.level).padStart(2, '0')}
+                  </span>
+                  <span
+                    className={cn(
+                      'flex-1 text-lg leading-tight font-medium underline-offset-8 md:text-2xl',
+                      on && 'underline',
+                    )}
+                  >
+                    {c.name}
+                  </span>
+                  <span className="num text-[13px] text-muted">
+                    {pack.filter((p) => isDone(desk, p.id)).length}/{pack.length}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filters">
+      <div
+        className="relative z-10 mt-8 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label="Filters"
+      >
         <Select
           label="Topic"
           value={topic}
@@ -241,7 +278,10 @@ function QuestionLibrary() {
         )}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-card" data-slot="card">
+      <div
+        className="relative z-10 mt-4 overflow-hidden rounded-2xl border border-line bg-card"
+        data-slot="card"
+      >
         <table className="w-full text-sm">
           <thead className="border-b border-line text-left text-xs text-muted">
             <tr>

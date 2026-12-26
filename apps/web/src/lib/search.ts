@@ -2,6 +2,11 @@
 import { CODE_PROBLEMS } from '@/desk/code-problems';
 import { LESSONS } from '@/desk/lessons';
 import { PUZZLES, TOPICS } from '@/desk/puzzles';
+import { STAGES } from '@/journeys/option-stages';
+import { optionLink } from '@/journeys/catalog';
+import { HEDGE_STAGES } from '@/learn/hedging/stages';
+import { SUBJECTS } from '@/learn/subjects';
+import { VOL_STAGES } from '@/learn/volatility/stages';
 import { BREAKDOWNS } from '@/research/papers';
 
 import { DAILY_GAMES } from './daily';
@@ -9,7 +14,8 @@ import { GAMES } from './games';
 import { ROLE_TRACKS } from './role-tracks';
 
 export interface SearchHit {
-  readonly kind: 'Game' | 'Puzzle' | 'Lesson' | 'Code' | 'Daily' | 'Paper' | 'Track';
+  readonly kind:
+    'Game' | 'Puzzle' | 'Lesson' | 'Code' | 'Daily' | 'Paper' | 'Track' | 'Journey' | 'Subject';
   readonly title: string;
   readonly detail: string;
   readonly to: string;
@@ -60,6 +66,32 @@ function index(): readonly (SearchHit & { readonly text: string })[] {
       to: `/prep/research/${p.id}`,
       text: `${p.title} ${p.authors} paper research`,
     })),
+    ...STAGES.map((s) => ({
+      kind: 'Journey' as const,
+      title: s.name,
+      detail: 'Coin flip to option price',
+      to: optionLink(s.id),
+      text: `${s.name} ${s.title} journey option pricing`,
+    })),
+    ...SUBJECTS.filter((s) => s.live).map((s) => ({
+      kind: 'Subject' as const,
+      title: s.name,
+      detail: s.ask,
+      to: `/learn/${s.id}`,
+      text: `${s.name} ${s.blurb} subject quiz`,
+    })),
+    ...[
+      { id: 'hedging', name: 'Hedging', stages: HEDGE_STAGES },
+      { id: 'volatility', name: 'Volatility', stages: VOL_STAGES },
+    ].flatMap(({ id, name, stages }) =>
+      stages.map((s) => ({
+        kind: 'Subject' as const,
+        title: s.name,
+        detail: name,
+        to: `/learn/${id}?stage=${s.id}`,
+        text: `${s.name} ${s.title} ${name}`,
+      })),
+    ),
     ...ROLE_TRACKS.map((t) => ({
       kind: 'Track' as const,
       title: t.name,

@@ -10,6 +10,7 @@ import {
   Percent,
   Ruler,
   Scale,
+  Ship,
   Telescope,
   type LucideIcon,
 } from 'lucide-react';
@@ -26,4 +27,5 @@ export const GAME_ICONS: Record<GameId, LucideIcon> = {
   price_guess: IndianRupee,
   daily_number: Hash,
   guesstimate: Ruler,
+  river_rail: Ship,
 };

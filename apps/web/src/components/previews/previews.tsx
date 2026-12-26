@@ -468,6 +468,33 @@ function OddsPreview() {
   );
 }
 
+function RiverRailPreview() {
+  return (
+    <Stage className="p-3">
+      <svg viewBox="0 0 200 100" className="h-full w-full" fill="none">
+        <path d="M30 72L82 34L132 62L172 24" className="stroke-line-strong" strokeDasharray="3 4" />
+        <path d="M30 72L82 34L132 62" className="stroke-accent" strokeWidth={4} />
+        {[
+          [30, 72, 'fill-accent'],
+          [82, 34, 'fill-accent'],
+          [132, 62, 'fill-info'],
+          [172, 24, 'fill-panel-strong'],
+        ].map(([x, y, c]) => (
+          <rect
+            key={String(x)}
+            x={Number(x) - 9}
+            y={Number(y) - 9}
+            width={18}
+            height={18}
+            rx={3}
+            className={`stroke-fg/40 ${String(c)}`}
+          />
+        ))}
+      </svg>
+    </Stage>
+  );
+}
+
 export function GamePreview({ id, still }: { id: GameId; still?: boolean }) {
   const p = still === undefined ? {} : { still };
   switch (id) {
@@ -490,6 +517,8 @@ export function GamePreview({ id, still }: { id: GameId; still?: boolean }) {
       return <EtfPreview />;
     case 'fermi_estimation':
       return <FermiPreview />;
+    case 'river_rail':
+      return <RiverRailPreview />;
     case 'beat_the_odds':
       return <OddsPreview />;
   }

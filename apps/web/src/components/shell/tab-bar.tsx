@@ -13,8 +13,8 @@ import { Link, useLocation, useSearchParams } from 'react-router';
 import { cn } from '@/lib/utils';
 
 export const SECTIONS = [
-  { id: 'play', label: 'Play', to: '/play', icon: Gamepad2 },
   { id: 'prep', label: 'Prep', to: '/prep', icon: BookOpenCheck },
+  { id: 'play', label: 'Games', to: '/games', icon: Gamepad2 },
   { id: 'daily', label: 'Daily', to: '/daily', icon: CalendarDays },
   { id: 'boards', label: 'Boards', to: '/leaderboard', icon: Trophy },
   { id: 'me', label: 'Me', to: '/progress', icon: UserRound },
@@ -36,9 +36,10 @@ export function useSection(): SectionId | 'home' | null {
     const q = params.get('track');
     return q === 'prep' || q === 'play' ? q : 'home';
   }
-  if (pathname === '/play') return 'play';
+  if (pathname.startsWith('/games')) return 'play';
   if (pathname.startsWith('/prep')) return 'prep';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
+  if (pathname.startsWith('/journeys') || pathname.startsWith('/learn')) return 'home';
   // The Desk (quant prep hub) lives under Prep.
   if (pathname.startsWith('/desk')) return 'prep';
   if (pathname.startsWith('/leaderboard')) return 'boards';
@@ -54,7 +55,7 @@ export function TabBar() {
     <nav
       aria-label="Sections"
       data-slot="tab-bar"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {TABS.map((s) => {
@@ -77,7 +78,7 @@ export function TabBar() {
                     layoutId="tab-indicator"
                     data-slot="tab-indicator"
                     aria-hidden
-                    className="absolute top-0 h-0.5 w-8 rounded-full bg-accent shadow-[0_0_12px_color-mix(in_oklab,var(--color-accent)_80%,transparent)]"
+                    className="absolute inset-x-0 -top-px h-[3px] bg-accent"
                     transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                   />
                 )}

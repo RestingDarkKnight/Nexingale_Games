@@ -3,12 +3,13 @@
  * src/content/guides.ts. The game passes its own start handler, so finishing the tutorial or
  * tapping "Play now" drops the player straight into a round.
  */
-import { Check, GraduationCap, Play, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Panel } from '@/components/ui/panel';
+import { RuledList, RuledRow } from '@/components/ui/ruled-list';
 import { GUIDE_TEXT, type GameGuide, type TutorialStep } from '@/content/guides';
 import { cn } from '@/lib/utils';
 
@@ -24,36 +25,25 @@ export function Instructions({
   onPlay: () => void;
 }) {
   return (
-    <Panel className="mt-6 space-y-5" aria-label={GUIDE_TEXT.instructions}>
-      <div className="flex items-center gap-2">
-        <p className="num text-[11px] font-medium tracking-[0.18em] text-muted uppercase">
-          {GUIDE_TEXT.instructions}
-        </p>
-        {updated && (
-          <span className="rounded-full border border-accent/40 px-2 py-0.5 text-[10px] text-accent">
-            {GUIDE_TEXT.updated}
-          </span>
-        )}
-      </div>
-      <ol className="space-y-3">
+    <section aria-label={GUIDE_TEXT.instructions}>
+      <h2 className="display text-3xl md:text-[3.4vw]">How to play</h2>
+      {updated && <p className="num mt-3 text-xs text-muted uppercase">{GUIDE_TEXT.updated}</p>}
+      <RuledList className="mt-6">
         {guide.rules.map((r, i) => (
-          <li key={r} className="flex items-start gap-3 text-[15px]">
-            <span className="num grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line-strong text-xs text-accent">
-              {i + 1}
-            </span>
-            <span>{r}</span>
-          </li>
+          <RuledRow key={r} n={i + 1}>
+            <span className="md:text-xl">{r}</span>
+          </RuledRow>
         ))}
-      </ol>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <Button size="lg" onClick={onTutorial}>
-          <GraduationCap className="h-4 w-4" /> {GUIDE_TEXT.tryTutorial}
+      </RuledList>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2">
+        <Button size="lg" variant="primary" className="h-14 text-lg" onClick={onPlay}>
+          {GUIDE_TEXT.playNow}
         </Button>
-        <Button size="lg" variant="primary" shine onClick={onPlay}>
-          <Play className="h-4 w-4" /> {GUIDE_TEXT.playNow}
+        <Button size="lg" className="h-14 text-lg" onClick={onTutorial}>
+          {GUIDE_TEXT.tryTutorial}
         </Button>
       </div>
-    </Panel>
+    </section>
   );
 }
 
@@ -75,7 +65,7 @@ export function Tutorial({
     else setI(i + 1);
   };
   return (
-    <Panel className="mt-6" aria-label={GUIDE_TEXT.tutorialTag}>
+    <Panel aria-label={GUIDE_TEXT.tutorialTag}>
       <div className="flex items-center justify-between">
         <p className="num text-[11px] font-medium tracking-[0.18em] text-muted uppercase">
           {GUIDE_TEXT.tutorialTag} · {i + 1}/{steps.length}

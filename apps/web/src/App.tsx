@@ -1,9 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { createHashRouter, RouterProvider, useSearchParams } from 'react-router';
+import { createHashRouter, Navigate, RouterProvider, useSearchParams } from 'react-router';
 
 import { Layout } from '@/components/shell/layout';
 import { DashboardPage } from '@/pages/dashboard';
-import { ExploreGamesPage, GamesCatalogPage } from '@/pages/games';
+import { GamesCatalogPage, GamesPage } from '@/pages/games';
 import { TrackRedirect } from '@/pages/home';
 import { LeaderboardPage } from '@/pages/leaderboard';
 import { PlayPage } from '@/pages/play';
@@ -23,11 +23,29 @@ import { RoleTrackPage } from './pages/prep/track-page';
 const SudokuScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/sudoku-screen')).SudokuScreen,
 }));
+const OptionJourneyPage = lazy(async () => ({
+  default: (await import('@/journeys/journey-page')).OptionJourneyPage,
+}));
+const HedgingPage = lazy(async () => ({
+  default: (await import('@/learn/hedging/page')).HedgingPage,
+}));
+const VolatilityPage = lazy(async () => ({
+  default: (await import('@/learn/volatility/page')).VolatilityPage,
+}));
+const LearnHubPage = lazy(async () => ({
+  default: (await import('@/learn/learn-page')).LearnHubPage,
+}));
+const QuizPage = lazy(async () => ({
+  default: (await import('@/learn/quiz/quiz-page')).QuizPage,
+}));
+const SourcesPage = lazy(async () => ({
+  default: (await import('@/learn/sources-page')).SourcesPage,
+}));
 const CrownsScreen = lazy(async () => ({
   default: (await import('@/games/puzzles/crowns-screen')).CrownsScreen,
 }));
 
-/** `/` is the dashboard; old `/?track=` links go to the Play or Prep list. */
+/** `/` is the dashboard; old `/?track=` links go to Games or Prep. */
 function Root() {
   const [params] = useSearchParams();
   const t = params.get('track');
@@ -40,12 +58,65 @@ const router = createHashRouter([
     element: <Layout />,
     children: [
       { path: '/', element: <Root /> },
-      { path: '/play', element: <ExploreGamesPage /> },
-      { path: '/games', element: <GamesCatalogPage /> },
+      // Games: a separate section. Its old address, /play, still works.
+      { path: '/games', element: <GamesPage /> },
+      { path: '/games/list', element: <GamesCatalogPage /> },
+      { path: '/play', element: <Navigate to="/games" replace /> },
       { path: '/prep', element: <PrepPage /> },
       { path: '/prep/tracks/:role', element: <RoleTrackPage /> },
       { path: '/prep/research', element: <ResearchPage /> },
       { path: '/prep/research/:id', element: <PaperPage /> },
+      // The journeys are listed on the dashboard.
+      { path: '/journeys', element: <Navigate to="/" replace /> },
+      {
+        path: '/journeys/option-price',
+        element: (
+          <Suspense>
+            <OptionJourneyPage />
+          </Suspense>
+        ),
+      },
+      // The subjects built from books and papers.
+      {
+        path: '/learn',
+        element: (
+          <Suspense>
+            <LearnHubPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/sources',
+        element: (
+          <Suspense>
+            <SourcesPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/hedging',
+        element: (
+          <Suspense>
+            <HedgingPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/volatility',
+        element: (
+          <Suspense>
+            <VolatilityPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/learn/:subject/quiz',
+        element: (
+          <Suspense>
+            <QuizPage />
+          </Suspense>
+        ),
+      },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },
       { path: '/settings', element: <SettingsPage /> },
