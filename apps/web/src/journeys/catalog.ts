@@ -1,6 +1,6 @@
 /** Every journey, live or planned, and the questions that lead into the platform. */
 import { OPTION_CHECKS, STAGES } from './option-stages';
-import { MAKER_OUTLINE, ORDER_OUTLINE, type Outline } from './outlines';
+import { FOLIO_OUTLINE, MAKER_OUTLINE, ORDER_OUTLINE, type Outline } from './outlines';
 
 export type JourneyId = 'option-price' | 'order-life' | 'market-maker' | 'portfolio';
 
@@ -45,6 +45,8 @@ export const JOURNEYS: readonly JourneyEntry[] = [
     id: 'portfolio',
     name: 'Building a portfolio',
     blurb: 'Correlation, the efficient frontier, Kelly bets and drawdowns.',
+    to: '/journeys/portfolio',
+    outline: FOLIO_OUTLINE,
   },
 ];
 

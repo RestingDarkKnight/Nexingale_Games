@@ -26,6 +26,7 @@ export interface Entry {
 const hedge = (stage: string) => `/learn/hedging?stage=${stage}`;
 const vol = (stage: string) => `/learn/volatility?stage=${stage}`;
 const order = (stage: string) => `/journeys/order-life?stage=${stage}`;
+const folio = (stage: string) => `/journeys/portfolio?stage=${stage}`;
 const maker = (stage: string) => `/journeys/market-maker?stage=${stage}`;
 const option = (stage: string) => `/journeys/option-price?stage=${stage}`;
 
@@ -778,7 +779,11 @@ export const GLOSSARY: readonly Entry[] = [
       'A rule for how much of your money to bet so that it grows fastest over time without going broke.',
     to: '/desk/puzzles/kelly-sixty',
   },
-  { word: 'drawdown', means: 'How far you have fallen from your highest point.' },
+  {
+    word: 'drawdown',
+    means: 'How far you have fallen from your highest point.',
+    to: folio('fall'),
+  },
   {
     word: 'leverage',
     means: 'Trading with more money than you have, by borrowing. It multiplies gains and losses.',
@@ -981,5 +986,42 @@ export const GLOSSARY: readonly Entry[] = [
     means:
       'The chance that something happens divided by the chance that it does not. A chance of 75% is odds of 3.',
     to: maker('learn'),
+  },
+  {
+    word: 'diversification',
+    also: ['diversify'],
+    means:
+      'Spreading money over things that do not move together, so that one bad result hurts less.',
+    to: folio('many'),
+  },
+  {
+    word: 'covariance',
+    means:
+      'How two things move together, in their own units. Divide it by both standard deviations and you get the correlation.',
+    to: folio('pair'),
+  },
+  {
+    word: 'efficient frontier',
+    also: ['frontier'],
+    means:
+      'The mixes that give the highest average return for each level of risk. Everything else is worse on one count or both.',
+    to: folio('frontier'),
+  },
+  {
+    word: 'Sharpe ratio',
+    also: ['sharpe'],
+    means:
+      'Average return above cash, divided by the standard deviation. It says how much each unit of risk pays.',
+    to: folio('tangency'),
+  },
+  {
+    word: 'excess return',
+    means: 'What an investment earns above cash in the bank.',
+    to: folio('tangency'),
+  },
+  {
+    word: 'estimation error',
+    means: 'The gap between a number you worked out from past data and the true one.',
+    to: folio('guess'),
   },
 ];

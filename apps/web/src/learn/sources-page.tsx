@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router';
 import { stageLink } from '@/journeys/catalog';
 import { MAKER_STAGES } from '@/journeys/maker/stages';
 import { ORDER_STAGES } from '@/journeys/order/stages';
+import { FOLIO_STAGES } from '@/journeys/portfolio/stages';
 import { cn } from '@/lib/utils';
 
 import { BLACK_SCHOLES } from './black-scholes/course';
@@ -29,6 +30,7 @@ const STORIES = [
   { link: (s: string) => `/learn/volatility?stage=${s}`, stages: VOL_STAGES },
   { link: (s: string) => stageLink('order-life', s), stages: ORDER_STAGES },
   { link: (s: string) => stageLink('market-maker', s), stages: MAKER_STAGES },
+  { link: (s: string) => stageLink('portfolio', s), stages: FOLIO_STAGES },
 ] as const;
 const COURSES = [CHANCE, RANDOM_VARIABLES, BLACK_SCHOLES];
 

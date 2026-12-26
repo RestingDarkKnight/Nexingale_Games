@@ -27,6 +27,10 @@ Scroll-driven 3D explainers. Home lists them (`journeys-hub.tsx`); each opens at
   derivations, and the "Set the quotes" game. The simulated days use Avellaneda and Stoikov's
   settings and the tests compare them with the paper's tables. The game solves a one-step version of
   the same trade-off exactly, so its best quotes are not guesses.
+- **Building a portfolio** (`portfolio/`): eleven stages from one holding to a crisis, two
+  derivations, the "Size the bet" game and a portfolio builder. The six holdings are made up. The
+  stage on guessing takes the risks as known and estimates only the averages, which flatters the
+  optimiser.
 
 ## Adding a journey
 
