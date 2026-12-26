@@ -16,10 +16,10 @@ export function Layout() {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
-  // Home and journeys run edge to edge and set their own padding.
-  const bleed = pathname === '/' || pathname.startsWith('/journeys/');
+  // These pages run edge to edge and set their own padding.
+  const bleed = ['/', '/games', '/prep'].includes(pathname) || pathname.startsWith('/journeys/');
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <TopNav />
       <MobileBar />
       <main
@@ -47,13 +47,14 @@ export function Layout() {
 
 /** Phones only: the mark, the streak and the menu that opens the full nav as a drawer. */
 function MobileBar() {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const close = () => {
     setOpen(false);
   };
   return (
     <>
-      <header className="sticky top-0 z-30 bg-ink md:hidden">
+      <header className={cn('sticky top-0 z-30 bg-ink md:hidden', pathname === '/prep' && 'lilac')}>
         <div className="flex h-14 items-center gap-4 px-4">
           <Link to="/" aria-label={`${BRAND.name} home`} className="grid h-11 place-items-center">
             <Logo className="h-7 w-7" />

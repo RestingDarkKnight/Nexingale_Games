@@ -10,10 +10,9 @@ import { GamesCatalogPage, GamesPage } from './games';
 const at = (el: React.ReactNode) => render(<MemoryRouter>{el}</MemoryRouter>);
 
 describe('GamesPage', () => {
-  it('shows the heading, Balloon Pop featured and public games first', () => {
+  it('shows the heading, Balloon Pop featured and the Fun Zone first', () => {
     at(<GamesPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Games' })).toBeInTheDocument();
-    expect(screen.getByText(/learn to think like a trader/)).toBeInTheDocument();
     const feat = screen.getByRole('region', { name: 'Featured game' });
     expect(within(feat).getByRole('link', { name: /Play now/ })).toHaveAttribute(
       'href',
@@ -24,10 +23,11 @@ describe('GamesPage', () => {
       .map((r) => r.getAttribute('aria-label'))
       .filter((n) => n !== 'Featured game');
     expect(order).toEqual([
-      'Daily puzzles',
+      'All games',
       'Fun Zone',
       'Quant & Mathematics',
       'Trading & Markets',
+      'Daily puzzles',
       'Recent rounds',
       'Saved games',
     ]);
@@ -35,29 +35,23 @@ describe('GamesPage', () => {
     expect(screen.getAllByRole('heading', { name: 'Balloon Pop' })).toHaveLength(1);
   });
 
-  it('cards carry art, difficulty and time; planned games are not links', () => {
+  it('lists each game with its time; planned games are not links', () => {
     at(<GamesPage />);
-    const mmm = screen.getAllByRole('article', { name: 'Make Me a Market' })[0];
-    if (!mmm) throw new Error('missing');
-    expect(within(mmm).getByRole('img', { name: /illustration/ })).toBeInTheDocument();
-    expect(within(mmm).getByRole('img', { name: 'Difficulty: Hard' })).toBeInTheDocument();
-    const obw = screen.getByRole('article', { name: 'Order Book Wars' });
+    const mmm = screen.getByRole('listitem', { name: 'Make Me a Market' });
+    expect(within(mmm).getByText('3–5 min')).toBeInTheDocument();
+    expect(within(mmm).getByRole('link')).toHaveAttribute('href', '/play/make_me_a_market');
+    const obw = screen.getByRole('listitem', { name: 'Order Book Wars' });
     expect(within(obw).getByText('Soon')).toBeInTheDocument();
     expect(within(obw).queryByRole('link')).toBeNull();
   });
 
-  it('filters by category and difficulty, and clears', () => {
+  it('shows one category at a time, keeping each game its number', () => {
     at(<GamesPage />);
-    fireEvent.change(screen.getByRole('combobox', { name: 'Category' }), {
-      target: { value: 'quant' },
-    });
+    fireEvent.click(screen.getByRole('button', { name: 'Quant' }));
     expect(screen.queryByRole('region', { name: 'Trading & Markets' })).toBeNull();
-    expect(screen.getByRole('article', { name: 'Probability Arena' })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole('combobox', { name: 'Difficulty' }), {
-      target: { value: '3' },
-    });
-    expect(screen.getByText('No games match.')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    const row = screen.getByRole('listitem', { name: 'Probability Arena' });
+    expect(within(row).getByText('05')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
     expect(screen.getByRole('region', { name: 'Trading & Markets' })).toBeInTheDocument();
   });
 });
@@ -100,6 +94,12 @@ describe('GamesCatalogPage', () => {
     expect(all).toBeGreaterThanOrEqual(12);
     fireEvent.click(screen.getByRole('button', { name: /Fun Zone/ }));
     expect(rows()).toBe(4);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Difficulty' }), {
+      target: { value: '3' },
+    });
+    expect(screen.getByText('No games match.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(rows()).toBe(all);
     expect(screen.queryByRole('searchbox')).toBeNull();
   });
 });

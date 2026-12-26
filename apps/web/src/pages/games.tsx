@@ -1,16 +1,17 @@
 /**
- * Games library (editorial redesign, Stage 3, 11 Dec 2026).
- *   /games      = the Games section's front page: featured game, dailies, illustrated cards.
+ * Games library.
+ *   /games      = the Games section's front page: featured game, every game in ruled lists, dailies.
  *   /games/list = the same library as a dense table (TraderMath-style list view).
  * Progress shown is this device's own: a best score or solved count, never a made-up figure.
  */
-import { ArrowRight, ChevronDown, Clock, ExternalLink, X } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ChevronDown, X } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { GameArt } from '@/components/art/game-art';
-import { buttonVariants } from '@/components/ui/button';
+import { Roll, RollStop } from '@/components/roll/roll';
+import { SplitHero } from '@/components/roll/split-hero';
+import { RuledList, RuledRow } from '@/components/ui/ruled-list';
 import {
   CATEGORIES,
   DIFFICULTY,
@@ -72,35 +73,6 @@ function StatusBadge({ e, today }: { e: LibraryEntry; today: Date }) {
   if (e.status === 'classic') return <Badge tone="muted">Classic</Badge>;
   if (isNew(e, today)) return <Badge>New</Badge>;
   return null;
-}
-
-/** Wraps an entry in the right kind of link: in-app, classic site, or none (soon). */
-function EntryLink({
-  e,
-  className,
-  children,
-}: {
-  e: LibraryEntry;
-  className?: string;
-  children: ReactNode;
-}) {
-  if (e.status === 'soon' || !e.href)
-    return (
-      <div className={className} aria-disabled="true">
-        {children}
-      </div>
-    );
-  if (e.status === 'classic')
-    return (
-      <a href={e.href} className={className} aria-label={`${e.name}: classic version`}>
-        {children}
-      </a>
-    );
-  return (
-    <Link to={e.href} className={className} aria-label={e.name}>
-      {children}
-    </Link>
-  );
 }
 
 function useFilter() {
@@ -225,153 +197,133 @@ function Empty({ reset }: { reset: () => void }) {
   );
 }
 
-/** /games: the front page of the Games section. */
+/** Short names for the front page, where the giant headline already says "games". */
+const TABS: readonly { id: LibraryFilter['category']; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'public', label: 'Fun Zone' },
+  { id: 'quant', label: 'Quant' },
+  { id: 'trading', label: 'Trading' },
+];
+
+/** /games: the front page of the Games section. The balloon floats down it as it scrolls. */
 export function GamesPage() {
-  const [f, set, reset] = useFilter();
-  const list = filterLibrary(f);
+  const [tab, setTab] = useState<LibraryFilter['category']>('all');
   const featured = LIBRARY.find((e) => e.id === FEATURED_ID);
-  const filtering = JSON.stringify(f) !== JSON.stringify(NO_FILTER);
-  // The featured game is shown once, at the top; it joins its section again while filtering.
-  const shown = list.filter((e) => filtering || e.id !== FEATURED_ID);
-  const groups = CATEGORIES.map((c) => ({ ...c, items: shown.filter((e) => e.category === c.id) }));
+  // The featured game is shown once, at the top.
+  const rest = LIBRARY.filter((e) => e.id !== FEATURED_ID);
+  const groups = CATEGORIES.filter((c) => tab === 'all' || tab === c.id);
   return (
-    <div className="pt-8 sm:pt-12">
-      <PageHead title="Games">
-        Train your intuition, sharpen your mathematics and learn to think like a trader.
-      </PageHead>
-      {featured && !filtering && <Featured e={featured} />}
-      {!filtering && <TodayStrip />}
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-        <Toolbar f={f} set={set} reset={reset} />
-        <Link to="/games/list" className="text-sm text-accent hover:underline">
-          List view
-        </Link>
-      </div>
-      <div className="mt-8 space-y-12">
-        {list.length === 0 && <Empty reset={reset} />}
-        {groups
-          .filter((g) => g.items.length > 0)
-          .map((g) => (
-            <section key={g.id} aria-label={g.label}>
-              <div className="mb-4 flex items-baseline gap-3 border-b border-line pb-2">
-                <h2 className="display text-2xl">{g.label}</h2>
-                <span className="num text-xs text-muted">{g.items.length}</span>
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {g.items.map((e, i) => (
-                  <GameCard key={e.id} e={e} index={i} />
+    <Roll kind="balloon">
+      <h1 className="sr-only">Games</h1>
+      {featured && <Featured e={featured} />}
+      <section
+        aria-label="All games"
+        className="lilac px-4 py-12 md:min-h-[42rem] md:px-[3.6%] md:py-14"
+      >
+        <div className="flex items-start justify-between gap-4 md:h-[21rem]">
+          <div className="flex h-full flex-col justify-between gap-8">
+            <h2 className="display text-[15vw] md:text-[8.2vw]">
+              All <br className="md:hidden" />
+              games
+            </h2>
+            <div className="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <div role="group" aria-label="Category" className="flex flex-wrap gap-x-6">
+                {TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={tab === t.id}
+                    onClick={() => {
+                      setTab(t.id);
+                    }}
+                    className={cn(
+                      'h-11 border-b-2 font-medium',
+                      tab === t.id ? 'border-fg' : 'border-transparent hover:border-line-strong',
+                    )}
+                  >
+                    {t.label}
+                  </button>
                 ))}
               </div>
+              <Link
+                to="/games/list"
+                className="inline-flex h-11 items-center text-muted underline underline-offset-4 hover:text-fg"
+              >
+                List view
+              </Link>
+            </div>
+          </div>
+          <RollStop className="h-40 w-24 shrink-0 md:mr-[8vw] md:h-[21rem] md:w-52" />
+        </div>
+        <div
+          className={cn(
+            'relative z-10 mt-10 grid gap-10',
+            groups.length > 1 ? 'md:grid-cols-3' : 'md:max-w-2xl',
+          )}
+        >
+          {groups.map((c) => (
+            <section key={c.id} aria-label={c.label}>
+              <h3 className="display mb-4 text-2xl md:text-[1.75rem]">
+                {TABS.find((t) => t.id === c.id)?.label}
+              </h3>
+              <RuledList>
+                {rest.map((e, i) =>
+                  e.category === c.id ? <GameRow key={e.id} e={e} n={i + 1} /> : null,
+                )}
+              </RuledList>
             </section>
           ))}
+        </div>
+      </section>
+      <div className="relative z-10 px-4 py-12 md:px-[3.6%] md:py-14">
+        <TodayStrip />
       </div>
-      <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="grid gap-10 px-4 pb-32 md:grid-cols-[1fr_1fr_minmax(0,18rem)] md:px-[3.6%] md:pb-16">
         <RecentRounds />
         <SavedGames />
+        <RollStop className="mx-auto h-56 w-32 md:h-[24rem] md:w-56" />
       </div>
-    </div>
+    </Roll>
+  );
+}
+
+function GameRow({ e, n }: { e: LibraryEntry; n: number }) {
+  const meta =
+    e.status === 'soon' ? 'Soon' : isNew(e, new Date()) ? `New, ${e.minutes}` : e.minutes;
+  const open =
+    e.status === 'soon' || !e.href
+      ? {}
+      : e.status === 'classic'
+        ? { href: e.href }
+        : { to: e.href };
+  return (
+    <RuledRow n={n} meta={meta} label={e.name} {...open}>
+      <span className="md:text-xl">{e.name}</span>
+    </RuledRow>
   );
 }
 
 function Featured({ e }: { e: LibraryEntry }) {
   const { progress } = useProgress();
   const prog = entryProgress(e, progress);
+  const [top = e.name, bottom = ''] = e.name.split(' ');
   return (
-    <motion.section
-      aria-label="Featured game"
-      data-slot="card"
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="mt-8 grid overflow-hidden rounded-2xl border border-line bg-card md:grid-cols-[minmax(0,1.1fr)_1fr]"
-    >
-      <GameArt id={e.id} label={`${e.name} illustration`} className="h-48 md:h-auto md:min-h-64" />
-      <div className="flex flex-col justify-center p-6 sm:p-8">
-        <p className="num text-xs text-accent">Featured · {catLabel(e)}</p>
-        <h2 className="display mt-2 text-3xl sm:text-4xl">{e.name}</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-muted">{e.description}</p>
-        <div className="num mt-4 flex items-center gap-4 text-xs text-muted">
-          <Dots level={e.difficulty} />
-          <span className="flex items-center gap-1">
-            <Clock className="h-3 w-3" aria-hidden /> {e.minutes}
-          </span>
-          {prog && (
-            <span>
-              {prog.label} {prog.value}
-            </span>
-          )}
-        </div>
-        {e.href && (
-          <Link
-            to={e.href}
-            className={cn(buttonVariants({ variant: 'primary', size: 'md' }), 'mt-6 self-start')}
-          >
-            Play now <ArrowRight className="h-4 w-4" />
-          </Link>
-        )}
-      </div>
-    </motion.section>
-  );
-}
-
-function GameCard({ e, index }: { e: LibraryEntry; index: number }) {
-  const { progress } = useProgress();
-  const prog = entryProgress(e, progress);
-  const today = new Date();
-  const soon = e.status === 'soon';
-  return (
-    <motion.article
-      data-slot="card"
-      aria-label={e.name}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.03 * index, duration: 0.25 }}
-      className={cn(
-        'group overflow-hidden rounded-2xl border border-line bg-card transition-colors',
-        !soon && 'hover:border-line-strong',
-      )}
-    >
-      <EntryLink e={e} className="flex h-full flex-col">
-        <GameArt
-          id={e.id}
-          label={`${e.name} illustration`}
-          className={cn('h-36 border-b border-line', soon && 'opacity-60')}
-        />
-        <div className="flex flex-1 flex-col p-5">
-          <div className="flex items-center gap-2">
-            <p className="num text-[11px] text-muted">{catLabel(e)}</p>
-            <span className="ml-auto">
-              <StatusBadge e={e} today={today} />
-            </span>
-          </div>
-          <h3 className={cn('display mt-1.5 text-[22px] leading-tight', soon && 'text-fg/70')}>
-            {e.name}
-          </h3>
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{e.description}</p>
-          <div className="num mt-auto flex items-center gap-3 pt-4 text-xs text-muted">
-            <Dots level={e.difficulty} />
-            <span className="flex items-center gap-1">
-              <Clock className="h-3 w-3" aria-hidden />
-              <span className="sr-only">Takes </span>
-              {e.minutes}
-            </span>
-            {prog && (
-              <span>
-                {prog.label} <span className="text-fg">{prog.value}</span>
-              </span>
-            )}
-            {!soon &&
-              (e.status === 'classic' ? (
-                <ExternalLink className="ml-auto h-3.5 w-3.5" aria-hidden />
-              ) : (
-                <span className="ml-auto inline-flex items-center gap-1 font-sans text-sm text-accent">
-                  Play
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              ))}
-          </div>
-        </div>
-      </EntryLink>
-    </motion.article>
+    <SplitHero
+      label="Featured game"
+      kind="balloon"
+      title={e.name}
+      top={top}
+      bottom={bottom}
+      size="text-[15.4vw] md:text-[14.6vw]"
+      stop="h-[min(58svh,34rem)] md:h-[min(84svh,60vw)]"
+      meta={[
+        'Featured',
+        DIFFICULTY[e.difficulty - 1] ?? '',
+        prog ? `${prog.label} ${prog.value}` : e.minutes,
+      ]}
+      text={e.description}
+      action={e.href ? { to: e.href, label: 'Play now' } : null}
+    />
   );
 }
 
@@ -418,7 +370,7 @@ export function GamesCatalogPage() {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <Toolbar f={f} set={set} reset={reset} />
         <Link to="/games" className="text-sm text-accent hover:underline">
-          Card view
+          Front page
         </Link>
       </div>
       <div className="mt-5">

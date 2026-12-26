@@ -11,6 +11,7 @@ export function RuledList({ children, className }: { children: ReactNode; classN
 export function RuledRow({
   n,
   to,
+  href,
   meta,
   label,
   children,
@@ -18,6 +19,8 @@ export function RuledRow({
   n: number;
   /** Missing = nothing to open yet. */
   to?: string;
+  /** A page outside this app. */
+  href?: string;
   /** Right-hand detail: a count, a time or links of its own. */
   meta?: ReactNode;
   label?: string;
@@ -41,6 +44,10 @@ export function RuledRow({
         <Link to={to} className={cn(cls, 'transition-[padding] hover:pl-2')}>
           {body}
         </Link>
+      ) : href ? (
+        <a href={href} className={cn(cls, 'transition-[padding] hover:pl-2')}>
+          {body}
+        </a>
       ) : (
         <div className={cls}>{body}</div>
       )}

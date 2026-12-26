@@ -304,8 +304,8 @@ function ModeFade({ mode, children }: { mode: Mode; children: React.ReactNode })
   return (
     <motion.div
       key={mode}
-      initial={{ opacity: 0, x: mode === 'trader' ? 16 : -16 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
     >
       {children}

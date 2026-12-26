@@ -16,24 +16,22 @@ export function TodayStrip() {
   const now = new Date();
   const done = DAILY_GAMES.filter((d) => dailyDone(d.id, now)).length;
   return (
-    <section aria-label="Daily puzzles" className="mt-8">
-      <div className="mb-3 flex items-baseline gap-3">
-        <h2 className="display text-2xl">Daily</h2>
-        <span className="num text-xs text-muted">
-          {done}/{DAILY_GAMES.length}
-        </span>
-      </div>
-      <ul className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+    <section
+      aria-label="Daily puzzles"
+      className="grid gap-6 md:grid-cols-[minmax(0,1fr)_3fr] md:items-end md:gap-10"
+    >
+      <h2 className="display text-4xl whitespace-nowrap md:text-[3.2vw]">
+        Daily {done}/{DAILY_GAMES.length}
+      </h2>
+      <ul className="grid gap-x-10 md:grid-cols-3">
         {DAILY_GAMES.map((d) => (
-          <li key={d.id} className="bg-card">
-            <Link to={d.path} className="flex items-center gap-3 px-5 py-4 text-sm hover:bg-fg/5">
-              <d.icon className="h-4 w-4 text-accent" strokeWidth={1.6} aria-hidden />
-              <span className="flex-1 font-medium">{d.name}</span>
-              {dailyDone(d.id, now) ? (
-                <Check className="h-4 w-4 text-bid" aria-label="Done" />
-              ) : (
-                <span className="num text-xs text-muted">{d.minutes}</span>
-              )}
+          <li key={d.id} className="border-y border-line max-md:not-last:border-b-0">
+            <Link
+              to={d.path}
+              className="flex items-center gap-3 py-4 text-lg font-medium transition-[padding] hover:pl-2 md:text-xl"
+            >
+              <span className="flex-1">{d.name}</span>
+              {dailyDone(d.id, now) && <Check className="h-4 w-4 text-bid" aria-label="Done" />}
             </Link>
           </li>
         ))}
@@ -58,7 +56,7 @@ export function RecentRounds() {
   const now = new Date();
   const rows = (progress.history ?? []).slice(-5).reverse();
   return (
-    <section aria-label="Recent rounds">
+    <section aria-label="Recent rounds" className="relative z-10">
       <h2 className="display mb-3 text-2xl">Recent rounds</h2>
       <Panel className="p-0 sm:p-0">
         {rows.length === 0 ? (
@@ -94,7 +92,7 @@ export function SavedGames() {
   const { list } = useBookmarks();
   const games = list.map((id) => gameById(id)).filter((g): g is GameInfo => !!g);
   return (
-    <section aria-label="Saved games">
+    <section aria-label="Saved games" className="relative z-10">
       <h2 className="display mb-3 text-2xl">Saved</h2>
       <Panel className="p-0 sm:p-0">
         {games.length === 0 ? (

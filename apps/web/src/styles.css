@@ -173,9 +173,8 @@
   display: none;
 }
 
-/* The object in front of a headline settles into place once. */
-@keyframes settle {
-  from {
-    transform: translateY(-9%) rotate(-24deg);
-  }
+/* A page section that runs edge to edge from inside the centred column. The layout clips the overhang. */
+@utility full-bleed {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
 }

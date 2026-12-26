@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 
 import payoff from '@/assets/payoff.webp';
+import { RollStop } from '@/components/roll/roll';
 import { SearchBox } from '@/components/search-box';
 import { RuledList, RuledRow } from '@/components/ui/ruled-list';
 
@@ -27,18 +28,21 @@ export function PlannedJourneys() {
           width={1200}
           height={741}
           loading="lazy"
-          className="w-full max-w-[35rem]"
+          className="relative z-10 w-full max-w-[35rem]"
         />
       </div>
-      <RuledList className="self-end">
-        {JOURNEYS.map((j, i) =>
-          j.to ? null : (
-            <RuledRow key={j.id} n={i + 1} meta="Soon" label={`${j.name} (soon)`}>
-              {j.name}
-            </RuledRow>
-          ),
-        )}
-      </RuledList>
+      <div className="flex flex-col justify-between gap-6">
+        <RollStop className="hidden aspect-square h-[20rem] self-center md:block" />
+        <RuledList className="relative z-10">
+          {JOURNEYS.map((j, i) =>
+            j.to ? null : (
+              <RuledRow key={j.id} n={i + 1} meta="Soon" label={`${j.name} (soon)`}>
+                {j.name}
+              </RuledRow>
+            ),
+          )}
+        </RuledList>
+      </div>
     </section>
   );
 }
@@ -57,11 +61,12 @@ export function QuestionLinks() {
           <br />
           question
         </h2>
-        <div className="md:max-w-md">
+        <div className="relative z-10 md:max-w-md">
           <SearchBox />
         </div>
+        <RollStop className="hidden h-64 w-64 self-center md:block" />
       </div>
-      <RuledList>
+      <RuledList className="relative z-10">
         {QUESTIONS.map((q, i) => (
           <RuledRow key={q.ask} n={i + 1}>
             <span className="text-lg md:text-[1.375rem]">{q.ask}</span>
@@ -79,6 +84,7 @@ export function QuestionLinks() {
           </RuledRow>
         ))}
       </RuledList>
+      <RollStop className="mx-auto h-44 w-44 md:hidden" />
     </section>
   );
 }

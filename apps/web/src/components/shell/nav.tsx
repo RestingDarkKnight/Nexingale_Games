@@ -166,6 +166,8 @@ export function TopNav() {
       data-slot="top-nav"
       className={cn(
         'z-30 hidden bg-ink md:block',
+        // Prep opens on a lilac section; the bar joins it.
+        pathname === '/prep' && 'lilac',
         // Journeys pin their own 3D view to the top of the screen.
         !pathname.startsWith('/journeys/') && 'sticky top-0',
       )}

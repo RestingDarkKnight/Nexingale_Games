@@ -1,12 +1,12 @@
 /**
  * Home (Arcade redesign, 26 Dec 2026): the learning side of the app. One giant headline with the coin in
- * front, then lilac and night sections with ruled lists. Games have their own section at /games
+ * front, which rolls down the page as it scrolls; lilac and night sections with ruled lists. Games have their own section at /games
  * (Pravir, 25 Dec); level and achievements live on the profile. Every number comes from this device.
  */
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-import coin from '@/assets/coin.webp';
+import { Beam, Roll, RollStop } from '@/components/roll/roll';
 import { buttonVariants } from '@/components/ui/button';
 import { RuledList, RuledRow } from '@/components/ui/ruled-list';
 import { pickGreeting } from '@/content/greetings';
@@ -21,12 +21,12 @@ import { useResearch } from '@/research/store';
 
 export function DashboardPage() {
   return (
-    <>
+    <Roll kind="coin">
       <Hero />
       <PlannedJourneys />
       <Track />
       <QuestionLinks />
-    </>
+    </Roll>
   );
 }
 
@@ -43,16 +43,16 @@ function Hero() {
       className="relative flex min-h-[calc(100svh-7.5rem)] flex-col justify-between overflow-hidden px-4 pb-6 md:min-h-[max(calc(100svh-4.5rem),42vw)] md:px-[3.6%] md:pb-12"
     >
       <Beam />
-      <div className="relative">
+      <div>
         <h1
           aria-label={BRAND.name}
-          className="display text-[22.5vw] leading-[0.92] whitespace-nowrap md:text-[12.7vw]"
+          className="display relative text-[22.5vw] leading-[0.92] whitespace-nowrap md:text-[12.7vw]"
         >
           {BRAND.name.slice(0, 5)}
           <br className="md:hidden" />
           {BRAND.name.slice(5)}
         </h1>
-        <div className="mt-6 hidden justify-between md:flex">
+        <div className="relative z-10 mt-6 hidden justify-between md:flex">
           <p className="text-lg">({hello})</p>
           <p className="num text-right text-[13px] leading-snug text-muted uppercase">
             Journey 01
@@ -63,15 +63,12 @@ function Hero() {
           </p>
         </div>
       </div>
-      <img
-        src={coin}
-        alt=""
-        width={1100}
-        height={1059}
-        className="relative mx-auto -mt-[7vw] w-[min(82vw,44svh)] animate-[settle_900ms_var(--ease-out-soft)] md:absolute md:bottom-8 md:left-1/2 md:mt-0 md:-ml-[min(25vw,40svh)] md:w-[min(50vw,80svh)]"
+      <RollStop
+        still="coin"
+        className="mx-auto -mt-[7vw] aspect-square w-[min(82vw,44svh)] md:absolute md:bottom-8 md:left-1/2 md:mt-0 md:-ml-[min(25vw,40svh)] md:w-[min(50vw,80svh)]"
       />
       {live?.to && (
-        <div className="relative mt-5 flex flex-col gap-5 md:mt-0 md:flex-row md:items-end md:justify-between">
+        <div className="relative z-10 mt-5 flex flex-col gap-5 md:mt-0 md:flex-row md:items-end md:justify-between">
           <p className="text-xl leading-tight md:max-w-[24%] md:text-2xl">
             {live.name}. {live.blurb}
           </p>
@@ -89,15 +86,6 @@ function Hero() {
         </div>
       )}
     </section>
-  );
-}
-
-/** Light falling across the floor behind the object. */
-function Beam() {
-  return (
-    <div aria-hidden className="absolute inset-0 blur-[10px]">
-      <div className="absolute inset-0 bg-[#25184d] [clip-path:polygon(56%_40%,100%_56%,100%_84%,30%_101%,8%_101%,56%_80%)]" />
-    </div>
   );
 }
 
@@ -122,12 +110,13 @@ function Track() {
       className="grid gap-10 px-4 py-12 md:min-h-[38rem] md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
     >
       <div className="flex flex-col justify-between gap-8">
-        <h2 className="text-xl md:text-2xl">Your interview prep track</h2>
+        <h2 className="relative z-10 text-xl md:text-2xl">Your interview prep track</h2>
+        <RollStop className="hidden h-[17rem] self-end md:block md:w-[17rem]" />
         <p className="display text-[25vw] leading-[0.92] whitespace-nowrap md:text-[14vw]">
           {solved + lessons + code}/{total}
         </p>
       </div>
-      <div className="flex flex-col justify-end gap-7">
+      <div className="relative z-10 flex flex-col justify-end gap-7">
         <RuledList>
           {rows.map((r, i) => (
             <RuledRow key={r.label} n={i + 1} to={r.to} meta={`${r.n}/${r.of}`}>
