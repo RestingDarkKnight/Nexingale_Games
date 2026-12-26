@@ -238,7 +238,7 @@ const jensen: Section = {
         t`An exchange rate $X$ (rupees per dollar) is $80$ or $100$ with equal chance. What are the mean of $X$ and of $1/X$? Why is this puzzling?`,
       ],
       work: [
-        t`$\E X=90$, but $\E[1/X]=0.01125=\tfrac1{88.9}$. By Jensen $\E[1/X]>\tfrac1{\E X}$. If the forward is fair as a mean in rupees, it is not fair as a mean in dollars. This is Siegel’s paradox. Topic 7.5 clears it up: each currency has its own fair measure.`,
+        t`$\E X=90$, but $\E[1/X]=0.01125=\tfrac1{88.9}$. By Jensen $\E[1/X]>\tfrac1{\E X}$. If the forward is fair as a mean in rupees, it is not fair as a mean in dollars. This is Siegel’s paradox. Topic 7.4 clears it up: each currency has its own fair measure.`,
       ],
     },
     {

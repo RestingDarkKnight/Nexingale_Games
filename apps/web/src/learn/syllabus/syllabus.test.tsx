@@ -22,6 +22,9 @@ import { WIDGETS as DATA_WIDGETS } from '../data/widgets';
 import { PROCESSES } from '../processes/course';
 import { ProcessesPage } from '../processes/page';
 import { WIDGETS as PROCESSES_WIDGETS } from '../processes/widgets';
+import { RIGOUR } from '../rigour/course';
+import { RigourPage } from '../rigour/page';
+import { WIDGETS as RIGOUR_WIDGETS } from '../rigour/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -32,6 +35,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: RIGOUR, widgets: RIGOUR_WIDGETS, page: <RigourPage /> },
   { course: PROCESSES, widgets: PROCESSES_WIDGETS, page: <ProcessesPage /> },
   { course: DATA, widgets: DATA_WIDGETS, page: <DataPage /> },
   { course: LIMITS, widgets: LIMITS_WIDGETS, page: <LimitsPage /> },

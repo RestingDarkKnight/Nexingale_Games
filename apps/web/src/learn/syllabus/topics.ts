@@ -56,6 +56,11 @@ export const LIVE: Readonly<Record<string, string>> = {
   '6.5': '/learn/processes/martingale',
   '6.6': '/learn/processes/random-numbers',
   '6.7': '/learn/processes/simulating-prices',
+  '7.1': '/learn/rigour/measures',
+  '7.2': '/learn/rigour/integral',
+  '7.3': '/learn/rigour/information',
+  '7.4': '/learn/rigour/change-of-measure',
+  '7.5': '/learn/rigour/zero-one',
   '10.4': '/learn/black-scholes',
 };
 
