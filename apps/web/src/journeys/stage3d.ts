@@ -20,11 +20,15 @@ export interface Sheet {
   set: (at: (i: number, j: number, c: THREE.Color) => readonly [number, number, number]) => void;
 }
 
+/** Boxes drawn in one go, each standing on its base. */
+export type Bars = THREE.InstancedMesh<THREE.BoxGeometry, THREE.MeshLambertMaterial>;
+
 export abstract class Stage3D<P extends object> implements StoryScene<P> {
   readonly #renderer: THREE.WebGLRenderer;
   readonly #camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
   readonly #keys = new Map<string, string>();
   readonly #v = new THREE.Vector3();
+  readonly #m = new THREE.Matrix4();
   #width = 1;
   #height = 1;
 
@@ -181,6 +185,27 @@ export abstract class Stage3D<P extends object> implements StoryScene<P> {
     );
     m.renderOrder = 6;
     return m;
+  }
+
+  /** Unit boxes standing on their base. */
+  protected bars(count: number): Bars {
+    const geo = new THREE.BoxGeometry(1, 1, 1);
+    geo.translate(0, 0.5, 0);
+    return this.instanced(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), count);
+  }
+
+  protected box(
+    b: Bars,
+    i: number,
+    [x, y, z]: readonly [number, number, number],
+    [w, h, d]: readonly [number, number, number],
+    color: THREE.Color,
+  ): void {
+    this.#m.makeScale(Math.max(w, 1e-4), Math.max(h, 1e-4), d).setPosition(x, y, z);
+    b.setMatrixAt(i, this.#m);
+    b.setColorAt(i, color);
+    b.instanceMatrix.needsUpdate = true;
+    if (b.instanceColor) b.instanceColor.needsUpdate = true;
   }
 
   /** Line2 geometries are fixed-size, so a new shape means a new geometry. */

@@ -221,6 +221,16 @@ export const SOURCES = {
     url: doi('10.1080/14697680701381228'),
     subjects: ['order-book'],
   },
+  'glosten-milgrom': {
+    title:
+      'Bid, ask and transaction prices in a specialist market with heterogeneously informed traders',
+    short: 'Glosten & Milgrom',
+    authors: 'Lawrence R. Glosten, Paul R. Milgrom',
+    year: 1985,
+    kind: 'paper',
+    url: doi('10.1016/0304-405X(85)90044-3'),
+    subjects: ['order-book'],
+  },
   'cont-stoikov-talreja': {
     title: 'A stochastic model for order book dynamics',
     short: 'Cont, Stoikov & Talreja',

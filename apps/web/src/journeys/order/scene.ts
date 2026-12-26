@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import type { Line2 } from 'three/examples/jsm/lines/Line2.js';
 
 import { clamp } from '../maths';
-import { Stage3D, type Sheet } from '../stage3d';
+import { Stage3D, type Bars, type Sheet } from '../stage3d';
 import type { Palette } from '../story';
 import {
   AFTER_STEPS,
@@ -20,7 +20,6 @@ import type { OrderParams } from './space';
 
 const N = 40;
 const LIVES = 110;
-type Bars = THREE.InstancedMesh<THREE.BoxGeometry, THREE.MeshLambertMaterial>;
 
 export class OrderScene extends Stage3D<OrderParams> {
   readonly #now: Bars;
@@ -45,23 +44,22 @@ export class OrderScene extends Stage3D<OrderParams> {
   readonly #cut: Line2;
   readonly #cutWall: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   readonly #bill: Bars;
-  readonly #m = new THREE.Matrix4();
   readonly #c = new THREE.Color();
 
   constructor(canvas: HTMLCanvasElement, palette: Palette) {
     super(canvas, palette);
     const c = this.colors;
     this.floorGrid();
-    this.#now = this.#bars(at.LEVELS * 2);
-    this.#past = this.#bars(at.LEVELS * 2 * (at.PAST - 1));
-    this.#eaten = this.#bars(at.LEVELS);
+    this.#now = this.bars(at.LEVELS * 2);
+    this.#past = this.bars(at.LEVELS * 2 * (at.PAST - 1));
+    this.#eaten = this.bars(at.LEVELS);
     this.#ball = this.marker(c.fg, 0.13);
     this.#stem = this.line(c.fg, 1.5);
-    this.#stops = this.#bars(at.STOPS.length);
+    this.#stops = this.bars(at.STOPS.length);
     this.#wire = this.line(c.muted, 3);
     this.setLine(this.#wire, [...at.onWire(0, 0.55), ...at.onWire(at.STOPS.length - 1, 0.55)]);
     this.#packet = this.marker(c.option, 0.12);
-    this.#line = this.#bars(at.QUEUE.length);
+    this.#line = this.bars(at.QUEUE.length);
     this.#gate = this.line(c.strike, 4);
     this.setLine(this.#gate, [2.76, 0.01, -0.8, 2.76, 0.01, 0.8]);
     this.#race = this.sheet(N, N, c.fg, 5, 5);
@@ -86,32 +84,11 @@ export class OrderScene extends Stage3D<OrderParams> {
     this.#slice = this.sheet(N, N, c.fg, 5, 5);
     this.#cut = this.line(c.fg, 4);
     this.#cutWall = this.wall(c.option);
-    this.#bill = this.#bars(at.BILL.length + 1);
+    this.#bill = this.bars(at.BILL.length + 1);
   }
 
   protected place(p: readonly [number, number, number]) {
     return p;
-  }
-
-  /** Unit boxes standing on their base. */
-  #bars(count: number): Bars {
-    const geo = new THREE.BoxGeometry(1, 1, 1);
-    geo.translate(0, 0.5, 0);
-    return this.instanced(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), count);
-  }
-
-  #box(
-    b: Bars,
-    i: number,
-    [x, y, z]: readonly [number, number, number],
-    [w, h, d]: readonly [number, number, number],
-    color: THREE.Color,
-  ): void {
-    this.#m.makeScale(Math.max(w, 1e-4), Math.max(h, 1e-4), d).setPosition(x, y, z);
-    b.setMatrixAt(i, this.#m);
-    b.setColorAt(i, color);
-    b.instanceMatrix.needsUpdate = true;
-    if (b.instanceColor) b.instanceColor.needsUpdate = true;
   }
 
   protected apply(p: OrderParams): void {
@@ -144,7 +121,7 @@ export class OrderScene extends Stage3D<OrderParams> {
           const level = bid ? at.LEVELS - 1 - j : j - at.LEVELS;
           const [x, y, z] = at.onBook(bid ? -1 : 1, level, q, k + 1);
           this.#c.copy(bid ? c.stock : c.option).lerp(c.ink, 0.25 + (0.6 * k) / at.PAST);
-          this.#box(this.#past, i++, [x, 0, z], [0.3, y, 0.16], this.#c);
+          this.box(this.#past, i++, [x, 0, z], [0.3, y, 0.16], this.#c);
         });
       });
     });
@@ -152,14 +129,14 @@ export class OrderScene extends Stage3D<OrderParams> {
       const { taken } = at.eaten(p);
       BIDS.forEach((q, level) => {
         const [x, y, z] = at.onBook(-1, level, q);
-        this.#box(this.#now, level, [x, 0, z], [0.3, y, 0.2], c.stock);
+        this.box(this.#now, level, [x, 0, z], [0.3, y, 0.2], c.stock);
       });
       ASKS.forEach((q, level) => {
         const gone = taken[level] ?? 0;
         const [x, y, z] = at.onBook(1, level, q - gone);
-        this.#box(this.#now, at.LEVELS + level, [x, 0, z], [0.3, y, 0.2], c.option);
+        this.box(this.#now, at.LEVELS + level, [x, 0, z], [0.3, y, 0.2], c.option);
         const [, h] = at.onBook(1, level, gone);
-        this.#box(this.#eaten, level, [x, y, z], [gone ? 0.3 : 0, h, 0.2], c.strike);
+        this.box(this.#eaten, level, [x, y, z], [gone ? 0.3 : 0, h, 0.2], c.strike);
       });
     });
   }
@@ -174,7 +151,7 @@ export class OrderScene extends Stage3D<OrderParams> {
       at.STOPS.forEach((_, i) => {
         this.#c.copy(this.colors.muted).lerp(this.colors.stock, clamp(where - i + 1, 0, 1));
         const [x] = at.onWire(i);
-        this.#box(this.#stops, i, [x, 0, 0], [0.62, 0.4, 0.9], this.#c);
+        this.box(this.#stops, i, [x, 0, 0], [0.62, 0.4, 0.9], this.#c);
       });
     });
     const hop = Math.abs(Math.sin(where * Math.PI)) * 0.5;
@@ -194,7 +171,7 @@ export class OrderScene extends Stage3D<OrderParams> {
         const c =
           i === at.YOU ? this.colors.option : i < at.YOU ? this.colors.stock : this.colors.muted;
         const shown = n > 1 ? 1 : 0;
-        this.#box(
+        this.box(
           this.#line,
           i,
           [x - w / 2, 0, 0],
@@ -349,13 +326,13 @@ export class OrderScene extends Stage3D<OrderParams> {
       at.BILL.forEach((_, i) => {
         const { from, add } = at.billBar(i, p.paid);
         const [x, y] = at.onBill(i, from);
-        this.#box(this.#bill, i, [x, y, 0], [0.62, add * 3.3, 0.9], i < 2 ? c.stock : c.option);
+        this.box(this.#bill, i, [x, y, 0], [0.62, add * 3.3, 0.9], i < 2 ? c.stock : c.option);
       });
       const n = at.BILL.length;
       const { from } = at.billBar(n, p.paid);
       const [x] = at.onBill(n, 0);
       const whole = clamp(p.paid * (n + 1) - n, 0, 1);
-      this.#box(this.#bill, n, [x, 0, 0], [0.62, from * 3.3 * whole, 0.9], c.fg);
+      this.box(this.#bill, n, [x, 0, 0], [0.62, from * 3.3 * whole, 0.9], c.fg);
     });
   }
 }
