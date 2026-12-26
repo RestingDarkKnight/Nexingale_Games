@@ -20,6 +20,7 @@ import { VOLATILITY_COURSE } from '../volatility-course/course';
 import { BEYOND } from '../beyond/course';
 import { RISK } from '../risk/course';
 import { MACHINES } from '../machines/course';
+import { CROWDS } from '../crowds-course/course';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { sourceOf } from '../sources';
 import { dailyMove, ewmaVol, realisedVol, stormShare } from '../volatility/maths';
@@ -48,6 +49,7 @@ const COURSES = [
   BEYOND,
   RISK,
   MACHINES,
+  CROWDS,
 ];
 const computed = new Set(COURSES.map((c) => c.id));
 const numeric = all.flatMap(({ q }) => (q.kind === 'number' ? [q] : []));
