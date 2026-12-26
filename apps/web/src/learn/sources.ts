@@ -83,6 +83,15 @@ export const SOURCES = {
     url: 'https://cris.maastrichtuniversity.nl/en/publications/robust-hedging-in-incomplete-markets/',
     subjects: ['hedging'],
   },
+  tasche: {
+    title: 'Capital Allocation to Business Units and Sub-Portfolios: the Euler Principle',
+    short: 'Tasche',
+    authors: 'Dirk Tasche',
+    year: 2008,
+    kind: 'paper',
+    url: 'https://arxiv.org/abs/0708.2542',
+    subjects: ['mixed'],
+  },
   'dolinsky-soner': {
     title: 'Martingale optimal transport and robust hedging in continuous time',
     short: 'Dolinsky & Soner',
