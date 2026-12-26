@@ -37,6 +37,8 @@ export function JourneyFrame<P extends object>({
   stages,
   rest,
   load,
+  brands,
+  real,
   desk,
   workings,
   checks,
@@ -50,6 +52,10 @@ export function JourneyFrame<P extends object>({
   stages: readonly StoryStage<P>[];
   rest: P;
   load: SceneLoader<P>;
+  /** Real firms, shown under the title. */
+  brands?: ReactNode;
+  /** The same idea in the real world. */
+  real?: { readonly title: string; readonly lead: string; readonly body: ReactNode };
   desk: { readonly title: string; readonly lead: string; readonly body: ReactNode };
   workings: readonly Working[];
   checks: readonly JourneyCheck[];
@@ -65,6 +71,7 @@ export function JourneyFrame<P extends object>({
         </Link>
         <h1 className="display mt-5 max-w-3xl text-5xl sm:text-7xl">{title}</h1>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">{lead}</p>
+        {brands}
         <p className="mt-5 flex items-center gap-2 text-sm text-muted">
           <ArrowDown className="h-4 w-4 text-accent" aria-hidden /> Scroll. Select any word to see
           what it means.
@@ -75,6 +82,16 @@ export function JourneyFrame<P extends object>({
         {(goTo) => (
           <div className="relative border-t border-line">
             <div className="mx-auto max-w-6xl space-y-20 px-4 pt-14 pb-28 sm:px-6 md:pb-16 lg:px-10">
+              {real && (
+                <section id="stage-real" aria-label={real.title}>
+                  <h2 className="display text-4xl sm:text-5xl">{real.title}</h2>
+                  <p className="mt-3 mb-6 max-w-xl text-[15px] leading-relaxed text-muted">
+                    {real.lead}
+                  </p>
+                  {real.body}
+                </section>
+              )}
+
               <section id="stage-desk" aria-label={desk.title}>
                 <h2 className="display text-4xl sm:text-5xl">{desk.title}</h2>
                 <p className="mt-3 mb-6 max-w-xl text-[15px] leading-relaxed text-muted">

@@ -1,7 +1,10 @@
 /** /journeys/market-maker */
+import { BrandRow } from '@/brands/brand-mark';
+
 import { JourneyFrame } from '../journey-frame';
 import type { SceneLoader } from '../scroll-story';
 import { MakerDesk } from './desk';
+import { MakerFirms } from './firms';
 import { MAKER_REST, type MakerParams } from './space';
 import { MAKER_CHECKS, MAKER_STAGES } from './stages';
 import { MAKER_WORKINGS } from './working';
@@ -25,6 +28,17 @@ export function MakerJourneyPage() {
       stages={MAKER_STAGES}
       rest={MAKER_REST}
       load={load}
+      brands={
+        <BrandRow
+          label="Some of the firms that do this for a living"
+          ids={['jane', 'citadel', 'optiver', 'imc', 'susquehanna', 'graviton']}
+        />
+      }
+      real={{
+        title: 'Who does this',
+        lead: 'Real firms that quote two prices all day. They trade mostly with their own money.',
+        body: <MakerFirms />,
+      }}
       desk={{
         title: 'Run the stall',
         lead: 'Eight positions. Each time, read what you hold and choose how far to quote on each side.',

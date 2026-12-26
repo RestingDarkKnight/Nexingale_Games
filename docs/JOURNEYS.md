@@ -32,6 +32,13 @@ Scroll-driven 3D explainers. Home lists them (`journeys-hub.tsx`); each opens at
   stage on guessing takes the risks as known and estimates only the averages, which flatters the
   optimiser.
 
+## Real firms and logos
+
+`src/brands/` holds the logos and the names of real firms. Each logo comes from the firm's own site
+and only identifies it. Read a firm's terms before you add its logo. If they rule it out, give the
+brand a `plain` reason and its name is shown instead. Never give a real firm invented numbers. The
+bank weights in `portfolio/inside.tsx` come from the Nifty 50 factsheet of 30 November 2026.
+
 ## Adding a journey
 
 Make a folder with `maths.ts` (pure functions), `space.ts` (scene settings and where things sit),
