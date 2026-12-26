@@ -151,7 +151,7 @@ const passage: Section = {
         t`An option pays if the price touches a barrier at any time. Another pays if the price is above it at the end. How do their chances compare for a fair walk?`,
       ],
       work: [
-        t`Two to one. Half of all paths that touch the barrier end below it again. This is a rule of thumb on every barrier desk, and topic 13.6 makes it exact with drift.`,
+        t`Two to one. Half of all paths that touch the barrier end below it again. This is a rule of thumb on every barrier desk, and topic 13.4 makes it exact with drift.`,
       ],
     },
     { kind: 'widget', id: 'passage' },

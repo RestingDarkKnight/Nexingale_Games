@@ -198,6 +198,15 @@ export const SOURCES = {
     url: doi('10.1002/0471264105'),
     subjects: ['foundations', 'volatility'],
   },
+  evans: {
+    title: 'An Introduction to Stochastic Differential Equations',
+    short: 'Evans',
+    authors: 'Lawrence C. Evans',
+    year: 2013,
+    kind: 'book',
+    subjects: ['pricing'],
+    url: 'https://bookstore.ams.org/MBK/82',
+  },
   manjunath: {
     title: 'Probability theory',
     short: 'Krishnapur',
