@@ -50,6 +50,12 @@ const PART_PAGES = [
       default: (await import('@/learn/random-variables/page')).RandomVariablesPage,
     })),
   ],
+  [
+    'several-variables',
+    lazy(async () => ({
+      default: (await import('@/learn/several-variables/page')).SeveralVariablesPage,
+    })),
+  ],
 ] as const;
 
 const BlackScholesPage = lazy(async () => ({

@@ -39,7 +39,8 @@ export interface Rung {
 }
 
 /** A subject, or a part of the syllabus. */
-export type LadderId = 'hedging' | 'volatility' | 'chance' | 'random-variables';
+export type LadderId =
+  'hedging' | 'volatility' | 'chance' | 'random-variables' | 'several-variables';
 
 /** Every ladder has this many rungs. */
 export const RUNGS = 5;

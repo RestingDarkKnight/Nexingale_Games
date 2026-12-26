@@ -19,6 +19,7 @@ export function Slider({
   shown,
   min,
   max,
+  step,
   value,
   onChange,
 }: {
@@ -26,6 +27,7 @@ export function Slider({
   shown: string;
   min: number;
   max: number;
+  step?: number;
   value: number;
   onChange: (v: number) => void;
 }) {
@@ -42,6 +44,7 @@ export function Slider({
         aria-valuetext={shown}
         min={min}
         max={max}
+        step={step}
         value={value}
         onChange={(e) => {
           onChange(Number(e.target.value));
