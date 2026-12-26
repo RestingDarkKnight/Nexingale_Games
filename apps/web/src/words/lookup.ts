@@ -102,6 +102,7 @@ export function topicOf(path: string): Topic | undefined {
   if (path.startsWith('/learn/hedging')) return 'hedging';
   if (path.startsWith('/learn/volatility')) return 'volatility';
   if (/^\/journeys\/(order-life|market-maker)/.test(path)) return 'market-making';
+  if (path.startsWith('/journeys/portfolio')) return undefined;
   if (path.startsWith('/journeys/') || path.startsWith('/learn/black-scholes')) return 'options';
   if (/make_me_a_market|avellaneda|optimal-hf|market-maker/.test(path)) return 'market-making';
   if (/^\/(games|play|daily|leaderboard)/.test(path)) return 'games';

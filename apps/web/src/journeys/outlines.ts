@@ -41,3 +41,20 @@ export const MAKER_OUTLINE: Outline = {
   ],
   checks: 6,
 };
+
+export const FOLIO_OUTLINE: Outline = {
+  stages: [
+    ['one', 'One holding', 'An average and a wobble'],
+    ['pair', 'Correlation', 'Do they fall together?'],
+    ['mix', 'Two holdings', 'Less than the average'],
+    ['many', 'Many holdings', 'A floor you cannot pass'],
+    ['bowl', 'The safest mix', 'Roll to the bottom'],
+    ['frontier', 'The frontier', 'The edge of possible'],
+    ['tangency', 'Adding cash', 'One mix for everyone'],
+    ['guess', 'Guessing', 'The recipe needs the truth'],
+    ['kelly', 'How much', 'Right bet, wrong size'],
+    ['fall', 'Drawdown', 'Can you sit through it?'],
+    ['crisis', 'Crisis', 'Together when it hurts'],
+  ],
+  checks: 6,
+};
