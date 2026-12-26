@@ -9,7 +9,7 @@ export function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-2">
       <dt className="text-muted">{label}</dt>
-      <dd className="num">{value}</dd>
+      <dd className="num shrink-0 whitespace-nowrap">{value}</dd>
     </div>
   );
 }

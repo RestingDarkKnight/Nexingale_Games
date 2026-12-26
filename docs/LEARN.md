@@ -20,6 +20,23 @@ are marked Soon. Each open subject has a scroll story, an instrument, a paper re
 - `quiz/store.ts`: progress on this device (`nexingale.quiz.v1`). Four of five opens the next rung,
   a hint halves the points, a question pays once, and misses return after 1, 3 and 7 days.
 
+## Courses (`apps/web/src/learn/course/`)
+
+A course is a run of numbered sections with textbook depth, for topics where the working is the
+point. The first is `/learn/black-scholes` (14 sections: derive it, check it, break it), the
+centrepiece of the Pricing subject.
+
+- `types.ts` is the format. A section opens in plain words, then uses blocks: text, definition,
+  result, derivation, example, care (what is taken on trust), table, widget and code. It ends with
+  solved problems. Text holds TeX between dollar signs; KaTeX draws it (loaded only on these pages).
+- A derivation stops at each line with an `ask` until the reader picks it. The right option comes
+  first in the data, and every wrong one says why it is wrong. `store.ts` keeps filled lines on this
+  device (`nexingale.course.v1`).
+- Print numbers from `maths.ts`, never by hand, so the text cannot drift from the charts.
+- Coding steps are Desk problems (`desk/black-scholes-code.ts`), so solving one counts in both places.
+- To add a section: write it, add it to `course.ts` and `outline.ts` (search reads the outline). The
+  tests typeset every formula, check every option and open every section.
+
 ## Word meanings (`apps/web/src/words/`)
 
 Selecting a word or short phrase shows a Meaning button. `glossary.ts` is written by hand: a general

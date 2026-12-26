@@ -3,6 +3,8 @@
  * (a Web Worker with a time limit), so the static site needs no server. Python runs in the same way
  * through Pyodide (Pravir, 10 Dec 2026); a server judge is a later step (see docs/DESK.md).
  */
+import { BLACK_SCHOLES_CODE } from './black-scholes-code';
+
 export interface CodeTest {
   readonly args: readonly unknown[];
   readonly expected: unknown;
@@ -196,6 +198,7 @@ export const CODE_PROBLEMS: readonly CodeProblem[] = [
         'def fill_price(asks, qty):\n    left, cost = qty, 0\n    for p, n in asks:\n        take = min(n, left)\n        cost += take * p\n        left -= take\n        if left == 0:\n            return cost / qty\n    return None\n',
     },
   },
+  ...BLACK_SCHOLES_CODE,
 ];
 
 export function problemById(id: string | undefined): CodeProblem | undefined {
