@@ -7,6 +7,7 @@ import { shortfall } from '../hedging/policy';
 import { CHANCE } from '../chance/course';
 import { placed } from '../course/types';
 import { HEDGE_STAGES } from '../hedging/stages';
+import { RANDOM_VARIABLES } from '../random-variables/course';
 import { sourceOf } from '../sources';
 import { dailyMove, ewmaVol, realisedVol, stormShare } from '../volatility/maths';
 import { VOL_STAGES } from '../volatility/stages';
@@ -18,7 +19,8 @@ const all = Object.entries(LADDERS).flatMap(([ladder, rungs]) =>
   rungs.flatMap((r) => r.questions.map((q) => ({ ladder, q }))),
 );
 /** Subject answers are typed by hand and checked here. Syllabus parts compute theirs in place. */
-const computed = new Set(['chance']);
+const COURSES = [CHANCE, RANDOM_VARIABLES];
+const computed = new Set(COURSES.map((c) => c.id));
 const numeric = all.flatMap(({ q }) => (q.kind === 'number' ? [q] : []));
 
 const byHand = all.flatMap(({ ladder, q }) =>
@@ -94,7 +96,9 @@ describe('quiz ladders', () => {
     const stages: Record<string, Set<string>> = {
       hedging: new Set(HEDGE_STAGES.map((s) => s.id)),
       volatility: new Set(VOL_STAGES.map((s) => s.id)),
-      chance: new Set(placed(CHANCE).map((p) => p.section.id)),
+      ...Object.fromEntries(
+        COURSES.map((c) => [c.id, new Set(placed(c).map((p) => p.section.id))]),
+      ),
     };
     for (const { ladder, q } of all) {
       expect(stages[ladder]?.has(q.stage), q.id).toBe(true);

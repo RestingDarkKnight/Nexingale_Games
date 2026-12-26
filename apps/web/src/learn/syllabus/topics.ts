@@ -26,6 +26,9 @@ export const LIVE: Readonly<Record<string, string>> = {
   '2.1': '/learn/random-variables/pmf',
   '2.2': '/learn/random-variables/expectation',
   '2.3': '/learn/random-variables/binomial',
+  '2.4': '/learn/random-variables/density',
+  '2.5': '/learn/random-variables/exponential',
+  '2.6': '/learn/random-variables/lognormal',
   '10.4': '/learn/black-scholes',
 };
 
