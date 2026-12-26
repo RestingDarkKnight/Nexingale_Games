@@ -70,6 +70,15 @@ export const LIVE: Readonly<Record<string, string>> = {
   '8.7': '/learn/ito/feynman-kac',
   '8.8': '/learn/ito/heat-equation',
   '8.9': '/learn/ito/kolmogorov',
+  '9.1': '/learn/contracts/time-value',
+  '9.2': '/learn/contracts/bond-prices',
+  '9.3': '/learn/contracts/yield-curve',
+  '9.4': '/learn/contracts/forwards-and-futures',
+  '9.5': '/learn/contracts/swaps',
+  '9.6': '/learn/contracts/currency',
+  '9.7': '/learn/contracts/options-from-zero',
+  '9.8': '/learn/contracts/option-limits',
+  '9.9': '/learn/contracts/strategies',
   '10.4': '/learn/black-scholes',
 };
 
