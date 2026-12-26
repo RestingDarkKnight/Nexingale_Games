@@ -16,6 +16,7 @@ import { GREEKS_QUIZ } from '../greeks/quiz';
 import { VOLATILITY_COURSE_QUIZ } from '../volatility-course/quiz';
 import { BEYOND_QUIZ } from '../beyond/quiz';
 import { RISK_QUIZ } from '../risk/quiz';
+import { MACHINES_QUIZ } from '../machines/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -764,6 +765,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
   'volatility-course': VOLATILITY_COURSE_QUIZ,
   beyond: BEYOND_QUIZ,
   risk: RISK_QUIZ,
+  machines: MACHINES_QUIZ,
 };
 
 export const QUESTIONS = new Map(

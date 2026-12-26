@@ -84,6 +84,10 @@ const PART_PAGES = [
   ],
   ['beyond', lazy(async () => ({ default: (await import('@/learn/beyond/page')).BeyondPage }))],
   ['risk', lazy(async () => ({ default: (await import('@/learn/risk/page')).RiskPage }))],
+  [
+    'machines',
+    lazy(async () => ({ default: (await import('@/learn/machines/page')).MachinesPage })),
+  ],
 ] as const;
 
 const BlackScholesPage = lazy(async () => ({

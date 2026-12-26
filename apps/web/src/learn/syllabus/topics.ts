@@ -124,6 +124,18 @@ export const LIVE: Readonly<Record<string, string>> = {
   '14.11': '/learn/risk/judging',
   '14.12': '/learn/risk/bet-size',
   '14.13': '/learn/risk/blow-ups',
+  '15.1': '/learn/machines/learning',
+  '15.2': '/learn/machines/market-data',
+  '15.3': '/learn/machines/classes',
+  '15.4': '/learn/machines/trees',
+  '15.5': '/learn/machines/structure',
+  '15.6': '/learn/machines/networks',
+  '15.7': '/learn/machines/sequences',
+  '15.8': '/learn/machines/attention',
+  '15.9': '/learn/machines/reward',
+  '15.10': '/learn/machines/fake-markets',
+  '15.11': '/learn/machines/vol-networks',
+  '15.12': '/learn/machines/deep-hedging',
   '10.4': '/learn/black-scholes',
 };
 
