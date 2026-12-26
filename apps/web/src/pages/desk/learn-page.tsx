@@ -6,8 +6,7 @@ import { Link, useParams } from 'react-router';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { isRight } from '@/desk/answer';
-import { LESSONS, lessonById, type Lesson } from '@/desk/lessons';
+import { LESSON_GROUPS, LESSONS, lessonAnswerRight, lessonById, type Lesson } from '@/desk/lessons';
 import { useDesk } from '@/desk/store';
 import { useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
@@ -20,31 +19,36 @@ export function LearnPage() {
     <div>
       <BackBar to="/desk" label="Desk" />
       <Display className="mt-2">Learn</Display>
-      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-        {LESSONS.map((l, i) => (
-          <li key={l.id}>
-            <Link
-              to={`/desk/learn/${l.id}`}
-              className="flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-line-strong"
-            >
-              <span className="num grid h-10 w-10 place-items-center rounded-xl border border-line text-sm text-muted">
-                {desk.lessons[l.id] ? (
-                  <Check className="h-4 w-4 text-bid" aria-label="Done" />
-                ) : (
-                  i + 1
-                )}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{l.title}</span>
-                <span className="num text-xs text-muted">
-                  {l.cards.length} cards · {l.minutes} min
-                </span>
-              </span>
-              <ChevronRight className="h-4 w-4 text-muted" aria-hidden />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {LESSON_GROUPS.map((group) => (
+        <section key={group} className="mt-6" aria-label={group}>
+          <h2 className="text-lg font-semibold">{group}</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {LESSONS.filter((l) => l.group === group).map((l) => (
+              <li key={l.id}>
+                <Link
+                  to={`/desk/learn/${l.id}`}
+                  className="flex items-center gap-4 rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-line-strong"
+                >
+                  <span className="num grid h-10 w-10 place-items-center rounded-xl border border-line text-sm text-muted">
+                    {desk.lessons[l.id] ? (
+                      <Check className="h-4 w-4 text-bid" aria-label="Done" />
+                    ) : (
+                      LESSONS.indexOf(l) + 1
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{l.title}</span>
+                    <span className="num text-xs text-muted">
+                      {l.cards.length} cards · {l.minutes} min
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 text-muted" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
@@ -75,7 +79,7 @@ function LessonScreen({ lesson }: { lesson: Lesson }) {
   const check = (e: { preventDefault: () => void }) => {
     e.preventDefault();
     if (result === 'right' || !value.trim()) return;
-    if (!isRight(value, lesson.check.answer)) {
+    if (!lessonAnswerRight(value, lesson.check)) {
       setResult('wrong');
       return;
     }
@@ -155,13 +159,14 @@ function LessonScreen({ lesson }: { lesson: Lesson }) {
                   <div className="mt-6">
                     <p className="text-bid">Right. Lesson done.</p>
                     <Link
-                      to={lesson.next.path ?? `/play/${lesson.next.game}`}
+                      to={lesson.next.path}
                       className={cn(
                         buttonVariants({ variant: 'primary', size: 'lg' }),
                         'mt-4 w-full',
                       )}
                     >
-                      Play {lesson.next.label} <ArrowRight className="h-4 w-4" />
+                      {lesson.next.verb ?? 'Play'} {lesson.next.label}{' '}
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 )}

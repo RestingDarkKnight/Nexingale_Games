@@ -69,6 +69,8 @@ export const ROLE_TRACKS: readonly RoleTrack[] = [
         title: 'Risk and sizing',
         items: [
           { kind: 'lesson', id: 'kelly' },
+          { kind: 'lesson', id: 'drawdown' },
+          { kind: 'lesson', id: 'value-at-risk' },
           {
             kind: 'game',
             id: 'balloon_pop',
@@ -112,6 +114,15 @@ export const ROLE_TRACKS: readonly RoleTrack[] = [
         items: [
           { kind: 'puzzles', topic: 'logic' },
           { kind: 'game', id: 'guesstimate' },
+        ],
+      },
+      {
+        title: 'Testing an idea',
+        items: [
+          { kind: 'lesson', id: 'monte-carlo' },
+          { kind: 'lesson', id: 'pairs-trading' },
+          { kind: 'lesson', id: 'backtest-traps' },
+          { kind: 'lesson', id: 'hit-rate' },
         ],
       },
     ],

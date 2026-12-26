@@ -2,10 +2,12 @@ import { spawnSync } from 'node:child_process';
 
 import { describe, expect, it } from 'vitest';
 
+import { gameById } from '@/lib/games';
+
 import { isRight, parseAnswer } from './answer';
 import { CODE_PROBLEMS, type CodeTest } from './code-problems';
 import { judge } from './judge';
-import { LESSONS } from './lessons';
+import { LESSON_GROUPS, LESSONS, lessonAnswerRight } from './lessons';
 import { PY_HARNESS, readPyOutput } from './py-judge';
 import { PUZZLES, puzzleById, puzzlePoints } from './puzzles';
 import { EMPTY_DESK, markPuzzle } from './store';
@@ -430,6 +432,59 @@ describe('lessons', () => {
       for (const c of l.cards) expect(c.big.length).toBeLessThanOrEqual(60);
       expect(isRight(l.check.shown, l.check.answer)).toBe(true);
     }
+  });
+  it('are listed in group order with unique ids', () => {
+    const order = LESSONS.map((l) => LESSON_GROUPS.indexOf(l.group));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length);
+  });
+  it('send the player only to games that can be played and code that exists', () => {
+    for (const { next } of LESSONS) {
+      const [, section, page, id] = next.path.replace(/\?.*/, '').split('/');
+      if (section === 'play') expect(gameById(page)?.playable).toBe(true);
+      if (page === 'code') expect(CODE_PROBLEMS.some((c) => c.id === id)).toBe(true);
+    }
+  });
+  it('take a percent with or without the sign', () => {
+    const check = { prompt: '', answer: 0.25, shown: '25%' };
+    for (const raw of ['25%', '25', '0.25', '1/4']) {
+      expect(lessonAnswerRight(raw, check)).toBe(true);
+    }
+    expect(lessonAnswerRight('20', check)).toBe(false);
+  });
+
+  /** Every check answer, worked out again from the numbers in its prompt. */
+  const WORKED: Record<string, number> = {
+    'expected-value': (10 + 0) / 2,
+    bayes: 20 / (20 + 20),
+    'bid-ask': (248 + 252) / 2,
+    discounting: 121 / 1.1 ** 2,
+    kelly: 0.7 - 0.3 / 1,
+    volatility: 0.01 * Math.sqrt(4),
+    drawdown: 1 / (1 - 0.2) - 1,
+    'value-at-risk': 200 * (1 - 0.95),
+    diversification: Math.sqrt(4 * (0.2 / 4) ** 2),
+    sharpe: (15 - 7) / 10,
+    'monte-carlo': 1000 * (2 / 1) ** 2,
+    delta: 100 * 0.4,
+    'pairs-trading': (15 - 10) / 2,
+    regimes: 1 / (1 - 0.95),
+    'market-impact': 0.02 * Math.sqrt(0.04),
+    'backtest-traps': 100 * 0.05,
+    'hit-rate': 0.5 * 3 - 0.5 * 2,
+  };
+  it.each(LESSONS.map((l) => [l.id, l] as const))('%s: the answer is right', (id, l) => {
+    expect(WORKED[id]).toBeCloseTo(l.check.answer, 9);
+  });
+  it('quote correct numbers on the cards', () => {
+    expect(10 / 0.06).toBeCloseTo(166.67, 2);
+    expect(Math.sqrt(252)).toBeCloseTo(15.87, 2);
+    expect(0.1 / 0.9).toBeCloseTo(0.111, 3);
+    expect(0.8 / 0.2).toBeCloseTo(4, 9);
+    expect(20 / Math.SQRT2).toBeCloseTo(14.14, 2);
+    expect(1 - 0.95 ** 20).toBeCloseTo(0.6415, 4);
+    expect(0.4 * 3 - 0.6 * 1).toBeCloseTo(0.6, 9);
+    expect(0.02 * Math.sqrt(0.01)).toBeCloseTo(0.002, 9);
   });
 });
 
