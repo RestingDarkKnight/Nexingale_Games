@@ -29,6 +29,7 @@ import { RISK } from './risk/course';
 import { MACHINES } from './machines/course';
 import { CROWDS } from './crowds-course/course';
 import { BOOK } from './book/course';
+import { EXECUTION } from './execution/course';
 import { SEVERAL_VARIABLES } from './several-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
@@ -65,6 +66,7 @@ const COURSES = [
   MACHINES,
   CROWDS,
   BOOK,
+  EXECUTION,
   BLACK_SCHOLES,
 ];
 
