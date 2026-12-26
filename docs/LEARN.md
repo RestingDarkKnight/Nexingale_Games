@@ -39,6 +39,11 @@ centrepiece of the Pricing subject.
 - To add a section: write it, add it to `course.ts` and `outline.ts` (search reads the outline). The
   tests typeset every formula, check every option and open every section.
 
+Free lectures: `syllabus/lectures.ts` maps a topic number to at most three lectures elsewhere. They
+show at the end of every section of that topic, and the courses are listed on `/learn/sources`.
+Open each link before adding it, use the lecture's own title, and never copy videos or notes. A
+topic with no good match gets no entry.
+
 ## The syllabus (`apps/web/src/learn/syllabus/`)
 
 142 topics in 19 parts, from probability to market execution. `/learn/syllabus` lists them all, and

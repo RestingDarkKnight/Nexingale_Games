@@ -34,6 +34,7 @@ import { MIXED } from './mixed/course';
 import { SEVERAL_VARIABLES } from './several-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
+import { FREE_COURSES } from './syllabus/lectures';
 import { VOL_STAGES } from './volatility/stages';
 
 interface Use {
@@ -140,6 +141,26 @@ export function SourcesPage() {
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {waiting.map((id) => (
           <Entry key={id} id={id} lit={id === wanted} />
+        ))}
+      </ul>
+      <h2 className="display mt-14 text-3xl">Free courses</h2>
+      <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
+        Good teachers who put their lectures online. Topic pages point to the matching lecture. We
+        never copy their videos, notes or problems.
+      </p>
+      <ul className="mt-6 divide-y divide-line border-y border-line">
+        {Object.values(FREE_COURSES).map((c) => (
+          <li key={c.url} className="py-4">
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noreferrer"
+              className="display text-xl hover:text-accent hover:underline"
+            >
+              {c.name}
+            </a>
+            <p className="mt-1 text-sm text-muted">{c.by}</p>
+          </li>
         ))}
       </ul>
     </div>
