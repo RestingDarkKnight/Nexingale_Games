@@ -4,26 +4,40 @@ Scroll-driven 3D explainers. Home lists them (`journeys-hub.tsx`); each opens at
 `/journeys/<id>`. The pattern comes from studying
 [SEMInsight](https://nivasponnada.github.io/SEMInsight/); the code, words and scenes are our own.
 
-## How it works
+## Shared engine (`apps/web/src/journeys/`)
 
-- `scroll-story.tsx`, `stage3d.ts`, `story.ts`: the shared engine. The subjects in `learn/` use it
-  too (see [LEARN.md](LEARN.md)).
-- `option-stages.ts`: one row per stage (words, camera, scene settings, readouts, formula, chart).
-- `blend.ts`: turns scroll position into one frame. Stages hold in the middle and blend at the edges.
-- `scene.ts`: the Three.js scene. It draws `SceneParams` and knows nothing about stages. It is
-  loaded only when a journey opens (about 145 kB gzipped).
-- `maths.ts`, `hedge.ts`: pure functions. Every number on the page comes from them, and
-  `journeys.test.tsx` checks them against textbook values.
-- `hedge-desk.tsx`: the desk simulator and the "Beat the robot" game. The game scores hedging
-  decisions, so a lucky price path does not help.
+- `scroll-story.tsx`, `stage3d.ts`, `story.ts`, `blend.ts`: scroll position becomes one frame. Stages
+  hold in the middle and blend at the edges. The subjects in `learn/` use it too (see
+  [LEARN.md](LEARN.md)).
+- `journey-frame.tsx`: the page around a story: desk, derivations (`learn/course/derive.tsx`),
+  checks, links onward and the stage list. New journeys use it; the first one predates it.
 - `catalog.ts`: live and planned journeys, and the "Start from the question" links.
+- `outlines.ts`: stage names for Home and search, so those pages do not load the stages.
+- `story-checks.ts`: tests every journey must pass.
 
-## Adding a stage
+## The journeys
 
-Add a row to `STAGES`. Every `scene(u)` starts from `REST`, so list only what the stage shows. Keep
-titles to four words and the text to three sentences.
+- **Coin flip to option price** (`option-stages.ts`, `scene.ts`, `maths.ts`, `hedge*.ts*`).
+- **Life of an order** (`order/`): eleven stages from the click to the receipt, two derivations, and
+  the "Take or wait" game. Queue rates are Cont, Stoikov and Talreja's estimates; step-up chances
+  match their table 3. Their table 4 (fill chances) does not match their own equation 26, so
+  `fillChance` follows the equation and is checked by simulation. NSE tax and fee rates sit in
+  `RATES` with the month they were checked; look at them again each April.
+
+## Adding a journey
+
+Make a folder with `maths.ts` (pure functions), `space.ts` (scene settings and where things sit),
+`scene.ts` (Three.js, loaded on demand), `stages.ts` (one row per stage, with `mathWords`, `wrong` and
+`sources`), `working.ts`, `desk.tsx`, `page.tsx` and a test file that calls `story-checks.ts`. Then
+add the outline, the catalog entry, the route in `App.tsx`, the source list in
+`learn/sources-page.tsx` and any new words in `words/glossary.ts`.
+
+Every `scene(u)` starts from the resting settings, so list only what the stage shows. Keep titles to
+five words and the text to a few short sentences. Print numbers from `maths.ts`, never by hand. Games
+score decisions, never luck.
 
 ## Limits
 
-Zero interest rates, no dividends, constant volatility. The smile is illustrative, not market data.
-Without WebGL the words, numbers and charts still work, but the 3D view is empty.
+The option journey uses zero interest rates, no dividends and constant volatility; its smile is
+illustrative. Order books, prices and volumes are made up unless a stage names its source. Without
+WebGL the words, numbers and charts still work, but the 3D view is empty.

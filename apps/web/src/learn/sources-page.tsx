@@ -3,6 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
+import { stageLink } from '@/journeys/catalog';
+import { ORDER_STAGES } from '@/journeys/order/stages';
 import { cn } from '@/lib/utils';
 
 import { BLACK_SCHOLES } from './black-scholes/course';
@@ -20,18 +22,19 @@ interface Use {
 }
 
 const STORIES = [
-  { id: 'hedging', stages: HEDGE_STAGES },
-  { id: 'volatility', stages: VOL_STAGES },
+  { link: (s: string) => `/learn/hedging?stage=${s}`, stages: HEDGE_STAGES },
+  { link: (s: string) => `/learn/volatility?stage=${s}`, stages: VOL_STAGES },
+  { link: (s: string) => stageLink('order-life', s), stages: ORDER_STAGES },
 ] as const;
 
 /** Stages and course sections that draw on a source, and how many quiz questions do. */
 export function usesOf(id: SourceId): { stages: readonly Use[]; questions: number } {
-  const stages = STORIES.flatMap(({ id: subject, stages: all }) =>
+  const stages = STORIES.flatMap(({ link, stages: all }) =>
     all.flatMap((s) =>
       s.sources
         .filter((r: SourceRef) => r.id === id)
         .map((r) => ({
-          to: `/learn/${subject}?stage=${s.id}`,
+          to: link(s.id),
           label: s.name,
           ...(r.at ? { at: r.at } : {}),
         })),

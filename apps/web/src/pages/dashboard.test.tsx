@@ -31,7 +31,7 @@ describe('DashboardPage', () => {
     expect(
       within(lead).getByRole('link', { name: 'Open journey: Coin flip to option price' }),
     ).toHaveAttribute('href', '/journeys/option-price');
-    expect(screen.getByRole('region', { name: 'Next journeys' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'More journeys' })).toBeInTheDocument();
     const subjects = screen.getByRole('region', { name: 'Subjects' });
     expect(within(subjects).getByRole('link', { name: /^Hedging/ })).toHaveAttribute(
       'href',

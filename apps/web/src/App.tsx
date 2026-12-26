@@ -26,6 +26,9 @@ const SudokuScreen = lazy(async () => ({
 const OptionJourneyPage = lazy(async () => ({
   default: (await import('@/journeys/journey-page')).OptionJourneyPage,
 }));
+const OrderJourneyPage = lazy(async () => ({
+  default: (await import('@/journeys/order/page')).OrderJourneyPage,
+}));
 const HedgingPage = lazy(async () => ({
   default: (await import('@/learn/hedging/page')).HedgingPage,
 }));
@@ -76,6 +79,14 @@ const router = createHashRouter([
         element: (
           <Suspense>
             <OptionJourneyPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: '/journeys/order-life',
+        element: (
+          <Suspense>
+            <OrderJourneyPage />
           </Suspense>
         ),
       },

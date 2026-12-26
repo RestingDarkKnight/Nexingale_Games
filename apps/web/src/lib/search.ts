@@ -3,7 +3,7 @@ import { CODE_PROBLEMS } from '@/desk/code-problems';
 import { LESSONS } from '@/desk/lessons';
 import { PUZZLES, TOPICS } from '@/desk/puzzles';
 import { STAGES } from '@/journeys/option-stages';
-import { optionLink } from '@/journeys/catalog';
+import { JOURNEYS, optionLink, stageLink } from '@/journeys/catalog';
 import { OUTLINE } from '@/learn/black-scholes/outline';
 import { HEDGE_STAGES } from '@/learn/hedging/stages';
 import { SUBJECTS } from '@/learn/subjects';
@@ -74,6 +74,15 @@ function index(): readonly (SearchHit & { readonly text: string })[] {
       to: optionLink(s.id),
       text: `${s.name} ${s.title} journey option pricing`,
     })),
+    ...JOURNEYS.flatMap((j) =>
+      (j.outline?.stages ?? []).map(([id, name, title]) => ({
+        kind: 'Journey' as const,
+        title: name,
+        detail: j.name,
+        to: stageLink(j.id, id),
+        text: `${name} ${title} ${j.name} journey`,
+      })),
+    ),
     ...SUBJECTS.filter((s) => s.live).map((s) => ({
       kind: 'Subject' as const,
       title: s.name,

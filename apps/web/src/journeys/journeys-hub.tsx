@@ -1,4 +1,4 @@
-/** The journeys on Home below the live one: what comes next, and the way in from a question. */
+/** The journeys on Home below the lead one, and the way in from a question. */
 import { Link } from 'react-router';
 
 import payoff from '@/assets/payoff.webp';
@@ -10,15 +10,15 @@ import { JOURNEYS, QUESTIONS } from './catalog';
 
 const HEADLINE = 'display text-[11.5vw] md:text-[5.2vw]';
 
-export function PlannedJourneys() {
+export function MoreJourneys() {
   return (
     <section
-      aria-label="Next journeys"
+      aria-label="More journeys"
       className="lilac grid gap-10 px-4 py-12 md:min-h-[45rem] md:grid-cols-2 md:gap-14 md:px-[3.6%] md:py-14"
     >
       <div className="flex flex-col justify-between gap-8">
         <h2 className={HEADLINE}>
-          Next
+          More
           <br />
           journeys
         </h2>
@@ -34,9 +34,18 @@ export function PlannedJourneys() {
       <div className="flex flex-col justify-between gap-6">
         <RollStop className="hidden aspect-square h-[20rem] self-center md:block" />
         <RuledList className="relative z-10">
-          {JOURNEYS.map((j, i) =>
-            j.to ? null : (
-              <RuledRow key={j.id} n={i + 1} meta="Soon" label={`${j.name} (soon)`}>
+          {JOURNEYS.slice(1).map((j, i) =>
+            j.to ? (
+              <RuledRow
+                key={j.id}
+                n={i + 2}
+                to={j.to}
+                meta={`${j.outline?.stages.length ?? 0} stages`}
+              >
+                {j.name}
+              </RuledRow>
+            ) : (
+              <RuledRow key={j.id} n={i + 2} meta="Soon" label={`${j.name} (soon)`}>
                 {j.name}
               </RuledRow>
             ),

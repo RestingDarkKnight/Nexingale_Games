@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { HEDGE_STAGES } from '@/learn/hedging/stages';
 import { VOL_STAGES } from '@/learn/volatility/stages';
+import { JOURNEYS } from '@/journeys/catalog';
 import { STAGES } from '@/journeys/option-stages';
 
 import { GLOSSARY } from './glossary';
@@ -74,6 +75,9 @@ describe('looking a word up', () => {
       ...HEDGE_STAGES.map((s) => `/learn/hedging?stage=${s.id}`),
       ...VOL_STAGES.map((s) => `/learn/volatility?stage=${s.id}`),
       ...STAGES.map((s) => `/journeys/option-price?stage=${s.id}`),
+      ...JOURNEYS.flatMap((j) =>
+        (j.outline?.stages ?? []).map(([id]) => `/journeys/${j.id}?stage=${id}`),
+      ),
       ...['hedging', 'volatility'].flatMap((x) => [
         `/learn/${x}?stage=desk`,
         `/learn/${x}?stage=replay`,

@@ -25,6 +25,7 @@ export interface Entry {
 
 const hedge = (stage: string) => `/learn/hedging?stage=${stage}`;
 const vol = (stage: string) => `/learn/volatility?stage=${stage}`;
+const order = (stage: string) => `/journeys/order-life?stage=${stage}`;
 const option = (stage: string) => `/journeys/option-price?stage=${stage}`;
 
 export const GLOSSARY: readonly Entry[] = [
@@ -842,5 +843,110 @@ export const GLOSSARY: readonly Entry[] = [
         text: 'Here: a set of five questions. Four right opens the next, harder one.',
       },
     ],
+  },
+  {
+    word: 'mid',
+    also: ['mid price', 'mid-price', 'arrival price'],
+    means:
+      'The price halfway between the best bid and the best ask. The usual guess at “the price right now”, though nobody trades exactly there.',
+    to: order('click'),
+  },
+  {
+    word: 'spread',
+    also: ['bid-ask spread'],
+    means:
+      'The gap between the best buying price and the best selling price. Whoever is in a hurry pays it, and whoever waits earns it.',
+    to: order('book'),
+  },
+  {
+    word: 'tick',
+    also: ['tick size'],
+    means:
+      'The smallest step a price is allowed to move. For an NSE share near ₹500 it is 5 paise.',
+    to: order('book'),
+  },
+  {
+    word: 'market order',
+    means:
+      'An order to trade right now at whatever prices are on offer. It is sure to fill, but not at a price you chose.',
+    to: order('market'),
+  },
+  {
+    word: 'limit order',
+    also: ['resting order'],
+    means:
+      'An order that names its worst price and waits if nobody will trade there. The price is sure, the fill is not.',
+    to: order('queue'),
+  },
+  {
+    word: 'slippage',
+    means: 'How much worse your average price was than the price you saw when you sent the order.',
+    to: order('market'),
+  },
+  {
+    word: 'depth',
+    means: 'How many shares are waiting in the book near the current price.',
+    to: order('book'),
+  },
+  {
+    word: 'priority',
+    means:
+      'The rule for who trades first: the best price, and at the same price whoever came earliest.',
+    to: order('book'),
+  },
+  {
+    word: 'imbalance',
+    means:
+      'How lopsided the two sides of the book are. More buyers than sellers waiting makes a step up more likely.',
+    to: order('race'),
+  },
+  {
+    word: 'adverse selection',
+    means:
+      'Trading most easily with the people you should avoid. Your offer gets taken just when it was a bad offer for you.',
+    to: order('regret'),
+  },
+  {
+    word: 'markout',
+    means:
+      'How far the price has moved some seconds or minutes after your trade. It shows whether your fills were good ones.',
+    to: order('regret'),
+  },
+  {
+    word: 'market impact',
+    also: ['impact', 'price impact'],
+    means:
+      'The push your own trading gives the price. It grows with about the square root of the size.',
+    to: order('impact'),
+  },
+  {
+    word: 'metaorder',
+    means: 'A big order that has been cut into many small ones and traded over hours or days.',
+    to: order('impact'),
+  },
+  {
+    word: 'TWAP',
+    means:
+      'Time-weighted average price: buying the same number of shares in every minute of the day.',
+    to: order('slice'),
+  },
+  {
+    word: 'implementation shortfall',
+    also: ['shortfall'],
+    means:
+      'What you paid, with every cost included, compared with the price when you decided to trade.',
+    to: order('receipt'),
+  },
+  {
+    word: 'clearing house',
+    also: ['clearing corporation'],
+    means:
+      'The company that steps between buyer and seller after a trade, so each one deals with it and not with a stranger who might not pay.',
+    to: order('receipt'),
+  },
+  {
+    word: 'matching engine',
+    means: 'The computer at the exchange that keeps the order book and pairs buyers with sellers.',
+    to: order('wire'),
   },
 ];
