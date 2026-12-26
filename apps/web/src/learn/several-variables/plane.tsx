@@ -23,7 +23,7 @@ export function Plane({
   yName: string;
   /** Points to pick out in yellow. */
   lit?: (p: XY) => boolean;
-  lines?: readonly { from: XY; to: XY; dash?: boolean }[];
+  lines?: readonly { from: XY; to: XY; dash?: boolean; thin?: boolean }[];
   /** A shaded band of x values. */
   strip?: XY;
   children?: ReactNode;
@@ -69,15 +69,15 @@ export function Plane({
             />
           ),
         )}
-        {lines.map(({ from, to, dash }, i) => (
+        {lines.map(({ from, to, dash, thin }, i) => (
           <line
             key={i}
             x1={at(from[0])}
             y1={up(from[1])}
             x2={at(to[0])}
             y2={up(to[1])}
-            stroke="var(--color-warn)"
-            strokeWidth="2.5"
+            stroke={thin ? 'var(--color-line-strong)' : 'var(--color-warn)'}
+            strokeWidth={thin ? 1 : 2.5}
             strokeDasharray={dash ? '6 5' : undefined}
           />
         ))}
