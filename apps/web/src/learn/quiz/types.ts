@@ -53,7 +53,8 @@ export type LadderId =
   | 'contracts'
   | 'pricing-options'
   | 'greeks'
-  | 'volatility-course';
+  | 'volatility-course'
+  | 'beyond';
 
 /** Every ladder has this many rungs. */
 export const RUNGS = 5;

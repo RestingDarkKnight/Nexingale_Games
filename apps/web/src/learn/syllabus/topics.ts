@@ -101,6 +101,16 @@ export const LIVE: Readonly<Record<string, string>> = {
   '12.5': '/learn/volatility-course/trading-volatility',
   '12.6': '/learn/volatility-course/regime-switching',
   '12.7': '/learn/volatility-course/rough-volatility',
+  '13.1': '/learn/beyond/jumps',
+  '13.2': '/learn/beyond/stochastic-volatility',
+  '13.3': '/learn/beyond/fourier-pricing',
+  '13.4': '/learn/beyond/path-options',
+  '13.5': '/learn/beyond/exotic-family',
+  '13.6': '/learn/beyond/numeraire',
+  '13.7': '/learn/beyond/short-rate-models',
+  '13.8': '/learn/beyond/forward-rate-models',
+  '13.9': '/learn/beyond/rate-options',
+  '13.10': '/learn/beyond/sabr',
   '10.4': '/learn/black-scholes',
 };
 
