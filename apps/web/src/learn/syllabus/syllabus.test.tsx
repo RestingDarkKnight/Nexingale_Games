@@ -1,0 +1,86 @@
+import { render, screen } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { CHANCE } from '../chance/course';
+import { ChancePage } from '../chance/page';
+import { WIDGETS as CHANCE_WIDGETS } from '../chance/widgets';
+import { checkSection } from '../course/check-section';
+import type { Widgets } from '../course/section-page';
+import { resetCourseCache } from '../course/store';
+import { asksOf, placed, type Course } from '../course/types';
+import { SyllabusPage } from './syllabus-page';
+import { LIVE, LIVE_COUNT, PARTS, TOPICS, topicsOf } from './topics';
+
+const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }[] = [
+  { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
+];
+
+beforeEach(() => {
+  localStorage.clear();
+  resetCourseCache();
+});
+
+describe('the syllabus', () => {
+  it('has 142 topics and counts the live ones', () => {
+    expect(TOPICS).toHaveLength(142);
+    // Every address belongs to a real topic.
+    expect(LIVE_COUNT).toBe(Object.keys(LIVE).length);
+    render(<SyllabusPage />, { wrapper: MemoryRouter });
+    expect(screen.getByRole('progressbar', { name: 'Syllabus built so far' })).toHaveAttribute(
+      'aria-valuenow',
+      String(LIVE_COUNT),
+    );
+    expect(screen.getAllByText('Soon')).toHaveLength(142 - LIVE_COUNT);
+  });
+
+  it.each(COURSES.map((c) => [c.course.id, c.course] as const))(
+    'opens exactly the finished topics of %s, at their first section',
+    (id, course) => {
+      const part = PARTS.find((p) => p.id === id);
+      const live = part ? topicsOf(part).filter((t) => t.to) : [];
+      expect(live.map((t) => [`${t.n} ${t.name}`, t.to])).toEqual(
+        course.parts.map((p) => [p.name, `/learn/${id}/${p.sections[0]?.id}`]),
+      );
+    },
+  );
+});
+
+describe.each(COURSES)('$course.title', ({ course, widgets, page }) => {
+  const all = placed(course);
+  const open = (path: string) =>
+    render(
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path={`/learn/${course.id}`} element={page} />
+          <Route path={`/learn/${course.id}/:section`} element={page} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+  it('lists its sections, each with its own id', () => {
+    expect(new Set(all.map((p) => p.section.id)).size).toBe(all.length);
+    open(`/learn/${course.id}`);
+    for (const { section } of all)
+      expect(screen.getByRole('link', { name: new RegExp(section.title) })).toHaveAttribute(
+        'href',
+        `/learn/${course.id}/${section.id}`,
+      );
+  });
+
+  it.each(all.map((p) => [p.section.id, p.section] as const))(
+    '%s is complete and opens with everything shown',
+    async (id, s) => {
+      checkSection(s, widgets);
+      expect(s.problems.length).toBeGreaterThanOrEqual(5);
+      localStorage.setItem(
+        'nexingale.course.v1',
+        JSON.stringify(Object.fromEntries(asksOf(course.id, s).map((k) => [k, 'self']))),
+      );
+      resetCourseCache();
+      open(`/learn/${course.id}/${id}`);
+      expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(s.title);
+    },
+  );
+});
