@@ -49,6 +49,13 @@ export const LIVE: Readonly<Record<string, string>> = {
   '5.7': '/learn/data/autocorrelation',
   '5.8': '/learn/data/arma',
   '5.9': '/learn/data/cointegration',
+  '6.1': '/learn/processes/random-walk',
+  '6.2': '/learn/processes/markov-chain',
+  '6.3': '/learn/processes/poisson-process',
+  '6.4': '/learn/processes/generator',
+  '6.5': '/learn/processes/martingale',
+  '6.6': '/learn/processes/random-numbers',
+  '6.7': '/learn/processes/simulating-prices',
   '10.4': '/learn/black-scholes',
 };
 

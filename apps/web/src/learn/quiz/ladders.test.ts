@@ -10,6 +10,7 @@ import { HEDGE_STAGES } from '../hedging/stages';
 import { RANDOM_VARIABLES } from '../random-variables/course';
 import { LIMITS } from '../limits/course';
 import { DATA } from '../data/course';
+import { PROCESSES } from '../processes/course';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { sourceOf } from '../sources';
 import { dailyMove, ewmaVol, realisedVol, stormShare } from '../volatility/maths';
@@ -22,7 +23,7 @@ const all = Object.entries(LADDERS).flatMap(([ladder, rungs]) =>
   rungs.flatMap((r) => r.questions.map((q) => ({ ladder, q }))),
 );
 /** Subject answers are typed by hand and checked here. Syllabus parts compute theirs in place. */
-const COURSES = [CHANCE, RANDOM_VARIABLES, SEVERAL_VARIABLES, LIMITS, DATA];
+const COURSES = [CHANCE, RANDOM_VARIABLES, SEVERAL_VARIABLES, LIMITS, DATA, PROCESSES];
 const computed = new Set(COURSES.map((c) => c.id));
 const numeric = all.flatMap(({ q }) => (q.kind === 'number' ? [q] : []));
 
