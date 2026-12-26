@@ -5,6 +5,7 @@
 import { CHANCE_QUIZ } from '../chance/quiz';
 import { RANDOM_VARIABLES_QUIZ } from '../random-variables/quiz';
 import { SEVERAL_VARIABLES_QUIZ } from '../several-variables/quiz';
+import { LIMITS_QUIZ } from '../limits/quiz';
 import type { LadderId, Rung } from './types';
 
 export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
@@ -742,6 +743,7 @@ export const LADDERS: Readonly<Record<LadderId, readonly Rung[]>> = {
   chance: CHANCE_QUIZ,
   'random-variables': RANDOM_VARIABLES_QUIZ,
   'several-variables': SEVERAL_VARIABLES_QUIZ,
+  limits: LIMITS_QUIZ,
 };
 
 export const QUESTIONS = new Map(

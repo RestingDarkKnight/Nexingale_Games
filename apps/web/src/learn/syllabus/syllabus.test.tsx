@@ -13,6 +13,9 @@ import { asksOf, placed, type Course } from '../course/types';
 import { RANDOM_VARIABLES } from '../random-variables/course';
 import { RandomVariablesPage } from '../random-variables/page';
 import { WIDGETS as VARIABLE_WIDGETS } from '../random-variables/widgets';
+import { LIMITS } from '../limits/course';
+import { LimitsPage } from '../limits/page';
+import { WIDGETS as LIMITS_WIDGETS } from '../limits/widgets';
 import { SEVERAL_VARIABLES } from '../several-variables/course';
 import { SeveralVariablesPage } from '../several-variables/page';
 import { WIDGETS as SEVERAL_WIDGETS } from '../several-variables/widgets';
@@ -23,6 +26,7 @@ const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
   { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
   { course: SEVERAL_VARIABLES, widgets: SEVERAL_WIDGETS, page: <SeveralVariablesPage /> },
+  { course: LIMITS, widgets: LIMITS_WIDGETS, page: <LimitsPage /> },
 ];
 
 beforeEach(() => {

@@ -15,6 +15,7 @@ import { placed } from './course/types';
 import { HEDGE_STAGES } from './hedging/stages';
 import { LADDERS } from './quiz/ladders';
 import { RANDOM_VARIABLES } from './random-variables/course';
+import { LIMITS } from './limits/course';
 import { SEVERAL_VARIABLES } from './several-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
@@ -33,7 +34,7 @@ const STORIES = [
   { link: (s: string) => stageLink('market-maker', s), stages: MAKER_STAGES },
   { link: (s: string) => stageLink('portfolio', s), stages: FOLIO_STAGES },
 ] as const;
-const COURSES = [CHANCE, RANDOM_VARIABLES, SEVERAL_VARIABLES, BLACK_SCHOLES];
+const COURSES = [CHANCE, RANDOM_VARIABLES, SEVERAL_VARIABLES, LIMITS, BLACK_SCHOLES];
 
 /** Stages and course sections that draw on a source, and how many quiz questions do. */
 export function usesOf(id: SourceId): { stages: readonly Use[]; questions: number } {
