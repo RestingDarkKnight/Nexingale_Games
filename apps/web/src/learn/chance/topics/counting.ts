@@ -201,7 +201,7 @@ const unordered: Section = {
     },
     {
       kind: 'result',
-      title: t`$n$ choose $k$`,
+      title: 'n choose k',
       lines: [
         { tex: t`\binom nk=\frac{n!}{k!\,(n-k)!}=\binom n{n-k}` },
         t`It is the number of $k$-element parts of a set of $n$. Choosing the $k$ that go in is the same as choosing the $n-k$ that stay out.`,
@@ -254,7 +254,7 @@ const unordered: Section = {
     { kind: 'head', title: 'Repeated tries' },
     {
       kind: 'result',
-      title: t`Exactly $k$ successes in $n$ tries`,
+      title: 'Exactly k successes in n tries',
       lines: [
         t`Try something $n$ times. Each try works with probability $p$, whatever happened before. Then`,
         { tex: t`P(k\text{ successes})=\binom nk\,p^k(1-p)^{n-k}` },

@@ -52,6 +52,8 @@ export function checkSection(s: Section, widgets: Widgets) {
   expect(s.sources.length).toBeGreaterThan(0);
   expect(s.problems.length).toBeGreaterThanOrEqual(3);
   for (const b of s.blocks) {
+    // Titles are read out, so they hold no TeX.
+    if ('title' in b) expect(b.title).not.toContain('$');
     if (b.kind === 'widget') expect(widgets[b.id], b.id).toBeDefined();
     if (b.kind === 'code') expect(problemById(b.id), b.id).toBeDefined();
     if (b.kind !== 'derive') continue;

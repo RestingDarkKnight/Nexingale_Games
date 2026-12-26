@@ -23,6 +23,9 @@ export const LIVE: Readonly<Record<string, string>> = {
   '1.4': '/learn/chance/given',
   '1.5': '/learn/chance/bayes',
   '1.6': '/learn/chance/first-step',
+  '2.1': '/learn/random-variables/pmf',
+  '2.2': '/learn/random-variables/expectation',
+  '2.3': '/learn/random-variables/binomial',
   '10.4': '/learn/black-scholes',
 };
 

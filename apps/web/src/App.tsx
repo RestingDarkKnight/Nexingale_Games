@@ -38,9 +38,17 @@ const VolatilityPage = lazy(async () => ({
 const SyllabusPage = lazy(async () => ({
   default: (await import('@/learn/syllabus/syllabus-page')).SyllabusPage,
 }));
-const ChancePage = lazy(async () => ({
-  default: (await import('@/learn/chance/page')).ChancePage,
-}));
+/** The parts of the syllabus that have opened, each in its own download. */
+const PART_PAGES = [
+  ['chance', lazy(async () => ({ default: (await import('@/learn/chance/page')).ChancePage }))],
+  [
+    'random-variables',
+    lazy(async () => ({
+      default: (await import('@/learn/random-variables/page')).RandomVariablesPage,
+    })),
+  ],
+] as const;
+
 const BlackScholesPage = lazy(async () => ({
   default: (await import('@/learn/black-scholes/page')).BlackScholesPage,
 }));
@@ -137,15 +145,26 @@ const router = createHashRouter([
           </Suspense>
         ),
       },
-      // The syllabus parts: a list of topics and their numbered sections.
-      ...['/learn/chance', '/learn/chance/:section'].map((path) => ({
-        path,
+      // Before the parts, whose own sections would match it too.
+      {
+        path: '/learn/:subject/quiz',
         element: (
           <Suspense>
-            <ChancePage />
+            <QuizPage />
           </Suspense>
         ),
-      })),
+      },
+      // The syllabus parts: a list of topics and their numbered sections.
+      ...PART_PAGES.flatMap(([id, Page]) =>
+        [`/learn/${id}`, `/learn/${id}/:section`].map((path) => ({
+          path,
+          element: (
+            <Suspense>
+              <Page />
+            </Suspense>
+          ),
+        })),
+      ),
       // A course: the cover and its numbered sections.
       ...['/learn/black-scholes', '/learn/black-scholes/:section'].map((path) => ({
         path,
@@ -155,14 +174,6 @@ const router = createHashRouter([
           </Suspense>
         ),
       })),
-      {
-        path: '/learn/:subject/quiz',
-        element: (
-          <Suspense>
-            <QuizPage />
-          </Suspense>
-        ),
-      },
       { path: '/progress', element: <ProgressPage /> },
       { path: '/kit', element: <KitPage /> },
       { path: '/settings', element: <SettingsPage /> },

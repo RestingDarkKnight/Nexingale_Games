@@ -5,7 +5,12 @@ import { Link, useParams } from 'react-router';
 import { SectionPage, type Widgets } from '../course/section-page';
 import { filledIn, useCourse } from '../course/store';
 import { placed, type Course } from '../course/types';
+import { LADDERS } from '../quiz/ladders';
+import { cleared, useQuiz } from '../quiz/store';
+import { RUNGS, type LadderId } from '../quiz/types';
 import { PARTS, topicsOf } from './topics';
+
+const isQuiz = (id: string): id is LadderId => id in LADDERS;
 
 /** `course.parts` holds the finished topics, each named as in the syllabus: `1.1 Sets and outcomes`. */
 export function PartPage({ course, widgets }: { course: Course; widgets: Widgets }) {
@@ -20,6 +25,7 @@ export function PartPage({ course, widgets }: { course: Course; widgets: Widgets
 
 function Cover({ course }: { course: Course }) {
   const { filled } = useCourse();
+  const { quiz } = useQuiz();
   const part = PARTS.find((p) => p.id === course.id);
   const all = placed(course);
   return (
@@ -31,6 +37,17 @@ function Cover({ course }: { course: Course }) {
         <ArrowLeft className="h-4 w-4" aria-hidden /> Syllabus
       </Link>
       <h1 className="display mt-5 text-4xl sm:text-6xl">{course.title}</h1>
+      {isQuiz(course.id) && (
+        <Link
+          to={`/learn/${course.id}/quiz`}
+          className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-panel-strong px-5 py-4 hover:text-accent"
+        >
+          <span className="font-medium">Climb the ladder: 25 questions, the last five timed</span>
+          <span className="num shrink-0 text-sm text-muted">
+            {cleared(quiz, course.id)}/{RUNGS} rungs
+          </span>
+        </Link>
+      )}
       {part &&
         topicsOf(part).map((t) => {
           const built = course.parts.find((p) => p.name === `${t.n} ${t.name}`);
