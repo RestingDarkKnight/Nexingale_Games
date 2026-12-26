@@ -50,7 +50,8 @@ export type LadderId =
   | 'processes'
   | 'rigour'
   | 'ito'
-  | 'contracts';
+  | 'contracts'
+  | 'pricing-options';
 
 /** Every ladder has this many rungs. */
 export const RUNGS = 5;

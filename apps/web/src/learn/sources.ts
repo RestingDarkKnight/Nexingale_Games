@@ -198,6 +198,14 @@ export const SOURCES = {
     url: doi('10.1002/0471264105'),
     subjects: ['foundations', 'volatility'],
   },
+  bilokon: {
+    title: 'Option Pricing as a Dynamic Nash Equilibrium',
+    short: 'Bilokon',
+    authors: 'Paul Bilokon',
+    year: 2025,
+    kind: 'paper',
+    subjects: ['pricing'],
+  },
   evans: {
     title: 'An Introduction to Stochastic Differential Equations',
     short: 'Evans',

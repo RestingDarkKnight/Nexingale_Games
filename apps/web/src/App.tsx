@@ -71,6 +71,10 @@ const PART_PAGES = [
     'contracts',
     lazy(async () => ({ default: (await import('@/learn/contracts/page')).ContractsPage })),
   ],
+  [
+    'pricing-options',
+    lazy(async () => ({ default: (await import('@/learn/pricing-options/page')).PricingPage })),
+  ],
 ] as const;
 
 const BlackScholesPage = lazy(async () => ({
