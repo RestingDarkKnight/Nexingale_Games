@@ -38,6 +38,12 @@ const SyllabusPage = lazy(async () => ({
 /** The parts of the syllabus that have opened, each in its own download. */
 const PART_PAGES = [
   ['chance', lazy(async () => ({ default: (await import('@/learn/chance/page')).ChancePage }))],
+  [
+    'random-variables',
+    lazy(async () => ({
+      default: (await import('@/learn/random-variables/page')).RandomVariablesPage,
+    })),
+  ],
 ] as const;
 
 const BlackScholesPage = lazy(async () => ({

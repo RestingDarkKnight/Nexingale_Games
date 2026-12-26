@@ -10,11 +10,15 @@ import { checkSection } from '../course/check-section';
 import type { Widgets } from '../course/section-page';
 import { resetCourseCache } from '../course/store';
 import { asksOf, placed, type Course } from '../course/types';
+import { RANDOM_VARIABLES } from '../random-variables/course';
+import { RandomVariablesPage } from '../random-variables/page';
+import { WIDGETS as VARIABLE_WIDGETS } from '../random-variables/widgets';
 import { SyllabusPage } from './syllabus-page';
 import { LIVE, LIVE_COUNT, PARTS, TOPICS, topicsOf } from './topics';
 
 const COURSES: readonly { course: Course; widgets: Widgets; page: ReactElement }[] = [
   { course: CHANCE, widgets: CHANCE_WIDGETS, page: <ChancePage /> },
+  { course: RANDOM_VARIABLES, widgets: VARIABLE_WIDGETS, page: <RandomVariablesPage /> },
 ];
 
 beforeEach(() => {

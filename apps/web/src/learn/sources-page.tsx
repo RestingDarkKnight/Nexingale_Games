@@ -10,6 +10,7 @@ import { CHANCE } from './chance/course';
 import { placed } from './course/types';
 import { HEDGE_STAGES } from './hedging/stages';
 import { LADDERS } from './quiz/ladders';
+import { RANDOM_VARIABLES } from './random-variables/course';
 import { SOURCES, sourceOf, type SourceId, type SourceRef } from './sources';
 import { subjectOf } from './subjects';
 import { VOL_STAGES } from './volatility/stages';
@@ -24,7 +25,7 @@ const STORIES = [
   { id: 'hedging', stages: HEDGE_STAGES },
   { id: 'volatility', stages: VOL_STAGES },
 ] as const;
-const COURSES = [CHANCE, BLACK_SCHOLES];
+const COURSES = [CHANCE, RANDOM_VARIABLES, BLACK_SCHOLES];
 
 /** Stages and course sections that draw on a source, and how many quiz questions do. */
 export function usesOf(id: SourceId): { stages: readonly Use[]; questions: number } {
