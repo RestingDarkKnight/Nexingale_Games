@@ -59,7 +59,8 @@ export type LadderId =
   | 'machines'
   | 'crowds-course'
   | 'book'
-  | 'execution';
+  | 'execution'
+  | 'mixed';
 
 /** Every ladder has this many rungs. */
 export const RUNGS = 5;

@@ -21,6 +21,7 @@ import {
 import { SOURCES, type SourceId } from './sources';
 import { SourcesPage, usesOf } from './sources-page';
 import { SUBJECTS } from './subjects';
+import { PARTS } from './syllabus/topics';
 
 beforeEach(() => {
   localStorage.clear();
@@ -118,7 +119,7 @@ describe('pages', () => {
     }
   });
 
-  it('shows seven subjects, two open', () => {
+  it('shows seven subjects, each with its courses open', () => {
     render(
       <MemoryRouter>
         <LearnHubPage />
@@ -128,8 +129,13 @@ describe('pages', () => {
     expect(screen.getByRole('link', { name: 'Hedging' })).toHaveAttribute('href', '/learn/hedging');
     expect(screen.getByRole('link', { name: 'Volatility' })).toBeInTheDocument();
     expect(
-      within(screen.getByRole('region', { name: 'Next subjects' })).getAllByRole('listitem'),
-    ).toHaveLength(5);
+      within(screen.getByRole('region', { name: 'Courses by subject' })).getAllByRole('link'),
+    ).toHaveLength(PARTS.filter((p) => p.n > 0 && p.shelf !== 'foundations').length);
+    expect(screen.getByRole('link', { name: 'One trade, end to end' })).toHaveAttribute(
+      'href',
+      '/learn/mixed',
+    );
+    expect(screen.queryByText('Soon')).not.toBeInTheDocument();
   });
 
   it('lists every source once, with what it was used for', () => {

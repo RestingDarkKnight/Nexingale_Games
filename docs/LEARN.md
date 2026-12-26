@@ -1,7 +1,9 @@
 # Subjects from the books
 
-`/learn` lists seven subjects built from books and papers. Hedging and Volatility are open; the rest
-are marked Soon. Each open subject has a scroll story, an instrument, a paper replay and a quiz.
+`/learn` lists seven subjects built from books and papers. Hedging and Volatility have a scroll story,
+an instrument, a paper replay and a quiz. Every subject lists its syllabus parts. The seventh,
+`mixed/`, is one trade in eight chapters: each chapter sets a part of the reader's plan (`plan.ts`,
+`nexingale.trade.v1` on this device) and the last one runs it.
 
 ## Rules
 
