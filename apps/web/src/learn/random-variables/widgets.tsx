@@ -10,8 +10,20 @@ import { Bars } from '../course/bars';
 import { Chart, type Pt } from '../course/chart';
 import type { Widgets } from '../course/section-page';
 import { Controls, Facts, Try } from '../course/try';
-import { pc } from '../format';
-import { add, binomial, poisson } from './maths';
+import { curve, pc } from '../format';
+import {
+  N,
+  add,
+  averageCall,
+  binomial,
+  endsAbove,
+  gammaPdf,
+  lognormalPdf,
+  meanPrice,
+  medianPrice,
+  phi,
+  poisson,
+} from './maths';
 
 function BestQuote() {
   const [n, setN] = useState(3);
@@ -429,6 +441,583 @@ function Rare() {
   );
 }
 
+/** A curve with the part between two values filled in. */
+function Area({
+  title,
+  f,
+  x,
+  top,
+  from,
+  to,
+  xLabel,
+  showX,
+}: {
+  title: string;
+  f: (x: number) => number;
+  x: Pt;
+  top: number;
+  from: number;
+  to: number;
+  xLabel: string;
+  showX?: (x: number) => string;
+}) {
+  const [a, b] = [Math.max(from, x[0]), Math.min(to, x[1])];
+  return (
+    <Chart
+      title={title}
+      x={x}
+      y={[0, top]}
+      xLabel={xLabel}
+      {...(showX ? { showX } : {})}
+      showY={(v) => String(Number(v.toPrecision(3)))}
+      series={[
+        ...(b > a
+          ? [
+              {
+                name: 'The part you asked for',
+                tone: 'main' as const,
+                fill: true,
+                points: curve(a, b, f, 80),
+              },
+            ]
+          : []),
+        { name: 'Density', tone: 'quiet', points: curve(x[0], x[1], f, 160) },
+      ]}
+    />
+  );
+}
+
+const SHAPES = {
+  flat: { label: 'Flat', f: () => 0.5, F: (x: number) => x / 2, top: 1.1 },
+  falling: {
+    label: 'Falling',
+    f: (x: number) => (2 - x) / 2,
+    F: (x: number) => x - (x * x) / 4,
+    top: 1.1,
+  },
+  peak: {
+    label: 'Peak',
+    f: (x: number) => (x < 1 ? x : 2 - x),
+    F: (x: number) => (x < 1 ? (x * x) / 2 : 1 - (2 - x) ** 2 / 2),
+    top: 1.1,
+  },
+} as const;
+type Shape = keyof typeof SHAPES;
+
+function AreaTry() {
+  const [shape, setShape] = useState<Shape>('falling');
+  const [mid, setMid] = useState(100);
+  const [width, setWidth] = useState(60);
+  const s = SHAPES[shape];
+  const a = Math.max(0, (mid - width / 2) / 100);
+  const b = Math.min(2, (mid + width / 2) / 100);
+  return (
+    <Try title="Chance is area">
+      <Segmented
+        label="Shape"
+        value={shape}
+        onChange={setShape}
+        options={(Object.keys(SHAPES) as Shape[]).map((value) => ({
+          value,
+          label: SHAPES[value].label,
+        }))}
+      />
+      <Area
+        title="Density on 0 to 2"
+        f={s.f}
+        x={[0, 2]}
+        top={s.top}
+        from={a}
+        to={b}
+        xLabel="value"
+      />
+      <Controls>
+        <Slider
+          label="Centre"
+          shown={(mid / 100).toFixed(2)}
+          min={0}
+          max={200}
+          value={mid}
+          onChange={setMid}
+        />
+        <Slider
+          label="Width"
+          shown={(width / 100).toFixed(2)}
+          min={0}
+          max={200}
+          value={width}
+          onChange={setWidth}
+        />
+      </Controls>
+      <Facts
+        rows={[
+          [`Chance of landing in ${a.toFixed(2)} to ${b.toFixed(2)}`, pc(s.F(b) - s.F(a), 1)],
+          ['Height at the centre', s.f(mid / 100).toFixed(2)],
+          ['Height × width', pc((s.f(mid / 100) * width) / 100, 1)],
+        ]}
+      />
+      <p className="text-sm text-muted">
+        Make the width small: height × width gets as close to the area as you like, and both go to
+        zero.
+      </p>
+    </Try>
+  );
+}
+
+const MAPS = {
+  wait: { label: 'A wait', inv: (u: number) => -Math.log(1 - u), max: 5 },
+  tent: {
+    label: 'A peak',
+    inv: (u: number) => (u < 0.5 ? Math.sqrt(2 * u) : 2 - Math.sqrt(2 - 2 * u)),
+    max: 2,
+  },
+  tail: { label: 'A power law', inv: (u: number) => (1 - u) ** -0.5, max: 8 },
+} as const;
+type Mapping = keyof typeof MAPS;
+
+function Inverse() {
+  const [map, setMap] = useState<Mapping>('wait');
+  const [pushed, setPushed] = useState(35);
+  const { inv, max } = MAPS[map];
+  const bins = 24;
+  const counts = useMemo(() => {
+    const u = seeded(5);
+    const c = new Array<number>(bins).fill(0);
+    for (let i = 0; i < 20_000; i++) {
+      const b = Math.floor((inv(u()) / max) * bins);
+      if (b < bins) c[b] = (c[b] ?? 0) + 1 / 20_000;
+    }
+    return c;
+  }, [inv, max]);
+  const value = inv(pushed / 100);
+  return (
+    <Try title="One uniform in, any shape out">
+      <Segmented
+        label="Shape you want"
+        value={map}
+        onChange={setMap}
+        options={(Object.keys(MAPS) as Mapping[]).map((v) => ({ value: v, label: MAPS[v].label }))}
+      />
+      <Chart
+        title="The CDF. Go in at the side, come out below"
+        x={[0, max]}
+        y={[0, 1]}
+        xLabel="result"
+        mark={{ x: Math.min(value, max), label: value.toFixed(2) }}
+        series={[
+          {
+            name: 'CDF',
+            tone: 'main',
+            points: Array.from({ length: 100 }, (_, i) => [inv(i / 100), i / 100] as const).filter(
+              ([x]) => x <= max,
+            ),
+          },
+          {
+            name: 'Your uniform',
+            tone: 'other',
+            dash: true,
+            points: [
+              [0, pushed / 100],
+              [Math.min(value, max), pushed / 100],
+            ],
+          },
+        ]}
+      />
+      <Slider
+        label="Uniform number"
+        shown={(pushed / 100).toFixed(2)}
+        min={0}
+        max={99}
+        value={pushed}
+        onChange={setPushed}
+      />
+      <Histogram title="Twenty thousand of them" counts={counts} max={max} />
+    </Try>
+  );
+}
+
+function Histogram({
+  title,
+  counts,
+  max,
+}: {
+  title: string;
+  counts: readonly number[];
+  max: number;
+}) {
+  const top = Math.max(...counts);
+  return (
+    <figure>
+      <figcaption className="text-sm font-medium">{title}</figcaption>
+      <svg viewBox="0 0 240 70" className="mt-3 block w-full" role="img" aria-label={title}>
+        {counts.map((c, i) => (
+          <rect
+            key={i}
+            x={(i * 240) / counts.length + 0.5}
+            width={240 / counts.length - 1}
+            y={68 - (c / top) * 66}
+            height={(c / top) * 66}
+            rx="1"
+            fill="var(--color-accent)"
+          />
+        ))}
+        <line x1="0" x2="240" y1="68.5" y2="68.5" stroke="var(--color-line-strong)" />
+      </svg>
+      <p className="num flex justify-between text-xs text-muted">
+        <span>0</span>
+        <span>{max}</span>
+      </p>
+    </figure>
+  );
+}
+
+function PayoffLump() {
+  const [k, setK] = useState(105);
+  const lump = (k - 80) / 40;
+  const w = 120 - k;
+  const mean = w ** 2 / 80;
+  const second = w ** 3 / 120;
+  return (
+    <Try title="Move the strike">
+      <p className="text-muted">The share ends anywhere from ₹80 to ₹120, no place favoured.</p>
+      <Chart
+        title="CDF of the call’s payoff"
+        x={[-5, 40]}
+        y={[0, 1]}
+        xLabel="payoff (₹)"
+        showY={(v) => pc(v)}
+        series={[
+          {
+            name: 'Chance to be paid this or less',
+            tone: 'main',
+            points: [
+              [-5, 0],
+              [0, 0],
+              [0, lump],
+              [w, 1],
+              [40, 1],
+            ],
+          },
+        ]}
+      />
+      <Slider label="Strike" shown={`₹${k}`} min={80} max={119} value={k} onChange={setK} />
+      <Facts
+        rows={[
+          ['The lump: worth nothing', pc(lump, 1)],
+          ['Average payoff', `₹${mean.toFixed(2)}`],
+          ['Standard deviation', `₹${Math.sqrt(second - mean ** 2).toFixed(2)}`],
+        ]}
+      />
+    </Try>
+  );
+}
+
+function Waits() {
+  const [bid, setBid] = useState(50);
+  const [ask, setAsk] = useState(30);
+  const [r1, r2] = [bid / 100, ask / 100];
+  const line = (r: number) => curve(0, 10, (x) => Math.exp(-r * x), 50);
+  return (
+    <Try title="Which quote is hit first?">
+      <Chart
+        title="Chance of still waiting"
+        x={[0, 10]}
+        y={[0, 1]}
+        xLabel="seconds"
+        showY={(v) => pc(v)}
+        series={[
+          { name: 'Bid not hit', tone: 'other', points: line(r1) },
+          { name: 'Offer not hit', tone: 'loss', points: line(r2) },
+          { name: 'Neither', tone: 'main', points: line(r1 + r2) },
+        ]}
+      />
+      <Controls>
+        <Slider
+          label="Hits per second on your bid"
+          shown={r1.toFixed(2)}
+          min={5}
+          max={200}
+          value={bid}
+          onChange={setBid}
+        />
+        <Slider
+          label="Hits per second on your offer"
+          shown={r2.toFixed(2)}
+          min={5}
+          max={200}
+          value={ask}
+          onChange={setAsk}
+        />
+      </Controls>
+      <Facts
+        rows={[
+          ['Average time to the first hit', `${(1 / (r1 + r2)).toFixed(2)} s`],
+          ['It is the bid', pc(r1 / (r1 + r2), 1)],
+          ['It is the offer', pc(r2 / (r1 + r2), 1)],
+        ]}
+      />
+    </Try>
+  );
+}
+
+function Bell() {
+  const [mu, setMu] = useState(10);
+  const [sd, setSd] = useState(40);
+  const [at, setAt] = useState(-60);
+  const [m, s, x] = [mu / 10, sd / 10, at / 10];
+  const z = (x - m) / s;
+  return (
+    <Try title="How bad can a day be?">
+      <Area
+        title="Profit in a day (₹ lakh)"
+        f={(v) => phi((v - m) / s) / s}
+        x={[-15, 15]}
+        top={0.42}
+        from={-15}
+        to={x}
+        xLabel="₹ lakh"
+      />
+      <Controls>
+        <Slider
+          label="Average"
+          shown={m.toFixed(1)}
+          min={-30}
+          max={50}
+          value={mu}
+          onChange={setMu}
+        />
+        <Slider
+          label="Standard deviation"
+          shown={s.toFixed(1)}
+          min={10}
+          max={80}
+          value={sd}
+          onChange={setSd}
+        />
+      </Controls>
+      <Slider
+        label="A result of this or worse"
+        shown={x.toFixed(1).replace('-', '−')}
+        min={-150}
+        max={100}
+        value={at}
+        onChange={setAt}
+      />
+      <Facts
+        rows={[
+          ['Standard deviations from the average', z.toFixed(2).replace('-', '−')],
+          ['Chance', pc(N(z), 2)],
+          [
+            'About one day in',
+            N(z) > 1e-9 ? Math.round(1 / N(z)).toLocaleString('en-IN') : 'never',
+          ],
+        ]}
+      />
+    </Try>
+  );
+}
+
+function Gamma() {
+  const [n, setN] = useState(3);
+  const [rate, setRate] = useState(10);
+  const r = rate / 10;
+  return (
+    <Try title="Wait for more than one">
+      <Chart
+        title={`Time until trade ${n}`}
+        x={[0, 20]}
+        y={[0, 0.6]}
+        xLabel="seconds"
+        showY={(v) => v.toFixed(1)}
+        series={[
+          {
+            name: 'Gamma',
+            tone: 'main',
+            fill: true,
+            points: curve(0.01, 20, (x) => gammaPdf(x, n, r), 160),
+          },
+          {
+            name: 'Bell with the same mean and spread',
+            tone: 'other',
+            dash: true,
+            points: curve(0, 20, (x) => (phi((x * r - n) / Math.sqrt(n)) * r) / Math.sqrt(n), 160),
+          },
+        ]}
+      />
+      <Controls>
+        <Slider
+          label="Trades to wait for"
+          shown={String(n)}
+          min={1}
+          max={30}
+          value={n}
+          onChange={setN}
+        />
+        <Slider
+          label="Trades per second"
+          shown={r.toFixed(1)}
+          min={5}
+          max={40}
+          value={rate}
+          onChange={setRate}
+        />
+      </Controls>
+      <Facts
+        rows={[
+          ['Average wait', `${(n / r).toFixed(1)} s`],
+          ['Standard deviation', `${(Math.sqrt(n) / r).toFixed(2)} s`],
+          ['Spread as a share of the average', pc(1 / Math.sqrt(n))],
+        ]}
+      />
+    </Try>
+  );
+}
+
+function Lognormal() {
+  const [vol, setVol] = useState(50);
+  const s = vol / 100;
+  const middles = [
+    ['Most common', Math.exp(-s * s)],
+    ['Median', 1],
+    ['Mean', Math.exp((s * s) / 2)],
+  ] as const;
+  return (
+    <Try title="Pull the three middles apart">
+      <Chart
+        title="A lognormal with median 1"
+        x={[0, 4]}
+        y={[0, 2.2]}
+        xLabel="multiple of the median"
+        showY={(v) => v.toFixed(1)}
+        mark={{ x: Math.min(middles[2][1], 4), label: 'mean' }}
+        series={[
+          {
+            name: 'Density',
+            tone: 'main',
+            fill: true,
+            points: curve(0.001, 4, (x) => lognormalPdf(x, 0, s), 200),
+          },
+        ]}
+      />
+      <Slider
+        label="Spread of the log (s)"
+        shown={s.toFixed(2)}
+        min={20}
+        max={120}
+        value={vol}
+        onChange={setVol}
+      />
+      <Facts
+        rows={[
+          ...middles.map(([k, v]) => [k, v.toFixed(3)] as const),
+          ['Results below the mean', pc(N(s / 2), 1)],
+        ]}
+      />
+    </Try>
+  );
+}
+
+function SharePrice() {
+  const [mu, setMu] = useState(10);
+  const [vol, setVol] = useState(30);
+  const [t, setT] = useState(20);
+  const a = { s: 100, mu: mu / 100, vol: vol / 100, t };
+  const at = (years: number) => ({ ...a, t: years });
+  const top = Math.max(200, 1.15 * meanPrice(a));
+  return (
+    <Try title="Average against typical">
+      <Chart
+        title="₹100 invested"
+        x={[0, t]}
+        y={[0, top]}
+        xLabel="years"
+        showY={(v) => `₹${Math.round(v)}`}
+        series={[
+          { name: 'Average', tone: 'other', points: curve(0, t, (y) => meanPrice(at(y))) },
+          {
+            name: 'Typical (median)',
+            tone: 'main',
+            points: curve(0, t, (y) => medianPrice(at(y))),
+          },
+        ]}
+      />
+      <Controls>
+        <Slider
+          label="Average growth a year"
+          shown={`${mu}%`}
+          min={0}
+          max={20}
+          value={mu}
+          onChange={setMu}
+        />
+        <Slider
+          label="Volatility"
+          shown={`${vol}%`}
+          min={5}
+          max={80}
+          value={vol}
+          onChange={setVol}
+        />
+      </Controls>
+      <Slider label="Years" shown={String(t)} min={1} max={40} value={t} onChange={setT} />
+      <Facts
+        rows={[
+          ['Average result', `₹${meanPrice(a).toFixed(0)}`],
+          ['Typical result', `₹${medianPrice(a).toFixed(0)}`],
+          ['Lost to volatility each year', pc(a.vol ** 2 / 2, 1)],
+          ['Chance to end below ₹100', pc(1 - endsAbove(a, 100), 1)],
+        ]}
+      />
+    </Try>
+  );
+}
+
+function AveragePayoff() {
+  const [mu, setMu] = useState(5);
+  const [vol, setVol] = useState(20);
+  const [k, setK] = useState(100);
+  const a = { s: 100, mu: mu / 100, vol: vol / 100, t: 1 };
+  return (
+    <Try title="What the call pays, and how often">
+      <Area
+        title="Where the share ends after one year"
+        f={(x) => lognormalPdf(x, Math.log(100) + a.mu - a.vol ** 2 / 2, a.vol)}
+        x={[20, 220]}
+        top={0.045}
+        from={k}
+        to={220}
+        xLabel="share price (₹)"
+      />
+      <Controls>
+        <Slider
+          label="Average growth"
+          shown={`${mu}%`}
+          min={-10}
+          max={30}
+          value={mu}
+          onChange={setMu}
+        />
+        <Slider
+          label="Volatility"
+          shown={`${vol}%`}
+          min={10}
+          max={60}
+          value={vol}
+          onChange={setVol}
+        />
+      </Controls>
+      <Slider label="Strike" shown={`₹${k}`} min={60} max={160} value={k} onChange={setK} />
+      <Facts
+        rows={[
+          ['It pays with chance', pc(endsAbove(a, k), 1)],
+          ['Average payoff', `₹${averageCall(a, k).toFixed(2)}`],
+          ['Average when it does pay', `₹${(averageCall(a, k) / endsAbove(a, k)).toFixed(2)}`],
+        ]}
+      />
+    </Try>
+  );
+}
+
 export const WIDGETS: Widgets = {
   'best-quote': BestQuote,
   'add-dice': AddDice,
@@ -438,4 +1027,13 @@ export const WIDGETS: Widgets = {
   'skill-or-luck': SkillOrLuck,
   waiting: Waiting,
   rare: Rare,
+  area: AreaTry,
+  inverse: Inverse,
+  'payoff-lump': PayoffLump,
+  waits: Waits,
+  bell: Bell,
+  gamma: Gamma,
+  lognormal: Lognormal,
+  share: SharePrice,
+  'average-payoff': AveragePayoff,
 };
