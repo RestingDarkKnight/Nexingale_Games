@@ -38,7 +38,7 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
       label: 'Learn',
       items: [
         { key: 'dashboard', label: 'Home', to: '/' },
-        { key: 'subjects', label: 'Subjects', to: '/learn' },
+        { key: 'subjects', label: 'Courses', to: '/courses' },
         { key: 'prep', label: 'Prep', to: '/prep', tour: 'prep' },
         { key: 'paths', label: 'Learning Paths', to: '/desk' },
       ],
@@ -63,7 +63,7 @@ export const NAV_GROUPS: readonly { readonly label: string; readonly items: read
 /** The top row, in order, with the short names that fit it. */
 const TOP_ITEMS = [
   { key: 'dashboard', short: 'Home', to: '/' },
-  { key: 'subjects', short: 'Subjects', to: '/learn' },
+  { key: 'subjects', short: 'Courses', to: '/courses' },
   { key: 'prep', short: 'Prep', to: '/prep', tour: 'prep' },
   { key: 'paths', short: 'Paths', to: '/desk' },
   { key: 'games', short: 'Games', to: '/games', tour: 'play' },
@@ -85,7 +85,7 @@ export function useNavKey(): NavKey | null {
   }
   if (pathname.startsWith('/prep')) return 'prep';
   if (pathname.startsWith('/journeys')) return 'dashboard';
-  if (pathname.startsWith('/learn')) return 'subjects';
+  if (pathname.startsWith('/learn') || pathname.startsWith('/courses')) return 'subjects';
   if (pathname.startsWith('/daily') || pathname.startsWith('/play/daily_number')) return 'daily';
   if (pathname.startsWith('/games') || pathname.startsWith('/play')) return 'games';
   if (pathname.startsWith('/leaderboard')) return 'boards';

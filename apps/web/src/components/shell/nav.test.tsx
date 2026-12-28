@@ -22,7 +22,7 @@ describe('TopNav', () => {
         .map((a) => [a.textContent, a.getAttribute('href')]),
     ).toEqual([
       ['Home', '/'],
-      ['Subjects', '/learn'],
+      ['Courses', '/courses'],
       ['Prep', '/prep'],
       ['Paths', '/desk'],
       ['Games', '/games'],
@@ -33,7 +33,7 @@ describe('TopNav', () => {
 
   it.each([
     ['/', 'Home'],
-    ['/learn/hedging', 'Subjects'],
+    ['/learn/hedging', 'Courses'],
     ['/prep', 'Prep'],
     ['/desk/puzzles', 'Paths'],
     ['/play/higher_lower', 'Games'],

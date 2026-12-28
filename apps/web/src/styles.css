@@ -107,6 +107,41 @@
   color: var(--color-fg);
 }
 
+/*
+ * Daylight for the course pages: the same tokens on paper. Put on the root element, so the menu turns
+ * with the page.
+ */
+@utility paper {
+  color-scheme: light;
+  --color-ink: #fcfbff;
+  --color-panel: #ffffff;
+  --color-panel-strong: #efeafc;
+  --color-card: #ffffff;
+  --color-surface: #efeafc;
+  --color-well: #f4f1fc;
+  --color-line: rgb(27 16 56 / 0.14);
+  --color-line-strong: rgb(27 16 56 / 0.3);
+  --color-fg: #1b1038;
+  --color-muted: #5f5679;
+  --color-bid: #0f7a3d;
+  --color-ask: #bf2270;
+  --color-warn: #8a5a00;
+  --color-info: #0b6a8f;
+  --color-accent: #5a35c9;
+  --color-on-accent: #ffffff;
+}
+
+/* Reading pages: headlines in the text face, sentence case. */
+@utility study {
+  & .display {
+    font-family: var(--font-sans);
+    font-weight: 650;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+}
+
 /* The catchy display face: headlines, big numbers and verdicts only. */
 @utility display {
   font-family: var(--font-display);

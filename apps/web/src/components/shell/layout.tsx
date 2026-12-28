@@ -19,7 +19,9 @@ export function Layout() {
   const inGame = pathname.startsWith('/play/') || pathname.startsWith('/daily/');
   // These pages run edge to edge and set their own padding.
   const bleed =
-    ['/', '/games', '/prep', '/learn/black-scholes'].includes(pathname) || isStory(pathname);
+    ['/', '/games', '/prep', '/learn/black-scholes'].includes(pathname) ||
+    pathname.startsWith('/courses/') ||
+    isStory(pathname);
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <TopNav />
