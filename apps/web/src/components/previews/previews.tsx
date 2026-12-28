@@ -29,7 +29,7 @@ function Stage({
       ref={innerRef}
       aria-hidden
       className={cn(
-        'relative h-36 overflow-hidden rounded-xl border border-line bg-[radial-gradient(120%_120%_at_50%_0%,rgb(255_255_255/0.05),transparent_60%)] bg-well',
+        'relative h-36 overflow-hidden rounded-xl border border-line bg-[radial-gradient(120%_120%_at_50%_0%,color-mix(in_oklab,var(--color-fg)_5%,transparent),transparent_60%)] bg-well',
         className,
       )}
     >

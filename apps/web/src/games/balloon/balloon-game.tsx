@@ -189,11 +189,11 @@ function Table({
       <Panel className="relative h-80 overflow-hidden p-0 sm:h-96">
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgb(255_255_255/0.05),transparent_60%)]"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--color-fg)_5%,transparent),transparent_60%)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[size:28px_28px]"
+          className="absolute inset-0 bg-[linear-gradient(color-mix(in_oklab,var(--color-fg)_4%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_oklab,var(--color-fg)_4%,transparent)_1px,transparent_1px)] bg-[size:28px_28px]"
         />
         <BalloonArt
           key={view.j}

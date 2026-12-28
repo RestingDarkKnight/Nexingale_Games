@@ -296,7 +296,7 @@ function Result({
           aria-label={`${result.stars} of 3 stars`}
         >
           <span className="text-warn">{'★'.repeat(result.stars)}</span>
-          <span className="text-white/15">{'★'.repeat(3 - result.stars)}</span>
+          <span className="text-fg/15">{'★'.repeat(3 - result.stars)}</span>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 text-left">
           <Stat label="Points" tone="bid" testId="points">
