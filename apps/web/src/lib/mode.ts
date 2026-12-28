@@ -1,5 +1,5 @@
 /**
- * Light or dark. Dark is the default; the reader's choice is kept on this device. The colours are
+ * Light or dark. Light is the default (Pravir, 28 Dec 2026); the reader's choice is kept on this device. The colours are
  * the tokens in styles.css, switched by `data-mode` on <html>. index.html sets the same attribute
  * before the first paint, so keep the key and the bar colours there in step.
  */
@@ -14,7 +14,7 @@ const BAR: Readonly<Record<Mode, string>> = { dark: '#0b0716', light: '#faf8ff' 
 const listeners = new Set<() => void>();
 
 export function getMode(): Mode {
-  return document.documentElement.dataset['mode'] === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset['mode'] === 'dark' ? 'dark' : 'light';
 }
 
 function show(mode: Mode) {
@@ -34,7 +34,7 @@ export function setMode(mode: Mode) {
 
 /** Another tab changed the mode: follow it. */
 function onStorage(e: StorageEvent) {
-  if (e.key === MODE_KEY) show(e.newValue === 'light' ? 'light' : 'dark');
+  if (e.key === MODE_KEY) show(e.newValue === 'dark' ? 'dark' : 'light');
 }
 
 function subscribe(l: () => void) {

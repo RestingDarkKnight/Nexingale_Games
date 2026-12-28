@@ -6,8 +6,8 @@
 /*
  * Design tokens. Arcade is the only look (Pravir, 26 Dec 2026): violet night, lilac sections and heavy
  * wide headlines, after chawanset.com. Every colour, font, radius and motion value lives here;
- * components only use the tokens. Bid/up = green, ask/down = pink. These are the dark values, the
- * default; light mode (28 Dec 2026) swaps them further down.
+ * components only use the tokens. Bid/up = green, ask/down = pink. These are the dark values;
+ * light mode, the default since 28 Dec 2026, swaps them further down.
  */
 @theme {
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;

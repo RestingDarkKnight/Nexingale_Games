@@ -19,14 +19,14 @@ afterEach(() => {
 });
 
 describe('light and dark', () => {
-  it('starts dark, switches with one tap and remembers it', async () => {
+  it('starts light, switches with one tap and remembers it', async () => {
     render(<ModeButton />);
-    expect(getMode()).toBe('dark');
-    await userEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
-    expect(document.documentElement.dataset['mode']).toBe('light');
-    expect(localStorage.getItem(MODE_KEY)).toBe('light');
+    expect(getMode()).toBe('light');
     await userEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    expect(document.documentElement.dataset['mode']).toBe('dark');
     expect(localStorage.getItem(MODE_KEY)).toBe('dark');
+    await userEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(localStorage.getItem(MODE_KEY)).toBe('light');
   });
 
   it('can be set in Settings', async () => {
@@ -35,21 +35,22 @@ describe('light and dark', () => {
         <SettingsPage />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked();
-    await userEvent.click(screen.getByRole('radio', { name: 'Light' }));
-    expect(getMode()).toBe('light');
+    expect(screen.getByRole('radio', { name: 'Light' })).toBeChecked();
+    await userEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+    expect(getMode()).toBe('dark');
   });
 
   it('follows a change made in another tab', () => {
     render(<ModeButton />);
     act(() => {
-      window.dispatchEvent(new StorageEvent('storage', { key: MODE_KEY, newValue: 'light' }));
+      window.dispatchEvent(new StorageEvent('storage', { key: MODE_KEY, newValue: 'dark' }));
     });
-    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
   });
 
   it('is set before the first paint with the same key', () => {
-    expect(page).toContain(`localStorage.getItem('${MODE_KEY}') === 'light'`);
+    expect(page).toContain('<html lang="en" data-mode="light">');
+    expect(page).toContain(`localStorage.getItem('${MODE_KEY}') === 'dark'`);
   });
 });
 
