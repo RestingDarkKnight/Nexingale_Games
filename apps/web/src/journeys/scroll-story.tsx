@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { SourceTags } from '@/learn/source-tags';
+import { useMode } from '@/lib/mode';
 import { cn } from '@/lib/utils';
 
 import { frameAt } from './blend';
@@ -79,6 +80,8 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
   const [flat, setFlat] = useState(false);
   const [params] = useSearchParams();
   const wanted = params.get('stage');
+  // A scene takes its colours when it is built, so a change of mode builds it again.
+  const mode = useMode();
 
   // The layout scrolls new pages to the top; deep links go to their stage just after that.
   useEffect(() => {
@@ -170,7 +173,7 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
       watch.disconnect();
       scene?.dispose();
     };
-  }, [stages, rest, load, count]);
+  }, [stages, rest, load, count, mode]);
 
   const stage = stages[hud.index] ?? stages[0];
   if (!stage) return null;
@@ -183,7 +186,7 @@ export function ScrollStory<P extends object>({ stages, rest, load, children }: 
           data-slot="story-view"
           className="sticky top-14 z-10 h-(--view) overflow-hidden border-b border-line bg-ink md:top-0 md:z-0 md:h-svh md:border-b-0"
         >
-          <canvas ref={canvas} className="block h-full w-full" aria-hidden />
+          <canvas key={mode} ref={canvas} className="block h-full w-full" aria-hidden />
           <div
             aria-hidden
             className="pointer-events-none absolute inset-y-0 left-0 hidden w-[460px] bg-linear-to-r from-ink from-70% to-transparent md:block"

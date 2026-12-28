@@ -48,7 +48,7 @@ export function LabPanel({ lab, rand = Math.random }: { lab: Lab; rand?: Rand })
                 'num grid place-items-center',
                 lab.kind === 'dice' && 'text-4xl leading-none',
                 lab.kind === 'cards' &&
-                  'h-12 w-9 rounded-md border border-line-strong bg-fg text-sm font-semibold text-ink',
+                  'h-12 w-9 rounded-md border border-line-strong bg-paper text-sm font-semibold text-print',
                 lab.kind === 'cards' && /[♥♦]/.test(s) && 'text-red-600',
                 lab.kind === 'urn' && 'text-2xl',
               )}

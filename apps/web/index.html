@@ -9,6 +9,17 @@
       content="Nexingale: games for quant, probability and trading practice. No real money."
     />
     <title>Nexingale</title>
+    <script>
+      // The saved mode, before the first paint. See src/lib/mode.ts.
+      try {
+        if (localStorage.getItem('nexingale.mode.v1') === 'light') {
+          document.documentElement.dataset.mode = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#faf8ff';
+        }
+      } catch {
+        // No storage: dark.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

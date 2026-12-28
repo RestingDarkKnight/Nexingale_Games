@@ -11,6 +11,7 @@ import { BRAND } from '@/lib/brand';
 import { levelFor, streakInfo, useProgress } from '@/lib/progress';
 import { cn } from '@/lib/utils';
 
+import { ModeButton } from './mode-button';
 import type { SectionId } from './tab-bar';
 
 export type NavKey =
@@ -199,7 +200,7 @@ export function TopNav() {
           )}
         </Link>
         <nav aria-label="Main">
-          <ul className="flex gap-4 lg:gap-7">
+          <ul className="flex gap-4 xl:gap-7">
             {TOP_ITEMS.map((item) => (
               <li key={item.key}>
                 <Link
@@ -219,8 +220,9 @@ export function TopNav() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-5 justify-self-end">
+        <div className="flex items-center gap-3 justify-self-end">
           <StreakChip className="hidden lg:flex" />
+          <ModeButton />
           <AccountMenu />
         </div>
       </div>

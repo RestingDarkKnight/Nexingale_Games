@@ -6,7 +6,8 @@
 /*
  * Design tokens. Arcade is the only look (Pravir, 26 Dec 2026): violet night, lilac sections and heavy
  * wide headlines, after chawanset.com. Every colour, font, radius and motion value lives here;
- * components only use the tokens. Bid/up = green, ask/down = pink.
+ * components only use the tokens. Bid/up = green, ask/down = pink. These are the dark values, the
+ * default; light mode (28 Dec 2026) swaps them further down.
  */
 @theme {
   --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
@@ -38,6 +39,9 @@
   --color-info: #22d3ee;
   --color-accent: #c4b1ff;
   --color-on-accent: #0b0716;
+  /* Printed things, the same in both modes: playing cards, and marks on bright fills. */
+  --color-paper: #f3f0ff;
+  --color-print: #0b0716;
 
   --animate-marquee: marquee var(--duration) linear infinite;
   --animate-blink: blink 1.1s steps(2, start) infinite;
@@ -55,6 +59,27 @@
       visibility: hidden;
     }
   }
+}
+
+/* Light mode: the same tokens on near-white violet. lib/mode.ts sets the attribute. */
+html[data-mode='light'] {
+  color-scheme: light;
+  --color-ink: #faf8ff;
+  --color-panel: #ffffff;
+  --color-panel-strong: #ece6fd;
+  --color-card: #ffffff;
+  --color-surface: #ece6fd;
+  --color-well: #f2eefc;
+  --color-line: rgb(52 28 110 / 0.17);
+  --color-line-strong: rgb(52 28 110 / 0.36);
+  --color-fg: #170d33;
+  --color-muted: #5b527d;
+  --color-bid: #08703a;
+  --color-ask: #b8125f;
+  --color-warn: #855600;
+  --color-info: #0a6385;
+  --color-accent: #5a34d6;
+  --color-on-accent: #ffffff;
 }
 
 @layer base {

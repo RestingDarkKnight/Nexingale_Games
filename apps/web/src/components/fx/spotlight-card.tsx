@@ -50,7 +50,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100 [mask:linear-gradient(#000,#000)_content-box_exclude,linear-gradient(#000,#000)] p-px"
         style={{
           background:
-            'radial-gradient(240px circle at var(--x) var(--y), rgb(255 255 255 / 0.35), transparent 70%)',
+            'radial-gradient(240px circle at var(--x) var(--y), color-mix(in oklab, var(--color-fg) 35%, transparent), transparent 70%)',
         }}
       />
       <div className="relative">{children}</div>

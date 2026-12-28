@@ -7,6 +7,7 @@ import { BRAND } from '@/lib/brand';
 import { cn } from '@/lib/utils';
 import { WordLookup } from '@/words/word-lookup';
 
+import { ModeButton } from './mode-button';
 import { DrawerNav, isStory, Logo, StreakChip, TopNav } from './nav';
 import { TabBar } from './tab-bar';
 import { Tour } from './tour';
@@ -58,11 +59,12 @@ function MobileBar() {
   return (
     <>
       <header className={cn('sticky top-0 z-30 bg-ink md:hidden', pathname === '/prep' && 'lilac')}>
-        <div className="flex h-14 items-center gap-4 px-4">
+        <div className="flex h-14 items-center gap-2 px-4">
           <Link to="/" aria-label={`${BRAND.name} home`} className="grid h-11 place-items-center">
             <Logo className="h-7 w-7" />
           </Link>
           <StreakChip className="ml-auto" />
+          <ModeButton />
           <button
             type="button"
             onClick={() => {
