@@ -157,11 +157,11 @@ function CrownsBoard({
             >
               {m === 2 ? (
                 <Crown
-                  className={cn('h-6 w-6 drop-shadow', bad.has(i) ? 'text-ask' : 'text-ink')}
+                  className={cn('h-6 w-6 drop-shadow', bad.has(i) ? 'text-ask' : 'text-print')}
                   fill="currentColor"
                 />
               ) : m === 1 ? (
-                <X className="h-3.5 w-3.5 text-ink/60" />
+                <X className="h-3.5 w-3.5 text-print/60" />
               ) : null}
             </button>
           );

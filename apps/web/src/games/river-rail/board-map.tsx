@@ -89,7 +89,7 @@ function Space({
         y={y + 4}
         width={13}
         height={13}
-        stroke={tile.flipped ? 'var(--color-on-accent)' : color}
+        stroke={tile.flipped ? 'var(--color-print)' : color}
         strokeWidth={2.2}
         aria-hidden
       />
@@ -99,7 +99,7 @@ function Space({
         textAnchor="end"
         fontSize={8.5}
         fontWeight={700}
-        fill={tile.flipped ? 'var(--color-on-accent)' : color}
+        fill={tile.flipped ? 'var(--color-print)' : color}
       >
         {ROMAN[tile.level]}
       </text>
@@ -109,7 +109,7 @@ function Space({
         textAnchor="end"
         fontSize={7.5}
         fontWeight={700}
-        fill={tile.flipped ? 'var(--color-on-accent)' : color}
+        fill={tile.flipped ? 'var(--color-print)' : color}
       >
         {seat(tile.owner).initial}
       </text>
