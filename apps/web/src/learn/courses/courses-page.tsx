@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 
 import { CATALOGUE, lessonsOf, TRACKS } from './catalogue';
 import { EXERCISES } from './counts';
-import { Daylight } from './daylight';
 
 const LEVELS = ['Beginner', 'Intermediate', 'Advanced'] as const;
 
@@ -16,10 +15,7 @@ export function CoursesPage() {
   const shown = CATALOGUE.filter((c) => !level || c.level === level);
   return (
     <div className="study pt-8 sm:pt-12">
-      <div className="flex items-start justify-between gap-4">
-        <h1 className="display text-4xl sm:text-5xl">Courses</h1>
-        <Daylight />
-      </div>
+      <h1 className="display text-4xl sm:text-5xl">Courses</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
         Probability to market execution in {CATALOGUE.length} courses. Start with one marked
         Beginner, or go straight to what you need.

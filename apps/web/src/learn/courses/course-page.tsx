@@ -8,7 +8,6 @@ import { filledIn, useCourse } from '../course/store';
 import type { Section } from '../course/types';
 import { CATALOGUE, lessonsOf, STYLES } from './catalogue';
 import { EXERCISES } from './counts';
-import { Daylight } from './daylight';
 import { slugOf, useLessons } from './load';
 
 /** What the lesson covers: the terms it defines and the results it states, by name. */
@@ -56,15 +55,12 @@ function Outline({ c }: { c: (typeof CATALOGUE)[number] }) {
         </ol>
       </nav>
       <div className="min-w-0">
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            to="/courses"
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted hover:text-fg"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Courses
-          </Link>
-          <Daylight />
-        </div>
+        <Link
+          to="/courses"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted hover:text-fg"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Courses
+        </Link>
         <h1 className="display mt-4 max-w-3xl text-3xl text-balance sm:text-5xl">{c.title}</h1>
         <p className="mt-5 max-w-2xl text-xl leading-relaxed">{c.blurb}</p>
         <dl className="mt-6 grid max-w-2xl gap-x-8 gap-y-3 text-[15px] sm:grid-cols-[auto_1fr]">

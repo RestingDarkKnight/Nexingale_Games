@@ -11,7 +11,6 @@ import { SourceTags } from '../source-tags';
 import { LectureList } from '../syllabus/lecture-list';
 import { lecturesFor } from '../syllabus/lectures';
 import { CATALOGUE, lessonsOf, STYLES, type CatalogueCourse, type Style } from './catalogue';
-import { Daylight } from './daylight';
 import { slugOf, useLessons, useWidgets, type LoadedLesson } from './load';
 
 /** The block a style puts first, if the lesson has one. */
@@ -48,15 +47,12 @@ function Frame({ c, slug }: { c: CatalogueCourse; slug: string }) {
         </div>
       </nav>
       <div className="min-w-0">
-        <div className="flex items-center justify-between gap-4">
-          <Link
-            to={`/courses/${c.id}`}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted hover:text-fg"
-          >
-            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden /> {c.title}
-          </Link>
-          <Daylight />
-        </div>
+        <Link
+          to={`/courses/${c.id}`}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted hover:text-fg"
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden /> {c.title}
+        </Link>
         {at ? (
           <Article key={slug} c={c} l={at} />
         ) : (
