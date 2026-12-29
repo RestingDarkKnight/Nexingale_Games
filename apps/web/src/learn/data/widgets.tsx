@@ -68,7 +68,7 @@ function Shrink() {
   const best = mu ** 2 / (mu ** 2 + se ** 2);
   const top = Math.max(miss(1), miss(0)) * 1.15;
   return (
-    <Try title="How much of the average should you believe?">
+    <Try title="Shrinkage and mean squared error">
       <Chart
         title="Typical miss, in % a day"
         series={[
@@ -111,7 +111,7 @@ function DivideBy() {
     return [s / 4000 / n, s / 4000 / (n - 1)];
   }, [n, seed]);
   return (
-    <Try title="Divide by n, or by n − 1?">
+    <Try title="Compare the two variance estimators">
       <Slider
         label="Size of each sample"
         shown={String(n)}
@@ -140,7 +140,7 @@ function Peak() {
   const total = 4 * n;
   const score = (l: number) => total * Math.log(l / 4) - n * (l - 4);
   return (
-    <Try title="Climb to the peak">
+    <Try title="Maximise a likelihood">
       <Chart
         title={`${n} minutes with ${total} orders: score of each rate`}
         series={[{ name: 'Log-likelihood', points: curve(1.5, 8, score, 100), tone: 'main' }]}
@@ -208,7 +208,7 @@ function FitLambda() {
     return [vols, sizes];
   }, [r, l]);
   return (
-    <Try title="How fast should volatility forget?">
+    <Try title="Fit the decay of an EWMA model">
       <Chart
         title="Your volatility forecast against the moves that came"
         series={[
@@ -254,7 +254,7 @@ function Coverage() {
   );
   const missed = mids.filter((m) => Math.abs(m) > half).length;
   return (
-    <Try title="Fifty people, fifty intervals">
+    <Try title="Coverage of confidence intervals">
       <Segmented
         label="Confidence"
         value={level}
@@ -307,7 +307,7 @@ function TwoErrors() {
   const d = sharpe * Math.sqrt(years);
   const cut = normalQuantile(0.95);
   return (
-    <Try title="Can your test see it?">
+    <Try title="Explore the power of a test">
       <Chart
         title="What the test statistic looks like"
         series={[
@@ -371,7 +371,7 @@ function ManyIdeas() {
     Array.from({ length: 25 }, (_, i): Pt => [i, total(r, 0, i)]);
   const z = total(best, 0, 12) / Math.sqrt(12);
   return (
-    <Try title="Pick the best of many coin tossers">
+    <Try title="Select the best of many random strategies">
       <Chart
         title="Profit of the best idea, chosen after month 12"
         series={[
@@ -415,7 +415,7 @@ function FitLine() {
   const base = mean(y) - slope * mean(x);
   const left = x.reduce((s, v, i) => s + ((y[i] ?? 0) - base - slope * v) ** 2, 0);
   return (
-    <Try title="Turn the line yourself">
+    <Try title="Fit a line by least squares">
       <Plane
         title="Index and share, 40 weeks"
         points={x.map((v, i): XY => [v, y[i] ?? 0])}
@@ -479,7 +479,7 @@ function Twins() {
     [rho],
   );
   return (
-    <Try title="Which twin did it?">
+    <Try title="Explore collinear regressors">
       <Plane
         title="Fitted slopes in 200 samples (truth: 1 and 1)"
         points={points}
@@ -522,7 +522,7 @@ function Belief() {
   const after = curve(0, 1, (p) => betaPdf(p, a + k, a + n - k), 120);
   const top = Math.max(...after.map((p) => p[1]), 3) * 1.1;
   return (
-    <Try title="Is this trader good?">
+    <Try title="Update a win rate">
       <Segmented
         label="Belief before: about one half"
         value={trust}
@@ -578,7 +578,7 @@ function Group() {
   const [guess] = update(0, skill, best[0], 4);
   const w = skill ** 2 / (skill ** 2 + 16);
   return (
-    <Try title="How much of the best fund is luck?">
+    <Try title="Shrink fund alphas towards the mean">
       <Plane
         title="100 funds: measured alpha and true alpha, in %"
         points={funds}
@@ -618,7 +618,7 @@ function ArPath() {
   const x = useMemo(() => ar1(f, 400, seed), [f, seed]);
   const limit = 1.96 / 20;
   return (
-    <Try title="Turn up the memory">
+    <Try title="Explore an AR(1) process">
       <Chart
         title="400 days"
         series={[{ name: 'X', points: path(x), tone: 'main' }]}
@@ -665,7 +665,7 @@ function WalkOrNot() {
   const answer = said?.seed === seed ? said : null;
   const tau = dickeyFuller(x);
   return (
-    <Try title="Will it come back?">
+    <Try title="Compare a random walk with an AR(1)">
       <Chart
         title="500 days"
         series={[{ name: 'X', points: path(x), tone: 'main' }]}
@@ -720,7 +720,7 @@ function Spurious() {
     return k / 200;
   }, [n]);
   return (
-    <Try title="Two strangers that seem related">
+    <Try title="Explore spurious regression">
       <Chart
         title="Two independent random walks"
         series={[
@@ -792,7 +792,7 @@ function WhichModel() {
       [i + 1.001, 0],
     ]);
   return (
-    <Try title="Read the two pictures">
+    <Try title="Identify a model from its ACF and PACF">
       <Segmented
         label="Model"
         value={model}
@@ -834,7 +834,7 @@ function Fan() {
     return [x, m - w, m + w] as const;
   });
   return (
-    <Try title="How far ahead can you see?">
+    <Try title="Forecast bands of an ARIMA model">
       <Chart
         title="Sixty days of history, forty of forecast"
         series={[
@@ -886,7 +886,7 @@ function Pair() {
   const tau = dickeyFuller(gap);
   const sd = Math.sqrt(squares(gap) / 500);
   return (
-    <Try title="Is there a leash?">
+    <Try title="Explore a cointegrated pair">
       <Chart
         title="Two prices"
         series={[

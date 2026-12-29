@@ -68,7 +68,7 @@ function Informed() {
   );
   const last = path.at(-1);
   return (
-    <Try title="Watch a market learn a secret">
+    <Try title="Quotes under informed trading">
       <Chart
         title="Quotes after each trade, in ₹"
         series={[
@@ -125,7 +125,7 @@ function Hide() {
     [value, noise, seed],
   );
   return (
-    <Try title="Hide in the crowd">
+    <Try title="Trade on private information">
       <Plane
         title="Each dot is a day: orders seen by the maker, and the secret"
         points={points}
@@ -182,7 +182,7 @@ function Lean() {
     ...even.map((s) => Math.abs(s.held)),
   );
   return (
-    <Try title="Lean against the pile">
+    <Try title="Quote around your inventory">
       <Chart
         title="Shares held during the day"
         series={[
@@ -277,7 +277,7 @@ function Accounts() {
       5,
     );
   return (
-    <Try title="Open the books of a maker">
+    <Try title="A market maker’s profit and loss">
       <Chart
         title="Rupees after each trade of one share"
         series={[
@@ -338,7 +338,7 @@ function Track() {
   const at = (i: number) => pc((path[i] ?? 0) / peak, 0);
   const push = rootImpact(0.02, part / 100);
   return (
-    <Try title="Leave a track, and watch it fade">
+    <Try title="Price impact and its decay">
       <Chart
         title="Price while you buy 50 times, and after"
         series={[
@@ -487,7 +487,7 @@ function Pair() {
   }, [half, enter, cost]);
   const reach = Math.max(4, Math.ceil(Math.max(...out.path.map(Math.abs))));
   return (
-    <Try title="Bet on the way home">
+    <Try title="Trade a mean-reverting gap">
       <Chart
         title="The gap over a year, in its own deviations"
         series={[
@@ -580,7 +580,7 @@ function Free() {
   const now = parity(quote, 993);
   const best = Math.max(now.conversion, now.reversal);
   return (
-    <Try title="Is the free money there?">
+    <Try title="Test parity with real quotes">
       <Chart
         title="Sure gain per share in ₹, as the call price moves"
         series={[
@@ -650,7 +650,7 @@ function Fooled() {
   const lo = Math.min(-40, ...pts.map((p) => p[1]));
   const hi = Math.max(40, ...pts.map((p) => p[1]));
   return (
-    <Try title="Fool yourself, in three ways">
+    <Try title="Three back-test errors">
       <Chart
         title="Gain in percent, from trading pure noise"
         series={[
@@ -699,7 +699,7 @@ function Flash() {
   const low = Math.min(-4, Math.floor(day.low));
   const calm = stormy(1, fear / 4);
   return (
-    <Try title="One seller, and makers with nerves">
+    <Try title="A large seller and nervous market makers">
       <Chart
         title="Price in percent, during four hours"
         series={[{ name: 'Price', points: line(day.path.map((p) => p.price)), tone: 'main' }]}

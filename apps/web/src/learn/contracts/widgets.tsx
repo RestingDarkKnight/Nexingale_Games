@@ -42,7 +42,7 @@ function Loan() {
   const pay = emi(50e5, r, years);
   const left = (y: number) => owed(50e5, r, years, y * 12) / 1e5;
   return (
-    <Try title="A loan of ₹50 lakh">
+    <Try title="Explore a loan repayment schedule">
       <Chart
         title="Still owed, in lakh rupees"
         series={[
@@ -103,7 +103,7 @@ function BondPrice() {
   const [y, setY] = useState(8);
   const b = bond(coupon, y / 100, years);
   return (
-    <Try title="Price against yield">
+    <Try title="Bond price and yield">
       <Chart
         title={`A ${years}-year bond with coupon ${coupon}`}
         series={[
@@ -177,7 +177,7 @@ function Duration() {
   const bend = (d: number) => line(d) + (100 * b.convexity * (d / 100) ** 2) / 2;
   const truth = (d: number) => bond(7, 0.07 + d / 100, years).price;
   return (
-    <Try title="Straight line, bend and truth">
+    <Try title="Duration and convexity approximations">
       <Chart
         title={`A ${years}-year bond at par, coupon 7`}
         series={[
@@ -246,7 +246,7 @@ function Curves() {
   const f = forwardsOf(d);
   const z = zeros(d);
   return (
-    <Try title="From bond quotes to forward rates">
+    <Try title="Bootstrap a yield curve">
       <Chart
         title="Rates, in %"
         series={[
@@ -316,7 +316,7 @@ function Margin() {
   const first = (rate / 100) * 24_000;
   const gain = (rows[60]?.price ?? 0) - 24_000;
   return (
-    <Try title="Sixty days with a future">
+    <Try title="Follow a futures margin account">
       <Chart
         title="Money in the margin account, one unit at 24,000"
         series={[
@@ -387,7 +387,7 @@ function Swap() {
   };
   const { d, v } = value(shift);
   return (
-    <Try title="Pay fixed for five years">
+    <Try title="Value an interest rate swap">
       <Chart
         title="What you pay, and what the forwards say you get, in %"
         series={[
@@ -442,7 +442,7 @@ function Fx() {
   const fwd = (time: number) => carry(84, r / 100, f / 100, time);
   const at = withYield(84, 85, r / 100, f / 100, vol / 100, 1);
   return (
-    <Try title="Rupees per dollar, for later">
+    <Try title="Compute a currency forward">
       <Chart
         title="Forward rate against time, spot 84"
         series={[
@@ -567,7 +567,7 @@ function Payoff() {
   const [left, setLeft] = useState(60);
   const { kind, n } = SIDES[side];
   return (
-    <Try title="Four positions">
+    <Try title="Payoffs of calls and puts">
       <Segmented
         label="Position"
         value={side}
@@ -603,7 +603,7 @@ function Checker() {
             ? 'Sell call, buy put, buy share, borrow'
             : 'Buy call, sell put, sell share, lend';
   return (
-    <Try title="Is there free money?">
+    <Try title="Check for put–call parity">
       <Slider label="Strike" shown={String(k)} min={80} max={120} value={k} onChange={setK} />
       <Controls>
         <Slider
@@ -662,7 +662,7 @@ function Builder() {
   const [left, setLeft] = useState(60);
   const [vol, setVol] = useState(20);
   return (
-    <Try title="Six positions, before and at expiry">
+    <Try title="Compare option strategies">
       <Segmented
         label="Position"
         value={plan}

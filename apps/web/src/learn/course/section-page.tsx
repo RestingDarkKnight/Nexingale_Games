@@ -102,7 +102,7 @@ export function Contents({ course, here }: { course: Course; here?: string }) {
   ));
 }
 
-function BlockView({ b, path, widgets }: { b: Block; path: string; widgets: Widgets }) {
+export function BlockView({ b, path, widgets }: { b: Block; path: string; widgets: Widgets }) {
   switch (b.kind) {
     case 'text':
       return <LineList lines={b.lines} />;
@@ -188,7 +188,7 @@ function BlockView({ b, path, widgets }: { b: Block; path: string; widgets: Widg
   }
 }
 
-function ProblemView({ n, p }: { n: string; p: Problem }) {
+export function ProblemView({ n, p }: { n: string; p: Problem }) {
   return (
     <li className="border-t border-line py-5">
       <div className="grid grid-cols-[2.75rem_minmax(0,1fr)]">

@@ -87,7 +87,7 @@ function Garch() {
     guess.slice(from).reduce((a, g, i) => a + Math.abs(yearly(g) - yearly(v[i + from] ?? g)), 0) /
     (r.length - from);
   return (
-    <Try title="Catch the volatility">
+    <Try title="Compare volatility estimators">
       <Segmented
         label="How you estimate"
         value={way}
@@ -147,7 +147,7 @@ function Newton() {
         ? 'far away'
         : `${fix(100 * v, 6)}%`;
   return (
-    <Try title="Slide down the tangent">
+    <Try title="Newton’s method for implied volatility">
       <Chart
         title={`Price of a three-month call with strike ${k}`}
         series={[
@@ -226,7 +226,7 @@ function SmileView() {
   const safe = (v: number) => (Number.isFinite(v) ? v : 0);
   const d = digital(smile, at(95));
   return (
-    <Try title="Bend the smile">
+    <Try title="From a smile to a density">
       <Chart
         title="Implied volatility, three months"
         series={[
@@ -316,7 +316,7 @@ function Local() {
   );
   const near = (k: number) => 100 * (smile[STRIKES.indexOf(k)] ?? 0);
   return (
-    <Try title="From terrain to smile">
+    <Try title="Local and implied volatility">
       <Chart
         title="Two volatilities, against price or strike"
         series={[
@@ -386,7 +386,7 @@ function Strip() {
   const yours = Math.sqrt(stripVariance(smile, 0.25, 100 - reach, 100 + reach, gap));
   const truth = Math.sqrt(stripVariance(smile, 0.25, 20, 300, 0.5));
   return (
-    <Try title="Build a variance swap">
+    <Try title="Replicate a variance swap">
       <Chart
         title="Implied volatility, three months"
         series={[
@@ -460,7 +460,7 @@ function Filter() {
   const right = path.filter((d) => d.storm === d.belief > 0.5).length / path.length;
   const stormy = path.filter((d) => d.storm).length;
   return (
-    <Try title="Is this a storm?">
+    <Try title="Filter a hidden volatility regime">
       <Chart
         title="Your belief in a storm, and the truth"
         series={[
@@ -525,7 +525,7 @@ function Rough() {
   const line = (q: number) => lines.find((l) => l.q === q)?.points ?? [];
   const zero = (pts: readonly Pt[]) => pts.map(([x, y]): Pt => [x, y - (pts[0]?.[1] ?? 0)]);
   return (
-    <Try title="How rough is it?">
+    <Try title="Estimate the Hurst exponent">
       <Chart
         title="Log volatility over 400 days"
         series={[{ name: 'Path', points: part.map((v, i): Pt => [i, v]), tone: 'main' }]}
@@ -585,7 +585,7 @@ function Signature() {
   const span = Math.max(3, ...pts.map(([a = 0, b = 0]) => Math.max(Math.abs(a), Math.abs(b)) + 1));
   const at = (v: number) => 100 + (v / span) * 95;
   return (
-    <Try title="Walk a path">
+    <Try title="Compute the signature of a path">
       <svg
         viewBox="0 0 200 200"
         className="mx-auto block w-full max-w-64"

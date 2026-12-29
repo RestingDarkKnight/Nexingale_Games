@@ -72,7 +72,7 @@ function DiceEvents() {
   const [total, setTotal] = useState(7);
   const count = ROLLS.filter(([a, b]) => a + b === total).length;
   return (
-    <Try title="Light up a total">
+    <Try title="Events on two dice">
       <label className="flex items-center gap-3 text-sm">
         <span className="text-muted">Total of the two dice</span>
         <select
@@ -459,7 +459,7 @@ function GivenGrid() {
   const left = ROLLS.filter(kept);
   const hits = left.filter(inA).length;
   return (
-    <Try title="Watch the news shrink the world">
+    <Try title="Condition on new information">
       <p className="text-muted">The question: is the total 8 or more?</p>
       <Segmented
         label="What you are told"
@@ -865,7 +865,7 @@ function PatternRace() {
     firstPattern(a, mine) >= firstPattern(b, mine) ? a : b,
   );
   return (
-    <Try title="A race you should let others start">
+    <Try title="Two patterns in a race">
       <p className="text-muted">
         Pick three tosses. The reply is the pattern most likely to turn up before yours.
       </p>

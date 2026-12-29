@@ -58,7 +58,7 @@ function Walks() {
   const edge = (s: number) => curve(0, n, (x) => s * 2 * Math.sqrt(x), 60);
   const top = 3.4 * Math.sqrt(n);
   return (
-    <Try title="Three walks and a funnel">
+    <Try title="Simulate random walks">
       <Chart
         title={`${n} steps`}
         series={[
@@ -111,7 +111,7 @@ function Arcsine() {
     return out;
   }, [seed]);
   return (
-    <Try title="Share of the game that you lead">
+    <Try title="Explore the arcsine law">
       <Bars
         title="2000 games of 400 tosses. Bar 0 is up to 10% of the time, bar 9 is 90% and more"
         values={bins}
@@ -149,7 +149,7 @@ function Passage() {
     0,
   );
   return (
-    <Try title="Flip the path at the level">
+    <Try title="Explore the reflection principle">
       <Chart
         title={`A walk of ${n} steps and its mirror image after the first touch`}
         series={[
@@ -193,7 +193,7 @@ function Ratings() {
   const line = (i: number) =>
     Array.from({ length: 31 }, (_, n): Pt => [n, 100 * (powerOf(RATINGS, n)[i]?.[2] ?? 0)]);
   return (
-    <Try title="Multiply the table by itself">
+    <Try title="Powers of a transition matrix">
       <Chart
         title="Defaulted by then, in %"
         series={[
@@ -245,7 +245,7 @@ function Regimes() {
   }, [pa, pb, seed]);
   const w = pa / (pa + pb);
   return (
-    <Try title="Calm and wild days">
+    <Try title="Simulate a two-state volatility chain">
       <Chart
         title="Daily returns, in %"
         series={[
@@ -310,7 +310,7 @@ function Queue() {
     return out;
   }, [rho, seed]);
   return (
-    <Try title="How full is too full?">
+    <Try title="Queue length and utilisation">
       <Chart
         title="Orders waiting"
         series={[{ name: 'In the queue', points: pts, tone: 'main', fill: true }]}
@@ -352,7 +352,7 @@ function Arrivals() {
   }, [buys, sells, seed]);
   const ink = ['var(--color-accent)', 'var(--color-ask)'];
   return (
-    <Try title="Two streams become one">
+    <Try title="Merge two Poisson processes">
       <svg
         viewBox="0 0 400 120"
         className="block w-full"
@@ -435,7 +435,7 @@ function Systems() {
   const sorted = [...ends].sort((a, b) => a - b);
   const at = (q: number) => sorted[Math.floor(q * 4999)] ?? 0;
   return (
-    <Try title="Try to beat a fair coin">
+    <Try title="Test a betting strategy on a martingale">
       <Segmented
         label="Stake (at most 64)"
         value={kind}
@@ -472,7 +472,7 @@ function Exit() {
   const p = 0.5 + edge / 200;
   const q = (x: number) => 100 * reaches(a, b, 0.5 + x / 200);
   return (
-    <Try title="Target or stop first?">
+    <Try title="Probability of target before stop">
       <Chart
         title="Chance to reach the target first, in %"
         series={[{ name: 'Target first', points: curve(-10, 10, q, 80), tone: 'main', fill: true }]}
@@ -532,7 +532,7 @@ function Lattice() {
   const { a, c, m } = MAKERS[kind];
   const u = congruential(a, c, m, 7, 1201);
   return (
-    <Try title="Look for the pattern">
+    <Try title="Test a random number generator">
       <Segmented
         label="Generator"
         value={kind}
@@ -575,7 +575,7 @@ function Reject() {
   }, [c, seed]);
   const kept = darts.filter(([x, y]) => y <= f(x)).length;
   return (
-    <Try title="Throw darts under a curve">
+    <Try title="Explore rejection sampling">
       <Plane
         title="Yellow darts lie under the half normal and are kept"
         points={darts.map(([x, y]) => [x / 4, y / 2.05])}
@@ -631,7 +631,7 @@ function McCall() {
   }, [k, seed]);
   const last = pts[pts.length - 1] ?? [0, 0, 0, 0];
   return (
-    <Try title="Price a call with random futures">
+    <Try title="Monte Carlo price of a call">
       <Chart
         title="Estimate so far"
         series={[
@@ -700,7 +700,7 @@ function Tricks() {
     ] as const;
   }, [k, seed]);
   return (
-    <Try title="How many paths is a trick worth?">
+    <Try title="Compare variance reduction methods">
       <Slider
         label="Strike"
         shown={String(k)}

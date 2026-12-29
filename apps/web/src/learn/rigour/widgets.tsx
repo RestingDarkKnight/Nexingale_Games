@@ -29,7 +29,7 @@ const fix = (x: number, d: number) => x.toFixed(d).replace('-', '−');
 function Cantor() {
   const [n, setN] = useState(2);
   return (
-    <Try title="Cut out the middle, for ever">
+    <Try title="Build the Cantor set">
       <svg
         viewBox="0 0 400 130"
         className="block w-full"
@@ -85,7 +85,7 @@ function Layers() {
   const low = (x: number) => Math.floor(f(x) / h + 1e-9) * h;
   const got = useMemo(() => byLayers(SHAPES[kind].f, SHAPES[kind].top / n), [kind, n]);
   return (
-    <Try title="Slice it into layers">
+    <Try title="Approximate a Lebesgue integral">
       <Segmented
         label="Variable"
         value={kind}
@@ -133,7 +133,7 @@ function Blocks() {
   const [n, setN] = useState(1);
   const y = forecastAt(n);
   return (
-    <Try title="Average over what you cannot see">
+    <Try title="Conditional expectation on a partition">
       <Bars
         title={`Best forecast after ${n} ${n === 1 ? 'toss' : 'tosses'}, for each of the eight outcomes`}
         values={y}
@@ -169,7 +169,7 @@ function Tilt() {
   const [m, setM] = useState(1);
   const z = (x: number) => Math.exp(-m * x - (m * m) / 2);
   return (
-    <Try title="Push the odds">
+    <Try title="Change the drift with a density">
       <Chart
         title="Densities before and after"
         series={[
@@ -220,7 +220,7 @@ function Lil() {
   const border = (k: number) => pts.map(([n]): Pt => [n, (k * edge(n)) / Math.sqrt(n)]);
   const over = pts.filter(([, v]) => Math.abs(v) > 1.96).length / pts.length;
   return (
-    <Try title="A million steps, watched all the way">
+    <Try title="A long walk and its iterated-logarithm bound">
       <Chart
         title="Distance from zero, in standard deviations"
         series={[
@@ -274,7 +274,7 @@ function Peek() {
   const at = (n: number) => out.filter((i) => i <= n).length / 1500;
   const once = 2 * N(-c);
   return (
-    <Try title="How often does a fair coin look biased?">
+    <Try title="Repeated testing of a fair coin">
       <Chart
         title="Share of 1500 fair coins called biased so far, in %"
         series={[

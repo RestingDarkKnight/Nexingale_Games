@@ -78,7 +78,7 @@ function Zoom() {
   const part = every(path.slice(0, 65_536 / k + 1), 256 / k);
   const top = 2.6 / 2 ** step;
   return (
-    <Try title="Zoom in, as far as you like">
+    <Try title="Zoom in on a Brownian path">
       <Chart
         title={step === 0 ? 'The whole path' : `The first 1/${k} of the time`}
         series={[{ name: 'W', points: drawn(part, 1 / k), tone: 'main' }]}
@@ -118,7 +118,7 @@ function Touch() {
   const path = useMemo(() => brownian(500, 1, seed).map((w, i) => w + (mu * i) / 500), [mu, seed]);
   const hit = path.findIndex((v) => v >= a);
   return (
-    <Try title="Does it touch the line?">
+    <Try title="Probability of touching a level">
       <Chart
         title="Drift plus Brownian motion, volatility 1"
         series={[
@@ -186,7 +186,7 @@ function Refine() {
     sums.push([i / n, s]);
   }
   return (
-    <Try title="Look more and more often">
+    <Try title="Quadratic variation on finer grids">
       <Chart
         title="Sum of squared moves so far"
         series={[
@@ -240,7 +240,7 @@ function Sums() {
     [at],
   );
   return (
-    <Try title="When do you choose your position?">
+    <Try title="Compare Itô and other evaluation points">
       <Segmented
         label="Take W from this end of each step"
         value={place}
@@ -307,7 +307,7 @@ function Curve() {
   const all = lines.flat().map((p) => p[1]);
   const [lo, hi] = [Math.min(...all), Math.max(...all)];
   return (
-    <Try title="School rule against Itô">
+    <Try title="Compare the ordinary chain rule with Itô’s">
       <Segmented
         label="Function"
         value={kind}
@@ -379,7 +379,7 @@ function Three() {
   const m = (time: number) => (kind === 'gbm' ? Math.exp(drift * time) : ouMean(2, k, 1, time));
   const limit = (s * s) / (2 * k);
   return (
-    <Try title="Three equations">
+    <Try title="Simulate three stochastic differential equations">
       <Segmented
         label="Equation"
         value={kind}
@@ -445,7 +445,7 @@ function Weights() {
   const m = (f: (d: { x: number; z: number }) => number) =>
     draws.reduce((a, d) => a + f(d), 0) / draws.length;
   return (
-    <Try title="Weigh the drift away">
+    <Try title="Remove a drift by reweighting">
       <Chart
         title="Where 20,000 drifting paths end"
         series={[
@@ -518,7 +518,7 @@ function TwoWays() {
   const run = useMemo(() => averages(ENDS[kind].g, x, 5000, seed), [kind, x, seed]);
   const truth = u(x, 1);
   return (
-    <Try title="Equation or average">
+    <Try title="Compare the PDE with the expectation">
       <Segmented
         label="Value at the end"
         value={kind}
@@ -579,7 +579,7 @@ function Grid() {
   const show = (v: readonly number[]) => v.map((y, i): Pt => [(i - 30) / 10, y]);
   const top = Math.max(...u.map(Math.abs));
   return (
-    <Try title="Heat on a grid">
+    <Try title="Solve the heat equation on a grid">
       <Chart
         title="Temperature along a bar"
         series={[
@@ -622,7 +622,7 @@ function Cloud() {
   const draws = useMemo(() => cloud(2, k, 1, time, 10_000, 3).map((x) => ({ x, z: 1 })), [k, time]);
   const [m, s] = [ouMean(2, k, 0, time), Math.sqrt(ouVar(k, 1, time))];
   return (
-    <Try title="Ten thousand paths and one equation">
+    <Try title="Compare simulated paths with the forward equation">
       <Chart
         title={`Start at 2, time ${time.toFixed(1)}`}
         series={[

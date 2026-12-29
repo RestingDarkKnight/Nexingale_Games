@@ -100,6 +100,15 @@ const PART_PAGES = [
   ],
 ] as const;
 
+const CoursesPage = lazy(async () => ({
+  default: (await import('@/learn/courses/courses-page')).CoursesPage,
+}));
+const CourseOutlinePage = lazy(async () => ({
+  default: (await import('@/learn/courses/course-page')).CourseOutlinePage,
+}));
+const CourseLessonPage = lazy(async () => ({
+  default: (await import('@/learn/courses/lesson-page')).CourseLessonPage,
+}));
 const BlackScholesPage = lazy(async () => ({
   default: (await import('@/learn/black-scholes/page')).BlackScholesPage,
 }));
@@ -238,6 +247,20 @@ const router = createHashRouter([
         element: (
           <Suspense>
             <BlackScholesPage />
+          </Suspense>
+        ),
+      })),
+      ...(
+        [
+          ['/courses', CoursesPage],
+          ['/courses/:course', CourseOutlinePage],
+          ['/courses/:course/:lesson', CourseLessonPage],
+        ] as const
+      ).map(([path, Page]) => ({
+        path,
+        element: (
+          <Suspense>
+            <Page />
           </Suspense>
         ),
       })),

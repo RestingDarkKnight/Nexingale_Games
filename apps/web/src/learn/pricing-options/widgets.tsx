@@ -60,7 +60,7 @@ function Step() {
   const price = (q * vu + (1 - q) * vd) / R;
   const real = (p * vu + (100 - p) * vd) / 100 / R;
   return (
-    <Try title="Copy a call">
+    <Try title="Replicate a call">
       <Controls>
         <Slider
           label="Share after a rise"
@@ -130,7 +130,7 @@ function TreeView() {
   const y = (m: number, i: number) => H / 2 + (m / 2 - i) * 50;
   const price = (m: number, i: number) => 100 * 1.2 ** i * 0.9 ** (m - i);
   return (
-    <Try title="Walk back through a tree">
+    <Try title="Price an option on a binomial tree">
       <Segmented
         label="Contract, strike 105"
         value={kind}
@@ -228,7 +228,7 @@ function Converge() {
   );
   const [a, b] = [treePrice(EX, n, call(k)), treePrice(EX, n + 1, call(k))];
   return (
-    <Try title="Zigzag to the formula">
+    <Try title="Convergence of tree prices">
       <Chart
         title="Price of a one-year call"
         series={[
@@ -273,7 +273,7 @@ function Measures() {
   const value = (w: number) => w * pay(120) + (1 - 2 * w) * pay(100) + w * pay(80);
   const ends = [value(0), value(0.5)].sort((p, q) => p - q);
   return (
-    <Try title="Many fair odds">
+    <Try title="Risk-neutral measures in an incomplete market">
       <Chart
         title={`Price of the call with strike ${k}, for each set of fair odds`}
         series={[
@@ -326,7 +326,7 @@ function Border() {
   const eu = treePrice(deal, 300, put(100));
   const forever = perpetual(100, 100, deal.r, deal.vol);
   return (
-    <Try title="Where to stop">
+    <Try title="The early exercise boundary">
       <Chart
         title="Use the put when the share falls below the line, strike 100"
         series={[
@@ -376,7 +376,7 @@ function Saddle() {
   const gain = (delta: number, x: number) => 7.5 + delta * (120 * x + 90 * (1 - x) - 105) - 15 * x;
   const now = gain(d / 100, p / 100);
   return (
-    <Try title="Play against Nature">
+    <Try title="Hedge against the worst case">
       <Chart
         title="Your mean gain, for each choice of Nature"
         series={[
@@ -428,8 +428,8 @@ function Saddle() {
         ]}
       />
       <p className="text-sm text-muted">
-        You sold the call of topic 10.1 for 7.14. Find the position she cannot hurt. Then find the
-        chance at which no position of yours can gain.
+        You sold the call of the one-step tree for 7.14. Find the position she cannot hurt. Then
+        find the chance at which no position of yours can gain.
       </p>
     </Try>
   );
@@ -455,7 +455,7 @@ function Worst() {
   const at = (rows: readonly Pt[]) => (rows.find(([s]) => s === 100)?.[1] ?? 0).toFixed(2);
   const cut = (rows: readonly Pt[]) => rows.filter(([s]) => s >= 70 && s <= 130);
   return (
-    <Try title="If volatility plays against you">
+    <Try title="Price bounds with uncertain volatility">
       <Segmented
         label="Contract"
         value={kind}
@@ -506,7 +506,7 @@ function Grid() {
   const worst = Math.max(...rows.filter(([s]) => s <= 200).map((v) => Math.abs(v[1])));
   const shown = rows.filter(([s]) => s <= 200);
   return (
-    <Try title="How few steps can you get away with?">
+    <Try title="Stability of the explicit scheme">
       <Segmented
         label="Scheme"
         value={scheme}
@@ -577,7 +577,7 @@ function Asian() {
   }, [deal, n, seed]);
   const err = (v: number) => (1.96 * Math.sqrt(v / runs)).toFixed(3);
   return (
-    <Try title="An average, with and without help">
+    <Try title="Asian option with a control variate">
       <Controls>
         <Slider
           label="Prices in the average"
@@ -630,7 +630,7 @@ function Regress() {
     .filter(([, v]) => v > 0)
     .at(-1)?.[0];
   return (
-    <Try title="Wait or use it?">
+    <Try title="Exercise decision by regression">
       <Plane
         title="Half a year in: share price against what each path earned later"
         points={pts.filter(([s, v]) => s > 60 && v < 40).map(([s, v]) => at(s, v))}

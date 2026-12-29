@@ -132,6 +132,17 @@ html[data-mode='light'] {
   color: var(--color-fg);
 }
 
+/* Reading pages: headlines in the text face, sentence case. */
+@utility study {
+  & .display {
+    font-family: var(--font-sans);
+    font-weight: 650;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+}
+
 /* The catchy display face: headlines, big numbers and verdicts only. */
 @utility display {
   font-family: var(--font-display);

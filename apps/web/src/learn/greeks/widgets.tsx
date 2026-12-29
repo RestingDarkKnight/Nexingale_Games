@@ -60,7 +60,7 @@ function Greeks() {
   const now = { ...EX, s, t: months / 12 };
   const g = solve(now);
   return (
-    <Try title="Move the share, let time pass">
+    <Try title="Explore the Greeks">
       <Segmented
         label="Which greek"
         value={which}
@@ -130,7 +130,7 @@ function Ratio() {
   const { ratio, left } = minVariance(c, 5, 6);
   const risk = afterHedge(h / 100, c, 5, 6);
   return (
-    <Try title="How many futures?">
+    <Try title="Choose a futures hedge ratio">
       <Chart
         title="Risk that is left, in % of the risk without a hedge"
         series={[
@@ -209,7 +209,7 @@ function Books() {
     (_, i) => got.filter((v) => Math.min(20, Math.max(0, Math.round(v) + 12)) === i).length / 300,
   );
   return (
-    <Try title="300 hedged sellers">
+    <Try title="Simulate the delta hedging error">
       <Pick value={pace} onChange={setPace} />
       <Bars
         title="Profit after one year, on a call sold for 10.45"
@@ -260,7 +260,7 @@ function Costs() {
   const all = PER_YEAR.map((m): Pt => [m, extra(m) + roughError(EX, m)]);
   const best = all.reduce((a, b) => (b[1] < a[1] ? b : a));
   return (
-    <Try title="Trade more, or worry more?">
+    <Try title="Hedging cost against hedging risk">
       <Chart
         title="What a year of hedging costs you, on a call worth 10.45"
         series={[
@@ -333,7 +333,7 @@ function Gap() {
     callAt({ ...EX, t }) -
     (wings === 'yes' ? (callAt({ ...EX, t, k: 110 }) + callAt({ ...EX, t, k: 90 })) / 2 : 0);
   return (
-    <Try title="A jump in the night">
+    <Try title="Loss of a hedged seller after a jump">
       <Segmented
         label="What you hold"
         value={wings}
@@ -401,7 +401,7 @@ function Robust() {
   const careful = extraShares(10, low, 20);
   const miss = (x: number, m: number) => meanSquaredMiss(x, 10, m, 20);
   return (
-    <Try title="Plan for the worst drift">
+    <Try title="Robust hedging with an uncertain drift">
       <Chart
         title="Mean squared miss, for each true gain per share"
         series={[
@@ -491,7 +491,7 @@ function Transport() {
     </g>
   );
   return (
-    <Try title="Same ends, different ways">
+    <Try title="Model-free price range of a lookback">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="block w-full"
@@ -569,7 +569,7 @@ function Farmer() {
   const n = at(living / 100);
   const { high, low } = incomes(n, future);
   return (
-    <Try title="Sell how much of the crop?">
+    <Try title="Optimal hedge ratio of a producer">
       <Chart
         title="Share of the crop to sell ahead, in %"
         series={[
