@@ -209,13 +209,18 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['prior-posterior', 'Prior and Posterior Distributions'],
         ['best-estimate', 'Bayes Estimators and Loss Functions'],
       ]),
-      s('data', 'Time Series Analysis', 'Autocorrelation, unit roots, ARMA models and cointegration.', [
-        ['autocorrelation', 'Autocorrelation and Stationarity'],
-        ['unit-roots', 'Unit Roots and the Dickey–Fuller Test', 'lab'],
-        ['arma', 'AR and MA Models'],
-        ['forecasting', 'Forecasting with ARIMA'],
-        ['cointegration', 'Cointegration', 'lab'],
-      ]),
+      s(
+        'data',
+        'Time Series Analysis',
+        'Autocorrelation, unit roots, ARMA models and cointegration.',
+        [
+          ['autocorrelation', 'Autocorrelation and Stationarity'],
+          ['unit-roots', 'Unit Roots and the Dickey–Fuller Test', 'lab'],
+          ['arma', 'AR and MA Models'],
+          ['forecasting', 'Forecasting with ARIMA'],
+          ['cointegration', 'Cointegration', 'lab'],
+        ],
+      ),
     ],
   },
   {
