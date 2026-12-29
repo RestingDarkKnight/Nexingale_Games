@@ -217,8 +217,8 @@ function SplitBet() {
         ]}
       />
       <p className="text-sm text-muted">
-        “How alike” is the correlation between two bets, which topic 3.3 defines. Even 5% puts a
-        floor under the risk.
+        “How alike” is the correlation between two bets, covered under covariance and correlation.
+        Even 5% puts a floor under the risk.
       </p>
     </Try>
   );
@@ -591,7 +591,7 @@ function Inverse() {
   }, [inv, max]);
   const value = inv(pushed / 100);
   return (
-    <Try title="One uniform in, any shape out">
+    <Try title="Inverse transform sampling">
       <Segmented
         label="Shape you want"
         value={map}
@@ -882,7 +882,7 @@ function Lognormal() {
     ['Mean', Math.exp((s * s) / 2)],
   ] as const;
   return (
-    <Try title="Pull the three middles apart">
+    <Try title="Mode, median and mean">
       <Chart
         title="A lognormal with median 1"
         x={[0, 4]}

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { expect, it } from 'vitest';
 
@@ -28,4 +28,12 @@ it('opens a lesson under its textbook name', async () => {
     await screen.findByRole('heading', { level: 1, name: 'Set Operations and De Morgan’s Laws' }),
   ).toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Solved problems' })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Summary' })).toBeInTheDocument();
+
+  const check = within(screen.getByRole('region', { name: 'Check your understanding' }));
+  fireEvent.click(check.getByRole('button', { name: 'Both fail' }));
+  expect(check.getByText('Not quite.')).toBeInTheDocument();
+  expect(check.getByLabelText('Right answer').closest('button')).toHaveTextContent(
+    'At least one fails',
+  );
 });

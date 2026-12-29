@@ -77,7 +77,7 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
           ['continuous-models', 'Continuous Probability Models'],
         ],
       ),
-      s('chance', 'Combinatorics', 'Counting without listing.', [
+      s('chance', 'Combinatorics', 'Ordered and unordered selections, and how to count them.', [
         ['ordered', 'Permutations and Ordered Sampling'],
         ['unordered', 'Combinations and the Binomial Coefficient'],
         ['sharing', 'Multinomials and Stars and Bars'],
@@ -499,27 +499,27 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'The limit order book, quoting both sides, price impact and optimal execution.',
     needs: 'Probability Theory. Stochastic Processes for sections 2 and 4.',
     sections: [
-      s('book', 'The Limit Order Book', 'Who trades with whom, and in what order.', [
+      s('book', 'The Limit Order Book', 'Market designs, order types and the measured spread.', [
         ['organised', 'Market Structures: Auctions, Dealers and Order Books', 'desk'],
         ['orders', 'Limit Orders, Market Orders and the Order Book', 'desk'],
         ['real-books', 'Bid–Ask Bounce and Realised Volatility', 'lab'],
       ]),
-      s('book', 'Order Book Models', 'Queues, clustering and the large picture.', [
+      s('book', 'Order Book Models', 'Queues, clustered order flow and simulation.', [
         ['queues', 'Queue Dynamics as Markov Chains', 'lab'],
         ['order-flow', 'Hawkes Processes and Order Flow Memory', 'lab'],
         ['limit', 'Diffusion Limits of the Order Book', 'proof'],
         ['simulate', 'Zero-Intelligence Order Book Simulation', 'lab'],
       ]),
-      s('execution', 'Market Making', 'Quote both sides and survive it.', [
+      s('execution', 'Market Making', 'The spread, optimal quotes and the profit that is left.', [
         ['spread', 'The Bid–Ask Spread and Adverse Selection'],
         ['quoting', 'The Avellaneda–Stoikov Model', 'desk'],
         ['account', 'Market Making Profit and Loss', 'desk'],
       ]),
-      s('execution', 'Execution', 'Trade large without telling everyone.', [
+      s('execution', 'Execution', 'The cost of large orders and the best schedule for them.', [
         ['impact', 'Price Impact and the Square-Root Law', 'lab'],
         ['optimal-execution', 'Optimal Execution: The Almgren–Chriss Model', 'proof'],
       ]),
-      s('execution', 'Trading Systems', 'From an idea to something that runs.', [
+      s('execution', 'Trading Systems', 'Strategies, back-tests, risk controls and rules.', [
         ['stat-arb', 'Statistical Arbitrage and Pairs Trading', 'lab'],
         ['fast-options', 'High-Frequency Options Trading'],
         ['system', 'Trading System Design and Risk Controls'],

@@ -5,12 +5,13 @@ import { Link, Navigate, useParams } from 'react-router';
 import { cn } from '@/lib/utils';
 
 import { BlockView, ProblemView, type Widgets } from '../course/section-page';
-import { LineList } from '../course/tex';
+import { LineList, Rich } from '../course/tex';
 import type { Block } from '../course/types';
 import { SourceTags } from '../source-tags';
 import { LectureList } from '../syllabus/lecture-list';
 import { lecturesFor } from '../syllabus/lectures';
 import { CATALOGUE, lessonsOf, STYLES, type CatalogueCourse, type Style } from './catalogue';
+import { Checks } from './checks';
 import { slugOf, useLessons, useWidgets, type LoadedLesson } from './load';
 
 /** The block a style puts first, if the lesson has one. */
@@ -124,12 +125,13 @@ const anchor = (name: string) => `at-${name.toLowerCase().replace(/[^a-z0-9]+/g,
 function OnThisPage({ l }: { l: LoadedLesson }) {
   const { lead, rest } = ordered(l.style, l.placed.section.blocks);
   const names = new Set([...(lead ? [lead] : []), ...rest].flatMap((b) => nameOf(b) ?? []));
+  const ends = [...(l.extra ? ['Summary', 'Check your understanding'] : []), 'Solved problems'];
   return (
     <aside className="hidden xl:block">
       <div className="sticky top-24 pt-12 text-sm">
         <p className="mb-2 font-semibold">On this page</p>
         <ul>
-          {[...names, 'Solved problems'].map((n) => (
+          {[...names, ...ends].map((n) => (
             <li key={n}>
               <button
                 type="button"
@@ -183,6 +185,32 @@ function Article({ c, l }: { c: CatalogueCourse; l: LoadedLesson }) {
           <Piece key={i} b={b} path={path} widgets={widgets} />
         ))}
       </div>
+      {l.extra && (
+        <>
+          <section
+            id={anchor('Summary')}
+            aria-label="Summary"
+            className="mt-16 scroll-mt-24 rounded-2xl bg-panel-strong p-5 sm:p-7"
+          >
+            <h2 className="display text-2xl sm:text-3xl">Summary</h2>
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-lg leading-relaxed marker:text-accent">
+              {l.extra.summary.map((s) => (
+                <li key={s}>
+                  <Rich>{s}</Rich>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section
+            id={anchor('Check your understanding')}
+            aria-label="Check your understanding"
+            className="mt-16 scroll-mt-24"
+          >
+            <h2 className="display text-2xl sm:text-3xl">Check your understanding</h2>
+            <Checks checks={l.extra.checks} />
+          </section>
+        </>
+      )}
       {section.problems.length > 0 && (
         <section
           id={anchor('Solved problems')}

@@ -286,7 +286,7 @@ function Bounce() {
   const some = day.slice(0, 100);
   const all = some.flatMap((d) => [d.fair, d.price]);
   return (
-    <Try title="See through the jumping">
+    <Try title="Measure volatility through the bounce">
       <Chart
         title="The first 100 trades, in paise around ₹100"
         series={[
@@ -353,7 +353,7 @@ function Race() {
   const at = (b: number, a: number) => u[b]?.[a] ?? 0;
   const fills = useMemo(() => PLACES.map((m) => filled(1.85, 0.94, v, m, ask)), [v, ask]);
   return (
-    <Try title="Which side runs dry?">
+    <Try title="Which queue empties first?">
       <Chart
         title={`Chance that the price goes up next, with ${bid} orders at the bid`}
         series={[
@@ -438,7 +438,7 @@ function Fever() {
   );
   const [a, b] = [count(burst), count(calm)];
   return (
-    <Try title="Rain and fever">
+    <Try title="Compare Poisson and Hawkes arrivals">
       <Chart
         title="Trades in each five seconds. Both have one trade a second on average"
         series={[
@@ -480,7 +480,7 @@ function Splits() {
   const c = APART.map((l): Pt => [l, memory(signs, l)]);
   const law = (c[2]?.[1] ?? 0) * 4 ** (tail / 10 - 1);
   return (
-    <Try title="Find the elephant">
+    <Try title="Split large orders into small ones">
       <p className="text-sm leading-relaxed break-all text-muted" aria-hidden="true">
         {signs.slice(500, 620).map((s, i) => (
           <span key={i} className={s > 0 ? 'text-bid' : 'text-ask'}>
@@ -541,7 +541,7 @@ function Wedge() {
   const rho = link / 100;
   const s = share / 100;
   return (
-    <Try title="The race from far away">
+    <Try title="The next move in the diffusion limit">
       <Chart
         title="Chance that the price rises next"
         series={[
@@ -604,7 +604,7 @@ function Deep() {
   let twice = push;
   while (upTo(twice) < size * 200) twice += 0.02;
   return (
-    <Try title="Eat into the curve">
+    <Try title="Buy into the average book">
       <Chart
         title="Shares waiting at each distance from the price"
         series={[
@@ -675,7 +675,7 @@ function Market() {
   const path = mids.flatMap((m, i): Pt[] => (i % step === 0 ? [[i, m]] : []));
   const ys = path.map(([, y]) => y);
   return (
-    <Try title="Let the monkeys trade">
+    <Try title="Simulate random traders">
       <Ladder title="The book, prices in ticks" rungs={rungs} />
       <Controls>
         <Button

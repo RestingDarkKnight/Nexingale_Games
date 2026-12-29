@@ -10,17 +10,14 @@ import { CATALOGUE, lessonsOf, STYLES } from './catalogue';
 import { EXERCISES } from './counts';
 import { slugOf, useLessons } from './load';
 
-/** What the lesson covers: the terms it defines and the results it states, by name. */
-const covers = (s: Section) =>
-  [
-    ...new Set(
-      s.blocks.flatMap((b) =>
-        b.kind === 'definition' ? b.term : b.kind === 'result' ? b.title : [],
-      ),
-    ),
-  ]
-    .slice(0, 3)
-    .join('; ');
+/** What the lesson covers, by name: its terms and results, or else what it derives. */
+function covers(s: Section) {
+  const stated = s.blocks.flatMap((b) =>
+    b.kind === 'definition' ? b.term : b.kind === 'result' ? b.title : [],
+  );
+  const derived = s.blocks.flatMap((b) => (b.kind === 'derive' ? b.title : []));
+  return [...new Set(stated.length ? stated : derived)].slice(0, 3).join('; ');
+}
 
 export function CourseOutlinePage() {
   const { course } = useParams();
