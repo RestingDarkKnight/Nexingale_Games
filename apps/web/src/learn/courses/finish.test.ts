@@ -51,7 +51,9 @@ describe.each(finished)('%s', (id, done) => {
     const titles = to.blocks.flatMap((b) => titleOf(b) ?? []);
     expect(new Set(titles).size, titles.join('; ')).toBe(titles.length);
     expect(
-      JSON.stringify(to).match(/.{0,60}(\btopics?|\bparts?) \d.{0,20}|on the desk/gi),
+      JSON.stringify([to.blocks, to.problems]).match(
+        /.{0,60}(\btopics?|\bparts?|(?<!ch\. \d+, )\bsections?) \d.{0,20}|on the desk/gi,
+      ),
     ).toBeNull();
     expect(to.plain).not.toMatch(/[$\\]/);
 

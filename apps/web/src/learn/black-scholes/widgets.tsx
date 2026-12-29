@@ -38,7 +38,7 @@ function Bounds() {
   const d = { ...EX, vol: vol / 100 };
   const pv = EX.k * Math.exp(-EX.r * EX.t);
   return (
-    <Try title="Try to push the price out of its band">
+    <Try title="No-arbitrage band for a call">
       <Chart
         title="Call price today (₹)"
         x={[50, 150]}
@@ -88,7 +88,7 @@ function Squares() {
   const first = paths[0] ?? { sizes: 0, squares: 0 };
   const w = 100 / paths.length;
   return (
-    <Try title="Cut one year into smaller steps">
+    <Try title="Squared increments on finer grids">
       <figure ref={frame}>
         <figcaption className="text-sm font-medium">
           Sum of squared steps on nine separate paths
@@ -180,7 +180,7 @@ function PickDelta() {
   const near = Math.abs(h - right.delta) < 0.0075;
   const slope = right.delta - h;
   return (
-    <Try title="Find the hedge by hand">
+    <Try title="Find the hedge ratio">
       <Chart
         title="Change in the portfolio if the share jumps right now (₹)"
         x={[80, 120]}
@@ -231,7 +231,7 @@ function Heat() {
   };
   const top = heatKernel(0, 0, Math.max(tau, 0.0004));
   return (
-    <Try title="Let the payoff melt">
+    <Try title="Watch the payoff smooth out">
       <Chart
         title="Temperature along the rod"
         x={[-0.6, 0.6]}
@@ -298,7 +298,7 @@ function Formula() {
   const carry = d.r * s * p.delta;
   const bank = d.r * p.call;
   return (
-    <Try title="Your formula, live">
+    <Try title="Explore the Black–Scholes price">
       <Chart
         title="Call price (₹)"
         x={[50, 150]}
@@ -369,7 +369,7 @@ function Converge() {
   const exact = callAt(EX);
   const last = est[est.length - 1] ?? { n: 0, mean: 0, error: 0 };
   return (
-    <Try title="Watch the simulation close in">
+    <Try title="Convergence of a Monte Carlo price">
       <Chart
         title="Average discounted payoff so far (₹)"
         x={[10, 100_000]}
@@ -414,7 +414,7 @@ function JumpSmile() {
   const at = (k: number) => impliedVol(jumpPrice({ ...EX, k }, j), { ...EX, k });
   const price = jumpPrice(EX, j);
   return (
-    <Try title="Add jumps, then ask the formula what it sees">
+    <Try title="Implied volatility with jumps">
       <Chart
         title="Volatility the formula needs to match each price"
         x={[70, 130]}
@@ -479,7 +479,7 @@ function WrongVol() {
   const [frame, width] = useWidth();
   const size = 13 * (640 / width);
   return (
-    <Try title="Sell one volatility, live another">
+    <Try title="Hedging profit with the wrong volatility">
       <figure ref={frame}>
         <figcaption className="text-sm font-medium">
           300 hedged futures: what the formula predicted, and what the desk made (₹)
@@ -611,7 +611,7 @@ function Costs() {
   const vol = lelandVol(EX.vol, cost, 1 / n);
   const price = callAt({ ...EX, vol });
   return (
-    <Try title="Choose how often to trade">
+    <Try title="Hedging frequency and costs">
       <Segmented label="How often you hedge" options={OFTEN} value={n} onChange={setN} />
       <Slider
         label="Cost per ₹100 traded"

@@ -220,7 +220,13 @@ export const FINISHED: Finished = {
       'No system beats a fair game': 'The martingale transform',
       'Prices as martingales': 'Discounted prices as martingales',
     },
-    swaps: [['in part 8', 'in the lesson “Construction and Properties of Brownian Motion”']],
+    swaps: [
+      [
+        'Topics 7.4 and 10.3 prove it.',
+        'The lessons “The Radon–Nikodym Theorem” and “The Fundamental Theorems of Asset Pricing” prove it.',
+      ],
+      ['in part 8', 'in the lesson “Construction and Properties of Brownian Motion”'],
+    ],
     summary: [
       t`$M$ is a martingale if $\E[M_{n+1}\mid\mathcal F_n]=M_n$. Its mean never changes.`,
       t`For the fair walk, $S_n$ and $S_n^2-n$ are both martingales.`,

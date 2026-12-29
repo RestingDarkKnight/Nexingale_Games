@@ -83,7 +83,7 @@ function JumpView() {
   const year = smile(1);
   const log = Math.log(1 + jump.size) - 0.005;
   return (
-    <Try title="Add crashes to the market">
+    <Try title="Explore the jump-diffusion smile">
       <Chart
         title="Implied volatility, with 20% between the jumps"
         series={[
@@ -157,7 +157,7 @@ function HestonView() {
     [corr, wild, now, seed],
   );
   return (
-    <Try title="Four dials for a smile">
+    <Try title="Explore the Heston smile">
       <Chart
         title={`Implied volatility, ${months} months`}
         series={[{ name: 'Smile', points: smile, tone: 'main' }]}
@@ -256,7 +256,7 @@ function Cosine() {
   const price = cosCall(wave, EX, HALF, terms);
   const truth = cosCall(wave, EX, HALF, 300);
   return (
-    <Try title="Build a density from cosines">
+    <Try title="Approximate a density with cosines">
       <Segmented
         label="Model"
         value={model}
@@ -311,7 +311,7 @@ function Barrier() {
   const live = s > h ? value(s) : 0;
   const plain = callAt({ ...EX, s });
   return (
-    <Try title="Move the barrier">
+    <Try title="Price a barrier option">
       <Segmented
         label="Who looks"
         value={every}
@@ -374,7 +374,7 @@ function Basket() {
   const v = vol / 100;
   const at = (c: number) => basket(100, v, c / 100, 1);
   return (
-    <Try title="Two shares in one basket">
+    <Try title="Basket options and correlation">
       <Chart
         title="One-year call on the mean of two shares"
         series={[
@@ -432,7 +432,7 @@ function Exchange() {
   const at = (c: number) => exchange(100, 100, v1 / 100, v2 / 100, c / 100, 1);
   const sigma = spreadVol(v1 / 100, v2 / 100, corr / 100);
   return (
-    <Try title="The better of two shares">
+    <Try title="Price an exchange option">
       <Chart
         title="Right to swap one share for the other, both at 100"
         series={[
@@ -503,7 +503,7 @@ function ShortRate() {
   const all = paths.flat();
   const tones = ['main', 'other', 'loss'] as const;
   return (
-    <Try title="A rate on a spring">
+    <Try title="Simulate the Vasicek model">
       <Segmented
         label="Model"
         value={kind}
@@ -576,7 +576,7 @@ function CurveView() {
   const after = (tau: number) =>
     today(tau + 1) + hjmDrift(s, fade, tau + 0.5) + ((s * shock) / 10) * Math.exp(-fade * tau);
   return (
-    <Try title="One year in the life of a curve">
+    <Try title="Simulate a forward curve">
       <Chart
         title="Forward rates, against the time to go"
         series={[
@@ -661,7 +661,7 @@ function Caplet() {
     });
   const cap = (x: number) => 100 * black(x, K, v, 1);
   return (
-    <Try title="Price a caplet two ways">
+    <Try title="Compare lognormal and normal caplet prices">
       <Chart
         title="Value per year of protection, in % of the loan"
         series={[
@@ -743,7 +743,7 @@ function SabrView() {
   );
   const last = broken.at(-1)?.[0];
   return (
-    <Try title="Four letters, one smile">
+    <Try title="Explore the SABR smile">
       <Chart
         title="Black volatility"
         series={[
