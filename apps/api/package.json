@@ -1,0 +1,27 @@
+{
+  "name": "@trading-arena/api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Game referee API (Fastify). Server-side seeds, action log, replay, scoring and rewards. Not deployed yet.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@trading-arena/contracts": "workspace:*",
+    "@trading-arena/engine": "workspace:*",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@trading-arena/tsconfig": "workspace:*",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.21.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

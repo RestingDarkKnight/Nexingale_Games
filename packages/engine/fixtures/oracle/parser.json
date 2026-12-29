@@ -1,0 +1,1520 @@
+{
+ "generatedBy": "oracle/verify_gdd.py",
+ "mental_math_accept": [
+  {
+   "accept": true,
+   "input": "19/12",
+   "kind": "exact",
+   "truth": "19/12"
+  },
+  {
+   "accept": true,
+   "input": "38/24",
+   "kind": "exact",
+   "truth": "19/12"
+  },
+  {
+   "accept": false,
+   "input": "1.5833",
+   "kind": "exact",
+   "truth": "19/12"
+  },
+  {
+   "accept": false,
+   "input": "1.58",
+   "kind": "exact",
+   "truth": "19/12"
+  },
+  {
+   "accept": true,
+   "input": "45",
+   "kind": "exact",
+   "truth": "45/1"
+  },
+  {
+   "accept": true,
+   "input": "45.0",
+   "kind": "exact",
+   "truth": "45/1"
+  },
+  {
+   "accept": false,
+   "input": "4",
+   "kind": "exact",
+   "truth": "45/1"
+  },
+  {
+   "accept": false,
+   "input": "450%",
+   "kind": "exact",
+   "truth": "45/1"
+  },
+  {
+   "accept": true,
+   "input": "0.125",
+   "kind": "exact",
+   "truth": "1/8"
+  },
+  {
+   "accept": true,
+   "input": "12.5%",
+   "kind": "exact",
+   "truth": "1/8"
+  },
+  {
+   "accept": true,
+   "input": "1/8",
+   "kind": "exact",
+   "truth": "1/8"
+  },
+  {
+   "accept": false,
+   "input": "1/0",
+   "kind": "exact",
+   "truth": "1/8"
+  },
+  {
+   "accept": false,
+   "input": "--1",
+   "kind": "exact",
+   "truth": "1/8"
+  },
+  {
+   "accept": false,
+   "input": "1.2.5",
+   "kind": "exact",
+   "truth": "1/8"
+  },
+  {
+   "accept": true,
+   "input": "-7",
+   "kind": "exact",
+   "truth": "-7/1"
+  },
+  {
+   "accept": false,
+   "input": "7",
+   "kind": "exact",
+   "truth": "-7/1"
+  },
+  {
+   "accept": true,
+   "dp": 3,
+   "input": "0.143",
+   "kind": "decimal",
+   "truth": "1/7"
+  },
+  {
+   "accept": false,
+   "dp": 3,
+   "input": "0.142",
+   "kind": "decimal",
+   "truth": "1/7"
+  },
+  {
+   "accept": false,
+   "dp": 3,
+   "input": "0.1429",
+   "kind": "decimal",
+   "truth": "1/7"
+  },
+  {
+   "accept": false,
+   "dp": 3,
+   "input": "0.14",
+   "kind": "decimal",
+   "truth": "1/7"
+  },
+  {
+   "accept": false,
+   "dp": 3,
+   "input": "1/7",
+   "kind": "decimal",
+   "truth": "1/7"
+  },
+  {
+   "accept": true,
+   "dp": 3,
+   "input": "0.625",
+   "kind": "decimal",
+   "truth": "5/8"
+  },
+  {
+   "accept": false,
+   "dp": 3,
+   "input": "0.63",
+   "kind": "decimal",
+   "truth": "5/8"
+  },
+  {
+   "accept": true,
+   "dp": 3,
+   "input": "5/8",
+   "kind": "decimal",
+   "truth": "5/8"
+  },
+  {
+   "accept": true,
+   "dp": 2,
+   "input": "0.67",
+   "kind": "decimal",
+   "truth": "2/3"
+  },
+  {
+   "accept": false,
+   "dp": 2,
+   "input": "0.66",
+   "kind": "decimal",
+   "truth": "2/3"
+  },
+  {
+   "accept": false,
+   "dp": 2,
+   "input": "0.670",
+   "kind": "decimal",
+   "truth": "2/3"
+  },
+  {
+   "accept": true,
+   "dp": 2,
+   "input": "-0.62",
+   "kind": "decimal",
+   "truth": "-5/8"
+  },
+  {
+   "accept": false,
+   "dp": 2,
+   "input": "-0.63",
+   "kind": "decimal",
+   "truth": "-5/8"
+  },
+  {
+   "accept": true,
+   "input": "940",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": true,
+   "input": "918",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": false,
+   "input": "917",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": true,
+   "input": "955",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": true,
+   "input": "955.27",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": false,
+   "input": "955.28",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": true,
+   "input": "936.54",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  },
+  {
+   "accept": false,
+   "input": "-936.54",
+   "kind": "approx",
+   "tol": "1/50",
+   "truth": "46827/50"
+  }
+ ],
+ "parse": [
+  {
+   "input": "45",
+   "value": "45/1"
+  },
+  {
+   "input": "045",
+   "value": "45/1"
+  },
+  {
+   "input": "45.0",
+   "value": "45/1"
+  },
+  {
+   "input": "-7",
+   "value": "-7/1"
+  },
+  {
+   "input": "-0",
+   "value": "0/1"
+  },
+  {
+   "input": "0.125",
+   "value": "1/8"
+  },
+  {
+   "input": "12.5%",
+   "value": "1/8"
+  },
+  {
+   "input": "19/12",
+   "value": "19/12"
+  },
+  {
+   "input": "38/24",
+   "value": "19/12"
+  },
+  {
+   "input": "-3/4",
+   "value": "-3/4"
+  },
+  {
+   "input": "3/-4",
+   "value": "-3/4"
+  },
+  {
+   "input": " 3 / 4 ",
+   "value": "3/4"
+  },
+  {
+   "input": "1,000",
+   "value": "1000/1"
+  },
+  {
+   "input": "1 000 000",
+   "value": "1000000/1"
+  },
+  {
+   "input": "1098240",
+   "value": "1098240/1"
+  },
+  {
+   "input": "5.",
+   "value": "5/1"
+  },
+  {
+   "input": ".5",
+   "value": "1/2"
+  },
+  {
+   "input": "15.38%",
+   "value": "769/5000"
+  },
+  {
+   "input": "100%",
+   "value": "1/1"
+  },
+  {
+   "input": "0%",
+   "value": "0/1"
+  },
+  {
+   "input": "",
+   "value": null
+  },
+  {
+   "input": " ",
+   "value": null
+  },
+  {
+   "input": "--1",
+   "value": null
+  },
+  {
+   "input": "1.2.5",
+   "value": null
+  },
+  {
+   "input": "1/0",
+   "value": null
+  },
+  {
+   "input": "1/2/3",
+   "value": null
+  },
+  {
+   "input": "1.5/2",
+   "value": null
+  },
+  {
+   "input": "1/2%",
+   "value": null
+  },
+  {
+   "input": "50%/2",
+   "value": null
+  },
+  {
+   "input": "+5",
+   "value": null
+  },
+  {
+   "input": ".",
+   "value": null
+  },
+  {
+   "input": "-",
+   "value": null
+  },
+  {
+   "input": "%",
+   "value": null
+  },
+  {
+   "input": "1e3",
+   "value": null
+  },
+  {
+   "input": "0x10",
+   "value": null
+  },
+  {
+   "input": "abc",
+   "value": null
+  },
+  {
+   "input": "٣",
+   "value": null
+  },
+  {
+   "input": "−5",
+   "value": null
+  },
+  {
+   "input": "1_000",
+   "value": null
+  },
+  {
+   "input": "12%%",
+   "value": null
+  },
+  {
+   "input": "-.5",
+   "value": "-1/2"
+  },
+  {
+   "input": "-5%",
+   "value": "-1/20"
+  }
+ ],
+ "probability_accept": [
+  {
+   "accept": false,
+   "input": "0",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0%",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0.1",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0.15",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0.153",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "0.1538",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0.15384",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "0.153846",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "0.15385",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "0.154",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0.2",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "10%",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "15%",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "15.3%",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "15.38%",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "15.384%",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "15.3846%",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "15.385%",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "15.4%",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "2/13",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "20%",
+   "truth": "2/13"
+  },
+  {
+   "accept": true,
+   "input": "4/26",
+   "truth": "2/13"
+  },
+  {
+   "accept": false,
+   "input": "0",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0%",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0.0",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0.00",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0.004",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.0045",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.00452",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0.004524",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.004525",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.005",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0.4%",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.45%",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.452%",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0.4524%",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.4525%",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "0.5%",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "1/221",
+   "truth": "1/221"
+  },
+  {
+   "accept": true,
+   "input": "2/442",
+   "truth": "1/221"
+  },
+  {
+   "accept": false,
+   "input": "0",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0.5",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0.51",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0.517",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "0.5177",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0.51774",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0.517746",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "0.517747",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "0.51775",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "0.518",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0.52",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "1",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "100%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "1342/2592",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "50%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "51%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "51.7%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "51.77%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "51.774%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "51.7746%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "51.7747%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "51.775%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "51.8%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "52%",
+   "truth": "671/1296"
+  },
+  {
+   "accept": true,
+   "input": "671/1296",
+   "truth": "671/1296"
+  },
+  {
+   "accept": false,
+   "input": "0",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0%",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.1",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.13",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.138",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.1388",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.13888",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.138888",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "0.138889",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "0.13889",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "0.1389",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "0.139",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0.14",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "10%",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "10/72",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "13%",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "13.8%",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "13.88%",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "13.888%",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "13.8888%",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "13.8889%",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "13.889%",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "13.89%",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "13.9%",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "14%",
+   "truth": "5/36"
+  },
+  {
+   "accept": true,
+   "input": "5/36",
+   "truth": "5/36"
+  },
+  {
+   "accept": false,
+   "input": "0",
+   "truth": "1/3"
+  },
+  {
+   "accept": false,
+   "input": "0%",
+   "truth": "1/3"
+  },
+  {
+   "accept": false,
+   "input": "0.3",
+   "truth": "1/3"
+  },
+  {
+   "accept": false,
+   "input": "0.33",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "0.333",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "0.3333",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "0.33333",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "0.333333",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "1/3",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "2/6",
+   "truth": "1/3"
+  },
+  {
+   "accept": false,
+   "input": "30%",
+   "truth": "1/3"
+  },
+  {
+   "accept": false,
+   "input": "33%",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "33.3%",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "33.33%",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "33.333%",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "33.3333%",
+   "truth": "1/3"
+  },
+  {
+   "accept": true,
+   "input": "17/4",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "34/8",
+   "truth": "17/4"
+  },
+  {
+   "accept": false,
+   "input": "4",
+   "truth": "17/4"
+  },
+  {
+   "accept": false,
+   "input": "4.2",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "4.25",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "4.250",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "4.2500",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "4.25000",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "4.250000",
+   "truth": "17/4"
+  },
+  {
+   "accept": false,
+   "input": "4.3",
+   "truth": "17/4"
+  },
+  {
+   "accept": false,
+   "input": "400%",
+   "truth": "17/4"
+  },
+  {
+   "accept": false,
+   "input": "420%",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "425%",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "425.0%",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "425.00%",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "425.000%",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "425.0000%",
+   "truth": "17/4"
+  },
+  {
+   "accept": false,
+   "input": "430%",
+   "truth": "17/4"
+  },
+  {
+   "accept": true,
+   "input": "161/36",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "322/72",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "4",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "4.4",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "4.47",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "4.472",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "4.4722",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "4.47222",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "4.472222",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "4.5",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "400%",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "440%",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "447%",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "447.2%",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "447.22%",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "447.222%",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "447.2222%",
+   "truth": "161/36"
+  },
+  {
+   "accept": false,
+   "input": "450%",
+   "truth": "161/36"
+  },
+  {
+   "accept": true,
+   "input": "1098240",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240.0",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240.00",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240.000",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240.0000",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240.00000",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240.000000",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "1098240/1",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "109824000%",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "109824000.0%",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "109824000.00%",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "109824000.000%",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "109824000.0000%",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": true,
+   "input": "2196480/2",
+   "truth": "1098240/1"
+  },
+  {
+   "accept": false,
+   "input": "14",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "14.7",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "14.70",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "14.700",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "14.7000",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "14.70000",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "14.700000",
+   "truth": "147/10"
+  },
+  {
+   "accept": false,
+   "input": "1400%",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "147/10",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "1470%",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "1470.0%",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "1470.00%",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "1470.000%",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "1470.0000%",
+   "truth": "147/10"
+  },
+  {
+   "accept": false,
+   "input": "15",
+   "truth": "147/10"
+  },
+  {
+   "accept": false,
+   "input": "1500%",
+   "truth": "147/10"
+  },
+  {
+   "accept": true,
+   "input": "294/20",
+   "truth": "147/10"
+  },
+  {
+   "accept": false,
+   "input": "0",
+   "truth": "1/2"
+  },
+  {
+   "accept": false,
+   "input": "0%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0.5",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0.50",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0.500",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0.5000",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0.50000",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0.500000",
+   "truth": "1/2"
+  },
+  {
+   "accept": false,
+   "input": "1",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "1/2",
+   "truth": "1/2"
+  },
+  {
+   "accept": false,
+   "input": "100%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "2/4",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "50%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "50.0%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "50.00%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "50.000%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "50.0000%",
+   "truth": "1/2"
+  },
+  {
+   "accept": true,
+   "input": "0",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0%",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.0",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.0%",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.00",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.00%",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.000",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.000%",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.0000",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.0000%",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.00000",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0.000000",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0/1",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "0/2",
+   "truth": "0/1"
+  },
+  {
+   "accept": true,
+   "input": "1",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1.0",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1.00",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1.000",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1.0000",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1.00000",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1.000000",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "1/1",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "100%",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "100.0%",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "100.00%",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "100.000%",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "100.0000%",
+   "truth": "1/1"
+  },
+  {
+   "accept": true,
+   "input": "2/2",
+   "truth": "1/1"
+  }
+ ]
+}

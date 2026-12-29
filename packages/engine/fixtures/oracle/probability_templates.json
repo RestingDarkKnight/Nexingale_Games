@@ -1,0 +1,5199 @@
+{
+ "T1": [
+  {
+   "answer": "1/36",
+   "params": {
+    "s": 2
+   }
+  },
+  {
+   "answer": "1/18",
+   "params": {
+    "s": 3
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "s": 4
+   }
+  },
+  {
+   "answer": "1/9",
+   "params": {
+    "s": 5
+   }
+  },
+  {
+   "answer": "5/36",
+   "params": {
+    "s": 6
+   }
+  },
+  {
+   "answer": "1/6",
+   "params": {
+    "s": 7
+   }
+  },
+  {
+   "answer": "5/36",
+   "params": {
+    "s": 8
+   }
+  },
+  {
+   "answer": "1/9",
+   "params": {
+    "s": 9
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "s": 10
+   }
+  },
+  {
+   "answer": "1/18",
+   "params": {
+    "s": 11
+   }
+  },
+  {
+   "answer": "1/36",
+   "params": {
+    "s": 12
+   }
+  }
+ ],
+ "T10": [
+  {
+   "answer": "3/1",
+   "params": {
+    "faces": 4
+   }
+  },
+  {
+   "answer": "17/4",
+   "params": {
+    "faces": 6
+   }
+  },
+  {
+   "answer": "11/2",
+   "params": {
+    "faces": 8
+   }
+  },
+  {
+   "answer": "27/4",
+   "params": {
+    "faces": 10
+   }
+  },
+  {
+   "answer": "8/1",
+   "params": {
+    "faces": 12
+   }
+  },
+  {
+   "answer": "13/1",
+   "params": {
+    "faces": 20
+   }
+  }
+ ],
+ "T11": [
+  {
+   "answer": "3/1",
+   "params": {
+    "n": 2
+   }
+  },
+  {
+   "answer": "11/2",
+   "params": {
+    "n": 3
+   }
+  },
+  {
+   "answer": "25/3",
+   "params": {
+    "n": 4
+   }
+  },
+  {
+   "answer": "137/12",
+   "params": {
+    "n": 5
+   }
+  },
+  {
+   "answer": "147/10",
+   "params": {
+    "n": 6
+   }
+  },
+  {
+   "answer": "363/20",
+   "params": {
+    "n": 7
+   }
+  },
+  {
+   "answer": "761/35",
+   "params": {
+    "n": 8
+   }
+  },
+  {
+   "answer": "7129/280",
+   "params": {
+    "n": 9
+   }
+  },
+  {
+   "answer": "7381/252",
+   "params": {
+    "n": 10
+   }
+  },
+  {
+   "answer": "83711/2520",
+   "params": {
+    "n": 11
+   }
+  },
+  {
+   "answer": "86021/2310",
+   "params": {
+    "n": 12
+   }
+  }
+ ],
+ "T12": [
+  {
+   "answer": "1/3",
+   "params": {
+    "children": 2,
+    "condition": "at_least_one_boy"
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "children": 2,
+    "condition": "eldest_is_boy"
+   }
+  },
+  {
+   "answer": "1/7",
+   "params": {
+    "children": 3,
+    "condition": "at_least_one_boy"
+   }
+  },
+  {
+   "answer": "1/4",
+   "params": {
+    "children": 3,
+    "condition": "eldest_is_boy"
+   }
+  }
+ ],
+ "T2": [
+  {
+   "answer": "11/36",
+   "params": {
+    "n": 2
+   }
+  },
+  {
+   "answer": "91/216",
+   "params": {
+    "n": 3
+   }
+  },
+  {
+   "answer": "671/1296",
+   "params": {
+    "n": 4
+   }
+  },
+  {
+   "answer": "4651/7776",
+   "params": {
+    "n": 5
+   }
+  },
+  {
+   "answer": "31031/46656",
+   "params": {
+    "n": 6
+   }
+  }
+ ],
+ "T3": [
+  {
+   "answer": "2/1",
+   "params": {
+    "event": "coin_heads"
+   }
+  },
+  {
+   "answer": "6/1",
+   "params": {
+    "event": "die_six"
+   }
+  },
+  {
+   "answer": "3/1",
+   "params": {
+    "event": "die_five_or_six"
+   }
+  },
+  {
+   "answer": "6/1",
+   "params": {
+    "event": "sum_seven"
+   }
+  },
+  {
+   "answer": "36/1",
+   "params": {
+    "event": "double_six"
+   }
+  },
+  {
+   "answer": "13/1",
+   "params": {
+    "event": "ace_with_replacement"
+   }
+  }
+ ],
+ "T4": [
+  {
+   "answer": "1/221",
+   "params": {
+    "category": "ace"
+   }
+  },
+  {
+   "answer": "1/221",
+   "params": {
+    "category": "king"
+   }
+  },
+  {
+   "answer": "1/17",
+   "params": {
+    "category": "heart"
+   }
+  },
+  {
+   "answer": "11/221",
+   "params": {
+    "category": "face"
+   }
+  },
+  {
+   "answer": "25/102",
+   "params": {
+    "category": "red"
+   }
+  }
+ ],
+ "T5": [
+  {
+   "answer": "80/179",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 1,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "40/139",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 1,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "16/115",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 1,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "8/107",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 1,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 1,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "5/16",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 1,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "2/13",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 1,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 1,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "95/194",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 1,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "95/293",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 1,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "19/118",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 1,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "19/217",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 1,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 1,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "1/3",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 1,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "1/6",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 1,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "1/11",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 1,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "80/129",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 2,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "40/89",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 2,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "16/65",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 2,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "8/57",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 2,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "90/139",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 2,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "45/94",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 2,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "18/67",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 2,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "9/58",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 2,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "95/144",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 2,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "95/193",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 2,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "19/68",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 2,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "19/117",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 2,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "99/148",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 2,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "99/197",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 2,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "99/344",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 2,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "99/589",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 2,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "80/99",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 5,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "40/59",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 5,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "16/35",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 5,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "8/27",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 5,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "90/109",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 5,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "45/64",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 5,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "18/37",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 5,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "9/28",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 5,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "5/6",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 5,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "5/7",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 5,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 5,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "1/3",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 5,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "99/118",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 5,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "99/137",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 5,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "99/194",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 5,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "99/289",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 5,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "80/89",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 10,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "40/49",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 10,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "16/25",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 10,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "8/17",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 10,
+    "sensitivityPct": 80
+   }
+  },
+  {
+   "answer": "10/11",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 10,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "5/6",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 10,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "2/3",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 10,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 10,
+    "sensitivityPct": 90
+   }
+  },
+  {
+   "answer": "95/104",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 10,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "95/113",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 10,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "19/28",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 10,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "19/37",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 10,
+    "sensitivityPct": 95
+   }
+  },
+  {
+   "answer": "11/12",
+   "params": {
+    "fprPct": 1,
+    "prevalencePct": 10,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "11/13",
+   "params": {
+    "fprPct": 2,
+    "prevalencePct": 10,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "11/16",
+   "params": {
+    "fprPct": 5,
+    "prevalencePct": 10,
+    "sensitivityPct": 99
+   }
+  },
+  {
+   "answer": "11/21",
+   "params": {
+    "fprPct": 10,
+    "prevalencePct": 10,
+    "sensitivityPct": 99
+   }
+  }
+ ],
+ "T6": [
+  {
+   "answer": "25/8",
+   "params": {
+    "faces": 4
+   }
+  },
+  {
+   "answer": "161/36",
+   "params": {
+    "faces": 6
+   }
+  },
+  {
+   "answer": "93/16",
+   "params": {
+    "faces": 8
+   }
+  },
+  {
+   "answer": "143/20",
+   "params": {
+    "faces": 10
+   }
+  },
+  {
+   "answer": "611/72",
+   "params": {
+    "faces": 12
+   }
+  },
+  {
+   "answer": "553/40",
+   "params": {
+    "faces": 20
+   }
+  }
+ ],
+ "T7": [
+  {
+   "answer": "1098240/1",
+   "params": {
+    "hand": "one_pair"
+   }
+  },
+  {
+   "answer": "123552/1",
+   "params": {
+    "hand": "two_pair"
+   }
+  },
+  {
+   "answer": "54912/1",
+   "params": {
+    "hand": "three_of_a_kind"
+   }
+  },
+  {
+   "answer": "3744/1",
+   "params": {
+    "hand": "full_house"
+   }
+  },
+  {
+   "answer": "624/1",
+   "params": {
+    "hand": "four_of_a_kind"
+   }
+  }
+ ],
+ "T8": [
+  {
+   "answer": "11/6",
+   "params": {
+    "n": 2
+   }
+  },
+  {
+   "answer": "91/36",
+   "params": {
+    "n": 3
+   }
+  },
+  {
+   "answer": "671/216",
+   "params": {
+    "n": 4
+   }
+  },
+  {
+   "answer": "4651/1296",
+   "params": {
+    "n": 5
+   }
+  },
+  {
+   "answer": "31031/7776",
+   "params": {
+    "n": 6
+   }
+  },
+  {
+   "answer": "201811/46656",
+   "params": {
+    "n": 7
+   }
+  }
+ ],
+ "T9": [
+  {
+   "answer": "3/5",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/5",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "9/20",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "9/20",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/20",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/5",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/5",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/5",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "4/7",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/7",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "18/35",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "12/35",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/35",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "12/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "18/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "4/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/7",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "4/7",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "2/7",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/28",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "15/56",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/56",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "15/56",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/28",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/14",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/84",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/21",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/42",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "7/15",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/15",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "21/40",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "7/40",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/120",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/10",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/30",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "24/55",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "3/55",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "8/55",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "1/165",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "14/55",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "4/165",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 1,
+    "red": 3
+   }
+  },
+  {
+   "answer": "4/11",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 2,
+    "red": 3
+   }
+  },
+  {
+   "answer": "2/33",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 3,
+    "red": 3
+   }
+  },
+  {
+   "answer": "4/7",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "2/7",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "12/35",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "18/35",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "4/35",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "4/35",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "18/35",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "12/35",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/35",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "2/7",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "4/7",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/7",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "4/7",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/14",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "8/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "18/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "8/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/70",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "5/9",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/6",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/21",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "20/63",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/63",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/126",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/63",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "20/63",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "5/126",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "8/15",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "2/15",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/10",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/30",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "8/21",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "4/35",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/210",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/42",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "6/55",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "14/55",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "4/165",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "21/55",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "14/165",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/330",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "10/33",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "2/11",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/66",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "16/33",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/11",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "12/55",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/55",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "224/495",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "56/165",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "32/495",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/495",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "35/99",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 1,
+    "red": 4
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 2,
+    "red": 4
+   }
+  },
+  {
+   "answer": "14/99",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 3,
+    "red": 4
+   }
+  },
+  {
+   "answer": "1/99",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 4,
+    "red": 4
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "15/56",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/28",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/28",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "15/56",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/56",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 5,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/9",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/18",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/42",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/63",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "20/63",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/126",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/126",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "20/63",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/63",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/126",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 5,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/9",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "2/9",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/42",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "25/252",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "25/63",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "25/63",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "25/252",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/252",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 5,
+    "red": 5
+   }
+  },
+  {
+   "answer": "6/11",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "2/11",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "4/11",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "2/33",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "10/33",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "2/11",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/66",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "25/154",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "100/231",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "25/77",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/77",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/462",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 5,
+    "red": 5
+   }
+  },
+  {
+   "answer": "35/66",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/33",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "21/44",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "7/22",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/22",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "35/99",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "14/99",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/99",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "175/792",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "175/396",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "35/132",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "35/792",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/792",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 5,
+    "red": 5
+   }
+  },
+  {
+   "answer": "20/39",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/39",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "70/143",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "40/143",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "5/143",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "56/143",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "56/143",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "16/143",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/143",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "350/1287",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 1,
+    "red": 5
+   }
+  },
+  {
+   "answer": "560/1287",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 2,
+    "red": 5
+   }
+  },
+  {
+   "answer": "280/1287",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 3,
+    "red": 5
+   }
+  },
+  {
+   "answer": "40/1287",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 4,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/1287",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 5,
+    "red": 5
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "3/14",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "15/28",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/21",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/42",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/42",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/14",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/21",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 5,
+    "red": 6
+   }
+  },
+  {
+   "answer": "8/15",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/3",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "3/10",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/6",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "4/35",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "3/7",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "8/21",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/14",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/42",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "10/21",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/21",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/42",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 5,
+    "red": 6
+   }
+  },
+  {
+   "answer": "6/11",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "3/11",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "4/11",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "4/33",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "2/11",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "10/33",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/22",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/77",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "25/77",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "100/231",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "25/154",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/77",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 5,
+    "red": 6
+   }
+  },
+  {
+   "answer": "6/11",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/22",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "9/22",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "9/22",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/11",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "8/33",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "8/33",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/33",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/44",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "25/66",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "25/66",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/44",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "1/132",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 5,
+    "red": 6
+   }
+  },
+  {
+   "answer": "7/13",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/26",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "63/143",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "105/286",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "10/143",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "42/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "63/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "28/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "3/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "70/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "175/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "140/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "35/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "2/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 5,
+    "red": 6
+   }
+  },
+  {
+   "answer": "48/91",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "15/91",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "6/13",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "30/91",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "5/91",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "48/143",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "60/143",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "160/1001",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "15/1001",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "30/143",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 1,
+    "red": 6
+   }
+  },
+  {
+   "answer": "60/143",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 2,
+    "red": 6
+   }
+  },
+  {
+   "answer": "40/143",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 3,
+    "red": 6
+   }
+  },
+  {
+   "answer": "60/1001",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 4,
+    "red": 6
+   }
+  },
+  {
+   "answer": "3/1001",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 5,
+    "red": 6
+   }
+  },
+  {
+   "answer": "7/15",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/15",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/40",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "21/40",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/24",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/30",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "3/10",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/2",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/6",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "5/12",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/12",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 5,
+    "red": 7
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "21/55",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "14/55",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/33",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "14/165",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "21/55",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/66",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/66",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "2/11",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "10/33",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/22",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 5,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/66",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/22",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/22",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "21/44",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/44",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "14/99",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/99",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/99",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/792",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/132",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "175/396",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "175/792",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/264",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 5,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/13",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/26",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "105/286",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "63/143",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/286",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "28/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "63/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "42/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/429",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "140/429",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "175/429",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "70/429",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/429",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 5,
+    "red": 7
+   }
+  },
+  {
+   "answer": "7/13",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "3/13",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "21/52",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "21/52",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "5/52",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "63/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "5/143",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/286",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "105/286",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "105/286",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "35/286",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "3/286",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 5,
+    "red": 7
+   }
+  },
+  {
+   "answer": "8/15",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/5",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "28/65",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "24/65",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/13",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "56/195",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "28/65",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "8/39",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/39",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "70/429",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 1,
+    "red": 7
+   }
+  },
+  {
+   "answer": "56/143",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 2,
+    "red": 7
+   }
+  },
+  {
+   "answer": "140/429",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 3,
+    "red": 7
+   }
+  },
+  {
+   "answer": "40/429",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 4,
+    "red": 7
+   }
+  },
+  {
+   "answer": "1/143",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 5,
+    "red": 7
+   }
+  },
+  {
+   "answer": "24/55",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 3,
+    "draw": 2,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "8/55",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/165",
+   "params": {
+    "blue": 3,
+    "draw": 3,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "4/165",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/55",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "7/33",
+   "params": {
+    "blue": 3,
+    "draw": 4,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "2/33",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "4/11",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "5/11",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "4/33",
+   "params": {
+    "blue": 3,
+    "draw": 5,
+    "k": 5,
+    "red": 8
+   }
+  },
+  {
+   "answer": "16/33",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 4,
+    "draw": 2,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "12/55",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/55",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/55",
+   "params": {
+    "blue": 4,
+    "draw": 3,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "32/495",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/165",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "224/495",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/99",
+   "params": {
+    "blue": 4,
+    "draw": 4,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "1/99",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/99",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/33",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "35/99",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "7/99",
+   "params": {
+    "blue": 4,
+    "draw": 5,
+    "k": 5,
+    "red": 8
+   }
+  },
+  {
+   "answer": "20/39",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/39",
+   "params": {
+    "blue": 5,
+    "draw": 2,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "40/143",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "70/143",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/143",
+   "params": {
+    "blue": 5,
+    "draw": 3,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "16/143",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/143",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/143",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/143",
+   "params": {
+    "blue": 5,
+    "draw": 4,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "40/1287",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "280/1287",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "560/1287",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "350/1287",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/1287",
+   "params": {
+    "blue": 5,
+    "draw": 5,
+    "k": 5,
+    "red": 8
+   }
+  },
+  {
+   "answer": "48/91",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "4/13",
+   "params": {
+    "blue": 6,
+    "draw": 2,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "30/91",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "6/13",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "2/13",
+   "params": {
+    "blue": 6,
+    "draw": 3,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "160/1001",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "60/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "48/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "10/143",
+   "params": {
+    "blue": 6,
+    "draw": 4,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "60/1001",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "40/143",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "60/143",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "30/143",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "4/143",
+   "params": {
+    "blue": 6,
+    "draw": 5,
+    "k": 5,
+    "red": 8
+   }
+  },
+  {
+   "answer": "8/15",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "4/15",
+   "params": {
+    "blue": 7,
+    "draw": 2,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "24/65",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/65",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "8/65",
+   "params": {
+    "blue": 7,
+    "draw": 3,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "8/39",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/65",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/195",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "2/39",
+   "params": {
+    "blue": 7,
+    "draw": 4,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "40/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "140/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "56/143",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "70/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "8/429",
+   "params": {
+    "blue": 7,
+    "draw": 5,
+    "k": 5,
+    "red": 8
+   }
+  },
+  {
+   "answer": "8/15",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "7/30",
+   "params": {
+    "blue": 8,
+    "draw": 2,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "2/5",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "2/5",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "1/10",
+   "params": {
+    "blue": 8,
+    "draw": 3,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "16/65",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "28/65",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "16/65",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "1/26",
+   "params": {
+    "blue": 8,
+    "draw": 4,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "5/39",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 1,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/39",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 2,
+    "red": 8
+   }
+  },
+  {
+   "answer": "14/39",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 3,
+    "red": 8
+   }
+  },
+  {
+   "answer": "5/39",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 4,
+    "red": 8
+   }
+  },
+  {
+   "answer": "1/78",
+   "params": {
+    "blue": 8,
+    "draw": 5,
+    "k": 5,
+    "red": 8
+   }
+  }
+ ],
+ "generatedBy": "oracle/verify_gdd.py"
+}

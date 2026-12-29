@@ -1,0 +1,172 @@
+
+==============================================================================
+1. Threshold model <-> conditional hazard model
+==============================================================================
+[PASS] U{1..32}: f -> h -> f round trip is exact
+[PASS] Geometric(1/10), cap 60: f -> h -> f round trip is exact
+[PASS] U{4..24}: f -> h -> f round trip is exact
+[PASS] U{1..32}: h_k = 1/(32-k) for every k (rising, not constant 1/32)
+[PASS] Geometric: h_k = 1/10 for every k < cap (constant <=> memoryless)
+[PASS] MC: threshold sampling and sequential-hazard sampling give the same T distribution  (chi2=36.4, 31 dof)
+[PASS] Pitfall: treating P(T = k+1) = 1/32 as P(burst | survived k) pumps to 31 (EV 0.97r) instead of 16 (EV 8r)
+
+==============================================================================
+2. Optimal stopping: DP vs closed forms vs brute force over fixed plans
+==============================================================================
+[PASS] Basic Easy alpha=0: DP V*(0) = best fixed plan (stop 12, V* 6.8571)
+[PASS] Basic Normal alpha=0: DP V*(0) = best fixed plan (stop 10, V* 5.0000)
+[PASS] Basic Risky alpha=0: DP V*(0) = best fixed plan (stop 7, V* 2.7489)
+[PASS] Trader Act I  G(1/10) alpha=0: DP V*(0) = best fixed plan (stop 9, V* 3.4868)
+[PASS] Trader Act II U{1..32} alpha=0: DP V*(0) = best fixed plan (stop 16, V* 8.0000)
+[PASS] Trader Act III N=12 known alpha=0: DP V*(0) = best fixed plan (stop 6, V* 3.0000)
+[PASS] Trader Act III N=24 known alpha=0: DP V*(0) = best fixed plan (stop 12, V* 6.0000)
+[PASS] Trader Act III N=48 known alpha=0: DP V*(0) = best fixed plan (stop 24, V* 12.0000)
+[PASS] Trader Act I  G(1/10) alpha=1/2: DP V*(0) = best fixed plan (stop 6, V* 2.6745)
+[PASS] Trader Act II U{1..32} alpha=1/2: DP V*(0) = best fixed plan (stop 13, V* 6.5000)
+[PASS] Trader Act III N=12 known alpha=1/2: DP V*(0) = best fixed plan (stop 5, V* 2.5000)
+[PASS] Trader Act III N=24 known alpha=1/2: DP V*(0) = best fixed plan (stop 10, V* 4.8958)
+[PASS] Trader Act III N=48 known alpha=1/2: DP V*(0) = best fixed plan (stop 19, V* 9.6979)
+[PASS] Geometric closed form alpha=0: stop = ceil((1-h)/(h(1+alpha))) = 9
+[PASS] Uniform closed form alpha=0: E(m) = m(N-m)/N - alpha m(m-1)/(2N) matches for all m
+[PASS] Uniform closed form alpha=0: stop = ceil((N-1)/(2+alpha)) = 16
+[PASS] Geometric closed form alpha=1/2: stop = ceil((1-h)/(h(1+alpha))) = 6
+[PASS] Uniform closed form alpha=1/2: E(m) = m(N-m)/N - alpha m(m-1)/(2N) matches for all m
+[PASS] Uniform closed form alpha=1/2: stop = ceil((N-1)/(2+alpha)) = 13
+[PASS] Act I alpha=0: one-step lookahead stop == DP stop
+[PASS] Act I alpha=1/2: one-step lookahead stop == DP stop
+[PASS] Act II alpha=0: one-step lookahead stop == DP stop
+[PASS] Act II alpha=1/2: one-step lookahead stop == DP stop
+[PASS] Easy alpha=0: one-step lookahead stop == DP stop
+[PASS] Easy alpha=1/2: one-step lookahead stop == DP stop
+[PASS] Normal alpha=0: one-step lookahead stop == DP stop
+[PASS] Normal alpha=1/2: one-step lookahead stop == DP stop
+[PASS] Falling hazard (existing Level 3 mixture): myopic stop 3 but DP stop 33 (V* 1.208r)
+
+Policy table (units of r; sd = st.dev. of one balloon's payoff under the optimal plan):
+config                           alpha stop   V*(0)     sd P(burst)    h_0
+Basic Easy                        0.00   12   6.857  5.938    0.429  0.000
+Basic Normal                      0.00   10   5.000  5.000    0.500  0.050
+Basic Risky                       0.00    7   2.749  3.418    0.607  0.125
+Trader Act I  G(1/10)             0.00    9   3.487  4.384    0.613  0.100
+Trader Act II U{1..32}            0.00   16   8.000  8.000    0.500  0.031
+Trader Act III N=12 known         0.00    6   3.000  3.000    0.500  0.083
+Trader Act III N=24 known         0.00   12   6.000  6.000    0.500  0.042
+Trader Act III N=48 known         0.00   24  12.000 12.000    0.500  0.021
+Trader Act I  G(1/10)             0.50    6   2.674  3.589    0.469  0.100
+Trader Act II U{1..32}            0.50   13   6.500  7.948    0.406  0.031
+Trader Act III N=12 known         0.50    5   2.500  2.993    0.417  0.083
+Trader Act III N=24 known         0.50   10   4.896  6.110    0.417  0.042
+Trader Act III N=48 known         0.50   19   9.698 11.621    0.396  0.021
+
+==============================================================================
+3. Act III (hidden capacity): Bayesian benchmark with revealed thresholds
+==============================================================================
+alpha=0: no-learning 32.000  Bayes (exact) 38.709  MC 38.577  full-information 42.000   (6 balloons, units of r)
+[PASS] Act III alpha=0: no-learning <= Bayes <= full information
+[PASS] Act III alpha=0: MC of Bayes policy within 1.5% of exact
+alpha=1/2: no-learning 25.250  Bayes (exact) 31.396  MC 31.308  full-information 34.188   (6 balloons, units of r)
+[PASS] Act III alpha=1/2: no-learning <= Bayes <= full information
+[PASS] Act III alpha=1/2: MC of Bayes policy within 1.5% of exact
+
+Posterior after the first revealed threshold T (prior 1/3 each on N = 12, 24, 48):
+  T= 5: P(N=12,24,48) = 0.571, 0.286, 0.143
+  T=18: P(N=12,24,48) = 0.000, 0.667, 0.333
+  T=30: P(N=12,24,48) = 0.000, 0.000, 1.000
+[PASS] Posterior after T=5 is 4/7, 2/7, 1/7
+[PASS] Posterior after T=18 is 0, 2/3, 1/3
+
+==============================================================================
+4. Full Trader's Balloon session: strategies, luck and Decision Quality
+==============================================================================
+
+Penalty off (alpha=0), 12000 sessions each, 18 balloons, units of r:
+strategy                                      mean     sd    DQS DQS sd P(beat optimal)
+Optimal (DP / Bayes)                        107.58  36.44  1.000  0.000           0.000
+[PASS] penalty off: optimal policy DQS = 1 exactly
+[PASS] penalty off: optimal mean within 3 SE of exact benchmark  (107.58 vs 107.82)
+Very cautious (bank at 3)                    44.85   4.81  0.424  0.077           0.016
+[PASS] penalty off: Very cautious (bank at 3): E[regret] = V* - V^pi  (63.05 vs 62.97)
+[PASS] penalty off: Very cautious (bank at 3): DQS < 1
+BART-typical (44% of optimal)                76.71  17.16  0.713  0.043           0.108
+[PASS] penalty off: BART-typical (44% of optimal): E[regret] = V* - V^pi  (31.06 vs 31.10)
+[PASS] penalty off: BART-typical (44% of optimal): DQS < 1
+Cautious (70% of optimal)                    97.85  26.98  0.909  0.018           0.297
+[PASS] penalty off: Cautious (70% of optimal): E[regret] = V* - V^pi  (9.80 vs 9.97)
+[PASS] penalty off: Cautious (70% of optimal): DQS < 1
+Aggressive (150% of optimal)                 84.46  42.40  0.790  0.081           0.223
+[PASS] penalty off: Aggressive (150% of optimal): E[regret] = V* - V^pi  (23.12 vs 23.35)
+[PASS] penalty off: Aggressive (150% of optimal): DQS < 1
+Reckless (200% of optimal)                   32.56  26.43  0.311  0.402           0.010
+[PASS] penalty off: Reckless (200% of optimal): E[regret] = V* - V^pi  (75.62 vs 75.25)
+[PASS] penalty off: Reckless (200% of optimal): DQS < 1
+Fixed 10 every balloon                       92.78  24.98  0.869  0.055           0.253
+[PASS] penalty off: Fixed 10 every balloon: E[regret] = V* - V^pi  (14.70 vs 15.04)
+[PASS] penalty off: Fixed 10 every balloon: DQS < 1
+Fixed 16 every balloon                       97.70  39.14  0.906  0.068           0.274
+[PASS] penalty off: Fixed 16 every balloon: E[regret] = V* - V^pi  (9.79 vs 10.11)
+[PASS] penalty off: Fixed 16 every balloon: DQS < 1
+Tilt (-40% after a burst, else optimal)     100.93  32.91  0.939  0.015           0.298
+[PASS] penalty off: Tilt (-40% after a burst, else optimal): E[regret] = V* - V^pi  (6.59 vs 6.89)
+[PASS] penalty off: Tilt (-40% after a burst, else optimal): DQS < 1
+
+Penalty half (alpha=1/2), 12000 sessions each, 18 balloons, units of r:
+strategy                                      mean     sd    DQS DQS sd P(beat optimal)
+Optimal (DP / Bayes)                         86.29  31.71  1.000  0.000           0.000
+[PASS] penalty half: optimal policy DQS = 1 exactly
+[PASS] penalty half: optimal mean within 3 SE of exact benchmark  (86.29 vs 86.59)
+Very cautious (bank at 3)                    43.38   5.64  0.510  0.078           0.064
+[PASS] penalty half: Very cautious (bank at 3): E[regret] = V* - V^pi  (43.29 vs 43.22)
+[PASS] penalty half: Very cautious (bank at 3): DQS < 1
+BART-typical (44% of optimal)                61.40  13.47  0.712  0.038           0.154
+[PASS] penalty half: BART-typical (44% of optimal): E[regret] = V* - V^pi  (25.10 vs 25.20)
+[PASS] penalty half: BART-typical (44% of optimal): DQS < 1
+Cautious (70% of optimal)                    78.25  21.64  0.906  0.016           0.317
+[PASS] penalty half: Cautious (70% of optimal): E[regret] = V* - V^pi  (8.20 vs 8.34)
+[PASS] penalty half: Cautious (70% of optimal): DQS < 1
+Aggressive (150% of optimal)                 66.12  44.85  0.767  0.068           0.292
+[PASS] penalty half: Aggressive (150% of optimal): E[regret] = V* - V^pi  (20.18 vs 20.47)
+[PASS] penalty half: Aggressive (150% of optimal): DQS < 1
+Reckless (200% of optimal)                   13.82  46.39  0.171  0.313           0.060
+[PASS] penalty half: Reckless (200% of optimal): E[regret] = V* - V^pi  (72.48 vs 72.77)
+[PASS] penalty half: Reckless (200% of optimal): DQS < 1
+Fixed 10 every balloon                       74.77  30.64  0.867  0.068           0.300
+[PASS] penalty half: Fixed 10 every balloon: E[regret] = V* - V^pi  (11.37 vs 11.82)
+[PASS] penalty half: Fixed 10 every balloon: DQS < 1
+Fixed 16 every balloon                       60.37  46.87  0.687  0.176           0.209
+[PASS] penalty half: Fixed 16 every balloon: E[regret] = V* - V^pi  (25.80 vs 26.22)
+[PASS] penalty half: Fixed 16 every balloon: DQS < 1
+Tilt (-40% after a burst, else optimal)      82.06  29.23  0.951  0.015           0.336
+[PASS] penalty half: Tilt (-40% after a burst, else optimal): E[regret] = V* - V^pi  (4.28 vs 4.53)
+[PASS] penalty half: Tilt (-40% after a burst, else optimal): DQS < 1
+
+Independent luck: a 70%-of-optimal player outscores an optimal player in 41.7% of head-to-head sessions.
+[PASS] Realized score is a noisy skill signal: worse strategy wins > 20% of sessions
+
+==============================================================================
+5. Basic mode sessions (no penalty): spread of realized scores
+==============================================================================
+  Easy     5 balloons: optimal stop 12, expected   34.3 r, sd  13.3 r
+  Easy    10 balloons: optimal stop 12, expected   68.6 r, sd  18.8 r
+  Easy    15 balloons: optimal stop 12, expected  102.9 r, sd  23.0 r
+  Easy    20 balloons: optimal stop 12, expected  137.1 r, sd  26.6 r
+  Normal   5 balloons: optimal stop 10, expected   25.0 r, sd  11.2 r
+  Normal  10 balloons: optimal stop 10, expected   50.0 r, sd  15.8 r
+  Normal  15 balloons: optimal stop 10, expected   75.0 r, sd  19.4 r
+  Normal  20 balloons: optimal stop 10, expected  100.0 r, sd  22.4 r
+  Risky    5 balloons: optimal stop  7, expected   13.7 r, sd   7.6 r
+  Risky   10 balloons: optimal stop  7, expected   27.5 r, sd  10.8 r
+  Risky   15 balloons: optimal stop  7, expected   41.2 r, sd  13.2 r
+  Risky   20 balloons: optimal stop  7, expected   55.0 r, sd  15.3 r
+
+==============================================================================
+6. XP rule does not reward risk
+==============================================================================
+  Very cautious (bank at 3)        mean DQS 0.425  XP ~ 25.4
+  Cautious (70% of optimal)        mean DQS 0.909  XP ~ 44.8
+  Optimal (DP / Bayes)             mean DQS 1.000  XP ~ 50.0
+  Aggressive (150% of optimal)     mean DQS 0.791  XP ~ 38.8
+  Reckless (200% of optimal)       mean DQS 0.318  XP ~ 23.0
+[PASS] XP is maximized by the optimal policy, not the most aggressive one
+
+79/79 checks passed
+exit 0

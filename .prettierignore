@@ -1,6 +1,7 @@
 pnpm-lock.yaml
 node_modules
 dist
+dist-web
 coverage
 .next
 .expo
@@ -8,3 +9,4 @@ apps/mobile/assets
 supabase/.temp
 supabase/config.jsonc
 docs/architecture
+packages/engine/fixtures/oracle

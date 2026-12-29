@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/coverage/**',
       '**/.next/**',
       '**/.expo/**',
+      '**/dist-web/**',
       '**/next-env.d.ts',
       '**/expo-env.d.ts',
       'supabase/**',
