@@ -38,7 +38,7 @@ const rare = (p: number) =>
 function Promises() {
   const [k, setK] = useState(3);
   return (
-    <Try title="How strong a promise can you make?">
+    <Try title="Compare Chebyshev’s bound with exact probabilities">
       <Chart
         title="Chance of a move beyond k deviations, in %"
         series={[
@@ -78,7 +78,7 @@ function Bend() {
   const { g, y } = SHAPES[kind];
   const mean = (g(d) + g(-d)) / 2;
   return (
-    <Try title="Two outcomes and a curve">
+    <Try title="Explore Jensen’s inequality">
       <Segmented
         label="Curve"
         value={kind}
@@ -150,7 +150,7 @@ function EverStop() {
     return { hits, last };
   }, [a, seed]);
   return (
-    <Try title="Do the losses ever stop?">
+    <Try title="Convergence in probability and almost surely">
       <Segmented
         label="Chance of a loss on day n"
         value={fade}
@@ -202,7 +202,7 @@ function VolError() {
   );
   const se = 20 / Math.sqrt(2 * days);
   return (
-    <Try title="Measure a volatility that is truly 20%">
+    <Try title="The sampling error of a volatility">
       <Bars
         title={`300 people each measure ${days} days`}
         values={bins}
@@ -255,7 +255,7 @@ function Diluted() {
   }, [seed]);
   const wide = Math.max(60, ...extra.map(([, y]) => Math.abs(y) * 1.1));
   return (
-    <Try title="The share settles, the count does not">
+    <Try title="Share and count of heads">
       <Chart
         title="Share of heads"
         series={[{ name: 'Share', points: share, tone: 'main' }]}
@@ -292,7 +292,7 @@ function House() {
   });
   const need = points.find(([, y]) => y >= 95)?.[0];
   return (
-    <Try title="From lucky to certain">
+    <Try title="Probability of a profit after n bets">
       <Chart
         title="Chance to be ahead"
         series={[{ name: 'Ahead', points, tone: 'main', fill: true }]}
@@ -369,7 +369,7 @@ function ToBell() {
     return { sum, bell: curve(-4, 4, phi) };
   }, [one, n]);
   return (
-    <Try title="Any shape will do">
+    <Try title="Explore the central limit theorem">
       <Segmented
         label="One part"
         value={part}
@@ -403,7 +403,7 @@ function Steps() {
   const exact = pmf.slice(from).reduce((a, b) => a + b, 0);
   const z = (x: number) => (x - n / 2) / (Math.sqrt(n) / 2);
   return (
-    <Try title="Go half a step">
+    <Try title="Apply the continuity correction">
       <Bars
         title={`Heads in ${n} tosses. Lit: ${from} or more`}
         values={pmf}
@@ -434,7 +434,7 @@ function Insurer() {
   );
   const now = [50, 200, 1000].map((n) => [n, insurerBeyond(n, k) / N(-k)] as const);
   return (
-    <Try title="Win 1 almost always, lose 99 now and then">
+    <Try title="The normal approximation with skewed bets">
       <Chart
         title={`Chance of a loss beyond ${k} deviations`}
         series={[
@@ -477,7 +477,7 @@ function LogLog() {
   const [alpha, setAlpha] = useState(3);
   const log = (p: number) => Math.max(Math.log10(p), -12);
   return (
-    <Try title="Straight line or cliff">
+    <Try title="Compare power-law and normal tails">
       <Chart
         title="Chance to exceed x, as a power of ten (−5 is 1 in 1,00,000)"
         series={[
@@ -548,7 +548,7 @@ function OneDay() {
   const squares = days.map((x) => x * x).sort((a, b) => b - a);
   const total = squares.reduce((a, b) => a + b, 0);
   return (
-    <Try title="Ten years of days">
+    <Try title="Running estimates with heavy tails">
       <Segmented
         label="Returns"
         value={kind}
@@ -602,7 +602,7 @@ function Hill() {
   ]);
   const now = hill(sorted, k);
   return (
-    <Try title="How many to keep?">
+    <Try title="Choose k in Hill’s estimator">
       <Chart
         title="Estimated index (truth: 3)"
         series={[{ name: 'Hill', points, tone: 'main' }]}

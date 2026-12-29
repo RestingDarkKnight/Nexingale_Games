@@ -36,7 +36,7 @@ function Table() {
     ['Neither', 0.8 + both],
   ] as const;
   return (
-    <Try title="Same edges, different table">
+    <Try title="Compare joint tables with the same marginals">
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
         {cells.map(([name, p]) => (
           <div key={name} className="bg-card p-4">
@@ -72,7 +72,7 @@ function Slice() {
   const [t, setT] = useState(2);
   const belief = (l: number) => (1 + t) ** 2 * l * Math.exp(-(1 + t) * l);
   return (
-    <Try title="What a wait says about the rate">
+    <Try title="Update the rate from a waiting time">
       <Chart
         title="Belief about the rate"
         series={[
@@ -122,7 +122,7 @@ function Forecast() {
   };
   const explained = SIDES.reduce((s, x) => s + (guess(x) - 3.5) ** 2, 0) / 6;
   return (
-    <Try title="A better clue, a better forecast">
+    <Try title="Compare forecasts with more information">
       <Segmented
         label="What you are told"
         value={clue}
@@ -154,7 +154,7 @@ function Explained() {
   const [rho, setRho] = useState(0.3);
   const points = useMemo(() => pairs(rho, 500, 7), [rho]);
   return (
-    <Try title="How good is a good signal?">
+    <Try title="Explained and unexplained variance">
       <Plane
         title="Signal against the next return"
         points={points}
@@ -194,7 +194,7 @@ function TwoShares() {
   const vol = (x: number) => 100 * Math.max(twoAssetVol(x, a, b, rho), 0);
   const best = Math.min(1, Math.max(0, safestWeight(a, b, rho)));
   return (
-    <Try title="Mix two shares">
+    <Try title="Volatility of a two-asset portfolio">
       <Chart
         title="Volatility of the mix"
         series={[
@@ -249,7 +249,7 @@ function CloudSlice() {
   const points = useMemo(() => pairs(rho, 900, 3), [rho]);
   const spread = Math.sqrt(1 - rho ** 2);
   return (
-    <Try title="Cut the cloud">
+    <Try title="Slice a bivariate normal distribution">
       <Plane
         title="900 pairs. Yellow ones are in the slice."
         points={points}
@@ -299,7 +299,7 @@ function Possible() {
   const room = Math.sqrt((1 - ab ** 2) * (1 - ac ** 2));
   const ok = det >= -1e-9;
   return (
-    <Try title="Is this table possible?">
+    <Try title="Test a correlation matrix">
       <Controls>
         <Slider
           label="A with B"
@@ -348,7 +348,7 @@ function Axes() {
   const one = 1.4 * Math.sqrt(1 + rho);
   const two = 1.4 * Math.sqrt(1 - rho);
   return (
-    <Try title="Find the two forces">
+    <Try title="Find the principal components">
       <Plane
         title="Returns of two shares, and the axes of the cloud"
         points={points}
@@ -393,7 +393,7 @@ function Cumulants() {
     return sd * Math.exp((n > 1 ? (n - 1) * Math.log(x) : 0) - x - logFact);
   };
   return (
-    <Try title="Add skewed waits until a bell appears">
+    <Try title="Add independent exponential variables">
       <Chart
         title={n === 1 ? 'One wait' : `Sum of ${n} waits`}
         series={[
@@ -442,7 +442,7 @@ function Wrap() {
   });
   const value = exact(u);
   return (
-    <Try title="Wrap a distribution round a circle">
+    <Try title="Compute a characteristic function">
       <Segmented
         label="Distribution"
         value={shape}
@@ -520,7 +520,7 @@ function CopulaCloud() {
     return bad.filter((p) => p[1] < q).length / Math.max(bad.length, 1);
   };
   return (
-    <Try title="Four kinds of glue">
+    <Try title="Compare four copulas">
       <Segmented
         label="Copula"
         value={glue}
@@ -575,7 +575,7 @@ function Pool() {
     [p],
   );
   return (
-    <Try title="Turn up the correlation">
+    <Try title="Loan losses and correlation">
       <Bars
         title="Share of the pool that defaults, in steps of 2% (bar 5 is 10% to 12%)"
         values={losses}
@@ -639,7 +639,7 @@ function Sample() {
   );
   const wild = found.filter((r) => Math.abs(r) > 0.3).length / 400;
   return (
-    <Try title="Correlation out of nothing">
+    <Try title="Correlation measured in unrelated series">
       <Bars
         title="Measured correlation of two unrelated series, 400 times, in tenths"
         values={bins}
