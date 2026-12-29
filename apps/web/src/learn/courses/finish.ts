@@ -36,7 +36,7 @@ export function nameTopics(text: string): string {
       const name = lessonFor(n);
       return name ? `${T}he lesson ${name}` : all;
     })
-    .replace(/\b([Tt]his|[Nn]ext|[Ll]ast) topic\b/g, '$1 lesson');
+    .replace(/\b([Tt]his|[Nn]ext|[Ll]ast) (?:topic|chapter)\b/g, '$1 lesson');
 }
 
 /** Every text in a block or problem. Ids, kinds and TeX stay. */

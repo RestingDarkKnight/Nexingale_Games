@@ -81,7 +81,7 @@ function Fit() {
   const { f, error } = polyFit(points, degree, lambda);
   const spots = points.map(([x, y]): Pt => [x, y]);
   return (
-    <Try title="Bend until it breaks">
+    <Try title="Training error and test error">
       <Plane
         title="15 points and your curve"
         points={spots}
@@ -142,7 +142,7 @@ function Valley() {
   const height = path.map(([x, y]) => 0.5 * (x * x + steep * y * y));
   const steps = height.findIndex((h) => h < 0.01);
   return (
-    <Try title="Walk down a long valley">
+    <Try title="Gradient descent on a quadratic">
       <Chart
         title="Height above the bottom, as a power of ten"
         series={[
@@ -209,7 +209,7 @@ function Leak() {
     [ahead, seed],
   );
   return (
-    <Try title="Predict pure noise">
+    <Try title="Data leakage on random returns">
       <Segmented label="Guess the sign of" options={LOOKS} value={ahead} onChange={setAhead} />
       <Facts
         rows={[
@@ -246,7 +246,7 @@ function Border() {
     return supportVectors(DAYS, width / 10, 2);
   }, [kind, width]);
   return (
-    <Try title="Draw the border">
+    <Try title="Compare classifiers">
       <Segmented label="Model" options={KINDS} value={kind} onChange={setKind} />
       <Field title="Two signals, 120 days" model={model.f} days={DAYS} />
       {kind === 'kernel' && (
@@ -284,7 +284,7 @@ function Forest() {
     return (a: number, b: number) => ask(tree, a, b);
   }, [depth, count]);
   return (
-    <Try title="Grow a tree, then a forest">
+    <Try title="Trees and random forests">
       <Field title="Two signals, 120 days" model={model} days={DAYS} />
       <Controls>
         <Slider
@@ -327,7 +327,7 @@ function Groups() {
   const mine = new Set(SHARES.filter((_, i) => group[i] === shown));
   const cross = 0.09;
   return (
-    <Try title="Let the centres walk">
+    <Try title="Run k-means clustering">
       <Plane
         title="60 shares: market loading and rate loading"
         points={SHARES}
@@ -405,7 +405,7 @@ function Network() {
     };
   }, [hidden, rounds, seed]);
   return (
-    <Try title="Train a network here and now">
+    <Try title="Train a neural network">
       <Field title="Two signals, 120 days" model={made.f} days={DAYS} />
       <Chart
         title="Loss in training"
@@ -452,7 +452,7 @@ function Memory() {
   const [u, f] = [plainGate / 100, door / 100];
   const keep = (k: number) => (k <= news ? f ** k : 0);
   return (
-    <Try title="How long does a note last?">
+    <Try title="Memory of recurrent networks and LSTMs">
       <Chart
         title="What is left of a note after some steps"
         series={[
@@ -527,7 +527,7 @@ function AttentionView() {
   const row = table[from] ?? [];
   const best = row.indexOf(Math.max(...row));
   return (
-    <Try title="Who looks at whom?">
+    <Try title="Explore attention weights">
       <Segmented
         label="Future"
         options={[
@@ -615,7 +615,7 @@ function Reward() {
   );
   const best = policy(bestValues(game));
   return (
-    <Try title="Learn from pay alone">
+    <Try title="Train a Q-learning agent">
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -703,7 +703,7 @@ function Fake() {
   const both = (i: 0 | 1 | 2, d: number) => `${fix(a[i], d)} and ${fix(b[i], d)}`;
   const shown = (x: readonly number[]) => x.slice(0, 1000).map((v, i): Pt => [i, v]);
   return (
-    <Try title="Forge ten years of returns">
+    <Try title="Compare synthetic return series">
       <Segmented label="Way" options={FORGERS} value={forger} onChange={setForger} />
       <Chart
         title="“Real” days, in per cent"
@@ -771,7 +771,7 @@ function Surface() {
     };
   }, [count, hidden, seed]);
   return (
-    <Try title="Learn how volatility reacts">
+    <Try title="Predict implied volatility changes">
       <Chart
         title="Change of implied volatility, in points"
         series={[
@@ -848,7 +848,7 @@ function HedgeLab() {
   };
   const two = (a: number, b: number) => `${fix(a, 2)} and ${fix(b, 2)}`;
   return (
-    <Try title="Train your own hedger">
+    <Try title="Train a deep hedging network">
       <Chart
         title="Shares held after three of ten dates"
         series={[

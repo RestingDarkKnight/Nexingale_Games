@@ -83,7 +83,7 @@ function Spiral() {
   const last = path[path.length - 1] ?? { price: 0, own: 0 };
   const calm = (impact / 100) * (leverage - 1) < 1;
   return (
-    <Try title="Push the first domino">
+    <Try title="Simulate a deleveraging spiral">
       <Chart
         title="In per cent of the start, after each round of selling"
         series={[
@@ -152,7 +152,7 @@ function Frontier() {
     );
   const mix = line.weights(goal);
   return (
-    <Try title="Find the calmest mix">
+    <Try title="Explore the efficient frontier">
       <Chart
         title="Mean return against volatility"
         series={[
@@ -225,7 +225,7 @@ function Components() {
   const total = parts.reduce((s, p) => s + p.value, 0);
   const share = (i: number) => (parts[i]?.value ?? 0) / total;
   return (
-    <Try title="Three moves of a yield curve">
+    <Try title="Principal components of a yield curve">
       <Chart
         title="A typical day of each component, in basis points"
         series={SHAPES.map((name, i) => {
@@ -280,7 +280,7 @@ function Tail() {
   const pdf = (x: number) => tPdf(x / scale, nu) / scale;
   const bell = (x: number) => Math.exp((-x * x) / 2) / Math.sqrt(2 * Math.PI);
   return (
-    <Try title="The same volatility, another tail">
+    <Try title="Compare VaR for normal and fat-tailed losses">
       <Segmented label="Level" options={LEVELS} value={level} onChange={setLevel} />
       <Chart
         title="The loss side of one day, in units of volatility"
@@ -337,7 +337,7 @@ function BackTest() {
     (_, k) => missChance(250, chance, k) - missChance(250, chance, k + 1),
   );
   return (
-    <Try title="The bank says 1%. Is it true?">
+    <Try title="Backtest a VaR model">
       <Bars
         title="How many misses in 250 days, for the true rate"
         values={bars}
@@ -378,7 +378,7 @@ function Bend() {
   const real = Math.max(deltaGammaVar(delta, gamma, s, 0.99), 0);
   const straight = normalVar(0.99, Math.abs(delta) * s);
   return (
-    <Try title="Bend the book">
+    <Try title="VaR of a book with gamma">
       <Chart
         title="Profit in rupees when the share moves"
         series={[
@@ -432,7 +432,7 @@ function FirmView() {
   const firm = { assets, debt: 80, vol: vol / 100, r: 0.06, t: years };
   const m = merton(firm);
   return (
-    <Try title="Owners hold a call, lenders sold a put">
+    <Try title="Explore the Merton model">
       <Chart
         title="Value today, in ₹ crore, for debt of 80"
         series={[
@@ -499,7 +499,7 @@ function Pool() {
   const pdf = curve(0.0005, 0.4, (x) => poolPdf(chance, rho / 100, x), 240);
   const top = Math.min(1.1 * Math.max(...pdf.map(([, y]) => y)), 60);
   return (
-    <Try title="The same average, another bad year">
+    <Try title="Loss distribution of a loan portfolio">
       <Chart
         title="How likely each share of defaults is"
         series={[{ name: 'Pool', points: pdf.map(([x, y]): Pt => [100 * x, y]), tone: 'main' }]}
@@ -546,7 +546,7 @@ function Cds() {
   const h = hazard / 1000;
   const legs = cdsLegs(h, recovery / 100, 0.05, years);
   return (
-    <Try title="Price the insurance">
+    <Try title="Price a credit default swap">
       <Chart
         title="Chance that the borrower is still alive"
         series={[
@@ -614,7 +614,7 @@ function Tranches() {
     ),
   );
   return (
-    <Try title="Move risk between the slices">
+    <Try title="Tranche spreads and correlation">
       <Chart
         title="Mean loss of each slice after five years"
         series={SLICES.map((s, i) => ({ name: s.name, tone: s.tone, points: lost[i] ?? [] }))}
@@ -663,7 +663,7 @@ function Exposure() {
   const covered = (t: number) => coveredExposure(t, years, sd / 1000, 100, lag);
   const now = cover === 'none' ? open : covered;
   return (
-    <Try title="What could be owed to you">
+    <Try title="Exposure profile of a swap">
       <Segmented
         label="Collateral"
         options={[
@@ -738,7 +738,7 @@ function Accidents() {
   const at = (p: number) => many[Math.floor(p * many.length)] ?? 0;
   const rupees = (x: number) => `₹${fix(x, x < 10 ? 1 : 0)} crore`;
   return (
-    <Try title="Forty years of accidents">
+    <Try title="Simulate operational losses">
       <Bars
         title="Loss of each year, in ₹ crore"
         values={years}
@@ -798,7 +798,7 @@ function Lucky() {
   const later = (first[2 * YEAR] ?? 0) - year;
   const scale = (x: number) => 10 * x;
   return (
-    <Try title="Pick the winner, then trade it">
+    <Try title="Select the best back-test">
       <Chart
         title="Profit in per cent, at 10% volatility. You choose after one year"
         series={[
@@ -863,7 +863,7 @@ function KellyView() {
   );
   const g = betGrowth(p, 1, f);
   return (
-    <Try title="Too little, too much">
+    <Try title="Growth rate and bet size">
       <Chart
         title="Growth per bet"
         series={[
@@ -955,7 +955,7 @@ function Doubling() {
   const top = Math.max(100, 50 * Math.ceil(Math.max(...path.out) / 50));
   const low = Math.min(-100, 50 * Math.floor(Math.min(...path.out) / 50));
   return (
-    <Try title="Double after each loss">
+    <Try title="Simulate a doubling strategy">
       <Chart
         title="Profit so far, for bets on a fair coin"
         series={[{ name: 'Profit', points: path.out.map((v, i): Pt => [i, v]), tone: 'main' }]}

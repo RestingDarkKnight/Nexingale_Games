@@ -60,7 +60,7 @@ function Settle() {
   const e = eager / 10;
   const gaps = settle(20, e, 12);
   return (
-    <Try title="One dear year">
+    <Try title="Simulate a cobweb market">
       <Chart
         title="Market price around a natural price of ₹30"
         series={[
@@ -111,7 +111,7 @@ function Share() {
   const v = growing(10, r, g);
   const ten = 1 - ((1 + g) / (1 + r)) ** 10;
   return (
-    <Try title="How sure is a value?">
+    <Try title="Sensitivity of a discounted cash flow value">
       <Chart
         title="Worth of a share that pays ₹10 next year"
         series={[
@@ -169,7 +169,7 @@ function Pattern() {
   const all = [...before, ...after].map((y) => y / 100);
   const m = followSign(p, 100, c);
   return (
-    <Try title="Follow yesterday">
+    <Try title="Test a momentum rule">
       <Chart
         title="Sum of daily gains, daily volatility 1%"
         series={[
@@ -221,7 +221,7 @@ function Bubble() {
   const level = (y: number) => shown.map(([x]): Pt => [x, y]);
   const size = Math.sqrt(path.reduce((s, m) => s + m * m, 0) / path.length);
   return (
-    <Try title="How far can a price stray?">
+    <Try title="Simulate mispricing">
       <Chart
         title="Price less value, each trader alone keeps 0.9 of a mistake"
         series={[
@@ -280,7 +280,7 @@ function Queue() {
   const people = queue(q, 60, seed);
   const thought = people.filter((p) => !p.copied).length;
   return (
-    <Try title="Sixty people, one after another">
+    <Try title="Simulate an information cascade">
       <Line people={people} />
       <Controls>
         <Slider
@@ -314,7 +314,7 @@ function Groups() {
   const d = demand(sizes, 0.01);
   const alone = demand(new Array<number>(1000).fill(1), 0.01);
   return (
-    <Try title="A thousand traders and their friends">
+    <Try title="Clusters of traders and price moves">
       <Bars
         title="Sizes of the twelve largest groups"
         values={Array.from({ length: 12 }, (_, i) => sizes[i] ?? 0)}
@@ -382,7 +382,7 @@ function Sand() {
   const { sizes } = pile;
   const last = sizes.at(-1) ?? 0;
   return (
-    <Try title="Drop the sand yourself">
+    <Try title="Explore the sandpile model">
       <PileBoard side={SIDE} cells={pile.cells} slid={pile.slid} />
       <Controls>
         <Button
@@ -447,7 +447,7 @@ function Spiral() {
   const path = rounds(3, g, 20);
   const end = wholeFall(3, g);
   return (
-    <Try title="News takes off 3%. Then the lenders call">
+    <Try title="Simulate a leverage spiral">
       <Chart
         title="Fall of the price after each round of forced sales"
         series={[
@@ -502,7 +502,7 @@ function Trust() {
   const at = (x: number) => [x, share * x] as const;
   const reach = Math.min(60, 60 / Math.max(Math.abs(share), 0.01));
   return (
-    <Try title="How much should you believe yourself?">
+    <Try title="Combine your view with the market’s">
       <Plane
         title="220 shares: how far you disagree, and what the price then does"
         points={spots}
@@ -556,7 +556,7 @@ function Guess() {
   const all = mix.reduce<number>((s, x) => s + x, 0);
   const nearest = Math.min(...mix.flatMap((n, k) => (n ? [Math.abs(depthGuess(k) - target)] : [])));
   return (
-    <Try title="Two-thirds of the mean">
+    <Try title="Play the beauty contest">
       <Segmented
         label="Who plays against you?"
         options={[

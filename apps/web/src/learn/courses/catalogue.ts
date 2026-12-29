@@ -191,11 +191,16 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['likelihood', 'Maximum Likelihood Estimation', 'proof'],
         ['fitting', 'Fitting Volatility Models by Maximum Likelihood', 'lab'],
       ]),
-      s('data', 'Confidence and Testing', 'How sure are you?', [
-        ['confidence', 'Confidence Intervals'],
-        ['testing', 'Hypothesis Testing'],
-        ['many-tests', 'Multiple Testing and Data Snooping', 'lab'],
-      ]),
+      s(
+        'data',
+        'Confidence and Testing',
+        'Confidence intervals, hypothesis tests and data snooping.',
+        [
+          ['confidence', 'Confidence Intervals'],
+          ['testing', 'Hypothesis Testing'],
+          ['many-tests', 'Multiple Testing and Data Snooping', 'lab'],
+        ],
+      ),
       s('data', 'Regression', 'Explaining one variable with others.', [
         ['least-squares', 'Simple Linear Regression', 'proof'],
         ['many-regressors', 'Multiple Linear Regression'],
@@ -204,7 +209,7 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['prior-posterior', 'Prior and Posterior Distributions'],
         ['best-estimate', 'Bayes Estimators and Loss Functions'],
       ]),
-      s('data', 'Time Series Analysis', 'Data that remembers.', [
+      s('data', 'Time Series Analysis', 'Autocorrelation, unit roots, ARMA models and cointegration.', [
         ['autocorrelation', 'Autocorrelation and Stationarity'],
         ['unit-roots', 'Unit Roots and the Dickey–Fuller Test', 'lab'],
         ['arma', 'AR and MA Models'],
@@ -221,25 +226,35 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'Walks, chains, arrivals and fair games, then how to simulate them.',
     needs: 'Probability Theory.',
     sections: [
-      s('processes', 'Random Walks and Markov Chains', 'What happens next, given today.', [
-        ['random-walk', 'Simple Random Walks'],
-        ['first-passage', 'First Passage and the Reflection Principle', 'proof'],
-        ['markov-chain', 'Markov Chains'],
-        ['long-run', 'Stationary Distributions and Convergence', 'lab'],
-      ]),
+      s(
+        'processes',
+        'Random Walks and Markov Chains',
+        'Processes in discrete time, and where they settle.',
+        [
+          ['random-walk', 'Simple Random Walks'],
+          ['first-passage', 'First Passage and the Reflection Principle', 'proof'],
+          ['markov-chain', 'Markov Chains'],
+          ['long-run', 'Stationary Distributions and Convergence', 'lab'],
+        ],
+      ),
       s('processes', 'Continuous-Time Processes', 'Events that come at any moment.', [
         ['poisson-process', 'The Poisson Process', 'lab'],
         ['generator', 'Continuous-Time Markov Chains'],
       ]),
-      s('processes', 'Martingales', 'Fair games and when to leave them.', [
+      s('processes', 'Martingales', 'Fair games, optional stopping and optimal stopping.', [
         ['martingale', 'Martingales'],
         ['stopping', 'Optional Stopping and Optimal Stopping', 'lab'],
       ]),
-      s('processes', 'Monte Carlo Simulation', 'Answers from random numbers.', [
-        ['random-numbers', 'Random Number Generation', 'lab'],
-        ['simulating-prices', 'Simulating Geometric Brownian Motion', 'lab'],
-        ['less-noise', 'Variance Reduction', 'lab'],
-      ]),
+      s(
+        'processes',
+        'Monte Carlo Simulation',
+        'Random number generation, estimates and variance reduction.',
+        [
+          ['random-numbers', 'Random Number Generation', 'lab'],
+          ['simulating-prices', 'Simulating Geometric Brownian Motion', 'lab'],
+          ['less-noise', 'Variance Reduction', 'lab'],
+        ],
+      ),
     ],
   },
   {
@@ -251,15 +266,20 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
       'The rigorous base, Brownian motion, Itô’s lemma, Girsanov and the equations behind prices.',
     needs: 'Stochastic Processes and Simulation, and a first calculus course.',
     sections: [
-      s('rigour', 'Measure-Theoretic Probability', 'Probability with no gaps.', [
-        ['measures', 'Sigma-Algebras and Probability Measures', 'proof'],
-        ['integral', 'The Lebesgue Integral and Expectation', 'proof'],
-        ['information', 'Filtrations and Conditional Expectation'],
-        ['change-of-measure', 'The Radon–Nikodym Theorem', 'proof'],
-        ['zero-one', 'The Borel–Cantelli Lemmas', 'proof'],
-        ['iterated-logarithm', 'The Law of the Iterated Logarithm', 'lab'],
-      ]),
-      s('ito', 'Brownian Motion', 'The path behind every price model.', [
+      s(
+        'rigour',
+        'Measure-Theoretic Probability',
+        'Sigma-algebras, integration, conditional expectation and change of measure.',
+        [
+          ['measures', 'Sigma-Algebras and Probability Measures', 'proof'],
+          ['integral', 'The Lebesgue Integral and Expectation', 'proof'],
+          ['information', 'Filtrations and Conditional Expectation'],
+          ['change-of-measure', 'The Radon–Nikodym Theorem', 'proof'],
+          ['zero-one', 'The Borel–Cantelli Lemmas', 'proof'],
+          ['iterated-logarithm', 'The Law of the Iterated Logarithm', 'lab'],
+        ],
+      ),
+      s('ito', 'Brownian Motion', 'Definition, path properties and hitting times.', [
         ['brownian-motion', 'Construction and Properties of Brownian Motion', 'lab'],
         ['running-maximum', 'Hitting Times and the Running Maximum', 'proof'],
         ['quadratic-variation', 'Quadratic Variation', 'lab'],
@@ -285,7 +305,7 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'Bonds, rates, forwards, swaps, currencies and options, from zero.',
     needs: 'School algebra.',
     sections: [
-      s('contracts', 'Fixed Income', 'Money now against money later.', [
+      s('contracts', 'Fixed Income', 'Interest rates, bonds, duration and the yield curve.', [
         ['time-value', 'Time Value of Money'],
         ['bond-prices', 'Bond Pricing and Yield to Maturity'],
         ['duration', 'Duration and Convexity', 'proof'],
@@ -296,7 +316,7 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['swaps', 'Forward Rate Agreements and Interest Rate Swaps'],
         ['currency', 'Currency Forwards and Covered Interest Parity'],
       ]),
-      s('contracts', 'Options', 'The right without the duty.', [
+      s('contracts', 'Options', 'Payoffs, strategies and no-arbitrage bounds.', [
         ['options-from-zero', 'Call and Put Options'],
         ['option-limits', 'Put–Call Parity and No-Arbitrage Bounds', 'proof'],
         ['strategies', 'Option Strategies and Payoff Diagrams', 'desk'],
@@ -311,11 +331,16 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'Trees, the full Black–Scholes solution line by line, and the numerical methods.',
     needs: 'Financial Markets and Derivatives. Stochastic Calculus helps from section 2.',
     sections: [
-      s('pricing-options', 'Binomial Trees', 'Price by building the payoff yourself.', [
-        ['one-step', 'The One-Period Binomial Model'],
-        ['many-steps', 'The Multi-Period Binomial Model'],
-        ['tree-to-formula', 'Convergence to Black–Scholes', 'proof'],
-      ]),
+      s(
+        'pricing-options',
+        'Binomial Trees',
+        'Replication and risk-neutral pricing in discrete time.',
+        [
+          ['one-step', 'The One-Period Binomial Model'],
+          ['many-steps', 'The Multi-Period Binomial Model'],
+          ['tree-to-formula', 'Convergence to Black–Scholes', 'proof'],
+        ],
+      ),
       s('black-scholes', 'Deriving Black–Scholes', 'Every line, from the model to the formula.', [
         ['question', 'The European Call Pricing Problem'],
         ['movement', 'Geometric Brownian Motion'],
@@ -326,10 +351,15 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['integral', 'Evaluating the Pricing Integral', 'proof'],
         ['verify', 'Verifying the Solution', 'proof'],
       ]),
-      s('black-scholes', 'Checking Black–Scholes', 'The same price by two other roads.', [
-        ['average', 'The Price as a Discounted Expectation', 'proof'],
-        ['simulate', 'Monte Carlo Verification', 'lab'],
-      ]),
+      s(
+        'black-scholes',
+        'Checking Black–Scholes',
+        'The same price as an expectation and by simulation.',
+        [
+          ['average', 'The Price as a Discounted Expectation', 'proof'],
+          ['simulate', 'Monte Carlo Verification', 'lab'],
+        ],
+      ),
       s('black-scholes', 'Limits of Black–Scholes', 'What happens when the assumptions fail.', [
         ['jumps', 'Jumps in the Share Price', 'lab'],
         ['volatility', 'Misspecified Volatility', 'lab'],
@@ -339,14 +369,14 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
       s(
         'pricing-options',
         'Risk-Neutral Pricing',
-        'Two theorems, early exercise, and a second route.',
+        'The fundamental theorems and American options.',
         [
           ['risk-neutral', 'The Fundamental Theorems of Asset Pricing', 'proof'],
           ['american-options', 'American Options'],
           ['pricing-game', 'Game-Theoretic Option Pricing', 'proof'],
         ],
       ),
-      s('pricing-options', 'Numerical Methods', 'When there is no formula.', [
+      s('pricing-options', 'Numerical Methods', 'Finite differences and Monte Carlo methods.', [
         ['grids', 'Finite Difference Methods', 'lab'],
         ['monte-carlo-pricing', 'Monte Carlo Option Pricing', 'lab'],
         ['longstaff-schwartz', 'The Longstaff–Schwartz Method', 'lab'],
@@ -371,13 +401,18 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['incomplete-markets', 'Incomplete Markets and Model Uncertainty'],
         ['who-should-hedge', 'Corporate Hedging Policy', 'case'],
       ]),
-      s('volatility-course', 'Implied Volatility', 'What the option market says.', [
-        ['measuring-volatility', 'Historical Volatility, EWMA and GARCH', 'lab'],
-        ['implied-volatility', 'Implied Volatility'],
-        ['smiles-and-surfaces', 'Volatility Smiles and Surfaces'],
-        ['trading-volatility', 'Variance Swaps and Volatility Trading', 'desk'],
-      ]),
-      s('volatility-course', 'Volatility Models', 'Models that fit more than one option.', [
+      s(
+        'volatility-course',
+        'Implied Volatility',
+        'The smile, the surface and trading volatility.',
+        [
+          ['measuring-volatility', 'Historical Volatility, EWMA and GARCH', 'lab'],
+          ['implied-volatility', 'Implied Volatility'],
+          ['smiles-and-surfaces', 'Volatility Smiles and Surfaces'],
+          ['trading-volatility', 'Variance Swaps and Volatility Trading', 'desk'],
+        ],
+      ),
+      s('volatility-course', 'Volatility Models', 'Models that fit the whole surface.', [
         ['local-volatility', 'Local Volatility and Dupire’s Formula', 'proof'],
         ['regime-switching', 'Regime-Switching Models', 'lab'],
         ['rough-volatility', 'Rough Volatility', 'lab'],
@@ -393,11 +428,16 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
       'Jumps, stochastic volatility, path-dependent payoffs and models of the whole yield curve.',
     needs: 'Greeks, Hedging and Volatility, and Stochastic Calculus.',
     sections: [
-      s('beyond', 'Models Beyond Black–Scholes', 'Prices that skip and volatility that moves.', [
-        ['jumps', 'Jump-Diffusion Models', 'lab'],
-        ['stochastic-volatility', 'Stochastic Volatility and the Heston Model', 'lab'],
-        ['fourier-pricing', 'Fourier Methods for Option Pricing', 'proof'],
-      ]),
+      s(
+        'beyond',
+        'Models Beyond Black–Scholes',
+        'Jumps, stochastic volatility and Fourier pricing.',
+        [
+          ['jumps', 'Jump-Diffusion Models', 'lab'],
+          ['stochastic-volatility', 'Stochastic Volatility and the Heston Model', 'lab'],
+          ['fourier-pricing', 'Fourier Methods for Option Pricing', 'proof'],
+        ],
+      ),
       s('beyond', 'Exotic Options', 'Payoffs that look at the whole path.', [
         ['path-options', 'Barrier, Lookback and Asian Options', 'lab'],
         ['exotic-family', 'Decomposing Exotic Payoffs'],
@@ -419,22 +459,27 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'Build a portfolio, measure what it can lose, and size the bet.',
     needs: 'Probability Theory. Statistical Inference helps.',
     sections: [
-      s('risk', 'Portfolio Theory', 'Return for risk.', [
+      s('risk', 'Portfolio Theory', 'Risk types, optimal portfolios and factor models.', [
         ['kinds-of-risk', 'Types of Financial Risk'],
         ['mean-variance', 'Mean–Variance Optimisation', 'lab'],
         ['factor-models', 'Factor Models and Arbitrage Pricing'],
       ]),
-      s('risk', 'Market Risk', 'How much can a day cost?', [
+      s('risk', 'Market Risk', 'Value at risk, expected shortfall and extreme losses.', [
         ['value-at-risk', 'Value at Risk and Expected Shortfall'],
         ['inside-var', 'Risk Decomposition and Extreme Value Theory', 'proof'],
       ]),
-      s('risk', 'Credit and Operational Risk', 'When the other side cannot pay.', [
-        ['default', 'Default Probability and the Merton Model'],
-        ['credit-portfolio', 'Portfolio Credit Risk and the Vasicek Model', 'lab'],
-        ['credit-derivatives', 'Credit Default Swaps and CDOs'],
-        ['counterparty', 'Counterparty Risk and CVA'],
-        ['risk-capital', 'Operational Risk and Regulatory Capital'],
-      ]),
+      s(
+        'risk',
+        'Credit and Operational Risk',
+        'Default, credit portfolios, counterparty risk and capital.',
+        [
+          ['default', 'Default Probability and the Merton Model'],
+          ['credit-portfolio', 'Portfolio Credit Risk and the Vasicek Model', 'lab'],
+          ['credit-derivatives', 'Credit Default Swaps and CDOs'],
+          ['counterparty', 'Counterparty Risk and CVA'],
+          ['risk-capital', 'Operational Risk and Regulatory Capital'],
+        ],
+      ),
       s('risk', 'Strategy Evaluation and Bet Sizing', 'Skill, luck and how much to bet.', [
         ['judging', 'The Sharpe Ratio and Backtest Overfitting', 'lab'],
         ['bet-size', 'The Kelly Criterion', 'lab'],
@@ -450,7 +495,7 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'From the bias–variance trade-off to transformers and deep hedging, on noisy data.',
     needs: 'Statistical Inference and Time Series.',
     sections: [
-      s('machines', 'Supervised Learning', 'Fit, validate and do not fool yourself.', [
+      s('machines', 'Supervised Learning', 'Validation, clean data, classification and trees.', [
         ['learning', 'Overfitting and the Bias–Variance Trade-Off', 'lab'],
         ['market-data', 'Feature Engineering and Data Leakage'],
         ['classes', 'Logistic Regression and Classification'],
@@ -464,12 +509,17 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
         ['sequences', 'Recurrent Networks and LSTMs'],
         ['attention', 'Attention and Transformers', 'proof'],
       ]),
-      s('machines', 'Applications in Finance', 'Where the methods meet the market.', [
-        ['reward', 'Reinforcement Learning', 'lab'],
-        ['fake-markets', 'Generative Models for Market Data', 'lab'],
-        ['vol-networks', 'Neural Networks for Implied Volatility', 'lab'],
-        ['deep-hedging', 'Deep Hedging', 'desk'],
-      ]),
+      s(
+        'machines',
+        'Applications in Finance',
+        'Reinforcement learning, synthetic data and hedging.',
+        [
+          ['reward', 'Reinforcement Learning', 'lab'],
+          ['fake-markets', 'Generative Models for Market Data', 'lab'],
+          ['vol-networks', 'Neural Networks for Implied Volatility', 'lab'],
+          ['deep-hedging', 'Deep Hedging', 'desk'],
+        ],
+      ),
     ],
   },
   {
@@ -480,11 +530,16 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'What a price means, why crowds go wrong, and how crashes build.',
     needs: 'Nothing.',
     sections: [
-      s('crowds-course', 'Value and Efficiency', 'Is the price right?', [
-        ['value', 'Price, Value and Discounted Cash Flows'],
-        ['efficient', 'The Efficient Market Hypothesis'],
-      ]),
-      s('crowds-course', 'Crowds and Crashes', 'How clever people make a foolish market.', [
+      s(
+        'crowds-course',
+        'Value and Efficiency',
+        'Valuation by cash flows and the efficient market hypothesis.',
+        [
+          ['value', 'Price, Value and Discounted Cash Flows'],
+          ['efficient', 'The Efficient Market Hypothesis'],
+        ],
+      ),
+      s('crowds-course', 'Crowds and Crashes', 'Herding, crashes and contrarian investing.', [
         ['herding', 'Herding and Information Cascades', 'lab'],
         ['crashes', 'Power Laws and Market Crashes', 'case'],
         ['against', 'Contrarian and Non-Consensus Investing', 'case'],
@@ -535,13 +590,13 @@ export const CATALOGUE: readonly CatalogueCourse[] = [
     blurb: 'One trade from idea to verdict. Your choices stay with you to the end.',
     needs: 'Greeks, Hedging and Volatility, and Market Microstructure.',
     sections: [
-      s('mixed', 'Before the Trade', 'Find it, test it, price it, size it.', [
+      s('mixed', 'Before the Trade', 'The idea, the evidence, the value and the size.', [
         ['idea', 'Trade Idea: Implied Volatility Before Earnings', 'desk'],
         ['evidence', 'Testing the Edge on Historical Data', 'desk'],
         ['value', 'Valuing the Straddle', 'desk'],
         ['size', 'Position Sizing', 'desk'],
       ]),
-      s('mixed', 'After the Trade', 'Enter, hedge, hold and judge.', [
+      s('mixed', 'After the Trade', 'Execution, hedging, attribution and evaluation.', [
         ['entry', 'Execution and Implementation Shortfall', 'desk'],
         ['hedge', 'Hedging the Position', 'desk'],
         ['night', 'The Volatility Crush and P&L Attribution', 'desk'],

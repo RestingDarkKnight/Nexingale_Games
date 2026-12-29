@@ -68,7 +68,7 @@ function Crush() {
   const shown = impliedAt(day, DAYS, view);
   const ends = Array.from({ length: 63 - day }, (_, i) => day + i + 1);
   return (
-    <Try title="One night, spread over the days">
+    <Try title="Implied volatility around an event">
       <Chart
         title="Implied volatility, by the day on which an option ends"
         series={[
@@ -137,7 +137,7 @@ function Side() {
   const legs = legsOf({ side: plan.side, wings: false });
   const start = worth(legs, SHARE, varianceLeft(0)).price;
   return (
-    <Try title="Choose your side">
+    <Try title="Choose the trade">
       <Segmented
         label="Your side"
         options={[
@@ -185,7 +185,7 @@ function Past() {
   const { size, error } = nightSize(nights);
   const big = Math.max(...nights.map(Math.abs));
   return (
-    <Try title="Ask the past nights">
+    <Try title="Test the edge on past events">
       <Bars
         title="Size of each past night, in percent"
         values={nights.map((x) => 100 * Math.abs(x))}
@@ -226,7 +226,7 @@ function Fair() {
   const at = (p: number) => fair(legs, SHARE, { ...view, odds: p });
   const mine = at(odds / 100);
   return (
-    <Try title="What must be true so that you lose?">
+    <Try title="Break-even beliefs">
       <Chart
         title="Value of the straddle in ₹, by the chance of a wild night"
         series={[
@@ -303,7 +303,7 @@ function Shape() {
   const at = (move: number) =>
     money(Math.min(end(SHARE * (1 + move)), end(SHARE * (1 - move))), lots);
   return (
-    <Try title="Floor and size">
+    <Try title="Position size and maximum loss">
       <Segmented
         label="Insurance at 880 and 1120"
         options={[
@@ -371,7 +371,7 @@ function Entry() {
   const edge = Math.abs(worth(legsOf(plan), SHARE, varianceLeft(0)).price - fair(legsOf(plan)));
   const pay = legs * (plan.orders === 'take' ? HALF : wait(filled / 100));
   return (
-    <Try title="Take, or wait at the middle">
+    <Try title="Market order or limit order">
       <Segmented
         label="Your orders"
         options={[
@@ -461,7 +461,7 @@ function Hedge() {
   const reach = Math.max(60, ...mine.path.map(Math.abs), ...bare.path.map(Math.abs)) * 1.1;
   const say = (k: Plan['hedge']) => swings.find(([v]) => v === k)?.[1] ?? '';
   return (
-    <Try title="Same month, with and without a hedge">
+    <Try title="Compare hedging schedules">
       <Segmented
         label="Trade the share"
         options={HEDGES}
@@ -510,7 +510,7 @@ function Night() {
   const reach = Math.max(60, ...seen.map(Math.abs)) * 1.1;
   const morning = day === NIGHT + 1 && !gone;
   return (
-    <Try title="Live through it, day by day">
+    <Try title="Follow the trade day by day">
       <Chart
         title="Your gain so far, ₹ a share"
         series={[{ name: 'Gain after costs', points: line(seen), tone: 'main' }]}
@@ -618,7 +618,7 @@ function Verdict() {
     return b;
   }, [ran]);
   return (
-    <Try title="Live your plan 2000 times">
+    <Try title="Simulate the plan 2000 times">
       <div className="space-y-3">
         <p className="mb-1 text-sm text-muted">Side</p>
         <Segmented
